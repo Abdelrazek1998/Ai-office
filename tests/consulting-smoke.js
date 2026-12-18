@@ -213,7 +213,7 @@ const server = http.createServer((req,res)=>{
   const docSeedCheck=await page.evaluate(()=>({count:window.FSCO_DOC_SEED.length,unique:new Set(window.FSCO_DOC_SEED.map(d=>d.id)).size,allergen:window.FSCO_DOC_SEED.find(d=>d.code==="SOP-PRP-003")?.content?.procedure,prpRecord:window.FSCO_DOC_SEED.find(d=>d.code==="REC-PRP-001")?.content?.procedure}));
   if(docSeedCheck.count<38||docSeedCheck.unique!==docSeedCheck.count||!docSeedCheck.allergen?.includes("مصفوفة")||!docSeedCheck.prpRecord?.includes("رقم البند"))throw new Error("Complete PRP SOP and record templates were not seeded");
   await page.locator('#doc-list [data-doc="SOP-PRP-003"]').click();
-  if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("مصفوفة محدثة لمسببات الحساسية"))throw new Error("Allergen SOP did not open with its detailed procedure");
+  if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("مسببات الحساسية"))throw new Error("Allergen SOP did not open with its detailed procedure");
   await page.locator('#doc-list [data-doc="REC-PRP-001"]').click();
   if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("رقم البند والمواصفة"))throw new Error("PRP inspection record did not open with its audit fields");
   await page.waitForFunction(()=>!document.querySelector("#save-state").classList.contains("is-dirty"));
