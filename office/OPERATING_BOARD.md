@@ -8,16 +8,15 @@
 **DECISION: APPROVE** the use of GM-01 as the internal task router and decision owner for reversible office operations.  
 **Boundary:** All external, paid, public, destructive, permission-changing, or real-world safety-critical actions remain approval-gated.
 
-## Active work
+## Active work — refreshed 2026-12-18
 
 | ID | Workstream | Accountable role | Supporting roles | Priority | Status | Acceptance condition |
 |---|---|---|---|---|---|---|
-| AO-001 | Establish bounded decision and escalation rules | GM-01 | HR-01, KM-01 | P0 | IN PROGRESS | Rules documented and committed |
-| FS-001 | Build FSSC 22000 V7 site FSMS | FS-01 | PM-01, RA-01, KM-01 | P0 | BLOCKED — site baseline pending; generic framework exists | Verified scope/category, process/product baseline, requirements map, gap assessment and evidence-backed implementation plan |
-| AO-002 | Define repeatable task execution and review loop | PM-01 | GM-01, ES-01 | P1 | DRAFT | Work intake, assignment, review, and closeout documented |
-| AO-003 | Assess free operating/deployment options | RA-01 | PM-01 | P1 | NOT STARTED | Options checked against free-tier limits; no service enabled without approval |
-
-| IA-003 | Review all existing AI Office and FSSC V7 work before further build | IA-01 | KM-01, PM-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — inventory established; substantive review pending | Every in-scope artefact reviewed, findings/CAPA recorded, GM-01 recovery sequence and Principal report |
+| AO-001 | Decision and escalation policy | GM-01 | PCH-01, KM-01 | P1 | SUBMITTED FOR REVIEW — policy is a controlled draft; Principal approval not recorded | Principal decision and read-back of approved revision |
+| FS-001 | Build FSSC 22000 V7 site FSMS | FS-01 | PM-01, RA-01, KM-01, OP-01 | P1 | BLOCKED — site baseline and scope evidence absent | Verified scope/category, process/product baseline, requirements mapping, gap assessment and site evidence |
+| AO-002 | Standard task execution and quality gates | PM-01 | GM-01, IVV-01, IA-01 | P1 | VERIFIED — workflow documents read back; effectiveness challenge remains OPEN | Three subsequent controlled deliverables pass review gates; no assignment-as-review recurrence |
+| AO-003 | Free mobile office architecture assessment | DSA-01 | RA-01, PM-01 | P2 | BLOCKED — Principal's portfolio review-first gate | Portfolio review accepted before architecture expansion; zero-cost/privacy criteria maintained |
+| IA-003 | Review existing AI Office and FSSC V7 portfolio | IA-01 / KM-01 | PM-01, GM-01, DSA-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — all 36 review-eligible FSSC files received first-pass desk review; office-wide desk review findings recorded; independent human review and final cross-file reconciliation pending | Consolidated findings/CAPA, refreshed inventory, reconciled migration, GM-01 recovery recommendation and Principal report |
 
 ## Current blockers / controls
 - Site legal name, exact certification scope, food-chain subcategory, product/process list, shifts/lines, and site records are not verified.
