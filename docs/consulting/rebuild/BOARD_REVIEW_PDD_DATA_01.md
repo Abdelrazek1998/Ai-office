@@ -152,3 +152,32 @@ The Board will not convert the Principal's instruction to return only after publ
 
 ### CTRL UX interpretation
 The Board accepts a CTRL-UX-aligned adaptation based on the public CTRL UX practice's stated evidence-over-assumptions, current-product audit, user-centered IA, accessibility and wireframing principles. The public source does not provide a formal, named proprietary step-by-step "CTRL-UX" method; no claim of certification or exact proprietary method is made.
+
+
+## 9. Board execution checkpoint BR-UX-02 — Review of design-team stage outputs
+
+**Scope reviewed:** current six-screen source inventory; CTRL-UX-aligned method adaptation; research hypotheses and task journeys; IA and user flows; low-fidelity wireframes; Atlas design-system foundation; sequential design-team governance.
+
+### Design Director (DD-01)
+**ACCEPT DIRECTION / REVISE IMPLEMENTATION.** The Atlas identity and workflow-first dashboard structure remain the chosen design direction. All six existing pages now have structural wireframes. Final visual acceptance is withheld pending at least two implemented visual review iterations for the primary screens, plus consistency across secondary screens.
+
+### Operations Manager (OP-01)
+**ACCEPT WITH CONDITIONS.** The proposed architecture reflects current operations: scope, inspection, findings/CAPA, references and documents. Preserve current scope cascade, evidence gate, CAPA closure gate, local persistence and JSON export. Document control remains an honest placeholder. Do not imply secure evidence storage, multi-user roles, cloud sync or verified normative content.
+
+### General Manager (GM-01)
+**PROCEED WITH THE NEXT IMPLEMENTATION ITERATION; NO RELEASE AUTHORIZATION.** The design discovery package is accepted as a working baseline. The team must now implement it screen by screen, preserve data behavior, and close test defects with evidence.
+
+### Independent specialist findings
+- UXR-01: ACCEPT WITH LIMITATIONS — personas are hypotheses; direct research is outstanding.
+- UXA-01: ACCEPT WITH REVISION — IA and flows are internally coherent; user mental models still need card sorting/tree testing.
+- SPD-01: ACCEPT — all six current routes are represented in low-fidelity wireframes.
+- IXD-01: REVISE — mobile drawer close and browser download behavior have required correction; retest required.
+- DSE-01: PARTIAL PASS — semantic tokens now exist in CSS; shared component implementation is incomplete.
+- A11Y-01: HOLD — manual keyboard, focus restoration, screen-reader and contrast checks remain outstanding.
+- QAD-01: HOLD — no full passing Playwright run yet.
+
+### Test evidence and unresolved defect
+Run #16 (`50405513469`) passed JavaScript syntax validation and failed the Playwright suite at backup download event detection. The exporter was corrected to defer Blob URL revocation; the test now parses the downloaded JSON payload. The follow-up run has not been verified. Browser acceptance remains BLOCKED.
+
+### Board gate
+The design package may advance into controlled implementation, but not to release. Keep the current public app and main branch untouched. Any future screen acceptance requires implementation evidence, independent reviewer sign-off, responsive checks, and passing automated/manual tests.
