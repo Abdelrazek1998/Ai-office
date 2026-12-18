@@ -47,6 +47,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#gf-toggle").click();
   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true"||!(await page.locator("#global-filter-controls").isVisible()))throw new Error("Desktop global filters did not expand");
   await page.setViewportSize({width:390,height:844});
+  await page.reload({waitUntil:"networkidle"});
   await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
    if(!(await page.locator("#global-filter").evaluate(el=>el.classList.contains("is-collapsed"))))throw new Error("Mobile workspace filters should start collapsed");
    await page.locator("#gf-toggle").click();
