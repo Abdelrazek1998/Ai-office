@@ -41,7 +41,13 @@ const server = http.createServer((req,res) => {
     // Open it before selecting a page; the app closes it after navigation.
     const openMobilePage = async name => {
       await page.locator("#mobile-menu").click();
-      if (!(await page.locator(".app-shell").evaluate(el => el.classList.contains("menu-open")))) throw new Error("Mobile menu did not open before navigation");
+      const menuState = await page.evaluate(() => {
+        const root = document.querySelector(".app-shell");
+        const button = document.querySelector("#mobile-menu");
+        const rect = button?.getBoundingClientRect();
+        return { rootClass:root?.className, buttonDisplay:button ? getComputedStyle(button).display : "missing", buttonRect:rect ? {x:rect.x,y:rect.y,width:rect.width,height:rect.height} : null, activeElement:document.activeElement?.id || document.activeElement?.tagName };
+      });
+      if (!(await page.locator(".app-shell").evaluate(el => el.classList.contains("menu-open")))) throw new Error("Mobile menu did not open before navigation: " + JSON.stringify(menuState) + "; browser errors: " + JSON.stringify(errors));
       await page.locator(`[data-page="${name}"]`).click();
       if (await page.locator(".app-shell").evaluate(el => el.classList.contains("menu-open"))) throw new Error("Mobile menu did not close after navigation");
     };
