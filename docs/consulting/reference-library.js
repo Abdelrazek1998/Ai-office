@@ -23,11 +23,9 @@ window.FSCO_REFERENCE_LIBRARY = {
     transportStorage:["prp100","prp5"],
     catering:["prp100","prp2"],
     farmingLegacy:["prp3"],
-    tradingNoPhysicalHandling:[],
     animalFeed:["prp100","prp6"],
     wholesaleRetail:["prp100","prp7"],
-    tradingNoPhysicalHandling:[],
-    farmingLegacy:["prp3"]
+    tradingNoPhysicalHandling:[]
   },
   fsscV7: {
     schemeDocumentUrl:"https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7-Main-changes.pdf",
