@@ -5,7 +5,7 @@
 **Verification evidence:** IVV-01  
 **Coordination:** PM-01  
 **Priority:** P1  
-**Status:** TEMPLATE CREATED — assessment pending
+**Status:** BLOCKED — site applicability assessment requires verified site scope/category and evidence. The existing register is a working desk crosswalk, not a completed site assessment.
 
 ## Objective
 Assess every applicable FSSC V7 Part 2 Section 2.5 requirement against the actual site scope and practices.
