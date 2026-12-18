@@ -83,6 +83,13 @@ const server = http.createServer((req,res)=>{
     await scan("audit",1440);
     await page.locator('[data-page="nc"]').click();
     await settlePage();
+    const ncClauseGeometry=await page.locator("#nc-clause").evaluate(el=>{
+      const rect=el.getBoundingClientRect(),parent=el.parentElement,parentRect=parent.getBoundingClientRect();
+      const next=parent.nextElementSibling,nextRect=next?.getBoundingClientRect();
+      const computed=getComputedStyle(el);
+      return {rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height,bottom:rect.bottom},parent:{tag:parent.tagName,className:parent.className,rect:{x:parentRect.x,y:parentRect.y,width:parentRect.width,height:parentRect.height,bottom:parentRect.bottom}},next:next?{tag:next.tagName,text:next.innerText?.slice(0,60),rect:{x:nextRect.x,y:nextRect.y,width:nextRect.width,height:nextRect.height}}:null,style:{display:computed.display,minHeight:computed.minHeight,height:computed.height,margin:computed.margin,padding:computed.padding}};
+    });
+    console.log("NC_CLAUSE_GEOMETRY",JSON.stringify(ncClauseGeometry));
     await scan("nc",390);
     await scan("nc",1440);
     await page.locator('[data-page="library"]').click();
