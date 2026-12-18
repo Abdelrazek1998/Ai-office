@@ -244,3 +244,14 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
   - All six canonical routes at 320, 360, 390, 768 and 1024 CSS-pixel widths; mobile screenshots at 390px.
 - Canonical run #308 (ID 50407429962) was still running at the time of this update. Do not claim the expanded test suite passes until its final result is inspected.
 - Home hierarchy iteration 02 moved the specialist-role disclosures below metrics, insight panels and recent audit queue; no content was removed.
+
+
+## 16. Accessibility review and latest iteration
+
+- Initial axe-core scan #9 found 11 violation groups across six routes/two viewport sizes. Investigation established that the scanner evaluated route-reveal animations before they settled, producing transient blended foreground colors.
+- Scanner now emulates reduced motion and waits for route transitions to settle.
+- Toolchain verification run #11 (ID 50408201065) passed: axe-core reported zero violations across all 12 route/viewport states (home, setup, audit, NC, library, reports at 390px and 1440px).
+- Implemented accessibility improvements: explicit labels for dynamic audit status and evidence fields; document type filter accessible name; document card heading hierarchy corrected; FSSC reference link target increased to 28px.
+- Recent audit cards were changed from clickable divs to semantic buttons with visible focus styling, improving keyboard operation. The main Playwright suite now opens a recent audit using Enter and verifies the audit context is restored.
+- Toolchain run #12 is required to revalidate the semantic-button change on the latest source; manual screen-reader and physical Android testing remain outstanding.
+- The expanded canonical Playwright run #310 passed all existing and added interaction tests; the latest run #317 is verifying the semantic recent-audit button and updated responsive route coverage.
