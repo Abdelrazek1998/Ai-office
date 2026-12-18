@@ -1,0 +1,44 @@
+name: Consulting Rebuild Prototype Quality
+
+on:
+  push:
+    branches:
+      - rebuild/consulting-app-from-zero
+    paths:
+      - "docs/consulting/prototype/**"
+      - "tests/consulting-prototype-smoke.js"
+      - ".github/workflows/consulting-prototype-quality.yml"
+  pull_request:
+    branches:
+      - rebuild/consulting-app-from-zero
+    paths:
+      - "docs/consulting/prototype/**"
+      - "tests/consulting-prototype-smoke.js"
+      - ".github/workflows/consulting-prototype-quality.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consulting-prototype-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install Playwright for this ephemeral runner
+        run: npm install --no-save --no-package-lock playwright@1.66.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Validate prototype JavaScript
+        run: node --check docs/consulting/prototype/studio.js
+      - name: Run prototype browser smoke tests
+        run: node tests/consulting-prototype-smoke.js
