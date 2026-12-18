@@ -108,7 +108,7 @@ The earlier EBM-FS-001 finding accurately described the *prototype's 12-question
 | FSSC site implementation materials | PARTIALLY VERIFIED | Draft frameworks and procedures exist; actual site-specific evidence and competent approval are missing. |
 | Historical / superseded design concepts | STALE | Retained for decision traceability; not an implementation blueprint. |
 
-No duplicate or conflict status is asserted solely from filenames. A content-level duplicate/conflict reconciliation remains an open action; no files were deleted or overwritten.
+No duplicate or conflict status is asserted solely from filenames. A content-level duplicate/conflict reconciliation remains an open action; no files were deleted or overwritten. Files not substantively read are marked UNVERIFIED rather than being upgraded merely because they exist in the tree.
 
 ## 7. HR / role coverage observations for HR-01
 
@@ -139,7 +139,7 @@ No duplicate or conflict status is asserted solely from filenames. A content-lev
 
 ## Appendix A — Complete tracked-file manifest
 
-The classification shown is the preliminary Stage 0 inventory classification, not independent approval. Blob SHA is recorded to anchor the inventory to the exact tree.
+The classification shown is per-file: PARTIALLY VERIFIED means the content was directly inspected but remains limited; DEMONSTRATION identifies explicitly illustrative/draft assets; STALE identifies superseded planning/design records; UNVERIFIED means only presence/path/blob was inventoried and substantive content review remains open. These are not independent approvals. Blob SHA is recorded to anchor the inventory to the exact tree.
 
 | Path | Classification | Blob SHA |
 |---|---|---|
