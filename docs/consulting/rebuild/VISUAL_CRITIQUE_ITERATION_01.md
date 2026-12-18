@@ -89,3 +89,17 @@ Evidence: run #308 home desktop/mobile screenshots show an empty fixed dark pill
 Root cause: the base .toast style rendered background/padding by default; JavaScript only adds/removes the show class.
 Decision: FIXED in CSS by making the default toast hidden, transparent, non-interactive and translated; .toast.show alone becomes visible with a short transition. Reduced-motion rules remain in place.
 Retest: canonical browser/screenshot run after commit 1f37847bb997f6edc9e1396b27b07e5bcbe635db is pending.
+
+
+### V08 — P1 — Reports route overflowed at 320px
+Evidence: canonical run #317 failed with body/html width 352px at a 320px viewport on Reports.
+Root cause: long report table content retained intrinsic table width.
+Decision: FIXED provisionally with fixed-layout report tables, constrained preview width and word wrapping for clause/evidence text. Canonical run #318 passed all six routes at five viewport widths, including 320px. The Reports preview was inspected at 390px and remained readable.
+Owner: DSE-01 + QAD-01.
+Status: automated responsive gate PASS; continue visual review.
+
+### V09 — P2 — Collapsed global-filter summary still occupied too much mobile height
+Evidence: run #318 mobile Home screenshot showed the filter panel collapsed but retained explanatory copy and stacked action row, consuming roughly one fifth of the first viewport.
+Decision: REVISE. Hide explanatory copy in collapsed state and align count/toggle into one compact row. Fields remain accessible after explicit expansion.
+Owner: SPD-01 + IXD-01 + DSE-01.
+Retest: run after commit 19142c41f4751f3292ce488a2626fae357ac7473 pending.
