@@ -13,9 +13,11 @@
 | ID | Workstream | Accountable role | Supporting roles | Priority | Status | Acceptance condition |
 |---|---|---|---|---|---|---|
 | AO-001 | Establish bounded decision and escalation rules | GM-01 | HR-01, KM-01 | P0 | IN PROGRESS | Rules documented and committed |
-| FS-001 | Build FSSC 22000 V7 implementation framework | FS-01 | PM-01, RA-01, KM-01 | P0 | IN PROGRESS | Draft framework, evidence register, site unknowns explicitly controlled |
+| FS-001 | Build FSSC 22000 V7 site FSMS | FS-01 | PM-01, RA-01, KM-01 | P0 | BLOCKED — site baseline pending; generic framework exists | Verified scope/category, process/product baseline, requirements map, gap assessment and evidence-backed implementation plan |
 | AO-002 | Define repeatable task execution and review loop | PM-01 | GM-01, ES-01 | P1 | DRAFT | Work intake, assignment, review, and closeout documented |
 | AO-003 | Assess free operating/deployment options | RA-01 | PM-01 | P1 | NOT STARTED | Options checked against free-tier limits; no service enabled without approval |
+
+| IA-003 | Review all existing AI Office and FSSC V7 work before further build | IA-01 | KM-01, PM-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — inventory established; substantive review pending | Every in-scope artefact reviewed, findings/CAPA recorded, GM-01 recovery sequence and Principal report |
 
 ## Current blockers / controls
 - Site legal name, exact certification scope, food-chain subcategory, product/process list, shifts/lines, and site records are not verified.
@@ -23,11 +25,12 @@
 - No independent background execution, scheduler, or deployed application is verified.
 - Do not upload confidential plant records unless the user has authorization and sensitive details are redacted.
 
-## Next actions
-1. Finalize and review the GM decision protocol.
-2. Produce the FSSC V7 implementation plan and controlled open-items register.
-3. Build a practical document and evidence structure before drafting site-specific procedures.
-4. Test each repository change by reading it back.
+## Next actions — review-first priority
+1. IA-01/KM-01 complete the full repository and FSSC portfolio review under IA-003; no new workstream expansion.
+2. PM-01/GM-01 reconcile all seven FSSC work packages, dependencies, status and missing interfaces.
+3. FS-01/RA-01/OP-01/IVV-01 perform cross-domain technical and operational review.
+4. GM-01 issue one integrated recovery plan; PCH-01 presents it to the Principal.
+5. Only then resume the authorized build sequence; keep site-specific tasks blocked until minimum site evidence is available.
 
 ## Change control
 Update this board only after a tool-confirmed action. A planned action is not a completed action.
