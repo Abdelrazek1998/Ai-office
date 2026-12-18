@@ -10,7 +10,7 @@
 **Coordinator:** PM-01  
 **Independent assurance:** IVV-01 / IA-01  
 **Knowledge record:** KM-01  
-**Status:** ACCEPT WITH CONDITIONS — TOOLCHAIN TASK NOT CLOSED
+**Status:** CLOSED — GM-01 FINAL ACCEPT (2026-12-19)
 
 ## 1. KM-01 continuity briefing to PCH-01
 
@@ -98,16 +98,28 @@ The first toolchain workflow used a broad docs/consulting/** push path. Consecut
 
 ## 7. Closure rule
 
-DEV-ENV-001 remains OPEN until:
-1. the workflow completes successfully or all failures are fixed and retested;
-2. axe results are triaged with evidence, not suppressed;
-3. the canonical app regression suite passes on the final changed commit;
-4. the prototype backup timeout is resolved in its own test suite;
-5. independent IVV-01 and IA-01 readbacks are recorded;
-6. GM-01 issues a final ACCEPT.
+**Closure achieved — DEV-ENV-001 CLOSED by GM-01 on 2026-12-19.**
+
+The six closure criteria are satisfied:
+1. Toolchain workflow completed successfully: run #21, ID `50410418206`.
+2. Axe findings from earlier failed runs were triaged and retested without suppression; final artifact `17276277630` reports zero violations across 12 route/viewport states.
+3. Canonical application regression passed on code verification commit `29dc9858ec0bdd9413ec9c7278067ad9fcce209f`: run #328, ID `50410430216`.
+4. Prototype backup and browser regression passed: run #23, ID `50407400057`.
+5. Independent IVV-01 and IA-01 reviews are recorded in the execution log.
+6. GM-01 issued final ACCEPT after evidence readback.
+
+This closure applies only to DEV-ENV-001 toolchain provisioning and its defined test gates. It is not production release approval, security clearance, standards-content validation or proof of full accessibility conformance.
 
 No merge to main, production replacement, Pages settings change or publication is authorized by this tooling resolution.
 
 ## 8. Rollback
 
 The new workflow and test are isolated additions. If they destabilize CI, remove or revert only .github/workflows/consulting-toolchain-quality.yml and tests/consulting-accessibility.js on the rebuild branch, preserving the canonical application, existing quality workflow, all other branches and production. Do not revert unrelated work.
+
+## 9. Final acceptance record — 2026-12-19
+
+- **IVV-01:** ACCEPT; verified run #21, the 12-state zero-violation report, canonical run #328 and prototype run #23.
+- **IA-01:** ACCEPT WITH LIMITATIONS; read-only workflow permissions and ephemeral dependency installation confirmed. Account billing configuration and production security posture remain outside repository-level verification.
+- **PCH-01:** ACCEPT closeout; prior mobile NC target-size and route-scroll defects are resolved in the latest successful regression evidence.
+- **GM-01:** FINAL ACCEPT; DEV-ENV-001 CLOSED.
+- **KM-01:** continuity and Operating Board updated. Residual screen-reader, SAST/DAST, performance-baseline and production architecture work remains separately gated.
