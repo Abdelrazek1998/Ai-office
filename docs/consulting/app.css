@@ -330,3 +330,18 @@ main{padding-top:24px}
 .doc-editor-grid textarea{min-height:92px;resize:vertical}
 .doc-editor-grid label.doc-field-wide textarea{min-height:108px}
 @media(max-width:760px){.doc-editor-grid{grid-template-columns:minmax(0,1fr)}.doc-field-wide{grid-column:1}}
+
+.capa-advisor-panel{padding:13px;border:1px solid #cbded5;border-radius:13px;background:#f6faf8}
+.capa-advisor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.capa-advisor-head>div{display:grid;gap:4px}
+.capa-advisor-head b{color:var(--ink);font-size:13px}
+.capa-advisor-head small{color:var(--muted);font-size:11px;line-height:1.6}
+.capa-advisor-results{display:grid;gap:10px;margin-top:12px}
+.capa-advisor-result-head{padding:11px;border-radius:9px;background:#eaf3ef}
+.capa-advisor-result-head b{color:#24483c;font-size:13px}
+.capa-advisor-result-head p{margin:5px 0 0;color:#48645a;font-size:11px;line-height:1.7}
+.capa-advice-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.capa-advice-item b{font-size:11px;color:var(--ink)}
+.capa-advice-item p{margin:5px 0 0;font-size:11px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap}
+.capa-advisor-warning{margin:0;padding:9px 11px;border-right:3px solid #b57b31;background:#fff8eb;color:#6d4b1c;font-size:10px;line-height:1.7}
+@media(max-width:650px){.capa-advisor-head{align-items:stretch}.capa-advisor-head button{width:100%}.capa-advice-item{grid-template-columns:1fr}.capa-advice-item button{justify-self:start}}
