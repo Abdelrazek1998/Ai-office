@@ -1,0 +1,38 @@
+# Accessibility Review — Iteration 01
+
+Date: 2026-12-19
+Tool: axe-core 4.14.1 / Playwright Chromium
+Standard scanned: WCAG 2.2 AA, WCAG 2.1 A/AA, WCAG 2.2 AA and axe best-practice tags
+Scope: canonical routes home, setup, audit, nc, library, reports at 390px and 1440px
+Run: Consulting Toolchain Verification #9, ID 50407234491
+Artifact: consulting-accessibility-report / 17275676371
+
+## 1. Result
+
+The first automated scan failed. It recorded 11 route/viewport violation groups, including critical accessible-name issues, serious target-size and contrast groups, and moderate heading-order groups. It is not acceptable to report WCAG conformance.
+
+## 2. Findings and actions
+
+| Finding | Impact | Route / target | Action |
+|---|---|---|---|
+| Dynamic audit status selects lack accessible names | Critical | Audit, select[data-status] | Add aria-label derived from the actual question text |
+| Document type filter lacks accessible name | Critical | Library, #doc-filter | Add explicit Arabic aria-label |
+| Document card heading skips heading level | Moderate | Library, .doc-card h4 | Change dynamic card heading to h3 |
+| FSSC source link touch target too small | Serious | Audit, .fssc-index-head a | Increase min-height and padding to at least 28px |
+| Color contrast groups across setup/audit/library/reports | Serious | Multiple | First scan ran during the 200ms page reveal animation, so computed foreground colors were blended. Re-run with reduced-motion emulation and settled route state before changing tokens. Do not lower contrast requirements. |
+
+## 3. Implemented fixes
+
+- Audit question status select now receives an accessible name that includes the question text.
+- Audit clause, subclause, related-reference and evidence inputs receive explicit accessible names.
+- Document type filter now has an explicit Arabic accessible name.
+- Document card heading level changed from h4 to h3.
+- FSSC source link now has a 28px minimum target height and padding.
+
+## 4. Scanner correction
+
+The first scanner navigated to a route and ran axe immediately, while the page was still in its 200ms opacity reveal animation. This produced transient, blended foreground colors (for example #c2c9c7) that do not exist in the source token palette. The scanner now emulates prefers-reduced-motion and waits briefly after navigation before evaluating. This removes transient animation from the audit without altering the final visual colors.
+
+## 5. Retest
+
+A new toolchain verification run is required after the accessible-name, heading, target-size and scanner changes. The current state remains **ACCESSIBILITY RETEST PENDING** until the new report is inspected. A passing axe scan would still not replace manual keyboard-only, screen-reader, zoom and physical-device testing.
