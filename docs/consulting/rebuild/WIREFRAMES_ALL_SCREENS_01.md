@@ -196,3 +196,16 @@ Mobile: collapsed by default with an explicit aria-expanded toggle; counts and c
 - Mobile flow remains complete at 320px and text scaling.
 - Primary and secondary states defined.
 - Future capabilities clearly distinguished from current behavior.
+
+
+## 10. Home hierarchy — Iteration 02
+
+The canonical Home order is:
+1. Primary start-audit action and concise product purpose.
+2. Data-derived local metrics.
+3. Audit coverage and CAPA pipeline insights.
+4. Recent audit queue with direct open action.
+5. Specialist helper-role disclosures as secondary context, explicitly not independent employees or background services.
+6. Usage/data limitations notice.
+
+This moves helper-role cards below the user's operational records. It does not remove their content or behavior.
