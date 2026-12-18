@@ -1,0 +1,63 @@
+name: Consulting App Quality Gate
+
+on:
+  push:
+    paths:
+      - "docs/consulting/**"
+      - ".github/workflows/consulting-quality.yml"
+  pull_request:
+    paths:
+      - "docs/consulting/**"
+      - ".github/workflows/consulting-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: consulting-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-quality:
+    name: Source integrity and offline shell
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate JavaScript syntax
+        run: node --check docs/consulting/app.js
+      - name: Validate HTML hooks, CSS structure and offline cache
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('docs/consulting/index.html', 'utf8');
+          const js = fs.readFileSync('docs/consulting/app.js', 'utf8');
+          const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
+          const sw = fs.readFileSync('docs/consulting/sw.js', 'utf8');
+          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+          const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+          if (duplicateIds.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicateIds)].join(', '));
+          const selectors = [...js.matchAll(/\\$\\(?\\s*["']#([A-Za-z][\\w-]*)["']\\s*\\)?/g)].map(m => m[1]);
+          const missing = [...new Set(selectors)].filter(id => !ids.includes(id));
+          if (missing.length) throw new Error('JavaScript selectors without HTML IDs: ' + missing.join(', '));
+          const duplicateAttributes = [...html.matchAll(/<[^>]+>/g)].flatMap(tag => {
+            const attrs = [...tag[0].matchAll(/\\s([A-Za-z_:][-A-Za-z0-9_:.]*)\\s*=/g)].map(m => m[1].toLowerCase());
+            return [...new Set(attrs.filter((a, i) => attrs.indexOf(a) !== i))];
+          });
+          if (duplicateAttributes.length) throw new Error('Duplicate HTML attributes detected');
+          const opens = (css.match(/{/g) || []).length;
+          const closes = (css.match(/}/g) || []).length;
+          if (opens !== closes) throw new Error('Unbalanced CSS blocks: ' + opens + '/' + closes);
+          const required = ['doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness'];
+          for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
+          for (const asset of ['./', './index.html', './app.css', './app.js', './design-system/tokens.css', './manifest.webmanifest']) {
+            if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
+          }
+          if (!/const CACHE="fsco-shell-v\\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
+          console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
+          NODE
