@@ -90,7 +90,7 @@ const server = http.createServer((req,res)=>{
   const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
   if(v7Refs["CIV-4"].join(",")!=="prp100,prp1"||v7Refs.FII.length!==0||v7Refs.I.join(",")!=="prp100,prp4")throw new Error("FSSC V7 category-to-PRP matrix is incorrect");
   const sectorPrp=await page.evaluate(()=>{const b=window.FSCO_QBANK.prp,p=window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs;return {E:p.E.includes("prp2")&&b.some(q=>q.referenceId==="prp2"),I:p.I.includes("prp4")&&b.some(q=>q.referenceId==="prp4"),G:p.G.includes("prp5")&&b.some(q=>q.referenceId==="prp5"),D:p.D.includes("prp6")&&b.some(q=>q.referenceId==="prp6"),FI:p.FI.includes("prp7")&&b.some(q=>q.referenceId==="prp7"),FII:p.FII.length===0&&!b.some(q=>q.referenceId==="prpFII")}});
-  if(!Object.values(sectorPrp).every(Boolean))throw new Error("Sector-specific PRP question banks are missing or incorrectly mapped: "+JSON.stringify(sectorPrp));
+  if(!Object.values(sectorPrp).every(Boolean)){const diag=await page.evaluate(()=>({bankLength:window.FSCO_QBANK?.prp?.length,ids:window.FSCO_QBANK?.prp?.slice(-18).map(q=>q.referenceId),matrix:window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs}));throw new Error("Sector-specific PRP question banks are missing or incorrectly mapped: "+JSON.stringify({sectorPrp,diag}));}
   const fsscClauseIds=await page.locator("#fssc-v7-clauses .fssc-clause-top strong").allTextContents();
   if(!fsscClauseIds.includes("2.5.1")||!fsscClauseIds.includes("2.5.12")||fsscClauseIds.includes("2.5.14"))throw new Error("FSSC V7 clause navigator does not respect category applicability");
   await page.locator("#fssc-clause-search").fill("2.5.12");
