@@ -119,6 +119,8 @@ function refreshGlobalFilterOptions(){
  };
  fill("gf-industry",db.audits.map(a=>({value:a.industry,label:a.industryLabel||a.industry})),"كل الأنشطة");
  fill("gf-section",db.audits.flatMap(a=>a.sections.map(s=>({value:s.id,label:s.name}))),"كل الأقسام");
+ if(globalFilters.industry&&!db.audits.some(a=>a.industry===globalFilters.industry))globalFilters.industry="";
+ if(globalFilters.section&&!db.audits.some(a=>a.sections.some(s=>s.id===globalFilters.section)))globalFilters.section="";
  const scopedAudits=db.audits.filter(a=>!globalFilters.industry||a.industry===globalFilters.industry);
  const productValues=new Set(scopedAudits.flatMap(a=>a.products||[]));
  const processValues=new Set(scopedAudits.flatMap(a=>a.processes||[]));
