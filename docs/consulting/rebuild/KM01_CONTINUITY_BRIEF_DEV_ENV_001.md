@@ -16,29 +16,35 @@
 6. Hard constraints remain absolute: zero cost/no billing exposure, no secrets or private data exposure, no account/permission/security changes, no destructive changes to main/history/unrelated branches/current production, no unsupported success claims, no premature publication.
 7. Roles are virtual and tool-assisted during active sessions; never imply continuous background execution.
 
-## Project state retrieved
+## Project state retrieved — refreshed 2026-12-19
 
-- Current public consulting app remains protected; rebuild work stays on rebuild/consulting-app-from-zero.
-- Canonical app is static HTML/CSS/JS and remains the functional preservation baseline.
-- No root package.json or lockfile was found at the inspected branch ref.
-- Canonical Playwright quality run #301 passed for its exact tested commit.
-- Prototype Playwright run #20 failed at JSON backup download event timeout.
-- Toolchain run #1 installed the official Playwright CLI and pinned Playwright/axe dependencies, but was cancelled during Chromium installation before accessibility scanning.
-- Repeated toolchain runs were triggered by broad documentation path filters; the Board ordered those filters narrowed.
-- No completed axe report, security scan, Lighthouse baseline, or local workstation environment inspection exists yet.
-- Context7 and Strix are deferred; no accounts, keys, paid APIs or services were connected.
+- Canonical app remains protected; all changes remain on `rebuild/consulting-app-from-zero`.
+- The later canonical browser run #308 passed on its exact commit; the later prototype run #23 also passed. The former filter-state and backup/menu failures are therefore not current open defects unless a new run reproduces them.
+- Toolchain run #10 (ID `50407989332`, commit `2126d62951a19f89db5e89de1bf74c3ec1a3170c`) failed at axe. Artifact `17275896074` was downloaded and inspected.
+- Triage found transient page-reveal opacity in the accessibility test's 50ms route wait, critical unnamed generated audit status selects and document filter, one heading hierarchy issue on document cards, and one small FSSC reference link target.
+- The test now sets reduced-motion at browser-context creation and waits for active animations to finish before each scan. It still runs all configured WCAG and best-practice tags.
+- Current source read-back confirms generated status controls and the document filter have accessible names, document cards use h3 after the library h2, and FSSC reference links have a 32px minimum target with responsive layout.
+- The workflow now watches the canonical app's index.html, app.css and app.js in both push and pull_request events, alongside the test and workflow itself. It no longer uses the broad docs/consulting/** filter.
+- Latest exact-commit verification is pending: toolchain run #14 (ID `50409155018`) was queued at last check; canonical quality run #320 (ID `50409137568`) was in progress. Run #13 was superseded/cancelled by concurrency.
+- No root build framework, production database, API, auth, sync or hosted evidence store is being introduced by DEV-ENV-001. No external service, billing, secrets or account settings were changed.
 
 ## KM-01 briefing to PCH-01
 
-The previous assistant response violated the required governance sequence by reporting implementation without first returning to the Board and recording a resolution. This is now documented as a process nonconformance in BR-TOOLCHAIN-01. The Board has regularized the decision and ordered a corrective change to the workflow trigger scope.
+The old baseline in this brief has been superseded by the run #308/#23 evidence and the run #10 accessibility artifact. The Board-approved execution plan BR-DEV-ENV-002 is now being executed. Steps 1–8 are recorded complete in `EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`; step 9 is in progress; step 10 (independent audit and GM-01 disposition) has not started.
 
-## Current controlled decision
+## Current controlled decisions
 
-See BOARD_RESOLUTION_BR-TOOLCHAIN-01.md.
+- BR-TOOLCHAIN-01: ACCEPT WITH CONDITIONS; DEV-ENV-001 remains OPEN.
+- BR-DEV-ENV-002: ACCEPT WITH CONDITIONS; bounded ten-step execution plan approved.
+- HR-01: no additional virtual role justified; existing roles assigned in the execution log.
+- IVV-01 and IA-01: final acceptance remains on HOLD pending exact-commit verification and independent review.
+- No merge to main, no production deployment, no Pages configuration changes, no permissions or collaborator changes.
 
-GM-01: ACCEPT WITH CONDITIONS; DEV-ENV-001 remains OPEN.  
-PCH-01: accepts bounded toolchain direction; rejects task-complete claim.  
-Required next action: obtain one stable completed toolchain workflow run, triage findings, independently rerun canonical regression, resolve prototype backup defect, and obtain IVV-01/IA-01 evidence before closure.
+## Latest execution record
+
+`docs/consulting/rebuild/EXECUTION_PLAN_DEV_ENV_002.md`  
+`docs/consulting/rebuild/BOARD_MINUTES_BR-DEV-ENV-002.md`  
+`docs/consulting/rebuild/EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`
 
 ## Continuity rule
 
