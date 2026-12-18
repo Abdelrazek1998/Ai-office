@@ -183,6 +183,7 @@ main{min-width:0;padding:30px clamp(16px,3.2vw,52px) 64px}
 @media(max-width:1100px){
  .shell{grid-template-columns:220px minmax(0,1fr)}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:760px){.form-grid{row-gap:28px}.form-grid>label{padding-block:4px}}
 @media(max-width:760px){
  .topbar{min-height:70px;padding:10px 14px}.brandmark{width:39px;height:39px;flex-basis:39px}.brand h1{font-size:16px}.brand p{font-size:9px}.brand .eyebrow{font-size:7px}
  .top-actions{gap:5px}.save-state,.pill{padding:5px 7px;font-size:9px}.icon-btn{width:36px;height:36px}
