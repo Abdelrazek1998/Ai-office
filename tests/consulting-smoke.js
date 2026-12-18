@@ -287,9 +287,9 @@ const server = http.createServer((req,res)=>{
   const hostileId='"><img src=x onerror="window.__backupXss=1">';
   const hostileSection='"><svg onload="window.__backupXss=1">';
   const hostileBackup={
-   audits:[{id:hostileId,org:"مراجعة اختبار أمني",city:"جدة",country:"السعودية",standard:"ISO 22000:2018",date:"2026-12-18",industry:"CIV-4",industryLabel:"تصنيع غذائي",products:[],processes:[],referenceIds:[],sections:[{id:hostileSection,name:"قسم اختبار",items:[{id:hostileId,question:"سؤال اختبار آمن",status:"pending",referenceStandard:"ISO 22000:2018",clause:"",subclause:"",relatedClauses:"",evidence:"",referenceIds:[]}]}]}],
-   ncs:[{id:hostileId,auditId:hostileId,description:"حالة اختبار أمني",grade:"Minor",context:"internal",status:"مفتوحة",history:[],suggestions:[]}],
-   docs:[{id:hostileId,code:"SEC-001",type:"SOP",title:"وثيقة اختبار أمني",desc:"وصف آمن",state:"مسودة",content:{purpose:"غرض آمن",procedure:"إجراء آمن"}}]
+   audits:[null,{id:hostileId,org:"مراجعة اختبار أمني",city:"جدة",country:"السعودية",standard:"ISO 22000:2018",date:"2026-12-18",industry:"CIV-4",industryLabel:"تصنيع غذائي",products:[],processes:[],referenceIds:[],sections:[{id:hostileSection,name:"قسم اختبار",items:[{id:hostileId,question:"سؤال اختبار آمن",status:"pending",referenceStandard:"ISO 22000:2018",clause:"",subclause:"",relatedClauses:"",evidence:"",referenceIds:[]}]}]},{id:"MALFORMED-1",org:"مراجعة ناقصة",sections:"not-an-array"}],
+   ncs:[null,{id:hostileId,auditId:hostileId,description:"حالة اختبار أمني",grade:"Minor",context:"internal",status:"مفتوحة",history:[],suggestions:[]}],
+   docs:[null,{id:hostileId,code:"SEC-001",type:"SOP",title:"وثيقة اختبار أمني",desc:"وصف آمن",state:"مسودة",content:{purpose:"غرض آمن",procedure:"إجراء آمن"}}]
   };
   await page.locator("#import-json").setInputFiles({name:"hostile-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(hostileBackup))});
   await page.locator("#import-preview").waitFor({state:"visible"});
@@ -300,7 +300,8 @@ const server = http.createServer((req,res)=>{
   await page.locator('[data-page="nc"]').click();
   await page.locator("#nc-list .nc-card").first().waitFor();
   await page.locator('[data-page="library"]').click();
-  await page.locator('#doc-list [data-doc="'+hostileId.replace(/"/g,'\\"')+'"]').count();
+  await page.locator("#doc-list [data-doc]").first().click();
+  if(await page.locator("#doc-edit-title").inputValue()!=="وثيقة اختبار أمني")throw new Error("Imported document ID was not safely usable after escaping");
   const hostileMarkup=await page.evaluate(()=>({xss:window.__backupXss,images:document.querySelectorAll("img[onerror],svg[onload]").length}));
   if(hostileMarkup.xss!==0||hostileMarkup.images!==0)throw new Error("Imported backup identifiers were not safely escaped: "+JSON.stringify(hostileMarkup));
 
