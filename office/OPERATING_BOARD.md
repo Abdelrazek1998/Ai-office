@@ -304,3 +304,16 @@ Verified repository artifacts:
 The new browser workflow is designed for the isolated rebuild branch, standard public GitHub-hosted runner, and no uploaded artifacts. At the time of this record, no workflow run had yet been returned for the workflow/test commits. Browser execution remains UNVERIFIED until an actual run result is inspected.
 
 **Release remains blocked:** no production acceptance, merge, Pages configuration change or deployment is recorded. The currently published application remains protected.
+
+
+## Principal's explicit delegation to the Board — 2026-12-19
+
+**Delegation confirmed:** For every material project step that would otherwise require returning to the Principal, the virtual Board must review, record its decision and execute it within the approved project scope. Routine design, technical, data-model, sequencing, implementation, rework, internal acceptance and release-readiness decisions do not require another Principal approval.
+
+**Operating loop:** PM-01 scopes the work; specialist roles review sequentially; GM-01 records ACCEPT / REVISE / HOLD / REJECT; PCH-01 challenges material risk; ES-01/KM-01 record the decision; the accountable owner executes; IVV-01/IA-01 and relevant domain roles independently verify; GM-01 closes only with read-back evidence. Report material decisions and outcomes to the Principal without interrupting for routine choices.
+
+**Hard limits remain unchanged:** zero spending or billing exposure; no disclosure of secrets/private data; no account, security, collaborator, repository permission or external-connection changes; no destructive changes to main/history/unrelated branches/current production; no unsupported claims; no unverified standards or food-safety conclusions. If a required action crosses one of these limits or needs a real external consent/credential only the Principal can provide, stop and document the blocker.
+
+**Publication:** The Board may make and execute the internal release decision after all gates pass, using already authorized capabilities. No changes to GitHub Pages settings, repository permissions or account security are authorized by this delegation. Current production must remain intact until a verified replacement is safely published.
+
+**Controlled protocol:** `docs/consulting/rebuild/BOARD_GOVERNANCE_ADDENDUM_01.md`.
