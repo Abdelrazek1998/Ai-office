@@ -29,6 +29,7 @@ The run #10 artifact is from an earlier commit than the current source fixes. It
 - A moderate heading-order finding on document cards. Their generated title heading is now h3, following the library page's h2.
 - A serious target-size finding for the FSSC source links. Their container now uses a vertical flex layout, 32px minimum target height and responsive full-width links on narrow screens.
 - No axe rule was disabled, no violation was suppressed, and no assertion was weakened.
+- Run #14 completed with 11/12 route/viewport states clean. The only remaining serious issue was `#nc-clause` on mobile, reported as partially obscured with inadequate safe clickable area. FE-01 traced the issue to page navigation retaining the previous scroll offset while the mobile sidebar is sticky. `go(p)` now resets both document and body scroll positions to the top before rendering the selected page. The fix is committed as `0cd42658a4eeeb83650bec383b8d759f36f6fb1e` and awaits run #15.
 
 ## Current exact source read-back
 
@@ -44,8 +45,10 @@ The run #10 artifact is from an earlier commit than the current source fixes. It
 
 - Run #10: FAIL at axe on old commit; used for triage only.
 - Run #13: cancelled by concurrency after a newer commit superseded it.
-- Run #14: queued at last observation; it includes the accessibility test, CSS target fix and trigger-path update.
-- Canonical quality run #320: in progress at last observation.
+- Run #14: FAIL on axe with one remaining mobile NC target-size finding; all other 11 route/viewport states clean.
+- Canonical quality run #320: PASS on its exact earlier commit (not the final navigation-fix commit).
+- Navigation scroll-reset fix committed as `0cd42658a4eeeb83650bec383b8d759f36f6fb1e`.
+- Toolchain run #15 and canonical quality run #321 were queued on the navigation-fix commit at last observation.
 - No final PASS is claimed until run #14 and canonical regression complete on the latest exact commit.
 
 ## Safety and release boundaries
@@ -54,7 +57,7 @@ No merge to main, no production deployment, no Pages configuration change, no pe
 
 ## Next actions
 
-1. Wait for run #14 and canonical quality run #320 to complete.
+1. Wait for run #15 and canonical quality run #321 to complete.
 2. If either fails, inspect the full logs and artifact, update the defect ledger, and fix the underlying issue only.
 3. Re-run on a new exact commit; do not accept stale passing evidence.
 4. IVV-01 verifies independently; IA-01 audits the workflow and evidence.
