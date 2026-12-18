@@ -17,18 +17,16 @@
 7. Prepare internal audit, management review, and certification readiness review.
 
 ## Laboratory programme
-- `LABORATORY_TESTING_MASTER_PLAN.md` — comprehensive laboratory testing and analysis framework.
-- `LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv` — candidate sampling/testing matrix; not approved for use until each row is source-traceable.
-- `LABORATORY_FORMS_AND_REGISTERS_PACK.md` — laboratory forms and registers.
-- `LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md` — authoritative source register, FSSC V7 clause mapping, technical corrections and open legal/source checks.
 
-**Control:** The initial matrix is a candidate-test inventory only. Do not use as an operational sampling schedule until exact source, method, limit, frequency rationale and site applicability are completed and approved.
+- `LABORATORY_TESTING_MASTER_PLAN.md` — planning framework; not an approved site sampling schedule.
+- `LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv` — 27-row candidate inventory; every row remains HOLD until site applicability, source, method, criteria, sampling rationale and approval are complete.
+- `LABORATORY_FORMS_AND_REGISTERS_PACK.md` — blank laboratory forms and registers.
+- `LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md` — desk-research source register and technical review; legal adoption and site applicability remain open.
+- `LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md` — prior laboratory-document review.
+- `LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md` — root-cause and corrective-action plan.
+- `IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md` — broader repository and FSSC V7 document review.
 
-
-- `LABORATORY_TESTING_MASTER_PLAN.md` — comprehensive laboratory testing and analysis framework.
-- `LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv` — risk-based sampling/testing matrix template.
-- `LABORATORY_FORMS_AND_REGISTERS_PACK.md` — sample custody, raw data, OOS, equipment, methods, competence, external lab, environment, water, shelf-life, retains and trend forms.
-- All three are controlled drafts/templates. Site-specific tests, frequencies, limits and release rules remain unapproved pending site evidence and authorized management approval.
+**Control:** No laboratory schedule is approved for routine use. The matrix is not a substitute for current law, controlled methods, site hazard analysis, product specifications or authorized site approval.
 
 ## Important boundary
 This is a preparation project, not a certification decision. No requirement will be marked compliant until objective evidence is reviewed. No records will be fabricated or backdated. Version 7 clause mapping remains pending verification against official controlled documents.
