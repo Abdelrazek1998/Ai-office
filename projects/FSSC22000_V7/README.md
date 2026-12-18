@@ -16,5 +16,11 @@
 6. Validate implementation evidence with the site team.
 7. Prepare internal audit, management review, and certification readiness review.
 
+## Laboratory programme
+- `LABORATORY_TESTING_MASTER_PLAN.md` — comprehensive laboratory testing and analysis framework.
+- `LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv` — risk-based sampling/testing matrix template.
+- `LABORATORY_FORMS_AND_REGISTERS_PACK.md` — sample custody, raw data, OOS, equipment, methods, competence, external lab, environment, water, shelf-life, retains and trend forms.
+- All three are controlled drafts/templates. Site-specific tests, frequencies, limits and release rules remain unapproved pending site evidence and authorized management approval.
+
 ## Important boundary
 This is a preparation project, not a certification decision. No requirement will be marked compliant until objective evidence is reviewed. No records will be fabricated or backdated. Version 7 clause mapping remains pending verification against official controlled documents.
