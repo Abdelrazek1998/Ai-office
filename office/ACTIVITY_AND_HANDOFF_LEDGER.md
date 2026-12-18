@@ -45,3 +45,31 @@
 
 ## Status definitions
 VERIFIED = directly checked. REPORTED = user/role statement not independently checked. PLANNED = not executed. BLOCKED = cannot proceed. PENDING VERIFICATION = evidence incomplete or conflicting. NOT TESTED = artifact exists but test not run.
+
+
+## Migration batch AO-MIG-004 — 2026-12-18
+
+**Role:** DSA-01, under GM-01 quality gate; KM-01 continuity record.  
+**Status:** VERIFIED — every file listed below was fetched from source, created in target, and read back with matching content.
+
+| Source path | Target result |
+|---|---|
+| employees/CAREER_ADVISOR.md | Created and read-back verified |
+| employees/EXECUTIVE_SECRETARY.md | Created and read-back verified |
+| employees/FOOD_SAFETY_FSSC22000_V7.md | Created and read-back verified |
+| employees/INTERNAL_AUDIT_MANAGER.md | Created and read-back verified |
+| employees/INTERNAL_VALIDATION_MANAGER.md | Created and read-back verified |
+| employees/OPERATIONS_MANAGER.md | Created and read-back verified |
+| employees/PROJECT_MANAGER.md | Created and read-back verified |
+| employees/RESEARCH_ANALYST.md | Created and read-back verified |
+| knowledge/KNOWLEDGE_POLICY.md | Created and read-back verified |
+| knowledge/PRINCIPAL_WORKING_PROFILE.md | Created and read-back verified |
+| office/DECISION_AND_ESCALATION_POLICY.md | Created and read-back verified |
+| office/OPERATING_BOARD.md | Created and read-back verified |
+| templates/TASK_CARD.md | Created and read-back verified |
+| workflows/TASK_WORKFLOW.md | Created and read-back verified |
+| tasks/DSA-001_FREE_MOBILE_OFFICE_ASSESSMENT.md | Created and read-back verified |
+
+**Not migrated in this batch:** files already present in target were left untouched. A few engineering/design files require a separate review because the create operation indicated that the paths already exist or automated screening raised a review flag. No existing file was overwritten.
+
+**Next handoff:** DSA-01 to inspect target/source differences and remaining dashboard/engineering files; IA-01 to review public-repository exposure before any FSSC project records are copied; GM-01 to enforce read-back and completeness checks. KM-01 must brief this batch before the next role starts.
