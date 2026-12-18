@@ -176,7 +176,16 @@ const server = http.createServer((req,res)=>{
   await page.locator("#audit-filter-reset").click();
 
   await page.locator('[data-page="nc"]').click();
-  await page.locator("#nc-description").fill("اختبار عدم مطابقة تجريبي");
+  await page.locator("#nc-description").fill("فشل اختبار كاشف المعادن ومرور منتج غير مطابق");
+  await page.locator("#nc-advisor-run").click();
+  const metalAdvice=await page.locator("#nc-advisor").innerText();
+  if(!metalAdvice.includes("عزل المنتج")||!metalAdvice.includes("اختبارات تحدٍ"))throw new Error("CAPA advisor did not produce evidence-led metal detector containment and effectiveness actions");
+  await page.locator("#nc-advisor [data-apply-capa=\"correction\"]").click();
+  if(!(await page.locator("#nc-correction").inputValue()).includes("أوقف الخط المتأثر"))throw new Error("CAPA advisor did not transfer the selected containment recommendation");
+  await page.locator("#nc-description").fill("احتمال تلامس تبادلي لمسببات الحساسية بعد تغيير المنتج");
+  await page.locator("#nc-advisor-run").click();
+  if(!(await page.locator("#nc-advisor").innerText()).includes("مصفوفة الحساسية"))throw new Error("CAPA advisor did not identify allergen-specific controls");
+  await page.locator("#nc-description").fill("فشل اختبار كاشف المعادن ومرور منتج غير مطابق");
   await page.locator("#nc-correction").fill("تم عزل الحالة التجريبية");
   await page.locator("#nc-root").fill("سبب تجريبي موثق");
   await page.locator("#nc-action").fill("إجراء تصحيحي تجريبي");
