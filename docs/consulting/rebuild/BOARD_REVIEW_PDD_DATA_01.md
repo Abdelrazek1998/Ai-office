@@ -1,0 +1,70 @@
+# Board Review — Product Design and Data Architecture — 01
+
+**Date:** 2026-12-19  
+**Record:** Sequential role-based review using repository evidence; not a claim of a live human board meeting.  
+**Executive owner:** GM-01  
+**Oversight:** PCH-01  
+**Scope:** PDD-01 appointment, iconic product direction, data architecture, browser test gate and release boundary.
+
+## 1. Inputs reviewed
+
+- `PRODUCT_DESIGN_DIRECTOR_MANDATE_01.md`
+- `DATA_ARCHITECTURE_DIRECTION_01.md`
+- `PDD_DESIGN_CRITIQUE_01.md`
+- `PHASE2_EXECUTION_DIRECTIVE_01.md`
+- `PHASE2_PROGRESS_REPORT_01.md`
+- Prototype source and new browser test/workflow files.
+
+## 2. Sequential role positions
+
+| Role | Position | Evidence / qualification |
+|---|---|---|
+| PDD-01 — Product Design Director | **REVISE current design; approve new direction for exploration** | Current dashboard is still a generic hero + KPI-card layout; source review only, no rendered visual acceptance. Recommends FOOD SAFETY ATLAS / Context Spine / Process Atlas / Action Rail. |
+| DSA-01 — Architecture | **ACCEPT local-first direction for prototype implementation** | Current branch has static source only; no package manifest or production DB. IndexedDB behind typed repositories is a safer zero-cost first step than exposing hosted credentials in static code. |
+| OP-01 — Operations | **ACCEPT direction, require workflow traceability** | Dashboard and navigation must keep facility/scope context visible and open underlying inspection/CAPA/document records; no fake operational status. |
+| PM-01 — Product/programme | **ACCEPT as a controlled design work package** | PDD work orders and acceptance rubric provide traceability; implementation remains incomplete. |
+| FS-01 — Food safety | **ACCEPT with domain safeguards** | The process atlas and dashboard must not imply actual facility layout, risk state or confirmed normative clause where evidence is absent. |
+| RA-01 — Research | **HOLD normative content promotion** | Standards source/edition/clause verification remains separate; current prototype references remain unverified. |
+| IVV-01 — Independent verification | **BLOCKED on browser acceptance** | Browser smoke test and workflow were added, but no run result was available at review time. Static source checks do not prove behavior. |
+| IA-01 — Internal assurance | **ACCEPT within zero-cost boundary; no release approval** | New test workflow uses a standard public runner and no artifact upload by design. No hosted database or external account was approved. Actual billing/settings state and test run still require verification. |
+| GM-01 — Executive | **CONTINUE WITH CORRECTIONS** | Authorize the next implementation cycle on the isolated branch only. Do not publish or replace current live app. |
+| PCH-01 — Oversight | **CONCUR WITH HOLD POINTS** | Challenge any claim of browser pass, production DB, secure multi-user approval or publication without evidence. |
+
+## 3. Board decisions
+
+### BRD-01 — Design direction
+**APPROVED FOR IMPLEMENTATION EXPLORATION:** FOOD SAFETY ATLAS identity with Context Spine, Process Atlas and Action Rail. This is a direction approval, not a screen acceptance. PDD-01 must inspect actual rendered revisions and require further work where necessary.
+
+### BRD-02 — Data architecture
+**APPROVED AS FIRST IMPLEMENTATION DIRECTION:** local-first IndexedDB, typed repository interfaces, schema migrations, explicit backup/restore and data provenance. IndexedDB implementation and all recovery/security tests remain pending.
+
+### BRD-03 — Cloud services
+**DEFERRED:** Hosted PostgreSQL, auth provider, object storage, email and sync are not part of the first release unless a fresh service-specific no-billing-risk review and required Principal approval are obtained. Do not use R2 as a relational database. Never expose privileged secrets in browser code.
+
+### BRD-04 — Browser verification
+**OPEN / BLOCKED:** The new Playwright test suite and isolated-branch workflow exist in source. No successful workflow run has been observed. IVV-01 must inspect an actual run and report reproducible results before the prototype can pass browser acceptance.
+
+### BRD-05 — Release
+**NOT AUTHORIZED YET:** Current published app remains untouched. Public release requires complete product, data, reference integrity, accessibility, performance, security, privacy, backup/recovery and independent verification gates, followed by the Board's release decision. Any permission/settings change remains subject to the existing approval boundary.
+
+## 4. Next work packages
+
+1. **PDD-W01–W07:** direct a first full redesign of dashboard, controls, scope builder, inspection and CAPA using the new Atlas direction.
+2. **DSA-W01:** create a reproducible React/TypeScript/Vite build and dependency/license inventory on the isolated branch.
+3. **DSA-W02:** implement domain types, runtime validation and IndexedDB repository/migration skeleton.
+4. **IVV-W01:** obtain and inspect an actual browser workflow run; fix test defects, not merely update expected results.
+5. **PDD-W08:** conduct rendered visual critique round 2 after browser preview exists.
+6. **IA-W01:** review bundle/network behavior, storage loss, backup/restore, secrets and zero-cost constraints.
+7. **FS-01/RA-01:** verify a small representative standards reference set from licensed/official sources.
+8. **GM-01:** reconcile evidence and present ACCEPT / REVISE / HOLD.
+
+## 5. Final board status
+
+**Design direction:** ACCEPTED FOR EXPLORATION.  
+**Current prototype:** NOT ACCEPTED.  
+**Data architecture:** DIRECTION ACCEPTED; NOT IMPLEMENTED.  
+**Browser acceptance:** BLOCKED / NO RUN EVIDENCE.  
+**Production build:** NOT STARTED.  
+**Release:** NOT AUTHORIZED.
+
+The Board will not convert the Principal's instruction to return only after publication into permission to bypass safety or release gates. If publication cannot be completed within the permitted environment, the correct result is a documented blocker, not a false publication claim.
