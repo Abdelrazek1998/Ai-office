@@ -69,7 +69,7 @@ function normalizeDB(data){
     id:cleanText(q.id,128)||uid(),question:cleanText(q.question,4000),status:["pending","yes","no","na"].includes(q.status)?q.status:"pending",
     referenceStandard:cleanText(q.referenceStandard,200),clause:cleanText(q.clause,100),subclause:cleanText(q.subclause,100),relatedClauses:cleanText(q.relatedClauses,1000),
     fsscClause:cleanText(q.fsscClause,100),fsscParagraph:cleanText(q.fsscParagraph,100),evidence:cleanText(q.evidence,10000),
-    referenceIds:cleanStringArray(q.referenceIds,100),referenceVerification:q.referenceVerification==="verified"?"verified":"needs-review",
+    referenceIds:cleanStringArray(q.referenceIds,100),referenceVerification:"needs-review",
     fsscReferenceVerification:q.fsscReferenceVerification==="verified"?"verified":"needs-review"
    }))
   }))
