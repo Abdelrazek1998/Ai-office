@@ -212,3 +212,11 @@ main{min-width:0;padding:30px clamp(16px,3.2vw,52px) 64px}
  .shell{display:block;min-height:0}main{padding:0}.page{display:none!important}.page.active{display:block!important}
  .panel,.report-preview,.doc-preview{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
 }
+
+
+/* PRP reference catalogue and audit filters */
+.audit-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:16px 0;padding:14px}
+.audit-filters label{display:grid;gap:6px;min-width:170px;flex:1;font-size:.86rem}
+.reference-catalogue{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--line,#d9e0e8);border-radius:12px;background:var(--surface-soft,#f7f9fc)}
+.reference-catalogue small{color:var(--muted,#667085);line-height:1.6}
+.reference-chip{display:inline-flex;margin:3px;padding:5px 9px;border-radius:999px;background:#eef3fb;color:#284c7c;font-size:.78rem}

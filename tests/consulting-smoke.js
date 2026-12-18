@@ -65,6 +65,14 @@ const server = http.createServer((req,res)=>{
   await page.screenshot({path:"artifacts/audit-desktop.png"});
   await page.locator("#question-list .question").first().locator("select").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
+  if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-100:2025"))throw new Error("Common PRP reference was not displayed");
+  if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-1:2025"))throw new Error("Food manufacturing PRP reference was not displayed");
+  await page.locator("#audit-filter-status").selectOption("yes");
+  if(await page.locator("#question-list .question").count()!==1)throw new Error("Audit result filter did not filter question data");
+  await page.locator("#audit-filter-reset").click();
+  await page.locator("#audit-filter-reference").selectOption("prp100");
+  if(await page.locator("#question-list .question").count()===0)throw new Error("PRP reference filter returned no matching questions");
+  await page.locator("#audit-filter-reset").click();
 
   await page.locator('[data-page="nc"]').click();
   await page.locator("#nc-description").fill("اختبار عدم مطابقة تجريبي");

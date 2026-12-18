@@ -82,6 +82,7 @@
   </select><small>اختر العمليات الموجودة فعليًا في المنشأة فقط.</small></div>
   <div class="form-section-title full"><span>03</span><div><b>مرجعية المراجعة</b><small>حدد المرجع ونوع المراجعة وتاريخها.</small></div></div>
   <label>المواصفة / المرجع<select id="standard"><option>FSSC 22000 V7</option><option>ISO 22000:2018</option><option>HACCP</option><option>BRCGS</option><option>ISO 9001:2015</option><option>GMP / PRPs</option><option>متطلبات عميل / تشريعات</option><option>مراجعة مدمجة متعددة المراجع</option></select></label>
+  <label>نطاق برامج المتطلبات الأولية PRPs<select id="prp-profile"><option value="foodManufacturing">تصنيع الأغذية (ISO 22002-100 + ISO 22002-1)</option><option value="packagingManufacturing">تصنيع مواد التعبئة (ISO 22002-100 + ISO 22002-4)</option><option value="transportStorage">النقل والتخزين (ISO 22002-100 + ISO 22002-5)</option><option value="catering">خدمات تقديم الطعام (ISO 22002-100 + ISO 22002-2)</option><option value="animalFeed">الأعلاف (ISO 22002-100 + ISO 22002-6)</option><option value="wholesaleRetail">الجملة والتجزئة (ISO 22002-100 + ISO 22002-7)</option></select><small>اختر النطاق الفعلي؛ لا تختَر تصنيع العبوات لمجرد استخدامك لها.</small></label>
   <label>نوع المراجعة<select id="audit-type"><option value="internal">مراجعة داخلية / فجوات</option><option value="cert">محاكاة تدقيق تصديق</option><option value="supplier">تقييم مورد</option><option value="diagnostic">تشخيص استشاري</option></select></label>
   <label>تاريخ المراجعة<input type="date" id="audit-date" required></label>
   <div class="form-section-title full"><span>04</span><div><b>خطة التغطية</b><small>حدد الموضوعات التي ستدخل ضمن المراجعة الحالية.</small></div></div>
@@ -95,6 +96,7 @@
  <div id="audit-empty" class="empty-state">اختر مراجعة من الصفحة الرئيسية أو أنشئ مراجعة جديدة.</div>
  <div id="audit-work" hidden>
   <div class="score-panel panel"><div><small>نسبة المطابقة بين البنود المقيمة</small><strong id="audit-score">—</strong><span id="score-caption">لا توجد بنود مقيمة بعد</span></div><div class="score-track"><i id="score-bar"></i></div><div class="score-stats" id="score-stats"></div><p class="score-disclaimer">مؤشر داخلي للبنود ذات نتيجة مطابقة أو غير مطابقة فقط؛ لا يمثل قرار اجتياز أو شهادة مطابقة.</p></div>
+  <div class="audit-filters panel" aria-label="فلاتر نتائج التفتيش"><label>نتيجة التفتيش<select id="audit-filter-status"><option value="">كل النتائج</option><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></label><label>المرجع<select id="audit-filter-reference"><option value="">كل المراجع</option><option value="iso22000">ISO 22000:2018</option><option value="fssc7">FSSC 22000 V7</option><option value="prp100">ISO 22002-100:2025</option><option value="prp1">ISO 22002-1:2025</option><option value="prp2">ISO 22002-2:2025</option><option value="prp4">ISO 22002-4:2025</option><option value="prp5">ISO 22002-5:2025</option><option value="prp6">ISO 22002-6:2025</option><option value="prp7">ISO 22002-7:2025</option></select></label><label>حالة التحقق المرجعي<select id="audit-filter-verification"><option value="">كل الحالات</option><option value="needs-review">يحتاج مراجعة مرجعية</option><option value="verified">تم التحقق</option></select></label><button type="button" id="audit-filter-reset" class="secondary">مسح الفلاتر</button></div>
   <div id="section-tabs" class="section-tabs"></div>
   <div id="question-list" class="question-list"></div>
  </div>
@@ -166,5 +168,6 @@
 </main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="reference-library.js"></script>
 <script src="app.js"></script>
 </body></html>
