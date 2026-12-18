@@ -1,4 +1,4 @@
-name: Consulting App Quality Gate # Browser regression + static integrity
+name: Consulting App Quality Gate # Browser regression + static integrity + FSSC paragraph assignment
 
 on:
   push:
