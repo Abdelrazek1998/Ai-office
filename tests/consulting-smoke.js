@@ -73,6 +73,21 @@ const server = http.createServer((req,res)=>{
   if(!(await page.locator("#gf-feedback").innerText()).includes("تم حفظ"))throw new Error("Global filter save did not confirm");
   await page.locator("#gf-reset").click();
   if(await page.locator("#gf-industry").inputValue()!=="")throw new Error("Global filter reset did not clear linked filters");
+  await page.locator("#gf-search").fill("منشأة اختبار");
+  if(!(await page.locator("#global-filter-count").innerText()).includes("1 مراجعة"))throw new Error("Global text search did not match the audit");
+  await page.locator("#gf-search").fill("نص غير موجود");
+  if(!(await page.locator("#global-filter-count").innerText()).includes("0 مراجعة"))throw new Error("Global text search did not exclude unmatched records");
+  await page.locator("#gf-search").fill("");
+  await page.locator("#gf-status").selectOption("pending");
+  if(!(await page.locator("#global-filter-count").innerText()).includes("1 مراجعة"))throw new Error("Global status filter did not match pending audit items");
+  await page.locator("#gf-status").selectOption("");
+  const auditDate=await page.locator("#audit-date").inputValue();
+  await page.locator("#gf-from").fill(auditDate);
+  await page.locator("#gf-to").fill(auditDate);
+  if(!(await page.locator("#global-filter-count").innerText()).includes("1 مراجعة"))throw new Error("Global date range filter did not include matching audit");
+  await page.locator("#gf-from").fill("");
+  await page.locator("#gf-to").fill("");
+
   await page.locator("#question-list .question").first().locator("select").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-100:2025"))throw new Error("Common PRP reference was not displayed");
