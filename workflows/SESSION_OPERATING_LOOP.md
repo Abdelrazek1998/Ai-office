@@ -7,76 +7,44 @@
 
 ## Stage 0 — Mandatory memory and continuity gate
 Before any work on an existing project, prior decision, or continuation request:
-1. Consult KM-01 and read employees/KNOWLEDGE_MANAGER.md plus workflows/KNOWLEDGE_MEMORY_HANDOFF_PROTOCOL.md.
-2. Retrieve relevant prior conversation context and inspect the live repository/project records.
-3. Obtain a Context & Handoff Brief: Principal constraints, latest verified state, completed work by each relevant role, evidence, decisions, open actions, blockers, and next action.
-4. Give the relevant cross-role brief to every assigned role before it begins.
-5. If memory or evidence is unavailable/conflicting, mark it PENDING VERIFICATION; do not guess or ask the Principal to repeat already available facts.
+1. Consult KM-01 and read the knowledge manager charter and handoff protocol.
+2. Retrieve relevant prior context and inspect live repository/project records.
+3. Obtain a Context & Handoff Brief with Principal constraints, verified state, role outputs/evidence, decisions, open actions, blockers and next action.
+4. Give each assigned role its relevant cross-role brief before it starts.
+5. Mark unavailable/conflicting evidence PENDING VERIFICATION; never guess or ask for known information again.
+No substantive task starts before this gate. This is not background automation.
 
-No substantive task starts until this gate is completed. This is an active-session control, not a background automation claim.
-
-## Stage 1 — Intake
-1. Read the latest office activity/handoff ledger and relevant project records.
-2. Resolve references using known context; do not ask for information already available.
-3. Identify the intended outcome, constraints, and whether the action is internal or external.
-4. Create a task ID if the work requires multiple steps or later review.
+## Stage 1 — Intake and management planning
+Read operating board, ledger and project files. Define task objective, risks, dependencies, acceptance criteria, source requirements, tests, reviewer and inspection requirements before assignment.
 
 ## Stage 2 — Prioritize
-P0: safety, security, blocking dependencies, or the Principal's explicitly urgent objective.  
-P1: high-value active project work.  
-P2: useful improvements that do not block P0/P1.  
-P3: optional optimization.
-
-PCH-01 owns cross-project priority. GM-01 owns execution sequencing within an approved workstream.
+P0 safety/security/blocking/explicit urgency; P1 active high-value project; P2 useful improvement; P3 optional. PCH-01 owns cross-project priority; GM-01 sequences approved work.
 
 ## Stage 3 — Assign
-Each task must have:
-- One accountable owner.
-- Supporting roles only where they add a distinct capability.
-- A concrete deliverable.
-- Acceptance criteria.
-- Evidence/source requirements.
-- A status and dependency.
-- Confirmation that the role received the KM-01 handoff brief.
+Every task has one accountable owner, distinct supporting roles, deliverable, acceptance criteria, evidence requirements, tests, reviewer, inspector if applicable, due condition, status and KM-01 handoff confirmation.
 
-## Stage 4 — Execute
-Use connected tools and repository operations only within granted access. Prefer free and local/open standards. Do not start paid trials or create billable resources. If a tool is unavailable, record the blocker and provide the next viable route.
+## Stage 4 — Execute and self-check
+Owner performs work, verifies outputs and records actual evidence. Planned work is not completion. Use only zero-cost tools and no unapproved external/public/permission-changing actions.
 
-## Stage 5 — Quality review
-The reviewer checks:
-1. Does the deliverable answer the task?
-2. Are factual claims traceable to reliable evidence?
-3. Are assumptions and unknowns labelled?
-4. Are calculations and references checked?
-5. Does the output respect privacy, cost, and approval rules?
-6. Has the work actually been tested where testing is claimed?
+## Stage 5 — Independent quality gates
+1. IVV-01 or competent technical reviewer verifies technical correctness, sources, methods, tests and acceptance criteria.
+2. IA-01 inspects process/document controls, traceability, records, and closure evidence where applicable. IA-01 cannot audit its own work.
+3. Rework findings and repeat review. Record review reports and evidence.
+4. GM-01 accepts/rejects only after required gates pass.
+A role assignment is never proof of review. A document existing is never proof of validation.
 
-Possible outcomes: ACCEPTED, REWORK, BLOCKED, or NOT TESTED.
+## Stage 6 — Nonconformity and corrective action
+Record NC, objective evidence, requirement, containment/correction, root-cause analysis, root-cause-based actions, owners, due conditions, evidence, independent verification and effectiveness criteria. HOLD is containment only. Do not close an action until effectiveness is demonstrated.
 
-## Stage 6 — Role closeout and knowledge handoff
-Every role must report to KM-01:
-- Role ID and Task ID.
-- Work actually performed (not intended work).
-- Files/records changed, links, commit IDs, and read-back evidence.
-- Tests actually run and results.
-- Decisions proposed, assumptions, and sources.
-- Not completed, blocked, or not tested items.
-- Next role and explicit handoff.
+## Stage 7 — Role closeout and handoff
+Each role reports Task ID, actual work, files/commit/read-back, tests and results, sources, findings, corrections, unresolved items, status and next owner. KM-01 checks evidence, updates ledger, briefs PCH-01/GM-01 and the next role.
 
-KM-01 updates office/ACTIVITY_AND_HANDOFF_LEDGER.md only after evidence is checked, then briefs PCH-01 and GM-01. Relevant other roles receive the summary before their next assignment.
-
-## Stage 7 — Report to Principal
-Use this concise format:
-- **Decision:** what the office decided.
-- **Completed:** what was actually done.
-- **Evidence:** where the result can be inspected.
-- **Not completed:** remaining work or technical limits.
-- **Approval needed:** only if required.
-- **Next action:** one clear step.
+## Stage 8 — Principal report
+PCH-01 reports decision, completed work, evidence, unresolved findings/actions, limitations and any necessary Principal decision. Do not report planned work as completed.
 
 ## Non-negotiable controls
 - No fictional employees or claims of autonomous background work.
-- No claim of deployment, scheduling, notification, or integration without successful tests.
-- No external action without explicit approval.
-- Do not stop all useful work because one site-specific fact is missing; isolate it as Pending Verification.
-- Planned work is never reported as completed.
+- No deployment, scheduling, notifications or integration claims without successful tests.
+- No external action without approval.
+- Do not stop useful work due to one missing site fact; isolate it as Pending Verification.
+- No task is APPROVED until required reviews and management release are evidenced.
