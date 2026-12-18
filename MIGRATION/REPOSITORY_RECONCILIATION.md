@@ -31,6 +31,28 @@
 - Migrate the static dashboard and design assets last; validate links, role counts, and JavaScript syntax.
 - Record a final parity checklist with any intentionally excluded files.
 
-## Current status
+## Current status — refreshed 2026-12-18
 
-**PARTIAL MIGRATION — IN PROGRESS.** A subset of governance and role files is present in the target, and the memory/continuity controls have been added and read-back verified. The full source baseline has not been migrated. Existing files must be compared by content and SHA; do not infer that matching role files mean the complete office is present.
+**PARTIAL MIGRATION — NOT COMPLETE.** Live recursive Git tree comparison:
+
+- Canonical target `Ai-office`: 76 tracked files.
+- Reference source `Office-ai`: 65 tracked files.
+- Shared paths: 60; 32 byte-identical blob contents; 28 have intentional or unreviewed differences.
+- Source-only paths: 5.
+- Target-only paths: 16.
+
+**Four source-only FSSC files are withheld from direct migration pending privacy-safe rewrite:**
+1. `FOOD_CHAIN_CATEGORY_ASSESSMENT.md` contains user career-context and site-location references.
+2. `PROJECT_BRIEF.md` contains user professional-history and location context.
+3. `OPS-001_OPERATIONAL_REVIEW.md` names an employer and describes a specific operational incident.
+4. `PROVISIONAL_PRODUCTION_LINE_LAYOUT_MODEL.md` names an employer/site and repeats the incident and site-specific line details.
+
+These files were inspected in the source repository. They must not be copied verbatim into the public target. Any future sanitized replacement must remove employer identity, incident details, personal career context and unverified site-specific assertions while preserving only generic reusable methods. No such replacement has been created in this review.
+
+The fifth source-only path, `TEST_WRITE_ACCESS.md`, is a temporary write-test artifact and is intentionally not migrated.
+
+**Target-only paths** include the continuity ledger, IA-002/IA-003 review and CAPA records, laboratory plan/matrix/forms/source register, validator/tests, IVV-002 report, quality-review template and migration record. These are not source parity defects; they are target-side additions.
+
+**Privacy correction:** the public laboratory master plan's user-history-derived product-family examples were removed and replaced with an explicit statement that no site product family is confirmed. The public principal profile and career-advisor charter were previously sanitized. No private site evidence is authorized for this repository.
+
+**Next gate:** finish the IA-003 portfolio review, reconcile target-only additions and all 28 changed common paths, then prepare a privacy-safe migration decision. Do not claim full migration or start another dashboard/FSMS build until the review is accepted. Public deployment remains unapproved.
