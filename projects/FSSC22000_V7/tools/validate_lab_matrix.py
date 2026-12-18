@@ -14,11 +14,12 @@ EXPECTED_HEADERS = [
     "Applicability_Status", "Evidence_Required",
     "Reference_IDs_and_Exact_Clauses", "Review_Status",
 ]
-ALLOWED_STATUS_PREFIXES = (
-    "HOLD", "DRAFT", "REVIEW", "VERIFIED", "APPROVED",
-    "REJECTED", "NOT APPLICABLE",
+STATUS_PATTERN = re.compile(
+    r"^(?:HOLD|DRAFT|REVIEW|VERIFIED|APPROVED|REJECTED|NOT APPLICABLE)"
+    r"(?:$|\s[—-])"
 )
 SOURCE_ID = re.compile(r"\bSRC-\d{2}\b")
+
 
 def main(path: str) -> int:
     errors = []
@@ -38,6 +39,9 @@ def main(path: str) -> int:
                     "header/schema mismatch: expected the exact 20-column "
                     "LAB-F-01 schema in the controlled order"
                 )
+                for error in errors:
+                    print(f"FAIL: {error}")
+                return 1
 
             seen_ids = set()
             row_count = 0
@@ -64,7 +68,7 @@ def main(path: str) -> int:
                         errors.append(f"line {line}: blank required field {column}")
 
                 status = record["Review_Status"].strip()
-                if not status.startswith(ALLOWED_STATUS_PREFIXES):
+                if not STATUS_PATTERN.match(status):
                     errors.append(f"line {line}: invalid Review_Status value {status!r}")
 
                 refs = record["Reference_IDs_and_Exact_Clauses"]
@@ -86,6 +90,7 @@ def main(path: str) -> int:
         "unique IDs; populated fields; valid status prefixes; source IDs present."
     )
     return 0
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
