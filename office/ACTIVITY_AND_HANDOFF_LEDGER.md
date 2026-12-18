@@ -73,3 +73,26 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Not migrated in this batch:** files already present in target were left untouched. A few engineering/design files require a separate review because the create operation indicated that the paths already exist or automated screening raised a review flag. No existing file was overwritten.
 
 **Next handoff:** DSA-01 to inspect target/source differences and remaining dashboard/engineering files; IA-01 to review public-repository exposure before any FSSC project records are copied; GM-01 to enforce read-back and completeness checks. KM-01 must brief this batch before the next role starts.
+
+
+## Migration batch AO-MIG-005 — 2026-12-18
+
+**Role:** DSA-01; GM-01 quality gate; KM-01 continuity record.  
+**Status:** VERIFIED — each source file was fetched, created in Ai-office, and read back with identical content.
+
+| Source path | Target result |
+|---|---|
+| projects/FSSC22000_V7/README.md | Created and read-back verified |
+| projects/FSSC22000_V7/GAP_ASSESSMENT_METHOD.md | Created and read-back verified |
+| projects/FSSC22000_V7/PRP_APPLICABILITY_FRAMEWORK.md | Created and read-back verified |
+| projects/FSSC22000_V7/HACCP_STUDY_METHOD.md | Created and read-back verified |
+| projects/FSSC22000_V7/V7_SOURCE_CONTROL_REGISTER.md | Created and read-back verified |
+| projects/FSSC22000_V7/DOCUMENT_REGISTER.csv | Created and read-back verified |
+| projects/FSSC22000_V7/FSMS_REQUIREMENTS_MASTER_REGISTER.csv | Created and read-back verified |
+| projects/FSSC22000_V7/PRP_MASTER_PROGRAMME.csv | Created and read-back verified |
+| projects/FSSC22000_V7/FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv | Created and read-back verified |
+| projects/FSSC22000_V7/INTERNAL_ASSURANCE_FRAMEWORK.md | Created and read-back verified |
+
+**Scope limitation:** These are baseline methods/registers, not proof of site implementation, compliance, or audit readiness. Site-specific records remain subject to confidentiality and evidence review before public migration.
+
+**Next handoff:** IA-01 review remaining project procedures, checklists, site assumptions and public exposure; FS-01 validate technical applicability and V7 references; DSA-01 continue only with cleared files; GM-01 reject any unsupported claim of conformity. KM-01 brief these changes to the next role.
