@@ -102,3 +102,11 @@ Premium Industrial Editorial Console: graphite / midnight teal, process-green ac
 
 ## Update protocol
 After each completed step append: date, files changed, commit SHA, what was verified, what remains unverified, and the next gate. Never rewrite a pending item as complete without evidence.
+
+## Latest verification — 2026-12-18
+- Added inline field-level validation: invalid required controls receive aria-invalid, an associated inline message and aria-describedby; errors clear when corrected.
+- Added CI browser assertions for invalid-field feedback and recovery.
+- Updated GitHub Actions to Node.js 24-compatible major versions: checkout v7, setup-node v7 and upload-artifact v7. Official setup-node guidance documents the Node 24-compatible v7 line. <https://github.com/actions/setup-node>
+- Latest quality run: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50243948650 — run 45, completed successfully.
+- Latest tested workflow commit: 67b195441b1f0f12e428339f98b6275ba9cb6c47.
+- Latest service worker cache: fsco-shell-v29.
