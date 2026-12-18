@@ -29,4 +29,4 @@
 **Control:** No laboratory schedule is approved for routine use. The matrix is not a substitute for current law, controlled methods, site hazard analysis, product specifications or authorized site approval.
 
 ## Important boundary
-This is a preparation project, not a certification decision. No requirement will be marked compliant until objective evidence is reviewed. No records will be fabricated or backdated. Version 7 clause mapping remains pending verification against official controlled documents.
+This is a preparation project, not a certification decision. No requirement will be marked compliant until objective evidence is reviewed. No records will be fabricated or backdated. Version 7 clause mapping is maintained against the official Scheme and current BoS Decision List; applicability and implementation remain pending site evidence and controlled-document verification.
