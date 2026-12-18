@@ -119,15 +119,21 @@ function refreshGlobalFilterOptions(){
  };
  fill("gf-industry",db.audits.map(a=>({value:a.industry,label:a.industryLabel||a.industry})),"كل الأنشطة");
  fill("gf-section",db.audits.flatMap(a=>a.sections.map(s=>({value:s.id,label:s.name}))),"كل الأقسام");
- const products=[...$("#products").options].map(o=>({value:o.value,label:o.textContent}));
- const processes=[...$("#processes").options].map(o=>({value:o.value,label:o.textContent}));
+ const scopedAudits=db.audits.filter(a=>!globalFilters.industry||a.industry===globalFilters.industry);
+ const productValues=new Set(scopedAudits.flatMap(a=>a.products||[]));
+ const processValues=new Set(scopedAudits.flatMap(a=>a.processes||[]));
+ const products=[...$("#products").options].filter(o=>productValues.has(o.value)).map(o=>({value:o.value,label:o.textContent}));
+ const processes=[...$("#processes").options].filter(o=>processValues.has(o.value)).map(o=>({value:o.value,label:o.textContent}));
  fill("gf-product",products,"كل المنتجات");fill("gf-process",processes,"كل العمليات والخطوط");
+ if(!products.some(x=>x.value===globalFilters.product))globalFilters.product="";
+ if(!processes.some(x=>x.value===globalFilters.process))globalFilters.process="";
 }
 function syncGlobalFilterUI(){
  for(const [key,id] of Object.entries({search:"gf-search",industry:"gf-industry",section:"gf-section",product:"gf-product",process:"gf-process",status:"gf-status",from:"gf-from",to:"gf-to"})){const el=$("#"+id);if(el)el.value=globalFilters[key]||""}
 }
 function applyGlobalFilterChange(){
  globalFilters={search:$("#gf-search").value.trim(),industry:$("#gf-industry").value,section:$("#gf-section").value,product:$("#gf-product").value,process:$("#gf-process").value,status:$("#gf-status").value,from:$("#gf-from").value,to:$("#gf-to").value};
+ refreshGlobalFilterOptions();syncGlobalFilterUI();
  if(globalFilters.from&&globalFilters.to&&globalFilters.from>globalFilters.to){$("#gf-feedback").textContent="تاريخ البداية يجب ألا يتجاوز تاريخ النهاية.";return}
  $("#gf-feedback").textContent="";
  refreshGlobalFilterCounts();
@@ -143,7 +149,7 @@ function initGlobalFilters(){
  try{const saved=JSON.parse(localStorage.getItem(GLOBAL_FILTER_KEY)||"null");if(saved&&typeof saved==="object")globalFilters={...globalFilters,...saved}}catch{}
  refreshGlobalFilterOptions();syncGlobalFilterUI();
  ["gf-search","gf-industry","gf-section","gf-product","gf-process","gf-status","gf-from","gf-to"].forEach(id=>$("#"+id).addEventListener(id==="gf-search"?"input":"change",applyGlobalFilterChange));
- $("#gf-reset").onclick=()=>{globalFilters={search:"",industry:"",section:"",product:"",process:"",status:"",from:"",to:""};syncGlobalFilterUI();applyGlobalFilterChange();$("#gf-feedback").textContent="تم مسح جميع الفلاتر."};
+ $("#gf-reset").onclick=()=>{globalFilters={search:"",industry:"",section:"",product:"",process:"",status:"",from:"",to:""};try{localStorage.removeItem(GLOBAL_FILTER_KEY)}catch{}syncGlobalFilterUI();applyGlobalFilterChange();$("#gf-feedback").textContent="تم مسح جميع الفلاتر المحفوظة والحالية."};
  $("#gf-save").onclick=()=>{try{localStorage.setItem(GLOBAL_FILTER_KEY,JSON.stringify(globalFilters));$("#gf-feedback").textContent="تم حفظ معايير الفلترة على هذا الجهاز."}catch{$("#gf-feedback").textContent="تعذر حفظ الفلاتر على هذا الجهاز."}};
  $("#gf-share").onclick=()=>{const payload=JSON.stringify(globalFilters,null,2);if(navigator.clipboard?.writeText){navigator.clipboard.writeText(payload).then(()=>$("#gf-feedback").textContent="تم نسخ معايير الفلترة فقط، دون بيانات المنشأة.").catch(()=>$("#gf-feedback").textContent=payload)}else $("#gf-feedback").textContent=payload};
  refreshGlobalFilterCounts();
