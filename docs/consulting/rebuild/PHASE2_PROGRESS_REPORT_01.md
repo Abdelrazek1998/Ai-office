@@ -155,3 +155,8 @@ PDD-01's direction is now implemented in prototype source (not yet visually acce
 - Run #13 (`50404796749`) confirmed the earlier JavaScript collection-selector defect was fixed and progressed through mobile navigation, cascading scope, filters, evidence gate, CAPA gate, persistence and backup. It then failed because the new Atlas CSS hid the accessible process-list button.
 - BRD-08 directed the CSS correction; commit `53e4e1ce7472b40891166ea7a83e22436b7d7f54` preserves the control.
 - Run #14 (`50404991610`) was queued/in progress when this report was updated. Browser acceptance remains BLOCKED until a complete successful run.
+
+
+## 12. Mobile drawer close defect
+
+Run #14 (`50404991610`) progressed through the process-list fallback and failed when closing the mobile drawer: the dimming overlay and right-side drawer intercepted clicks on the toggle. Board decision BRD-09 classifies this as a genuine responsive interaction defect. The toggle is being repositioned to the left side of the mobile header and layered above the overlay; test assertions remain unchanged. Browser acceptance remains blocked pending rerun.
