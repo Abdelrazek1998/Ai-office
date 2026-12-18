@@ -4,7 +4,7 @@
 **Technical lead:** FS-01  
 **Evidence support:** RA-01 / KM-01  
 **Priority:** P0  
-**Status:** OPEN — awaiting authorized site information
+**Status:** BLOCKED — awaiting authorized site information
 
 ## Objective
 Establish the actual organization/site, certification boundaries, activities, products, processes, outsourced activities, and operational baseline without inferring facts from the user's personal work history.
