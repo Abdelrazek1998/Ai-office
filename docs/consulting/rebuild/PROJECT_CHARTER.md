@@ -39,3 +39,14 @@ Out of scope unless separately approved: paid cloud backend, live AI API integra
 
 ## Release definition
 A release candidate is eligible only after all critical requirements pass, data migration and backup/restore are verified, browser tests pass at target viewports, independent review is closed or explicitly accepted, and the Principal approves release.
+
+## Principal communication contract
+
+The Principal is the product owner and evaluates the application as an end user; the Principal is not expected to select frameworks, libraries, hosting architecture, coding patterns or implementation details.
+
+- Technical specialists debate options, validate current tools and licenses, test prototypes and document trade-offs internally.
+- DSA-01 owns the technical recommendation; IVV-01 independently challenges feasibility and quality; IA-01 checks cost, privacy, licensing and governance; OP-01 checks operational fit; GM-01 resolves the internal recommendation.
+- The Principal receives plain-language product decisions: what the user will experience, what problem it solves, what limitations remain, and whether any approval is required.
+- Ask the Principal technical questions only when a user preference, legal right, budget, privacy boundary or irreversible product decision cannot be inferred safely.
+- Do not shift routine technology selection or debugging decisions to the Principal.
+- The Principal judges working screens and real workflows, not code terminology. Never claim "professional-grade" based on a technology name alone; demonstrate it through usability, visual craft, reliability, accessibility, performance and test evidence.
