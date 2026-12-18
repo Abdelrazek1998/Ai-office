@@ -114,3 +114,5 @@ This is not a visual screenshot critique. Browser rendering and GitHub Pages dep
 ## Additional remediation
 - Added inline field-level error messages with aria-invalid and aria-describedby; correction clears the error.
 - Browser smoke test now verifies required-field error display and recovery.
+
+- Keyboard focus visibility and reduced-motion behavior now have automated browser assertions; this is not a full screen-reader audit.
