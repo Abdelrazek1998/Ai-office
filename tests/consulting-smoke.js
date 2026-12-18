@@ -63,12 +63,22 @@ const server = http.createServer((req,res)=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:"artifacts/audit-desktop.png"});
+  // A status in one section must not leak into another selected section.
+  await page.locator("#question-list .question").first().locator("select").selectOption("yes");
+  const sectionIds=await page.locator("#section-tabs [data-section]").evaluateAll(nodes=>nodes.map(node=>node.dataset.section));
+  if(sectionIds.length<2)throw new Error("Audit fixture must contain at least two sections");
+  await page.locator("#section-tabs [data-section]").nth(1).click();
+  await page.locator("#gf-section").selectOption(sectionIds[1]);
+  await page.locator("#gf-status").selectOption("yes");
+  if(!(await page.locator("#global-filter-count").innerText()).includes("0 مراجعة"))throw new Error("Global status filter leaked a result from a different section");
+  await page.locator("#gf-reset").click();
+
   // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
   await page.locator("#gf-industry").selectOption("CIV-4");
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
+  await page.locator("#gf-section").selectOption("prp");
   await page.locator("#gf-product").selectOption({label:"مخبوزات وبسكويت"});
   await page.locator("#gf-process").selectOption({label:"خبز"});
-  await page.locator("#gf-section").selectOption("prp");
   await page.locator("#gf-save").click();
   if(!(await page.locator("#gf-feedback").innerText()).includes("تم حفظ"))throw new Error("Global filter save did not confirm");
   await page.locator("#gf-reset").click();
