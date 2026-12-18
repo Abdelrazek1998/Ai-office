@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 :root{color-scheme:light;--bg:#f5f7f8;--surface:#fff;--surface-2:#f8fafb;--ink:#17232d;--muted:#667582;--line:#e3e9ed;--brand:#116b62;--brand-dark:#0b4d48;--brand-soft:#e6f3f1;--blue:#315f82;--amber:#a86b16;--amber-soft:#fff5e4;--red:#b43d43;--red-soft:#fff0f0;--green:#26734e;--green-soft:#eaf5ee;--shadow:0 8px 28px rgba(22,39,51,.055);--radius:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
