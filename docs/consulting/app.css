@@ -282,3 +282,30 @@ main{min-width:0}
  #report-preview table{font-size:9pt;break-inside:auto}
  #report-preview tr{break-inside:avoid}
 }
+
+/* Live data visualization modules */
+.insight-dashboard{margin:21px 0 26px;padding:19px 20px;border:1px solid #36584a;border-radius:14px;background:linear-gradient(125deg,#10231e,#0d1c19);box-shadow:var(--shadow-sm)}
+.insight-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.insight-heading h3{margin:4px 0 3px;color:var(--ink);font-size:16px}
+.insight-heading p{margin:0;color:var(--muted);font-size:10px}
+.insight-local{padding:5px 8px;border:1px solid #416451;border-radius:4px;color:#9cc9ae;font-size:8px;font-weight:800;letter-spacing:1px}
+.insight-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:11px}
+.insight-panel{min-width:0;padding:15px;border:1px solid var(--line);border-radius:9px;background:#142722}
+.insight-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.insight-panel-head h4{margin:3px 0 0;color:#e6f3e9;font-size:12px}
+.insight-panel-head strong{color:var(--brand);font-size:25px;line-height:1.1;font-variant-numeric:tabular-nums}
+.insight-kicker{color:var(--brass);font-size:8px;font-weight:800;letter-spacing:1.2px}
+.coverage-track{height:9px;overflow:hidden;border:1px solid #355446;border-radius:99px;background:#091713}
+.coverage-track i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#368c68,#7bd8ae);transition:width .4s ease}
+.insight-status-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:15px}
+.insight-status-row>div:first-child,.insight-stage-row>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:5px;color:var(--ink-2);font-size:9px}
+.insight-status-row b,.insight-stage-row b{color:#edf7ef;font-variant-numeric:tabular-nums}
+.insight-mini-track{height:5px;overflow:hidden;border-radius:99px;background:#0a1713}
+.insight-mini-track i{display:block;height:100%;min-width:0;border-radius:99px;transition:width .35s ease}
+.status-yes,.stage-3{background:#63c99a}.status-no{background:#e77e72}.status-na{background:#8baebc}.status-pending,.stage-0{background:#b79b67}.stage-1{background:#6ba8a2}.stage-2{background:#c9a45e}
+.insight-nc-stages{display:grid;gap:10px}
+.insight-stage-row>div:first-child{justify-content:flex-start}
+.insight-stage-row>div:first-child span:nth-child(2){flex:1}
+.stage-index{color:var(--brass);font-size:8px;font-weight:800}
+.insight-empty{margin:4px 0;color:var(--muted);font-size:10px;line-height:1.8}
+@media(max-width:700px){.insight-dashboard{margin:13px 0 19px;padding:13px 11px}.insight-heading{display:block}.insight-local{display:inline-block;margin-top:9px}.insight-grid{grid-template-columns:1fr}.insight-panel{padding:12px}.insight-status-bars{gap:10px 12px}}
