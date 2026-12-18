@@ -94,3 +94,14 @@ The Board will not convert the Principal's instruction to return only after publ
 **Post-fix test progress:** The next run passed initialization, mobile navigation, scope cascade, search/group/status filters, evidence gate, CAPA gate, persistence and JSON backup before failing at `#scene-list`. The Atlas visual redesign hid the entire old scene legend, including the accessible alternative-list button. This is a design integration defect.
 
 **Decision:** REVISE the Atlas scene footer so the alternative process-list control remains visible and keyboard/touch accessible. Do not remove or weaken the fallback test. Browser acceptance remains BLOCKED pending a complete passing run.
+
+
+## 8. Board Decision BRD-08 — Preserve the accessible Process Atlas fallback
+
+**Evidence:** Run #13 (`50404796749`) reached the final fallback interaction and failed because `#scene-list` was hidden inside the legacy legend container. The dashboard redesign had visually suppressed the old legend, unintentionally suppressing the only accessible alternative list control.
+
+**Decision:** ACCEPT the design correction: show the process-list control in the Atlas footer while hiding only the duplicated legend labels. Preserve the same scene/list information and interaction. This keeps the Atlas visual composition clean without sacrificing the 2D/list fallback.
+
+**Implementation:** Commit `53e4e1ce7472b40891166ea7a83e22436b7d7f54`.
+
+**Verification:** Run #14 (`50404991610`) was queued/in progress at the time of this record. No PASS is claimed. IVV-01 must inspect its full result and subsequent failures.
