@@ -256,12 +256,18 @@ function formatClauseReference(clause,subclause){
  const nested=/^([a-z])\(([^)]+)\)$/.exec(subclause);
  return nested?clause+"("+nested[1]+")("+nested[2]+")":clause+"("+subclause+")";
 }
+function fsscScopeMatches(scopes,code){
+ const group=code.startsWith("C")?"C":code.startsWith("F")?"F":code;
+ const parent=code.startsWith("CIV-")?"CIV":code;
+ if(scopes.includes("ALL"))return true;
+ if(scopes.includes("ALL_EXCEPT_FII"))return code!=="FII";
+ if(scopes.includes("ALL_EXCEPT_I"))return code!=="I";
+ return scopes.includes(code)||scopes.includes(parent)||(scopes.includes("C")&&group==="C")||(scopes.includes("F")&&group==="F");
+}
 function fsscClauseData(a){
  const lib=window.FSCO_REFERENCE_LIBRARY?.fsscV7;
  if(!lib||a?.standard!=="FSSC 22000 V7")return [];
- const code=a.industry||"",group=code.startsWith("C")?"C":code.startsWith("F")?"F":code;
- const applies=r=>{const scopes=r.appliesTo||[];if(scopes.includes("ALL"))return true;if(scopes.includes("ALL_EXCEPT_FII"))return code!=="FII";if(scopes.includes("ALL_EXCEPT_I"))return code!=="I";return scopes.includes(code)||(scopes.includes("C")&&group==="C")||(scopes.includes("F")&&group==="F")};
- return (lib.additionalRequirements||[]).filter(applies);
+ return (lib.additionalRequirements||[]).filter(r=>fsscScopeMatches(r.appliesTo||[],a.industry||""));
 }
 function fsscClauseSelectOptions(a,selected){
  return fsscClauseData(a).flatMap(r=>[{value:r.id,label:r.id+" · "+r.title},...(r.subclauses||[]).map(id=>({value:id,label:id+" · "+r.title}))]).map(o=>'<option value="'+esc(o.value)+'" '+(selected===o.value?"selected":"")+'>'+esc(o.label)+'</option>').join("");
@@ -269,22 +275,16 @@ function fsscClauseSelectOptions(a,selected){
 function fsscParagraphOptions(a,clauseId,selected){
  const r=fsscClauseData(a).find(x=>x.id===clauseId||(x.subclauses||[]).includes(clauseId));
  const values=r?(r.id===clauseId?(r.paragraphs||[]):(r.subclauseParagraphs||{})[clauseId]||[]):[];
- return '<option value="">اختر التفريع (اختياري)</option>'+values.map(v=>'<option value="'+esc(v)+'" '+(selected===v?"selected":"")+'>'+esc(v)+'</option>').join("");
+ const applicable=values.filter(v=>!r.paragraphApplicability?.[v]||fsscScopeMatches(r.paragraphApplicability[v],a.industry||""));
+ return '<option value="">اختر التفريع (اختياري)</option>'+applicable.map(v=>{const condition=r.paragraphConditions?.[v];return '<option value="'+esc(v)+'" '+(selected===v?"selected":"")+'>'+esc(v+(condition?" — "+condition:""))+'</option>'}).join("");
 }
 function renderFsscV7Index(a){
  const box=$("#fssc-v7-index"),list=$("#fssc-v7-clauses");
  if(!box||!list)return;
  const enabled=a?.standard==="FSSC 22000 V7";
  box.hidden=!enabled;if(!enabled)return;
- const lib=window.FSCO_REFERENCE_LIBRARY?.fsscV7,code=a.industry,group=code.startsWith("C")?"C":code.startsWith("F")?"F":code;
- const applies=(r)=>{
-  const scopes=r.appliesTo||[];
-  if(scopes.includes("ALL"))return true;
-  if(scopes.includes("ALL_EXCEPT_FII"))return code!=="FII";
-  if(scopes.includes("ALL_EXCEPT_I"))return code!=="I";
-  return scopes.includes(code)||(scopes.includes("C")&&group==="C")||(scopes.includes("F")&&group==="F");
- };
- const clauses=(lib?.additionalRequirements||[]).filter(applies);
+ const lib=window.FSCO_REFERENCE_LIBRARY?.fsscV7,code=a.industry||"";
+ const clauses=(lib?.additionalRequirements||[]).filter(r=>fsscScopeMatches(r.appliesTo||[],code));
  const paint=()=>{
   const query=($("#fssc-clause-search")?.value||"").trim().toLocaleLowerCase("ar");
   const visible=clauses.filter(r=>[r.id,r.title,r.scopeNote,(r.crossReferences||[]).join(" "),(r.paragraphs||[]).join(" "),(r.subclauses||[]).join(" ")].join(" ").toLocaleLowerCase("ar").includes(query));
