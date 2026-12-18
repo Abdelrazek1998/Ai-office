@@ -277,3 +277,13 @@ Verified repository artifacts:
 **Migration:** Ai-office 76 files; Office-ai 65; 60 shared paths (32 identical, 28 different); 5 source-only and 16 target-only. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
 
 **Open release gates:** independent human review of IA-003/IA-01-authored records; semantic reconciliation of 28 changed common paths; full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
+
+
+## Board authority delegation — 2026-12-19
+**Principal directive:** All project operating and technical decision authority is delegated to the virtual Board; return to the Board and execute fully without shortcuts.
+
+**Effect:** GM-01 is the single accountable executive; PCH-01 oversees, challenges and escalates. The Board controls product, technical, design, sequencing, implementation, review, rework and internal acceptance decisions on the isolated rebuild branch. The Board controls the eventual release decision only after all documented quality gates pass.
+
+**Non-waivable constraints:** 0 SAR / 0 USD; no paid services/trials or metered billing; protect privacy and secrets; no account/permission/security changes; no destructive main/history operations; no release before verification. Defined roles are virtual and tool-assisted, not always-on independent agents.
+
+**Active execution record:** `docs/consulting/rebuild/PHASE2_EXECUTION_DIRECTIVE_01.md`.
