@@ -61,6 +61,11 @@ const server = http.createServer((req,res)=>{
     await settlePage();
     await scan("setup",390);
     await scan("setup",1440);
+    const setupDiagnostic=await page.evaluate(()=>{const section=document.querySelector("#page-setup"),field=document.querySelector("#contact-name");const rect=field.getBoundingClientRect(),style=getComputedStyle(field),sectionStyle=getComputedStyle(section);return{active:section.classList.contains("active"),sectionDisplay:sectionStyle.display,fieldDisplay:style.display,fieldVisibility:style.visibility,fieldRect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},viewport:{width:innerWidth,height:innerHeight},scrollY};});
+    console.log("SETUP_FIELD_DIAGNOSTIC",JSON.stringify(setupDiagnostic));
+    await page.screenshot({path:"artifacts/setup-after-scan.png",fullPage:true});
+    await page.locator("#contact-name").scrollIntoViewIfNeeded();
+    await page.locator("#contact-name").waitFor({state:"visible"});
     await page.locator("#contact-name").fill("اختبار الوصول");
     await page.locator("#org-name").fill("منشأة اختبار");
     await page.locator("#org-country").fill("السعودية");
