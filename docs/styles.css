@@ -13,3 +13,21 @@
 .welcome:after{content:"";position:absolute;inset-inline-end:5%;top:-60px;width:220px;height:220px;border:1px solid rgba(120,184,167,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(120,184,167,.025),0 0 0 44px rgba(120,184,167,.02);pointer-events:none}
 .card:focus-visible,.button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #c5a66a;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Functional workbench */
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.module h3{font-size:16px;margin:0 0 12px}
+.stack-form{display:grid;gap:9px;margin-bottom:14px}
+.stack-form label,.inline-label{display:block;color:var(--muted);font-size:12px}
+.stack-form input,.stack-form textarea,.inline-label select,.inline-label textarea{display:block;width:100%;margin-top:5px;background:#0c1625;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:9px;font:inherit;font-size:13px}
+.stack-form textarea,.inline-label textarea{resize:vertical}
+.record-list{display:grid;gap:9px;margin-top:12px}
+.record{background:#0e1928;border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}
+.record p{font-size:12px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.record strong{font-size:13px}
+.record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.record-actions button{background:#1c2c40;color:var(--accent2);border:1px solid #344960;border-radius:8px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
+.inline-label{margin-top:9px}
+.inline-label select,.inline-label textarea{max-width:100%}
+@media(max-width:700px){.module-grid{grid-template-columns:1fr}.module{padding:13px}}
