@@ -4,7 +4,7 @@
 **Technical interface:** FS-01  
 **Coordination:** PM-01  
 **Priority:** P1  
-**Status:** FRAMEWORK CREATED — site programme pending
+**Status:** BLOCKED — site audit/verification programme requires confirmed scope, processes, risks and authorized site management. Existing framework/checklist files are preparatory templates, not an implemented programme.
 
 ## Deliverables
 1. Validation master register and protocol/report templates.
