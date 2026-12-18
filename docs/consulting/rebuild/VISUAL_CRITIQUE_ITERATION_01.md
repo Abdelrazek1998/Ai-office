@@ -82,3 +82,10 @@ No release authorization. Keep main and published app untouched.
 - V06 control coverage: Playwright now explicitly exercises filter sharing, module select-all/restore, CAPA edit cancel, document print/export/close, report print and header backup. Test result pending.
 
 The prototype's separate browser suite exposed that the mobile menu button overlapped the header backup button. The menu was moved to a clear hit area. A subsequent run identified that the hit target is the SVG child inside the backup button; the test now checks the closest button ancestor. Retest pending.
+
+
+### V07 — P2 — Empty toast container renders as a blank dark pill
+Evidence: run #308 home desktop/mobile screenshots show an empty fixed dark pill near the lower-left edge even when no message is present.
+Root cause: the base .toast style rendered background/padding by default; JavaScript only adds/removes the show class.
+Decision: FIXED in CSS by making the default toast hidden, transparent, non-interactive and translated; .toast.show alone becomes visible with a short transition. Reduced-motion rules remain in place.
+Retest: canonical browser/screenshot run after commit 1f37847bb997f6edc9e1396b27b07e5bcbe635db is pending.
