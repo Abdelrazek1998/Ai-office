@@ -154,3 +154,14 @@ See `PRODUCT_DESIGN_DIRECTOR_MANDATE_01.md` and `DATA_ARCHITECTURE_DIRECTION_01.
 ## 9. Release request and evidence rule
 
 The Principal has requested that the next project-level report be withheld until the application is actually published. This is a delivery target, not permission to bypass release gates, spend money, expose secrets, or replace the live app before acceptance. Continue work sequentially and tool-assisted; do not claim background agents. If an external blocker prevents publication, preserve the current production app and record the blocker rather than falsely claiming completion.
+
+
+## 10. Delegated Board decision protocol — BR-001-A1
+
+The Principal has explicitly directed that every material project decision that would otherwise require returning to the Principal is to be referred to the virtual Board; the Board records its decision and executes it without seeking routine re-approval. The Board owns ordinary product, design, architecture, sequencing, implementation, rework, internal acceptance and release-readiness decisions within the approved project scope.
+
+Hard boundaries remain non-delegable: zero spending/billing, privacy/confidentiality, account/security/permission changes, destructive changes to main/history/unrelated branches/current production, truthful evidence, and food-safety/source integrity. If a task requires one of these, stop and document a blocker; do not assume permission. The Board may publish the rebuild after all release gates pass using already authorized capabilities. It may not alter GitHub Pages/repository permissions or security settings to force publication.
+
+For each milestone: PM-01 defines the work package; specialists review sequentially; GM-01 records ACCEPT/REVISE/HOLD/REJECT; PCH-01 challenges material risks; the Board records the decision; the owner executes; IVV-01/IA-01 and domain reviewers independently verify; GM-01 closes only with read-back evidence. The Principal receives a concise decision/outcome report, not routine approval questions.
+
+Full protocol: `BOARD_GOVERNANCE_ADDENDUM_01.md`.
