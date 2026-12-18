@@ -345,3 +345,8 @@ main{padding-top:24px}
 .capa-advice-item p{margin:5px 0 0;font-size:11px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap}
 .capa-advisor-warning{margin:0;padding:9px 11px;border-right:3px solid #b57b31;background:#fff8eb;color:#6d4b1c;font-size:10px;line-height:1.7}
 @media(max-width:650px){.capa-advisor-head{align-items:stretch}.capa-advisor-head button{width:100%}.capa-advice-item{grid-template-columns:1fr}.capa-advice-item button{justify-self:start}}
+
+
+/* FOOD SAFETY ATLAS brand mark */
+.brandmark svg{display:block;width:30px;height:30px}
+.brandmark{color:#fff}
