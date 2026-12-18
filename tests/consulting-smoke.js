@@ -36,7 +36,11 @@ const server = http.createServer((req,res)=>{
   await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
 
   await page.locator('[data-page="setup"]').click();
+  await page.locator('#setup-form button[type="submit"]').click();
+  if(await page.locator("#contact-name").getAttribute("aria-invalid")!=="true")throw new Error("Required-field validation did not mark the field invalid");
+  if(!(await page.locator("#contact-name").locator("xpath=..").locator(".field-error").isVisible()))throw new Error("Inline validation message was not rendered");
   await page.locator("#contact-name").fill("اختبار الجودة");
+  if(await page.locator("#contact-name").getAttribute("aria-invalid"))throw new Error("Inline validation error did not clear after correction");
   if(!(await page.locator("#save-state").getAttribute("class")).includes("is-dirty"))throw new Error("Unsaved-change state did not appear");
   await page.locator("#org-name").fill("منشأة اختبار");
   await page.locator("#org-country").fill("السعودية");
@@ -136,7 +140,7 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#doc-edit-code").inputValue()!=="LEGACY-001")throw new Error("Legacy backup document code was not normalized");
 
   if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
-  console.log("Browser smoke tests passed: setup/pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
+  console.log("Browser smoke tests passed: setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
  }catch(error){
   console.error(error);
   process.exitCode=1;
