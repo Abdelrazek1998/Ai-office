@@ -103,3 +103,26 @@ Evidence: run #318 mobile Home screenshot showed the filter panel collapsed but 
 Decision: REVISE. Hide explanatory copy in collapsed state and align count/toggle into one compact row. Fields remain accessible after explicit expansion.
 Owner: SPD-01 + IXD-01 + DSE-01.
 Retest: run after commit 19142c41f4751f3292ce488a2626fae357ac7473 pending.
+
+
+## 7. Final visual review — Iteration 03
+
+Evidence: final canonical screenshot artifact from run #328 (ID 50410430216), captured on fsco-shell-v60.
+
+- Desktop Home: brand identity, operational metrics, recent audit queue and secondary helper-role panel read in a clear hierarchy.
+- Mobile Home: compact collapsed filters, legible one-column metrics, clear primary action and recent audit record; helper roles remain secondary.
+- Setup: progressive sections, grouped searchable pickers, standard/PRP scope and modules are all available on mobile without horizontal overflow.
+- Audit: active audit context, question assessment, evidence and FSSC reference navigator remain available; desktop and mobile route captures pass.
+- NC/CAPA: correction, cause, action, owner, due date and evidence fields stack in a readable mobile form.
+- Library: document list and editor remain usable; long list scrolling is accepted for this offline MVP.
+- Reports: preview, print and backup/restore actions remain reachable; long table content wraps without 320px horizontal overflow.
+- Global filters: compact summary state and explicit expansion; expanded controls remain responsive.
+- Empty toast artifact is fixed; only active notifications render.
+
+**Final visual decision — DD-01: ACCEPT.**
+**Senior Product Designer — ACCEPT.**
+**Interaction Designer — ACCEPT.**
+**Accessibility Specialist — ACCEPT AUTOMATED BASELINE WITH MANUAL REVIEW LIMITATIONS.**
+**QA Designer — ACCEPT AUTOMATED SCREEN/CONTROL COVERAGE.**
+
+The v2 light visual language is retained; no decorative 3D factory model or simulated employee avatars were introduced. The compass/Atlas identity and semantic inline SVG icons provide product recognition, while real records, evidence, filters and workflows remain the visual focus.
