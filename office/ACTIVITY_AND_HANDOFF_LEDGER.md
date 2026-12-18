@@ -377,3 +377,14 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - Bumped service worker cache to `fsco-shell-v7` to invalidate the previous cached JavaScript/CSS.
 - Latest code/cache commit: `f6f756fe8df6120cb102a28178319931ef50d744`.
 - Browser runtime, actual mobile layout, screen-reader behavior and public Pages deployment remain **NOT TESTED**. Syntax compilation does not prove runtime correctness.
+
+
+## 2026-12-19 — ISEP Cycle 01 closeout
+- **Task:** WP-A-INV-001; IIC-WPA-CH-001; HR-WPA-002; ISEP-C01; BR-ISEP-C01-10.
+- **Inventory:** recursive branch tree 188 blobs / 36 directories; tree SHA `391496c63da25a43290c22df0343787b75ace0f9`; full manifest and per-file classifications in `docs/consulting/rebuild/WP-A_CURRENT_STATE_INVENTORY_01.md`.
+- **Inspector findings:** tree/path baseline conditionally accepted; content-level integrity, product journey coverage, standards source verification, UX/security/QA evidence remain open. See `INDEPENDENT_INSPECTOR_CHALLENGE_WPA_01.md` and `INDEPENDENT_INSPECTOR_BALANCE_REVIEW_ISEP_C01_STEP05.md`.
+- **HR:** roster has 13 role rows; 7 specialist competence packs not evidenced; specialist/inspector/design/engineering roles need a consolidated non-duplicated register.
+- **Plan:** balanced 10-WP plan created and revised after OP-01 and inspector review; PM readback completed; OP final review ACCEPT WITH CONDITIONS.
+- **Board:** ten-step hearing recorded with role-attributed virtual written positions and dissent; GM-01 ACCEPT WITH STRICT LIMITATIONS.
+- **Authorized scope:** planning and read-only validation only. Stage 1 implementation not authorized. Normative catalogue HOLD; no merge/deploy/live replacement or account/billing/permission changes.
+- **Next owner/action:** PM-01 — C01-01 whole-product capability/user-journey coverage matrix; HR-01 roster/competence register; department heads issue employee-level task cards. Full chain required: department head integration → PM-01 → OP-01 → inspectors/IVV/IA → Board → GM-01 → KM-01.
