@@ -350,3 +350,25 @@ main{padding-top:24px}
 /* FOOD SAFETY ATLAS brand mark */
 .brandmark svg{display:block;width:30px;height:30px}
 .brandmark{color:#fff}
+
+
+/* UX iteration 02 — compact, user-controlled global filter workspace */
+.global-filter-head{margin-bottom:10px}
+.global-filter-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.global-filter-grid .filter-search{grid-column:span 2}
+.filter-toggle{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.global-filter.is-collapsed .global-filter-controls{display:none}
+.global-filter.is-collapsed{padding-bottom:13px}
+.filter-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:900px){
+ .global-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .global-filter-grid .filter-search{grid-column:span 2}
+}
+@media(max-width:700px){
+ .filter-head-actions{flex-direction:column;align-items:flex-end}
+ .filter-toggle{display:inline-flex}
+}
+@media(max-width:520px){
+ .global-filter-grid{grid-template-columns:1fr}
+ .global-filter-grid .filter-search{grid-column:auto}
+}
