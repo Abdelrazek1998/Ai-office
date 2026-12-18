@@ -155,6 +155,10 @@ function refreshGlobalFilterCounts(){
 function initGlobalFilters(){
  try{const saved=JSON.parse(localStorage.getItem(GLOBAL_FILTER_KEY)||"null");if(saved&&typeof saved==="object")globalFilters={...globalFilters,...saved}}catch{}
  refreshGlobalFilterOptions();syncGlobalFilterUI();
+ const filterPanel=$("#global-filter"),filterToggle=$("#gf-toggle");
+ const setFilterPanel=collapsed=>{filterPanel.classList.toggle("is-collapsed",collapsed);filterToggle.setAttribute("aria-expanded",String(!collapsed));filterToggle.textContent=collapsed?"إظهار الفلاتر":"إخفاء الفلاتر"};
+ setFilterPanel(window.matchMedia("(max-width: 700px)").matches);
+ filterToggle.onclick=()=>setFilterPanel(!filterPanel.classList.contains("is-collapsed"));
  ["gf-search","gf-industry","gf-section","gf-product","gf-process","gf-status","gf-from","gf-to"].forEach(id=>$("#"+id).addEventListener(id==="gf-search"?"input":"change",applyGlobalFilterChange));
  $("#gf-reset").onclick=()=>{globalFilters={search:"",industry:"",section:"",product:"",process:"",status:"",from:"",to:""};try{localStorage.removeItem(GLOBAL_FILTER_KEY)}catch{}syncGlobalFilterUI();applyGlobalFilterChange();$("#gf-feedback").textContent="تم مسح جميع الفلاتر المحفوظة والحالية."};
  $("#gf-save").onclick=()=>{try{localStorage.setItem(GLOBAL_FILTER_KEY,JSON.stringify(globalFilters));$("#gf-feedback").textContent="تم حفظ معايير الفلترة على هذا الجهاز."}catch{$("#gf-feedback").textContent="تعذر حفظ الفلاتر على هذا الجهاز."}};
