@@ -317,3 +317,20 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **Publication:** The Board may make and execute the internal release decision after all gates pass, using already authorized capabilities. No changes to GitHub Pages settings, repository permissions or account security are authorized by this delegation. Current production must remain intact until a verified replacement is safely published.
 
 **Controlled protocol:** `docs/consulting/rebuild/BOARD_GOVERNANCE_ADDENDUM_01.md`.
+
+
+## Development toolchain — DEV-ENV-001 — 2026-12-19
+
+**KM-01 continuity briefing:** completed and recorded in `docs/consulting/rebuild/KM01_CONTINUITY_BRIEF_DEV_ENV_001.md`; PCH-01 was briefed on prior delegation, hard constraints, test evidence and the process nonconformance.
+
+**Board resolution:** `docs/consulting/rebuild/BOARD_RESOLUTION_BR-TOOLCHAIN-01.md` — GM-01 ACCEPT WITH CONDITIONS; PCH-01 accepts bounded toolchain direction; task remains OPEN.
+
+**Approved:** Playwright Test/Library as primary browser regression; official Playwright CLI as ephemeral auxiliary; axe-core automated accessibility scans across six canonical routes at mobile and desktop widths; pinned ephemeral dependencies; read-only CI; isolated rebuild branch.
+
+**Deferred:** Context7 (hosted MCP/authentication not needed yet), Strix (Docker/local model lab unverified), Lighthouse CI (preview/baseline pending), OWASP ZAP (disposable local target pending), Semgrep CE (rule licensing unresolved), Vitest (no modular build yet). D3/Three.js remain separate product decisions, not toolchain requirements.
+
+**Corrective action:** narrowed workflow push/PR filters to executable test and workflow changes after broad docs path filters caused repeated cancelled runs.
+
+**Evidence:** canonical browser workflow run #301 PASS for its exact commit. Prototype run #20 FAIL at backup download event. Toolchain run #1 cancelled during Chromium installation; axe scan not yet run. Local machine versions and account billing state remain unverified. No security clearance or task completion claim.
+
+**Next gate:** obtain one completed toolchain run; triage axe results; rerun canonical regression; fix prototype backup defect; independent IVV-01 and IA-01 verification; GM-01 final acceptance. No production deployment or Pages settings changes.
