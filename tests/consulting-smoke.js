@@ -28,10 +28,16 @@ const server = http.createServer((req,res)=>{
   page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
   await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+  fs.mkdirSync("artifacts",{recursive:true});
   if(!(await page.title()).includes("سلامة الغذاء"))throw new Error("Application title did not load");
+  await page.setViewportSize({width:1440,height:1000});
+  await page.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true);
 
   await page.locator('[data-page="setup"]').click();
   await page.locator("#contact-name").fill("اختبار الجودة");
+  if(!(await page.locator("#save-state").getAttribute("class")).includes("is-dirty"))throw new Error("Unsaved-change state did not appear");
   await page.locator("#org-name").fill("منشأة اختبار");
   await page.locator("#org-country").fill("السعودية");
   await page.locator("#org-city").fill("جدة");
@@ -43,6 +49,8 @@ const server = http.createServer((req,res)=>{
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
   await page.locator('#setup-form button[type="submit"]').click();
   await page.locator("#page-audit.active").waitFor();
+  await page.setViewportSize({width:1440,height:1000});
+  await page.screenshot({path:"artifacts/audit-desktop.png",fullPage:true});
   await page.locator("#question-list .question").first().locator("select").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
 
@@ -55,6 +63,8 @@ const server = http.createServer((req,res)=>{
   await page.locator("#nc-due").fill("2026-12-25");
   await page.locator("#nc-form button[type=submit]").click();
   await page.locator("#nc-list .nc-card").first().waitFor();
+  await page.setViewportSize({width:1440,height:1000});
+  await page.screenshot({path:"artifacts/capa-desktop.png",fullPage:true});
   const status=page.locator("#nc-list .nc-card").first().locator("[data-nc-status]");
   await status.selectOption({label:"مغلقة بعد التحقق"});
   if(await status.inputValue()!=="مفتوحة")throw new Error("CAPA closure gate allowed closure without evidence");
@@ -68,6 +78,8 @@ const server = http.createServer((req,res)=>{
 
   await page.locator('[data-page="library"]').click();
   await page.locator("#doc-list [data-doc]").first().click();
+  await page.setViewportSize({width:1440,height:1000});
+  await page.screenshot({path:"artifacts/document-editor-desktop.png",fullPage:true});
   await page.locator("#doc-edit-scope").fill("نطاق اختبار داخلي");
   await page.locator("#doc-edit-procedure").fill("1. خطوة تنفيذ تجريبية.\n2. خطوة تحقق تجريبية.");
   await page.locator("#doc-edit-approver").fill("معتمد الاختبار");
@@ -75,6 +87,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#doc-edit-status").selectOption({label:"معتمد داخليًا"});
   await page.locator("#doc-editor-form button[type=submit]").click();
   if(!(await page.locator("#doc-preview").innerText()).includes("نطاق اختبار داخلي"))throw new Error("Document editor preview did not update");
+  if((await page.locator("#save-state").getAttribute("class")).includes("is-dirty"))throw new Error("Save state remained dirty after document save");
 
   for(const width of [320,360,390,768,1024]){
     await page.setViewportSize({width,height:900});
