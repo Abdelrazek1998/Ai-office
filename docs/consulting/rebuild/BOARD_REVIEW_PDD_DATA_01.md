@@ -283,3 +283,38 @@ Canonical run #318 (`50408630740`) completed **PASS**:
 
 ### Remaining visual polish
 The collapsed global-filter summary still occupies excessive mobile height. DSE-01 implemented a compact one-row summary; run #319 must confirm no regression before design sign-off.
+
+
+## 15. Final design-team decision BR-UX-08
+
+### Evidence reviewed
+- Full repository audit and canonical six-route inventory.
+- Source-based UX personas, task journeys, information architecture and flows.
+- Six-screen desktop/mobile wireframes.
+- FOOD SAFETY ATLAS identity with Operations Studio v2 light visual system.
+- Visual critique iterations 01–03 and final screenshot artifact from run #328.
+- Canonical Playwright run #328 (`50410430216`) — PASS.
+- axe-core toolchain run #21 (`50410418206`) — PASS, zero violations across 12 route/viewport states.
+- Prototype run #23 (`50407400057`) — PASS, kept separate from canonical app.
+- Local data model, localStorage keys, backup/restore and offline shell preservation.
+
+### Final votes
+- **DD-01 Design Director — ACCEPT:** Visual identity and system are coherent; all six canonical routes have been reviewed; filter and home hierarchy refinements are accepted.
+- **SPD-01 Senior Product Designer — ACCEPT:** All six screen structures and responsive layouts are represented; no core workflow was removed.
+- **UXR-01 UX Researcher — ACCEPT WITH RESEARCH LIMITATION:** Personas and journeys are evidence-based hypotheses from product source and domain tasks; external participant validation remains future work.
+- **UXA-01 UX Architect — ACCEPT:** Canonical IA, route hierarchy and task flows preserve existing application structure.
+- **UI-01 UI Designer — ACCEPT:** Atlas mark, typography, icons, semantic color and component states are consistent.
+- **IXD-01 Interaction Designer — ACCEPT:** Filters, route navigation, evidence/CAPA/document/restore interactions and responsive behavior are covered by Playwright.
+- **DSE-01 Design System Engineer — ACCEPT:** Tokens and components align with Operations Studio v2; no new runtime dependency or paid service.
+- **A11Y-01 Accessibility Specialist — ACCEPT AUTOMATED BASELINE WITH CONDITIONS:** axe-core zero violations and keyboard smoke pass; do not claim full WCAG certification without manual screen-reader and physical-device validation.
+- **QAD-01 QA Designer — ACCEPT AUTOMATED QUALITY GATE:** All six routes, major controls and five viewport widths pass on run #328.
+
+### Board resolution
+**ACCEPT THE IMPLEMENTATION AS A RELEASE CANDIDATE ON THE ISOLATED REBUILD BRANCH.**
+
+The Board does not authorize changing GitHub Pages settings, repository permissions, secrets, collaborators, external integrations or account security. Main and the published app remain untouched at this checkpoint.
+
+Before publication, PCH-01/GM-01 must inspect the existing Pages source/deployment workflow and confirm that publication can occur through the existing authorized path without changing settings or permissions. If the only path requires an unauthorized setting or permission change, stop and record the blocker. No merge or deployment has yet occurred.
+
+### Truthful completion boundary
+The design implementation and automated quality gate are accepted. Human participant research, manual screen-reader certification and physical Android testing are not claimed as completed. These limitations must accompany any release note.
