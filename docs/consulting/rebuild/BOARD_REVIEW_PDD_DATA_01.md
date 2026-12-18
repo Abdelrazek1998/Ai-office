@@ -105,3 +105,12 @@ The Board will not convert the Principal's instruction to return only after publ
 **Implementation:** Commit `53e4e1ce7472b40891166ea7a83e22436b7d7f54`.
 
 **Verification:** Run #14 (`50404991610`) was queued/in progress at the time of this record. No PASS is claimed. IVV-01 must inspect its full result and subsequent failures.
+
+
+## 9. Board Decision BRD-09 — Mobile drawer must remain dismissible
+
+**Evidence:** GitHub Actions run #14 (`50404991610`) passed the earlier navigation, scope, inspection, CAPA, persistence, backup and process-list checks, then timed out when attempting to close the mobile drawer. Playwright reported that the open `.app-shell.menu-open` overlay intercepted the pointer; the right-side drawer also overlapped the menu toggle's original position.
+
+**Decision:** Treat as a genuine mobile UX defect. Keep the menu toggle reachable above the overlay and place it on the left side of the mobile page header, away from the right-side drawer. Preserve normal click behavior; do not use forced clicks in the test.
+
+**Implementation:** CSS correction committed separately. Browser acceptance remains BLOCKED until the next full run passes.
