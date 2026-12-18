@@ -67,7 +67,7 @@ Review outcomes: **ACCEPT**, **REVISE**, **HOLD**, or **ESCALATE**. Record ratio
 Track per active task: on-time delivery; first-pass acceptance; rework count; evidence/source completeness; read-back/test success; unresolved blocker age; and unauthorized-claim count. Do not fabricate numeric targets or performance scores. Report actual counts from task records.
 
 ## Status vocabulary
-NOT STARTED | ASSIGNED | IN PROGRESS | BLOCKED | DRAFT | REVIEW | REVISE | ACCEPTED | COMPLETE | HOLD | PENDING VERIFICATION.
+Use the canonical states in `workflows/TASK_WORKFLOW.md`: NOT STARTED | ASSIGNED | IN PROGRESS | SUBMITTED FOR REVIEW | REWORK | BLOCKED | VERIFIED | APPROVED | CLOSED | NOT TESTED. HOLD is a containment/disposition state for affected work, not a synonym for task completion. Do not use legacy REVIEWED / COMPLETE / ACCEPTED labels as substitutes for VERIFIED / APPROVED / CLOSED.
 
 ## Required report
 Objective | decision | owner | deliverables actually produced | acceptance criteria results | evidence/read-back/tests | defects/rework | blockers/risks | approval needed | next action.
