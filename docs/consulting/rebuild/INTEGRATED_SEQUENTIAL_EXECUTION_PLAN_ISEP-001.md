@@ -167,3 +167,40 @@ Begin at **Stage 0**, not Stage 3 or implementation:
 5. GM-01 approves the baseline and Stage 1 backlog only after readback.
 
 This plan governs sequencing until superseded by a later recorded Board decision.
+
+
+## ISEP-001 Addendum — Mandatory all-staff Board hearing every 10 steps
+**Purpose:** The ten-step Board meeting is a governance hearing to ensure every employee and every department head is heard, not merely a progress dashboard or a meeting of project leads.
+
+### Attendance and right to be heard
+At every ten completed evidence-backed execution steps, the Board convenes a formal hearing. Every active role/employee and every department lead must submit a report and receive an explicit opportunity to be heard, including roles whose work was not the focus of the preceding cycle. HR-01 maintains the complete role roster and attendance/statement register; ES-01 records minutes. If a role has no new work, its representative must still state current status, risks, dependencies, capacity and whether it sees omissions. No one is marked as having attended or spoken unless the record supports it; absent roles are recorded as NOT HEARD with reason and a follow-up action.
+
+### Required submissions from each role
+Each employee reports: assigned work and exact evidence; accepted/rejected/reworked deliverables; blockers and dependencies; risks, defects or concerns; quality and timeliness; workload/capacity; help or decisions needed; and any project domain they believe is being neglected.
+Each department head additionally reports: department-wide progress and coverage; resource and competence gaps; cross-team dependencies/conflicts; performance concerns; unresolved dissent; and recommendations for the next cycle.
+
+### Hearing sequence
+1. KM-01 reads the previous decisions, action register, open dissent and continuity state.
+2. ES-01 confirms the role roster and records who is present, who submitted a statement, and who was not heard.
+3. Each department head presents its consolidated report.
+4. Each employee is heard individually or through a clearly attributed written statement, with a route to raise confidential personnel matters through HR-01.
+5. HR-01 presents staffing, competence, workload and performance review without unsupported credentials.
+6. PM-01 and OP-01 present integrated delivery, dependencies and cross-domain coverage.
+7. All independent inspectors present findings separately from delivery management; dissent and STOP/REORIENT recommendations are read into the record.
+8. IVV-01 and IA-01 report evidence quality, verification gaps, governance, security, privacy, licensing and zero-cost compliance.
+9. PCH-01 challenges omissions, concentration of authority, neglected domains and unresolved objections.
+10. GM-01 responds to each material recommendation and records an explicit disposition: ACCEPT, REJECT WITH REASON, DEFER WITH OWNER/DATE, REWORK, HOLD or ESCALATE.
+11. The Board approves the next ten-step cycle, owners, resources, cross-domain checks and exit criteria.
+12. KM-01 records minutes, decisions, dissent, actions, owners, deadlines and the next deterministic step.
+
+### Non-negotiable safeguards
+- No department head may filter, suppress or rewrite an employee's concern.
+- No employee is penalized merely for raising a good-faith quality, safety, security or governance concern.
+- Minority opinions and unresolved dissent remain in the minutes; consensus must not be fabricated.
+- A material objection cannot be closed by the person whose work is being challenged.
+- The Board must answer every material objection with a reasoned disposition and owner.
+- The next cycle cannot be approved while a critical safety, data-integrity, security, privacy, licensing or zero-cost objection remains unaddressed.
+- If the complete role roster has not been heard, the meeting is INCOMPLETE; the hearing must be reconvened or written statements obtained before the cycle is authorized.
+- The ten-step count is based on completed, evidence-backed steps, not chat turns or task announcements.
+
+This addendum governs every ten-step meeting and supersedes any interpretation of the meeting as management-only status reporting.
