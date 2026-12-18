@@ -64,7 +64,7 @@ main{min-width:0}
 .factory-hotspot:hover,.factory-hotspot[aria-pressed=true]{border-color:var(--brass);background:#46391f;color:#ffe1a3}
 .hotspot-receive{right:10%;bottom:26%}.hotspot-process{right:43%;bottom:17%}.hotspot-pack{left:10%;bottom:27%}
 .factory-tip{position:absolute;z-index:4;right:8%;bottom:0;max-width:290px;padding:11px 13px;border:1px solid #5c806d;border-radius:9px;background:#0b1e19;color:#d9eee2;font-size:10px;line-height:1.8;box-shadow:var(--shadow)}
-.factory-caption{position:absolute;bottom:-17px;right:0;left:0;color:#8fb4a0;font-size:8px;text-align:center}
+.factory-caption{position:absolute;bottom:0;right:0;left:0;color:#8fb4a0;font-size:8px;text-align:center}
 .floating-chip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #85c8a33d;border-radius:7px;background:#0d251fd9;color:#d5eee0;box-shadow:0 8px 20px #0003;backdrop-filter:blur(8px)}
 .floating-chip b{color:var(--brass);font-size:11px}.floating-chip span{font-size:9px}
 .chip-a{top:7%;right:3%}.chip-b{bottom:9%;left:1%}
@@ -214,10 +214,10 @@ main{min-width:0}
  .brand h1{font-size:14px}.brand p{font-size:9px}.topbar .eyebrow{font-size:7px;letter-spacing:1px}
  .top-actions{gap:5px}.top-actions .pill{display:none}
  .shell{padding:9px 9px 26px;gap:10px}
- .sidebar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:3px;padding:4px;border-radius:10px}
- .nav{min-width:0;min-height:49px;flex-direction:column;gap:0;padding:5px 2px;border-radius:7px;font-size:14px}
- .nav span{font-size:8px;line-height:1.25;white-space:normal;text-align:center}
- .nav.active{box-shadow:inset 0 -2px var(--brand)}
+ .sidebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;gap:4px;padding:5px;border-radius:10px}
+ .nav{min-width:0;min-height:48px;flex-direction:row;justify-content:flex-start;gap:8px;padding:7px 9px;border-radius:7px;font-size:14px}
+ .nav span{font-size:9px;line-height:1.3;white-space:normal;text-align:right}
+ .nav.active{box-shadow:inset -2px 0 var(--brand)}
  .hero{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:22px 17px 28px;border-radius:15px;gap:10px}
  .hero h2{font-size:clamp(24px,7vw,31px);letter-spacing:-.7px}
  .hero p{font-size:11px;line-height:1.9}
