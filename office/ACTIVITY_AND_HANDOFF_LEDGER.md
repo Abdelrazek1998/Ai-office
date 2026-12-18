@@ -163,3 +163,16 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 4. PM-01: maintain an open-input register for actual products, specifications, methods, equipment, utilities, legal markets and historical results.
 5. GM-01: keep implementation on HOLD until site evidence and authorized approval exist.
 6. KM-01: brief this exact status before the next assignment.
+
+
+## Laboratory source-traceability correction — LAB-002 — 2026-12-18
+
+**Review finding:** LAB-001 created a broad candidate test inventory but did not attach authoritative source IDs/exact clauses and source-to-criterion traceability to each matrix row. This is a material gap; the initial matrix is NOT an approved operational schedule.
+
+**Research verified against official/public sources:** FSSC 22000 Scheme V7.0 (May 2026), including Part 2 2.5.1(a),(d), 2.5.2, 2.5.6, 2.5.7, 2.5.9, 2.5.12 and 2.5.13(e); ISO 22000:2018 8.8; ISO/IEC 17025:2017; ISO 7218:2024; ISO 16140-3:2021 + Amendment 1:2025; ISO 18593:2018; ISO 22002-100:2025 and ISO 22002-1:2025; Codex CXC 1-1969 (2023) and CXG 50-2004 revised 2023; GSO 1016:2015; and a Saudi consultation draft GSO FDS 1016/2026 whose formal adoption is not established by the draft.
+
+**Corrections recorded:** FSSC 2.5.7 environmental monitoring is limited to BIII, C, I and K; FSSC 2.5.9 requires finished-product quality parameters and release controls for all in-scope products; 2.5.6 allergen testing is risk-based; 2.5.1(a) requires competent labs/validated methods and applicable ISO/IEC 17025 for food-safety-critical laboratory analyses. ISO 18593 does not prescribe swab frequency/point count and does not validate cleaning. Codex CXG 50 is not automatically a production sampling schedule. The 2026 GSO draft must not be treated as law until formal adoption is verified.
+
+**Created and read-back verified:** `projects/FSSC22000_V7/LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md` (source IDs SRC-01 to SRC-19 and LAB-001–027 mapping). Updated `LABORATORY_TESTING_MASTER_PLAN.md` with mandatory source-traceability control. README and document register updated.
+
+**Next actions:** IVV-01 independently review source mapping; RA-01 verify current BoS list and Saudi legal adoption; FS-01 complete product/material-specific rows only after actual site data, specifications, HACCP and method capability are supplied. GM-01 keeps the schedule on HOLD pending authorized site approval.
