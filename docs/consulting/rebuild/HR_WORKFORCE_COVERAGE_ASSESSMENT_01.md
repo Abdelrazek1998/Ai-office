@@ -29,8 +29,8 @@ Departmental heads coordinate task decomposition and integration; they do not re
 
 ## 3. Role reconciliation
 
-### Existing roster roles (14 entries)
-PCH-01, GM-01, HR-01, FS-01, PM-01, OP-01, RA-01, ES-01, KM-01, DSA-01, CLA-01, IVV-01, IA-01 and the existing FSSC specialist role entry are already represented in the roster. The exact current roster table should be reconciled before any row is overwritten.
+### Existing roster roles (13 entries)
+PCH-01, GM-01, HR-01, FS-01, PM-01, OP-01, RA-01, ES-01, KM-01, DSA-01, CLA-01, IVV-01, IA-01 and the existing FSSC specialist role entry are already represented in the roster. The readback shows 13 role rows (excluding the table header), not 14. The existing FS-01 title includes FSSC 22000 V7; HR must decide whether FS-01 is the general coordinator and FS-FSSC-01 is a distinct bounded specialist role before any row is added. Do not duplicate the same person/role under two IDs.
 
 ### Additional specialist roles already authorized by EBM-FS-001
 - FS-ISO-01
