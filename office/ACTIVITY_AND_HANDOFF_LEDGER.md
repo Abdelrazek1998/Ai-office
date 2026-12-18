@@ -312,3 +312,23 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Open:** independent human review; complete source/target content reconciliation of 28 changed paths; full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness challenge; Saudi legal applicability and actual site scope/product/process evidence. No FSSC operational approval, site conformity or certification readiness is claimed.
 
 **Next handoff:** PCH-01 to present IA-003 review disposition and recommend the next phase only after independent human review and Principal decision.
+
+
+## Live parity refresh and semantic reconciliation — AO-RECON-001 — 2026-12-18
+
+**Owner:** DSA-01; KM-01 continuity; GM-01 quality gate.  
+**Status:** PARTIAL — live tree and first six changed paths checked; remaining semantic review OPEN.
+
+**Fresh recursive tree evidence:** `Ai-office` has 76 tracked files and `Office-ai` has 65; 60 paths are shared, with 30 identical blobs and 30 differing blobs. This supersedes the older 32-identical / 28-different snapshot. No source files were copied, overwritten, or deleted during this reconciliation pass.
+
+**Six changed paths compared by fetching both repository versions:**
+- `AGENTS.md`: target adds mandatory KM-01 continuity/context handoff requirements while retaining the same engineering and safety boundaries.
+- `OFFICE_CHARTER.md`: target strengthens the quality gate with independent technical verification and impartiality safeguards.
+- `README.md`: target documents the zero-cost rule, KM-01 handoff protocol, and partial migration status.
+- `docs/app.js`: target adds localStorage read/write error handling and prevents overwriting task data after a failed read; task storage remains browser-local only.
+- `docs/index.html`: target dashboard links point to canonical `Ai-office`; it adds the portfolio-review entry and retains an explicit local-prototype/non-sync limitation.
+- `employees/CAREER_ADVISOR.md`: target removes user-reported career history from the public role charter and sets private-context boundaries.
+
+**Disposition:** These six differences are intentional target-side governance, privacy, or usability improvements; source versions should not overwrite them. The remaining 24 changed paths still need semantic review. The recursive comparison and six-file review do not constitute a full security/secret scan, browser test, or independent human review.
+
+**Next actions:** continue semantic comparison of remaining changed paths in controlled batches; prioritize FSSC registers/checklists and workflow/task files; keep four source-only employer/site-context files excluded pending sanitized rewrites; then reconcile all statuses and record evidence. Public deployment remains unapproved.
