@@ -332,3 +332,7 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - Main branch post-merge quality run #50411623733 was still in progress at this note; equivalent app and accessibility checks passed on the PR head, and the Pages deployment completed successfully.
 
 The release is published. Human research, manual screen-reader certification and physical Android testing remain explicitly outside the verified scope.
+
+
+### Published artifact content verified
+The GitHub Pages artifact `github-pages` (ID 17277367140) was downloaded from deployment run #50411622185 and inspected. It contains the released `consulting/index.html`, `app.js`, `app.css`, `manifest.webmanifest`, and `sw.js`; the HTML title is FOOD SAFETY ATLAS and the offline cache is fsco-shell-v60. The Arabic document-filter accessible name is present in the built artifact.
