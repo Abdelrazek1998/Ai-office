@@ -48,9 +48,18 @@ const docsSeed=[
 ["CHK-GMP-001","Checklist","قائمة فحص GMP","النظافة الشخصية والمباني والممارسات والتخزين."],
 ["CHK-START-001","Checklist","قائمة فحص بداية التشغيل","الخط والمعدة والمواد والملصق والنظافة والإعداد."],
 ["FRM-CAPA-001","Form","نموذج CAPA","وصف الحالة والأدلة والسبب والإجراء والفاعلية."]
-].map(x=>({id:x[0],type:x[1],title:x[2],desc:x[3],version:"0.1",state:"مسودة"}));
+].map(x=>({id:x[0],code:x[0],type:x[1],title:x[2],desc:x[3],version:"0.1",revision:1,state:"مسودة"}));
 let db=load(),activeAudit=null,activeSection=null,activeDocId=null;
-function load(){try{return JSON.parse(localStorage.getItem(DB))||{audits:[],ncs:[],docs:docsSeed}}catch{return{audits:[],ncs:[],docs:docsSeed}}}
+function normalizeDB(data){
+ const source=data&&typeof data==="object"?data:{};
+ return {
+  ...source,
+  audits:Array.isArray(source.audits)?source.audits:[],
+  ncs:Array.isArray(source.ncs)?source.ncs.map(n=>({...n,suggestions:Array.isArray(n.suggestions)?n.suggestions:[],history:Array.isArray(n.history)?n.history:[]})):[],
+  docs:Array.isArray(source.docs)?source.docs.map(d=>({...d,code:d.code||d.id||"",revision:Number(d.revision)||1,state:d.state||"مسودة"})):docsSeed
+ };
+}
+function load(){try{return normalizeDB(JSON.parse(localStorage.getItem(DB)))}catch{return normalizeDB(null)}}
 function updateSaveState(){
  const el=$("#save-state");if(!el)return;
  if(unsavedChanges){el.textContent="تغييرات غير محفوظة";el.classList.add("is-dirty");return}
