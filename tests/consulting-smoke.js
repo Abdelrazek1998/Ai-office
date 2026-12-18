@@ -137,7 +137,7 @@ const server = http.createServer((req,res)=>{
   if(!(await page.locator("#question-list .question").first().locator("[data-related]").inputValue()).includes("ISO 22002-1:2025 10"))throw new Error("FSSC 2.5.1(c) cross-reference was not linked to ISO 22002-1:2025 clause 10");
   await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.11");
   const p2511=await paraSelect.locator("option").evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
-  if(p2511.join(",")!=="d(i),d(ii),d(iii)")throw new Error("FSSC 2.5.11 paragraph applicability is incorrect for category CIV");
+  if(p2511.join(",")!=="d(i),d(ii),d(iii)")throw new Error("FSSC 2.5.11 paragraph applicability is incorrect for category CIV: "+p2511.join(","));
 
 
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-100:2025"))throw new Error("Common PRP reference was not displayed");
