@@ -81,6 +81,7 @@ const server = http.createServer((req,res)=>{
   await page.locator('[data-page="library"]').click();
   await page.locator("#doc-list [data-doc]").first().click();
   await page.setViewportSize({width:1440,height:1000});
+  await page.locator("#doc-workspace").scrollIntoViewIfNeeded();
   await page.screenshot({path:"artifacts/document-editor-desktop.png"});
   await page.locator("#doc-edit-scope").fill("نطاق اختبار داخلي");
   await page.locator("#doc-edit-procedure").fill("1. خطوة تنفيذ تجريبية.\n2. خطوة تحقق تجريبية.");
@@ -123,9 +124,19 @@ const server = http.createServer((req,res)=>{
   await context.setOffline(true);
   await page.reload({waitUntil:"domcontentloaded"});
   if(!(await page.locator("body").isVisible()))throw new Error("Offline reload failed");
+  await context.setOffline(false);
+  await page.reload({waitUntil:"networkidle"});
+  await page.locator('[data-page="reports"]').click();
+  const legacyBackup={audits:[],ncs:[],docs:[{id:"LEGACY-001",type:"SOP",title:"وثيقة قديمة",desc:"سجل قديم بدون حقل كود",version:"0.1"}]};
+  await page.locator("#import-json").setInputFiles({name:"legacy-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(legacyBackup))});
+  await page.locator("#import-preview").waitFor({state:"visible"});
+  await page.locator("#confirm-import").click();
+  await page.locator('[data-page="library"]').click();
+  await page.locator("#doc-list [data-doc]").first().click();
+  if(await page.locator("#doc-edit-code").inputValue()!=="LEGACY-001")throw new Error("Legacy backup document code was not normalized");
 
   if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
-  console.log("Browser smoke tests passed: setup/pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence and offline reload.");
+  console.log("Browser smoke tests passed: setup/pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
  }catch(error){
   console.error(error);
   process.exitCode=1;
