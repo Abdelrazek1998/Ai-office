@@ -373,3 +373,13 @@ main{padding-top:24px}
  .global-filter-grid{grid-template-columns:1fr}
  .global-filter-grid .filter-search{grid-column:auto}
 }
+
+
+/* Responsive report tables: long clauses and evidence must wrap inside the report canvas. */
+.report-preview{min-width:0;max-width:100%;overflow:hidden;overflow-wrap:anywhere}
+.report-preview table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.report-preview th,.report-preview td{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+@media(max-width:560px){
+ .report-preview{padding:12px}
+ .report-preview th,.report-preview td{padding:6px 4px;font-size:10px}
+}
