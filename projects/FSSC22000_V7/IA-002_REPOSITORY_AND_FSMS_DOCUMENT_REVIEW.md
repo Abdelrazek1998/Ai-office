@@ -5,7 +5,7 @@
 **Review lead:** IA-01 (virtual role, active-session desk review)  
 **Management owner:** GM-01  
 **Technical interfaces:** FS-01, RA-01, IVV-01, DSA-01, PM-01, KM-01  
-**Scope:** 57 identified repository files across office governance, role charters, workflows, templates, FSSC V7 project records, laboratory plan/matrix/forms, dashboard, design/integration references and migration records.  
+**Scope:** 56 identified repository files across office governance, role charters, workflows, templates, FSSC V7 project records, laboratory plan/matrix/forms, dashboard, design/integration references and migration records.  
 **Review type:** Document and repository desk inspection; source verification against current official FSSC V7 Scheme and December 2026 BoS Decision List.  
 **Overall disposition:** **REVISE — DO NOT RELEASE THE FSSC V7 REQUIREMENTS REGISTER, AUDIT CHECKLIST, OR LABORATORY MATRIX FOR OPERATIONAL USE.**
 
@@ -107,7 +107,7 @@ FS-01 and RA-01 shall review each row's purpose and map only the clauses that ac
 - `projects/FSSC22000_V7/tools/validate_lab_matrix.py`.
 
 **Objective evidence / gap:**  
-The script checks that seven required headers exist, required cells are nonblank, and Matrix_ID values are unique. It does not enforce the expected 20-column schema, exact header order, duplicate headers, row field count, allowed Review_Status values, required source-ID format, or unexpected extra fields. Python's `csv.DictReader` places surplus cells under a `None` key; the script never checks that key. A row with surplus cells can therefore escape the current checks. A file with only the seven required headers can also pass despite omitting the other matrix fields.
+The script checks for seven required headers, but it expects `Test_or_Parameter` while the actual matrix header is `Test_or_Check`; therefore it cannot pass the current matrix as written. Beyond that mismatch, it only checks required cells and unique Matrix_ID values. It does not enforce the expected 20-column schema, exact header order, duplicate headers, row field count, allowed Review_Status values, required source-ID format, or unexpected extra fields. Python's `csv.DictReader` places surplus cells under a `None` key; the script never checks that key. A row with surplus cells can therefore escape the current checks. A file with only the seven required headers can also pass despite omitting the other matrix fields.
 
 **Required corrective action:**  
 DSA-01 shall implement strict schema validation: exact expected 20 headers and order (or an explicitly versioned schema), unique headers, exactly 20 cells per row, no extra/missing fields, unique nonblank IDs, enumerated status values, required field rules by status, and explicit validation of source/reference fields. Add positive and negative fixtures, including truncated rows, extra cells, duplicate headers, blank required fields, duplicate IDs, and invalid status values.
