@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f"><meta name="description" content="مكتب استشاري أوفلاين لأنظمة سلامة الغذاء والجودة">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="app.css">
+<title>مكتب استشاري لسلامة الغذاء</title>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">FS</div><div><span class="eyebrow">FOOD SAFETY CONSULTING OFFICE</span><h1>المكتب الاستشاري</h1><p>سلامة الغذاء والجودة • يعمل محليًا</p></div></div>
+ <div class="top-actions"><span id="offline-state" class="pill">وضع محلي</span><button class="icon-btn" id="backup-btn" title="نسخة احتياطية">↥</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <button class="nav active" data-page="home">⌂ <span>الرئيسية</span></button>
+ <button class="nav" data-page="setup">＋ <span>مراجعة جديدة</span></button>
+ <button class="nav" data-page="audit">☷ <span>التدقيق الحالي</span></button>
+ <button class="nav" data-page="nc">⚑ <span>عدم المطابقة و CAPA</span></button>
+ <button class="nav" data-page="library">▤ <span>مكتبة الوثائق</span></button>
+ <button class="nav" data-page="reports">▧ <span>التقارير والنسخ</span></button>
+ <div class="side-note"><b>إصدار أولي 0.1</b><small>البيانات محفوظة على هذا الجهاز فقط. صدّر نسخة احتياطية بانتظام.</small></div>
+</aside>
+<main>
+<section class="page active" id="page-home">
+ <div class="hero"><div><span class="eyebrow">CONSULTING WORKSPACE</span><h2>إدارة المراجعات والتحسين</h2><p>اختر النشاط والمواصفة، ابدأ من القسم الذي تحتاجه، ثم تابع حالات عدم المطابقة حتى التحقق من الفاعلية.</p></div><button class="primary" data-goto="setup">ابدأ مراجعة جديدة <span>←</span></button></div>
+ <div class="stat-grid">
+  <article class="stat"><span>المراجعات</span><strong id="stat-audits">0</strong><small>محفوظة على الجهاز</small></article>
+  <article class="stat"><span>بنود تم تقييمها</span><strong id="stat-checked">0</strong><small>مطابقة أو غير مطابقة</small></article>
+  <article class="stat"><span>حالات مفتوحة</span><strong id="stat-open">0</strong><small>تحتاج متابعة</small></article>
+  <article class="stat"><span>وثائق المكتبة</span><strong id="stat-docs">0</strong><small>إجراءات وسجلات ونماذج</small></article>
+ </div>
+ <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h3>آخر المراجعات</h3></div><button class="text-btn" data-goto="setup">+ مراجعة</button></div>
+ <div id="recent-audits" class="audit-list"></div>
+ <div class="notice"><b>حدود الاستخدام:</b> هذه أداة مساعدة للتقييم الداخلي. لا تصدر شهادة، ولا تستبدل النصوص المرخصة للمواصفات أو حكم المدقق المؤهل. قوائم الإصدار الأول أمثلة تشغيلية وليست قائمة تدقيق رسمية كاملة.</div>
+</section>
+<section class="page" id="page-setup">
+ <div class="page-title"><span class="eyebrow">NEW ASSESSMENT</span><h2>إعداد مراجعة جديدة</h2><p>حدد المنشأة والنشاط والمرجع، ثم اختر الأقسام التي تريد البدء بها.</p></div>
+ <form id="setup-form" class="panel form-grid">
+  <label>اسم المنشأة<input id="org-name" required placeholder="مثال: مصنع الأغذية الحديثة"></label>
+  <label>الموقع / الفرع<input id="org-site" placeholder="المدينة – الموقع"></label>
+  <label>نوع الصناعة<select id="industry" required>
+   <option value="">اختر النشاط</option>
+   <option value="CIV-4">مخبوزات وبسكويت وويفر وحلويات (CIV-4)</option><option value="CIV-2">دقيق وتوابل ومكونات جافة (CIV-2)</option><option value="CIV-1">أغذية معالجة حراريًا / معلبة (CIV-1)</option><option value="CIV-3">صلصات ومخللات وأغذية محفوظة (CIV-3)</option><option value="CIV-5">زيوت ودهون (CIV-5)</option><option value="CIV-6">مشروبات (CIV-6)</option><option value="CI">لحوم ودواجن وأسماك وألبان وبيض (CI)</option><option value="CII">فاكهة وخضروات وعصائر طازجة ومنتجات نباتية (CII)</option><option value="CIII">وجبات وأغذية مختلطة جاهزة (CIII)</option><option value="C0">ذبح وتجهيز أولي للحيوانات (C0)</option><option value="BIII">تداول أولي للمنتجات النباتية (BIII)</option><option value="D">أعلاف وأغذية حيوانية (D)</option><option value="E">مطاعم وخدمات غذائية (E)</option><option value="FI">تجزئة وجملة وتجارة إلكترونية مع تداول فعلي (FI)</option><option value="FII">وساطة وتجارة دون تداول فعلي (FII)</option><option value="G">نقل وتخزين وخدمات لوجستية (G)</option><option value="I">تصنيع مواد التعبئة والتغليف (I)</option><option value="K">إضافات ومساعدات تصنيع ومزارع ميكروبية وإنزيمات (K)</option><option value="CUSTOM">نشاط آخر / نطاق مخصص</option>
+  </select></label>
+  <label>المواصفة / المرجع<select id="standard"><option>FSSC 22000 V7</option><option>ISO 22000:2018</option><option>HACCP</option><option>BRCGS</option><option>ISO 9001:2015</option><option>GMP / PRPs</option><option>متطلبات عميل / تشريعات</option><option>مراجعة مدمجة متعددة المراجع</option></select></label>
+  <label>نوع المراجعة<select id="audit-type"><option value="internal">مراجعة داخلية / فجوات</option><option value="cert">محاكاة تدقيق تصديق</option><option value="supplier">تقييم مورد</option><option value="diagnostic">تشخيص استشاري</option></select></label>
+  <label>تاريخ المراجعة<input type="date" id="audit-date" required></label>
+  <div class="full"><div class="section-head"><div><h3>اختر أقسام المراجعة</h3><small>يمكنك اختيار قسم واحد أو عدة أقسام، ولا يلزم تنفيذها بالترتيب.</small></div><button type="button" class="text-btn" id="toggle-all">تحديد الكل</button></div><div id="module-picker" class="module-grid"></div></div>
+  <div class="full form-actions"><button class="primary" type="submit">إنشاء المراجعة وفتحها</button></div>
+ </form>
+ <p class="source-note">تصنيف الصناعات أعلاه مستند إلى فئات سلسلة الغذاء الواردة في FSSC 22000 V7 Part 1، Table 1 وTable 1.1. اختيار الفئة النهائي يتطلب مطابقة النشاط الفعلي ونطاق الشهادة.</p>
+</section>
+<section class="page" id="page-audit">
+ <div class="page-title"><span class="eyebrow">AUDIT EXECUTION</span><h2>تنفيذ المراجعة</h2><p id="audit-meta">لا توجد مراجعة محددة. أنشئ مراجعة أولًا.</p></div>
+ <div id="audit-empty" class="empty-state">اختر مراجعة من الصفحة الرئيسية أو أنشئ مراجعة جديدة.</div>
+ <div id="audit-work" hidden>
+  <div class="score-panel panel"><div><small>النتيجة الحالية</small><strong id="audit-score">—</strong><span id="score-caption">لا توجد بنود مقيمة بعد</span></div><div class="score-track"><i id="score-bar"></i></div><div class="score-stats" id="score-stats"></div></div>
+  <div id="section-tabs" class="section-tabs"></div>
+  <div id="question-list" class="question-list"></div>
+ </div>
+</section>
+<section class="page" id="page-nc">
+ <div class="page-title"><span class="eyebrow">NONCONFORMITY & CAPA</span><h2>حالات عدم المطابقة والإجراءات التصحيحية</h2><p>سجل الدليل، قيّم الحالة، ثم أنشئ خطة معالجة وربطًا بالوثائق المناسبة.</p></div>
+ <form id="nc-form" class="panel form-grid">
+  <label>المنشأة / المراجعة<select id="nc-audit"></select></label>
+  <label>البند / المرجع<input id="nc-clause" placeholder="مثال: ISO 22000:2018 – 8.7"></label>
+  <label class="full">وصف عدم المطابقة والدليل الموضوعي<textarea id="nc-description" required rows="3" placeholder="صف ما تمت ملاحظته، المكان، العينة، التاريخ، والسجل أو الدليل..."></textarea></label>
+  <label>تصنيف FSSC V7<select id="nc-grade"><option value="Minor">Minor – بسيطة</option><option value="Major">Major – جسيمة</option><option value="Critical">Critical – حرجة</option></select></label>
+  <label>تقييم نوع المراجعة<select id="nc-context"><option value="internal">مراجعة داخلية / استشارية</option><option value="cert">تدقيق تصديق FSSC</option></select></label>
+  <label>الاحتواء / التصحيح الفوري<input id="nc-correction" placeholder="ما الإجراء الفوري لحماية المنتج/العملية؟"></label>
+  <label>تحليل السبب الجذري<input id="nc-root" placeholder="5 Why / Fishbone / تحليل موثق"></label>
+  <label class="full">الإجراء التصحيحي المقترح<textarea id="nc-action" rows="2" placeholder="إزالة السبب ومنع التكرار، مع دليل التنفيذ..."></textarea></label>
+  <label>المسؤول<input id="nc-owner" placeholder="اسم / وظيفة"></label><label>موعد الاستحقاق الداخلي<input id="nc-due" type="date"></label>
+  <label>حالة التنفيذ<select id="nc-status"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label>
+  <div class="full" id="fssc-deadline" class="deadline-note"></div>
+  <div class="full"><button class="primary" type="submit">حفظ حالة عدم المطابقة</button></div>
+ </form>
+ <div class="section-head"><h3>سجل الحالات</h3><span id="nc-count" class="muted"></span></div><div id="nc-list" class="nc-list"></div>
+</section>
+<section class="page" id="page-library">
+ <div class="page-title"><span class="eyebrow">DOCUMENT CONTROL</span><h2>مكتبة الإجراءات والسجلات</h2><p>نماذج استرشادية قابلة للتخصيص، مع ربطها بحالات عدم المطابقة.</p></div>
+ <div class="toolbar"><input id="doc-search" placeholder="ابحث عن إجراء أو سجل..."><select id="doc-filter"><option value="">كل الأنواع</option><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></div>
+ <div id="doc-list" class="doc-grid"></div>
+ <div class="panel add-doc"><h3>إضافة وثيقة للمكتبة</h3><form id="doc-form" class="form-grid"><label>كود الوثيقة<input id="doc-code" required placeholder="SOP-QA-001"></label><label>نوع الوثيقة<select id="doc-type"><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></label><label class="full">عنوان الوثيقة<input id="doc-title" required></label><label class="full">الغرض / وصف المحتوى<textarea id="doc-desc" rows="2"></textarea></label><div class="full"><button class="primary">إضافة إلى المكتبة</button></div></form></div>
+</section>
+<section class="page" id="page-reports">
+ <div class="page-title"><span class="eyebrow">REPORTS & DATA</span><h2>التقارير وإدارة البيانات</h2><p>اطبع ملخص المراجعة أو صدّر نسخة بياناتك لاستعادتها على جهاز آخر.</p></div>
+ <div class="report-actions panel"><button class="primary" id="print-report">طباعة تقرير المراجعة الحالية</button><button class="secondary" id="export-json">تصدير نسخة احتياطية JSON</button><label class="secondary file-label">استيراد نسخة احتياطية<input type="file" id="import-json" accept="application/json"></label></div>
+ <div id="report-preview" class="panel report-preview"></div>
+ <div class="notice">لا يوجد تزامن سحابي. حذف بيانات المتصفح أو تغيير الجهاز قد يؤدي لفقد البيانات ما لم تحتفظ بنسخة احتياطية. لا ترفع بيانات سرية إلى مستودع عام.</div>
+</section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
