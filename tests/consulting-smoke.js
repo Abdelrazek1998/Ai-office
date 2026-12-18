@@ -121,7 +121,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#gf-from").fill("");
   await page.locator("#gf-to").fill("");
 
-  await page.locator("#question-list .question").first().locator("select").selectOption("yes");
+  await page.locator("#question-list .question").first().locator("[data-status]").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
   await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.9");
   await page.locator("#question-list .question").first().locator("[data-fssc-paragraph]").selectOption("b");
