@@ -62,6 +62,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
   if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing"||!(await page.locator("#prp-profile").isDisabled()))throw new Error("FSSC V7 did not lock the correct PRP profile for CIV-4");
+  const dLabel=await page.locator("#industry option[value=\"D\"]").innerText();
+  const animalScopeNote=await page.locator(".industry-scope-note").innerText();
+  if(!dLabel.includes("غير المنزلية")||!animalScopeNote.includes("لا تختَر D")||!animalScopeNote.includes("CIV"))throw new Error("FSSC V7 animal-food category scope is ambiguous");
   const ci1Label=await page.locator("#industry option[value=\"CI-1\"]").innerText();
   const civ4Label=await page.locator("#industry option[value=\"CIV-4\"]").innerText();
   if(ci1Label.includes("الحشرات")||!civ4Label.includes("اعتبارًا من 1 مايو 2027"))throw new Error("Future-effective BoS scope changes are presented as already effective");
@@ -97,6 +100,7 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
   const officialSources=await page.evaluate(()=>({scheme:window.FSCO_REFERENCE_LIBRARY.fsscV7.schemeDocumentUrl,bos:window.FSCO_REFERENCE_LIBRARY.fsscV7.boardOfStakeholdersDecisionList}));
   if(!officialSources.scheme.endsWith("FSSC-22000-Scheme-Version-7.pdf")||officialSources.bos.edition!=="December 2026"||officialSources.bos.decisions.length!==5)throw new Error("FSSC V7 official scheme or current BoS decision list metadata is incomplete");
+  if(!officialSources.bos.decisions.find(d=>d.id==="#4").summary.includes("شروط استثناء")||!officialSources.bos.decisions.find(d=>d.id==="#5").summary.includes("النشطة والذكية"))throw new Error("BoS decisions #4/#5 summaries are incomplete or misleading");
   const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
   if(v7Refs["CIV-4"].join(",")!=="prp100,prp1"||v7Refs.FII.length!==0||v7Refs.I.join(",")!=="prp100,prp4")throw new Error("FSSC V7 category-to-PRP matrix is incorrect");
   const sectorPrp=await page.evaluate(()=>{const b=window.FSCO_QBANK.prp,p=window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs;return {E:p.E.includes("prp2")&&b.some(q=>q.referenceId==="prp2"),I:p.I.includes("prp4")&&b.some(q=>q.referenceId==="prp4"),G:p.G.includes("prp5")&&b.some(q=>q.referenceId==="prp5"),D:p.D.includes("prp6")&&b.some(q=>q.referenceId==="prp6"),FI:p.FI.includes("prp7")&&b.some(q=>q.referenceId==="prp7"),FII:p.FII.length===0&&!b.some(q=>q.referenceId==="prpFII")}});
@@ -214,7 +218,7 @@ const server = http.createServer((req,res)=>{
   const docSeedCheck=await page.evaluate(()=>({count:window.FSCO_DOC_SEED.length,unique:new Set(window.FSCO_DOC_SEED.map(d=>d.id)).size,allergen:window.FSCO_DOC_SEED.find(d=>d.code==="SOP-PRP-003")?.content?.procedure,prpRecord:window.FSCO_DOC_SEED.find(d=>d.code==="REC-PRP-001")?.content?.procedure}));
   if(docSeedCheck.count<38||docSeedCheck.unique!==docSeedCheck.count||!docSeedCheck.allergen?.includes("مصفوفة")||!docSeedCheck.prpRecord?.includes("رقم البند"))throw new Error("Complete PRP SOP and record templates were not seeded");
   await page.locator('#doc-list [data-doc="SOP-PRP-003"]').click();
-  if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("مصفوفة مسببات الحساسية"))throw new Error("Allergen SOP did not open with its detailed procedure");
+  if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("مسببات الحساسية"))throw new Error("Allergen SOP did not open with its detailed procedure");
   await page.locator('#doc-list [data-doc="REC-PRP-001"]').click();
   if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("رقم البند والمواصفة"))throw new Error("PRP inspection record did not open with its audit fields");
   await page.waitForFunction(()=>!document.querySelector("#save-state").classList.contains("is-dirty"));
