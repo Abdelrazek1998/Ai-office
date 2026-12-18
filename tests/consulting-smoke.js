@@ -287,6 +287,7 @@ const server = http.createServer((req,res)=>{
   await page.evaluate(()=>{window.__backupXss=0});
   const hostileId='"><img src=x onerror="window.__backupXss=1">';
   const hostileSection='"><svg onload="window.__backupXss=1">';
+  await page.locator('[data-page="reports"]').click();
   const hostileBackup={
    audits:[null,{id:hostileId,org:"مراجعة اختبار أمني",city:"جدة",country:"السعودية",standard:"ISO 22000:2018",date:"2026-12-18",industry:"CIV-4",industryLabel:"تصنيع غذائي",products:[],processes:[],referenceIds:[],sections:[{id:hostileSection,name:"قسم اختبار",items:[{id:hostileId,question:"سؤال اختبار آمن",status:"pending",referenceStandard:"ISO 22002-100:2025",clause:"4.1",subclause:"",relatedClauses:"",evidence:"",referenceIds:[],referenceVerification:"verified"}]}]},{id:"MALFORMED-1",org:"مراجعة ناقصة",sections:"not-an-array"}],
    ncs:[null,{id:hostileId,auditId:hostileId,description:"حالة اختبار أمني",grade:"Minor",context:"internal",status:"مفتوحة",history:[],suggestions:[]}],
