@@ -75,3 +75,12 @@ For the next task, retrieve this brief and the latest Operating Board, then veri
 **GM-01 disposition:** HOLD broad implementation pending WP-A inventory and integrated backlog; bounded inventory, competence/source assessment and planning may proceed. No production release or live app replacement.
 **Controlled review:** `docs/consulting/rebuild/INDEPENDENT_INSPECTOR_COUNCIL_IIC-001.md`; `docs/consulting/rebuild/INDEPENDENT_INSPECTOR_REVIEW_IIC-RVW-001.md`.
 **Mandatory next action:** PM-01 and OP-01 produce the WP-A inventory and balanced backlog; inspectors challenge at steps 5 and 10 and whenever scope drifts. KM-01 must retrieve this addendum before any continuation.
+
+
+## ISEP-001 continuity update — 2026-12-19
+**KM-01 retrieved** current continuity, Operating Board, IIC review and Phase 2 directive before recording this instruction.
+**Principal's binding direction:** all relevant employees must be included and considered during execution; use sequential coordinated work so focus on one task never causes neglect of other product domains.
+**Controlling plan:** `docs/consulting/rebuild/INTEGRATED_SEQUENTIAL_EXECUTION_PLAN_ISEP-001.md`. Board approved it and updated `office/OPERATING_BOARD.md`.
+**Execution loop:** KM-01 → PCH-01 → HR-01 → PM-01 → GM-01 → OP-01 → accountable owner and contributors → independent inspectors → IVV-01/IA-01 → GM-01 disposition → KM-01 record.
+**Coverage control:** every stage impact-checks all product domains; untouched domains must be explicitly marked NOT AFFECTED with rationale. No workstream may dominate more than two consecutive stages without independent cross-domain challenge. Inspector review at step 5; formal Board meeting/report every 10 completed evidence-backed steps.
+**Next action:** Stage 0 baseline inventory. PM-01 inventories current product, modules, data and defects; HR-01 maps all roles; INSP-DATA-03 and INSP-PROD-04 challenge completeness; GM-01 authorizes Stage 1 only after evidence readback. No implementation jump, no production changes.
