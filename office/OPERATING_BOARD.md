@@ -25,11 +25,11 @@
 - Do not upload confidential plant records unless the user has authorization and sensitive details are redacted.
 
 ## Next actions — review-first priority
-1. IA-01/KM-01 complete the full repository and FSSC portfolio review under IA-003; no new workstream expansion.
-2. PM-01/GM-01 reconcile all seven FSSC work packages, dependencies, status and missing interfaces.
-3. FS-01/RA-01/OP-01/IVV-01 perform cross-domain technical and operational review.
-4. GM-01 issue one integrated recovery plan; PCH-01 presents it to the Principal.
-5. Only then resume the authorized build sequence; keep site-specific tasks blocked until minimum site evidence is available.
+1. IA-01/KM-01 finish IA-003 evidence reconciliation and document review limitations; obtain independent human review for IA-01-authored review records.
+2. PM-01/GM-01 reconcile work packages, document register, task statuses and migration dependencies.
+3. DSA-01/OP-01/FS-01/RA-01/IVV-01 resolve only confirmed portfolio findings; do not expand a subsystem.
+4. GM-01 submit one consolidated ACCEPT / REVISE / HOLD recommendation with evidence and unresolved risks.
+5. PCH-01 presents the recommendation to the Principal; only after approval does the office resume the next build phase. Site-specific FSMS work remains blocked until authorized site evidence exists.
 
 ## Change control
 Update this board only after a tool-confirmed action. A planned action is not a completed action.
