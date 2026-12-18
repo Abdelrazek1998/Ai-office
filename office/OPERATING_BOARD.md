@@ -172,3 +172,26 @@ Verified repository artifacts:
 **Verification evidence:** all 13 role links resolve to existing employee files; all 13 owner options are present; no duplicate assurance cards or literal escaped newline artifacts remain; all new documents and changed files were read back from GitHub. A real mobile/desktop browser test has not yet been performed.
 
 **Release boundary:** GitHub Pages remains unpublished. No new services, paid APIs, secrets, account permissions or public deployment were enabled.
+
+
+## Laboratory programme — management review LAB-003 — 2026-12-18
+
+| ID | Workstream | Accountable | Supporting reviewers | Priority | Status | Gate |
+|---|---|---|---|---|---|---|
+| LAB-003 | Source-traceable laboratory programme and review controls | GM-01 | FS-01, RA-01, IVV-01, IA-01, OP-01, PM-01, KM-01 | P0 | REVISE / HOLD | No routine use until each row has confirmed applicability, legal/spec source, method, criteria, frequency rationale, site evidence and authorized approval |
+
+**Management finding:** Previous delivery bypassed mandatory review execution; role assignment was incorrectly presented as if review had occurred. GM-01's quality gate failed. A five-row CSV structure defect was also detected and corrected. The matrix now has 27 rows and 20 consistent fields, including source references and HOLD status. This is a document-level correction, not site approval.
+
+**Review report:** `projects/FSSC22000_V7/LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md`.
+
+**Open directives:**
+- FS-01: develop product/material/process-specific test requirements only from verified site scope, hazard analysis and approved specifications.
+- RA-01: verify current FSSC BoS decisions and Saudi legal adoption/product criteria; distinguish law from draft/guidance.
+- IVV-01: review methods, sampling, frequencies, limits and laboratory competence; reject unsupported PASS.
+- IA-01: inspect document control, traceability, OOS/hold/release linkage and closure; do not audit own implementation.
+- OP-01: verify actual products, lines, process maps, utilities and laboratory capability from authorized site evidence.
+- PM-01: maintain dependencies and action evidence; no invented deadlines.
+- KM-01: preserve the exact handoff state and brief every role before next work.
+- GM-01: withhold acceptance until all mandatory review gates pass; report defects and rework.
+
+**Execution boundary:** These are virtual role passes carried out during active sessions. No independent human reviewer, factory inspection, or background agent is claimed.
