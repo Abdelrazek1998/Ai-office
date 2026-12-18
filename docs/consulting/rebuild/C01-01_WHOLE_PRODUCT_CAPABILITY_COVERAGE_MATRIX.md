@@ -1,0 +1,112 @@
+# C01-01 — Whole-Product Capability & User-Journey Coverage Matrix
+
+**Task:** C01-01 / ISEP Cycle 01  
+**Planning owner:** PM-01  
+**Date:** 2026-12-19  
+**Evidence baseline:** branch `rebuild/consulting-app-from-zero`; canonical source `docs/consulting/`; requirements `PHASE1_STEP03_PRODUCT_REQUIREMENTS.md`; IA `INFORMATION_ARCHITECTURE_USER_FLOWS_01.md`; WBS; data model spec; validation plan; design-system gates; WP-A inventory  
+**Status:** BASELINE MATRIX — DEPARTMENT VERIFICATION REQUIRED  
+**Authority:** bounded planning/read-only only
+
+## 1. Classification key
+
+- **SOURCE PRESENT:** relevant source or design asset exists; runtime acceptance is not implied.
+- **PARTIAL / DEMO:** some implementation exists, but workflow, integrity, persistence, security or acceptance is incomplete.
+- **NOT IMPLEMENTED / NOT VERIFIED:** source or execution evidence does not demonstrate the required capability.
+- **HOLD:** must not be used for professional normative/audit decisions until approved evidence exists.
+
+## 2. Six canonical route coverage
+
+| Route | Product capability | Current evidence | Status | Critical gaps / required validation |
+|---|---|---|---|---|
+| home | Operational overview | Canonical route and data-derived UI exist | PARTIAL | Validate every metric's definition, denominator, scope, period and record links; empty states; no demo/fake activity |
+| setup | Establishment/audit setup | Form and dependent selectors exist | PARTIAL | Persistence, scope snapshot, applicability, multi-select, invalid parent-child reset and validation across reload |
+| audit | Inspection execution | Modules, question bank, search/filter/status/evidence structures exist | PARTIAL / HOLD | Draft checklist; hard-coded clause candidates marked needs-review; no verified clause mapping; verify evidence provenance, audit history and save/reopen |
+| nc | NC/CAPA | NC records and lifecycle UI exist | PARTIAL / DEMO | Validate sequential lifecycle, root cause, action, evidence, independent verification, reopen/overdue, no typed-name identity claim |
+| library | Document control | Document catalogue/editor/revision/preview/print/export source exists | PARTIAL | Verify controlled lifecycle, approval-state, version history, status, record provenance and planned-vs-existing docs |
+| reports | Reports/data/backup | Print, JSON export/import/restore source exists | PARTIAL | Browser round-trip, malformed/corrupt/oversize imports, atomicity, record integrity, truthful metrics and restore recovery |
+
+## 3. Functional requirements traceability
+
+| Requirement | Current source evidence | Baseline status | Department owner | Acceptance proof still required |
+|---|---|---|---|---|
+| FR-001 Establishment profile create/edit/reopen | Setup route and local state | PARTIAL | OP-01 / DSA-01 | Create/edit/reopen/reload tests; no loss |
+| FR-002 Dependent audit scope | Industry/product/process selectors and catalog | PARTIAL | DSA-01 | Parent change invalidation, applicability and snapshot tests |
+| FR-003 Search/filter | Search and filters in app source | SOURCE PRESENT / UNVERIFIED | DSA-01 / QAA-01 | Positive, negative, reset, count, empty and combined-filter tests |
+| FR-004 Inspection run | Audit route, modules and status state | PARTIAL | OP-01 / FS-01 | Full journey with saved state and reopen |
+| FR-005 Objective evidence | Evidence fields/notes in UI | PARTIAL | OP-01 / DSA-01 | Correct requirement/finding linkage, ownership/timestamp, retention and backup restore |
+| FR-006 Requirement-to-source traceability | Reference library and requirement schema | PARTIAL / HOLD | FS-01 / RA-STD-01 | Exact source/version/clause/applicability/provenance verification |
+| FR-007 Prevent fabricated standards claims | Mapping disabled in library; needs-review flags in sample content | PARTIAL CONTROL / HIGH RISK | FS-01 / FE-01 | Verify UI cannot display provisional clause as verified; no compliance metrics from unverified data |
+| FR-008 Nonconformity record | NC route and fields | PARTIAL | OP-01 / FS-01 | Linked audit/requirement, evidence, rationale, owner, due date |
+| FR-009 CAPA lifecycle gates | CAPA interface/source and prior IVV findings | PARTIAL / DEMO | FS-01 / DSA-01 | Gate tests for containment, RCA, action, implementation evidence, effectiveness and independent verification |
+| FR-010 Audit report | Reports route and print source | PARTIAL | PM-01 / QAA-01 | Scope, samples, coverage, findings, evidence, limitations and no certification claim |
+| FR-011 Local save and recovery | LocalStorage and JSON export/import source | PARTIAL | DSA-01 / QAA-01 | Exact-HEAD round-trip, corruption, validation, atomic restore and failed-import preserves prior data |
+| FR-012 Offline operation | Service worker/PWA assets and cache workflow | PARTIAL | DV-01 / QAA-01 | Fresh install, offline reload, cache update, stale data and no-network tests |
+| FR-013 Controlled documents | Library/editor/revision source | PARTIAL | PM-01 / OP-01 | Draft/approved separation, revision history, approval metadata, print/export |
+| FR-014 Audit history | Local data and status transitions | NOT VERIFIED | DSA-01 / IA-01 | Append-only event model or equivalent trace; tamper/revision tests |
+| FR-015 Role ownership | Static owner/reviewer fields and conceptual roles | PARTIAL / NO AUTH | HR-01 / DSA-01 | Explicitly label local role attribution; no false authenticated segregation |
+| FR-016 Production context visualization | Inline SVG process illustration | PARTIAL / ILLUSTRATIVE | PDD-01 / UX-01 | Meaningful selection, non-3D equivalent, real user task, never imply actual plant |
+| FR-017 Role avatars/contextual visuals | Design assets and design direction | NOT VERIFIED | PDD-01 | Local licensed assets; no fake team presence |
+| FR-018 Advanced analytics | Dashboard metrics from local records | PARTIAL / NOT ACCEPTED | PM-01 / QAA-01 | Metric dictionary, denominator, period, scope, source links and empty state |
+
+## 4. Non-functional requirements coverage
+
+| Requirement | Evidence present | Status | Required proof |
+|---|---|---|---|
+| NFR-001 Zero cost | Zero-cost policy and local assets | POLICY PRESENT | Review every dependency/action for billing, paid tier and metered usage |
+| NFR-002 Data integrity | Import validation source and schema spec | PARTIAL | Schema validation, backup round-trip, corruption and migration tests |
+| NFR-003 Privacy by default | Local-first/no remote core assets in docs | PARTIAL | Network inspection, data-flow/threat model, browser storage/export exposure |
+| NFR-004 Mobile usability | Responsive CSS and prior route/viewport artifacts | PARTIAL | Current HEAD 320/360/390/768/1024/desktop visual and functional checks |
+| NFR-005 Accessibility | Test source, axe historical artifact, design gates | PARTIAL | Current HEAD keyboard/dialog/focus/labels/contrast and manual AT limitation report |
+| NFR-006 Reliability | CI and smoke test source | NOT VERIFIED CURRENT HEAD | Exact HEAD run; no uncaught errors; failure preserves data |
+| NFR-007 Performance | Design requirements only | NOT VERIFIED | Reproducible baseline and low-device tests |
+| NFR-008 Progressive enhancement | SVG/list fallback concept | PARTIAL | no-WebGL/reduced-motion/offline fallback tests |
+| NFR-009 Maintainability | Proposed modular architecture/spec | NOT IMPLEMENTED | approved boundaries, migration and test structure |
+| NFR-010 Responsive visual quality | Design system and responsive source | PARTIAL | Canonical screenshot and usability review across viewports |
+
+## 5. End-to-end user journeys
+
+| Journey ID | Journey | Current state | Missing acceptance evidence |
+|---|---|---|---|
+| J-01 | First launch → understand product → create workspace/site | PARTIAL | Empty state, first-run guidance, persistence and privacy notice |
+| J-02 | Setup → select industry/products/processes/references/modules → create audit | PARTIAL | applicability, invalid selection reset, scope snapshot and reload |
+| J-03 | Open audit → filter → assess → evidence → save → resume | PARTIAL / HOLD | verified reference display, evidence linkage, interruption recovery |
+| J-04 | Finding → containment/correction → root cause → action → implementation evidence → effectiveness → independent review → close | PARTIAL / DEMO | lifecycle gate, reviewer independence and event history |
+| J-05 | Document search → edit → revise → approve state → print/export | PARTIAL | controlled status, revision trace and approval semantics |
+| J-06 | Report → export backup → import preview → confirm/cancel → restore | PARTIAL | exact-HEAD round-trip/corruption/atomicity and integrity checks |
+| J-07 | Offline operation → interruption → shift handover → resume | NOT VERIFIED | offline cache and handoff/re-entry scenarios |
+| J-08 | Admin/role ownership → reviewer conflict → escalation | NOT IMPLEMENTED AS AUTHENTICATED | static role labels are not identity, permissions or secure segregation |
+
+## 6. Critical cross-domain issues discovered
+
+1. **Normative mapping exposure risk:** the canonical `app.js` contains PRP question objects with `referenceStandard: "ISO 22002-100:2025"`, specific clause strings and `referenceVerification: "needs-review"`. The reference library globally disables exact-clause mapping. This must be reconciled at render/selection/report boundaries so a clause candidate is never visually or semantically mistaken for a verified mapping. Do not assume the needs-review flag alone is sufficient without browser evidence.
+2. **Data architecture gap:** the canonical application persists in LocalStorage. IndexedDB exists only in the approved design specification, not in code.
+3. **CAPA integrity gap:** prior IVV review identified stage progression and reviewer/dialog weaknesses in the prototype. Recheck canonical and prototype separately; do not transfer conclusions between them.
+4. **Backup/restore gap:** canonical source includes import/export paths, but end-to-end atomic restore and corruption behavior are not proven.
+5. **Role/auth gap:** static owner/verifier labels do not create real authenticated multi-user segregation.
+6. **Metrics risk:** no metric may be represented as compliance or certification status; all need denominator, scope, time period and record provenance.
+7. **Site context gap:** no real customer/site scope, product/process baseline or objective site evidence is established.
+
+## 7. Department task decomposition — C01-01A
+
+Each department head must issue employee-level cards before reporting completion.
+
+| Task ID | Department head | Employee owner(s) | Deliverable | Reviewer |
+|---|---|---|---|---|
+| C01-01A-PM | PM-01 | RA-01, ES-01 | Requirement/route/journey master index and missing capability list | PCH-01 / INSP-PROD-04 |
+| C01-01A-DES | PDD-01 | UX Researcher, UX Architect, Senior Product Designer, UI Designer, Interaction Designer, Design System Engineer, Accessibility Specialist, QA Designer, UX-01 | Screen/state/design-to-code mapping | INSP-UX-05 |
+| C01-01A-ENG | DSA-01 | FE-01, DV-01 | Canonical source/route/data-flow mapping | INSP-DATA-03 |
+| C01-01A-FS | FS-01 | FS-ISO-01, FS-FSSC-01, FS-PRP-01, FS-CODEX-01, FS-BRC-01, FS-MAP-01, RA-STD-01 | Requirement-domain coverage and normative HOLD exposure list | INSP-FS-01 / INSP-STD-02 |
+| C01-01A-OPS | OP-01 | FS-01 and operational workflow support | Realistic end-to-end scenario/state/handoff mapping (hypothetical only) | INSP-OPS-08 |
+| C01-01A-QA | IVV-01 | QAA-01 | Requirement-to-test coverage and exact-HEAD evidence gaps | INSP-QA-07 |
+| C01-01A-SEC | DSA-01 | AS-01, DV-01 | Privacy/security impact matrix for each journey | INSP-SEC-06 |
+| C01-01A-HR | HR-01 | ES-01 | Role/task ownership and reviewer-independence matrix | IA-01 / PCH-01 |
+
+Department heads must verify each employee's deliverable and interface before the integrated packet returns to PM-01. This matrix itself is a baseline; it does not claim those employee tasks are complete.
+
+## 8. Exit criteria for C01-01
+
+- Every FR/NFR and product objective maps to at least one user journey, route/module, data entity, accountable owner and test/verification evidence.
+- Missing journeys/capabilities are explicit; no assumed coverage.
+- Every domain is marked implemented/partial/demo/not implemented/blocked with evidence.
+- All department heads submit employee-level packets and integration review.
+- PM-01 integrates; OP-01 checks operational coherence; inspectors challenge independently; IVV/IA review; Board and GM-01 decide.
