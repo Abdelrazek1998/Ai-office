@@ -5,7 +5,7 @@
 **Evidence quality:** IVV-01  
 **Coordination:** PM-01  
 **Priority:** P0  
-**Status:** IN PROGRESS — templates created; site mapping not started
+**Status:** BLOCKED — site scope/category confirmation and controlled normative sources required. Existing registers are preparatory templates/crosswalks only; site mapping has not started.
 
 ## Objective
 Map all applicable requirements from ISO 22000:2018, the FSSC V7 Scheme, current BoS decisions/mandatory interpretations, and the applicable ISO 22002-100:2025 plus sector-specific PRP document(s).
