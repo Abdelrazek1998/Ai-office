@@ -181,3 +181,33 @@ Run #16 (`50405513469`) passed JavaScript syntax validation and failed the Playw
 
 ### Board gate
 The design package may advance into controlled implementation, but not to release. Keep the current public app and main branch untouched. Any future screen acceptance requires implementation evidence, independent reviewer sign-off, responsive checks, and passing automated/manual tests.
+
+
+## 10. Full-repository correction BR-UX-03 — Canonical feature baseline
+
+The Board supersedes the prototype-only interpretation in the earlier UX review. A recursive repository tree audit and source readback established that the canonical application is the six-route feature-rich app: `home`, `setup`, `audit`, `nc`, `library`, `reports`. The experimental prototype has a different six-route navigation and does not contain the full feature set.
+
+**Canonical baseline evidence:** main branch commit `fe674b4c1bb7f9eab30046f5ca58e63ed8cbee89`; successful main application quality run #293, ID `50260734969`. Its Playwright suite and source/offline checks completed successfully. The app.js/index.html/sw.js files on the isolated rebuild branch were byte-identical to this canonical baseline before visual synchronization.
+
+### Board decision
+- ACCEPT the canonical app's routes, data model, workflow and localStorage contract as the behavior-preservation baseline.
+- REJECT any replacement of the canonical app with the smaller prototype.
+- ACCEPT Operations Studio v2 light design system as the visual baseline; the Atlas name may be used as identity and interaction concept only where it does not conflict with the approved light visual language.
+- ACCEPT controlled synchronization of the canonical v2 stylesheet and semantic tokens onto the isolated rebuild branch.
+- Require the full canonical browser suite to pass on the rebuild branch after synchronization.
+- Keep the prototype isolated. Its own browser suite remains a separate exploratory check and must not gate or substitute for the canonical app's quality suite.
+- Preserve all current IDs, data attributes, routes, localStorage keys, backup/restore schema, print, document editing and offline behavior.
+
+### Updated specialist approvals
+- UXA-01: ACCEPT revised IA v02.
+- SPD-01: ACCEPT revised six-screen wireframes v02.
+- UXR-01: ACCEPT journeys v02 with human research gap explicitly open.
+- DD-01: ACCEPT v2 light palette and Atlas identity reconciliation; no final visual sign-off yet.
+- OP-01: ACCEPT canonical feature baseline and preservation rules.
+- GM-01: PROCEED with screen-by-screen implementation and review; no release authorization.
+
+### Verification status
+- Main branch run #293 passed.
+- Rebuild branch canonical quality run #297 (ID `50406273399`) was in progress at the time of this record.
+- Prototype run #20 (ID `50406336165`) was in progress after backup download anchor lifetime correction.
+- Neither run is declared successful until the completed job result is inspected.
