@@ -103,3 +103,9 @@
 .atlas-panel .scene-legend{display:flex;justify-content:flex-end;padding-top:4px}
 .atlas-panel .scene-legend span{display:none}
 .atlas-panel .scene-legend button{margin-right:0}
+
+/* Keep the mobile navigation toggle above the dimming layer and outside the right-side drawer. */
+@media(max-width:850px){
+ .mobile-page-nav{position:relative;z-index:11;direction:ltr;justify-content:flex-start}
+ .mobile-page-nav span{direction:rtl}
+}
