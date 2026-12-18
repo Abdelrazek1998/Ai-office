@@ -57,3 +57,13 @@ Run #12, ID 50408545841, completed **PASS** on the commit containing the latest 
 The accessibility suite now also checks that the recent-audit action is a semantic button and activates it with Enter. This validates the new keyboard-operable navigation affordance.
 
 Final manual review remains open: keyboard-only walkthrough, focus order/return, screen-reader announcements, 200% zoom and physical Android device. Automated axe success is not a certification.
+
+
+## 8. Final retest — run #21
+
+Toolchain verification run #21, ID 50410418206, completed **PASS** after the route synchronization and diagnostic cleanup. axe-core reported zero violations on all 12 route/viewport states:
+- Home, Setup, Audit, NC/CAPA, Library and Reports.
+- 390px and 1440px.
+- No critical, serious, moderate or minor violations.
+
+The scan also revalidated the recent-audit semantic button and keyboard Enter activation. This is the final automated accessibility result for the current design candidate. Manual screen-reader, physical Android and formal WCAG conformance review remain explicitly unclaimed.
