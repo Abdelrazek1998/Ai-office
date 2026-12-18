@@ -89,6 +89,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#doc-edit-status").selectOption({label:"معتمد داخليًا"});
   await page.locator("#doc-editor-form button[type=submit]").click();
   if(!(await page.locator("#doc-preview").innerText()).includes("نطاق اختبار داخلي"))throw new Error("Document editor preview did not update");
+  const docDebug=await page.evaluate(()=>({meta:document.querySelector("#doc-editor-meta").textContent,saveClass:document.querySelector("#save-state").className,savedAt:localStorage.getItem("fsco_saved_at_v1"),valid:document.querySelector("#doc-editor-form").checkValidity(),title:document.querySelector("#doc-edit-title").value,code:document.querySelector("#doc-edit-code").value}));
+  console.log("Document save diagnostic:",JSON.stringify(docDebug));
+  if(!docDebug.meta.includes("مراجعة 2"))throw new Error("Document submit handler did not save revision 2");
   await page.waitForFunction(()=>!document.querySelector("#save-state").classList.contains("is-dirty"));
 
   await page.locator('[data-page="reports"]').click();
