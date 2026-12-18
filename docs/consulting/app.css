@@ -399,3 +399,11 @@ main{min-width:0}
 .save-state.is-dirty{border-color:#84663a;color:#f0cc88;background:#302719}
 .save-state.is-dirty:before{background:var(--warning);box-shadow:0 0 8px #e7b76788}
 @media(max-width:700px){.save-state{min-height:26px;padding:4px 6px;font-size:8px}.save-state:before{width:5px;height:5px;margin-left:5px}}
+
+.backup-status{margin:8px 2px 13px;color:var(--muted);font-size:9px}
+.import-preview{margin:12px 0;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-color:#8b7043;background:#2c261b}
+.import-preview h3{margin:4px 0;color:#f0dfbd;font-size:14px}
+.import-preview p{margin:0;color:#e3d0a8;font-size:10px;line-height:1.8}
+.import-preview small{display:block;color:#c4ac7d;font-size:9px}
+.import-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.import-preview{display:block;padding:13px}.import-actions{margin:12px 0;flex-direction:column}.import-actions button{width:100%}}
