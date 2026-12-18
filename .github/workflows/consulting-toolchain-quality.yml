@@ -6,12 +6,18 @@ on:
       - rebuild/consulting-app-from-zero
     paths:
       - "tests/consulting-accessibility.js"
+      - "docs/consulting/index.html"
+      - "docs/consulting/app.css"
+      - "docs/consulting/app.js"
       - ".github/workflows/consulting-toolchain-quality.yml"
   pull_request:
     branches:
       - rebuild/consulting-app-from-zero
     paths:
       - "tests/consulting-accessibility.js"
+      - "docs/consulting/index.html"
+      - "docs/consulting/app.css"
+      - "docs/consulting/app.js"
       - ".github/workflows/consulting-toolchain-quality.yml"
   workflow_dispatch:
 
