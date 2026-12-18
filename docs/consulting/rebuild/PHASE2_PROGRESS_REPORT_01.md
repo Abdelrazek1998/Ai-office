@@ -274,3 +274,47 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - Report table overflow at 320px was fixed; all routes passed the no-horizontal-overflow assertion.
 - Source integrity: 145 HTML IDs, 126 static JS selectors, 408 CSS blocks, 12 WCAG contrast pairs, offline cache fsco-shell-v59.
 - Iteration 03 screenshot review found the collapsed filter summary still too tall on mobile; compact one-row summary CSS was committed and awaits run #319.
+
+
+## 19. Final design-team implementation checkpoint
+
+### Implemented on isolated rebuild branch
+- Canonical app remains the six-route feature-rich application: Home, Setup, Audit, NC/CAPA, Library, Reports.
+- Operations Studio v2 light visual system synchronized; FOOD SAFETY ATLAS compass identity added.
+- Global filter workspace compacted, responsive and collapsible on desktop/mobile.
+- Home hierarchy changed to prioritize data-derived signals and recent audit records; specialist helper-role disclosures moved to secondary context.
+- Recent audit records are semantic keyboard-operable buttons; Enter opens the selected audit.
+- Audit status, clause, related-reference and evidence controls have explicit accessible names; document filter has an accessible name; document card heading hierarchy corrected; FSSC source link hit target increased.
+- Report tables wrap long clause/evidence content and no longer overflow at 320px.
+- Empty toast container no longer renders a blank dark pill.
+- Mobile menu/backup hit-target overlap in the experimental prototype corrected.
+- Offline cache refreshed to fsco-shell-v60.
+- No package manifest or runtime dependency was added; no paid API, CDN, remote font, backend, database or auth service introduced.
+- No localStorage keys, data schema, backup/restore format, document editor, CAPA workflow or service-worker path was intentionally changed.
+
+### Final automated evidence
+- Canonical quality run #328, ID 50410430216: **PASS**.
+  - Playwright functional suite passed.
+  - All six canonical routes tested at 320, 360, 390, 768 and 1024 CSS-pixel widths.
+  - All major filters, forms and direct actions exercised, including backup/restore, CAPA closure/edit cancel, document print/export/close, report print and keyboard recent-audit activation.
+  - Source integrity: 145 HTML IDs, 126 JS selector IDs, 418 CSS blocks, 12 contrast token pairs.
+  - Offline cache: fsco-shell-v60.
+- Toolchain/accessibility run #21, ID 50410418206: **PASS**.
+  - axe-core: zero violations across 12 states (six routes at 390px and 1440px).
+- Prototype quality run #23, ID 50407400057: **PASS** (prototype remains exploratory, not canonical).
+- Final screenshot artifact from run #328 includes desktop and mobile route captures.
+
+### Known limits / honest gaps
+- User personas and journeys are source-based hypotheses; no external customer interviews, card sorting or tree testing were performed.
+- Playwright viewport tests are not physical Android/iOS device testing.
+- axe-core is automated; no full manual screen-reader certification or formal WCAG conformance audit is claimed.
+- App remains local-first/offline. No cloud database, secure evidence object storage, server-side auth, multi-user access control or cloud sync exists.
+- Standard clause applicability/provenance remains subject to the source-verification register; provisional references must not be represented as verified.
+- Publishing to the current GitHub Pages URL has not occurred. Main branch and published app remain untouched.
+
+### Current phase decision
+- Design team: ACCEPT the visual/interaction implementation for release-candidate review.
+- Operations: ACCEPT feature-preservation and local-data contract.
+- QA: ACCEPT automated browser/responsive suite.
+- Accessibility: ACCEPT automated axe and keyboard baseline with manual review limitations explicitly disclosed.
+- General Manager: ACCEPT implementation as a release candidate on the isolated branch. Deployment/merge decision remains subject to checking the existing Pages deployment path and preserving all account/repository settings.
