@@ -71,6 +71,7 @@ const server = http.createServer((req,res)=>{
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:"artifacts/audit-desktop.png"});
   // A status in one section must not leak into another selected section.
+  await page.locator("#section-tabs [data-section=\"prp\"]").click();
   if(await page.locator("#question-list .question").count()<40)throw new Error("Detailed ISO 22002 PRP question bank was not loaded for manufacturing category");
   if(await page.locator("#question-list .question").first().locator("[data-clause]").inputValue()!=="4.1")throw new Error("Primary PRP clause 4.1 was not prefilled from ISO 22002-100");
   await page.locator("#question-list .question").first().locator("[data-status]").selectOption("yes");
