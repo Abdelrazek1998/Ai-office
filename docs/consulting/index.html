@@ -102,6 +102,8 @@
 <section class="page" id="page-nc">
  <div class="page-title"><span class="eyebrow">NONCONFORMITY & CAPA</span><h2>حالات عدم المطابقة والإجراءات التصحيحية</h2><p>سجل الدليل، قيّم الحالة، ثم أنشئ خطة معالجة وربطًا بالوثائق المناسبة.</p></div>
  <form id="nc-form" class="panel form-grid">
+  <input id="nc-edit-id" type="hidden">
+  <div class="nc-form-head full"><h3 id="nc-form-title">تسجيل حالة عدم مطابقة جديدة</h3><button type="button" id="nc-cancel-edit" class="text-btn" hidden>إلغاء التعديل</button></div>
   <label>المنشأة / المراجعة<select id="nc-audit"></select></label>
   <label>البند / المرجع الأساسي<input id="nc-clause" placeholder="مثال: ISO 22000:2018 – 8.7.2"></label>
   <label>السؤال / المتطلب المرتبط<select id="nc-question"><option value="">اختر بندًا من المراجعة (اختياري)</option></select></label>
@@ -121,7 +123,7 @@
   <label>المتحقق من الفاعلية<input id="nc-verifier" placeholder="اسم شخص غير مسؤول التنفيذ"></label>
   <label>حالة التنفيذ<select id="nc-status"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label>
   <div id="fssc-deadline" class="full deadline-note"></div>
-  <div class="full"><button class="primary" type="submit">حفظ حالة عدم المطابقة</button></div>
+  <div class="full"><button id="nc-submit-btn" class="primary" type="submit">حفظ حالة عدم المطابقة</button></div>
  </form>
  <div class="section-head"><h3>سجل الحالات</h3><span id="nc-count" class="muted"></span></div><div id="nc-list" class="nc-list"></div>
 </section>
