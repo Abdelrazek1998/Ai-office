@@ -33,7 +33,7 @@ const server = http.createServer((req,res)=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
   await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true);
+  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
 
   await page.locator('[data-page="setup"]').click();
   await page.locator("#contact-name").fill("اختبار الجودة");
