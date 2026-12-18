@@ -29,24 +29,24 @@
 
 | Requirement | Current source evidence | Baseline status | Department owner | Acceptance proof still required | Planned test ID |
 |---|---|---|---|---|
-| FR-001 Establishment profile create/edit/reopen | Setup route and local state | PARTIAL | OP-01 / DSA-01 | Create/edit/reopen/reload tests; no loss | | T-SET-001 (planned) | T-SET-001 (planned) |
-| FR-002 Dependent audit scope | Industry/product/process selectors and catalog | PARTIAL | DSA-01 | Parent change invalidation, applicability and snapshot tests | | T-SET-002 (planned) | T-SET-002 (planned) |
-| FR-003 Search/filter | Search and filters in app source | SOURCE PRESENT / UNVERIFIED | DSA-01 / QAA-01 | Positive, negative, reset, count, empty and combined-filter tests | | T-FLT-001 (planned) | T-FLT-001 (planned) |
-| FR-004 Inspection run | Audit route, modules and status state | PARTIAL | OP-01 / FS-01 | Full journey with saved state and reopen | | T-AUD-001 (planned) | T-AUD-001 (planned) |
-| FR-005 Objective evidence | Evidence fields/notes in UI | PARTIAL | OP-01 / DSA-01 | Correct requirement/finding linkage, ownership/timestamp, retention and backup restore | | T-EVD-001 (planned) | T-EVD-001 (planned) |
-| FR-006 Requirement-to-source traceability | Reference library and requirement schema | PARTIAL / HOLD | FS-01 / RA-STD-01 | Exact source/version/clause/applicability/provenance verification | | T-REF-001 (planned) | T-REF-001 (planned) |
-| FR-007 Prevent fabricated standards claims | Mapping disabled in library; needs-review flags in sample content | PARTIAL CONTROL / HIGH RISK | FS-01 / FE-01 | Verify UI cannot display provisional clause as verified; no compliance metrics from unverified data | | T-REF-002 (planned) | T-REF-002 (planned) |
-| FR-008 Nonconformity record | NC route and fields | PARTIAL | OP-01 / FS-01 | Linked audit/requirement, evidence, rationale, owner, due date | | T-NC-001 (planned) | T-NC-001 (planned) |
-| FR-009 CAPA lifecycle gates | CAPA interface/source and prior IVV findings | PARTIAL / DEMO | FS-01 / DSA-01 | Gate tests for containment, RCA, action, implementation evidence, effectiveness and independent verification | | T-CAPA-001 (planned) | T-CAPA-001 (planned) |
-| FR-010 Audit report | Reports route and print source | PARTIAL | PM-01 / QAA-01 | Scope, samples, coverage, findings, evidence, limitations and no certification claim | | T-RPT-001 (planned) | T-RPT-001 (planned) |
-| FR-011 Local save and recovery | LocalStorage and JSON export/import source | PARTIAL | DSA-01 / QAA-01 | Exact-HEAD round-trip, corruption, validation, atomic restore and failed-import preserves prior data | | T-BKP-001 (planned) | T-BKP-001 (planned) |
-| FR-012 Offline operation | Service worker/PWA assets and cache workflow | PARTIAL | DV-01 / QAA-01 | Fresh install, offline reload, cache update, stale data and no-network tests | | T-OFF-001 (planned) | T-OFF-001 (planned) |
-| FR-013 Controlled documents | Library/editor/revision source | PARTIAL | PM-01 / OP-01 | Draft/approved separation, revision history, approval metadata, print/export | | T-DOC-001 (planned) | T-DOC-001 (planned) |
-| FR-014 Audit history | Local data and status transitions | NOT VERIFIED | DSA-01 / IA-01 | Append-only event model or equivalent trace; tamper/revision tests | | T-HIS-001 (planned) | T-HIS-001 (planned) |
-| FR-015 Role ownership | Static owner/reviewer fields and conceptual roles | PARTIAL / NO AUTH | HR-01 / DSA-01 | Explicitly label local role attribution; no false authenticated segregation | | T-ROL-001 (planned) | T-ROL-001 (planned) |
-| FR-016 Production context visualization | Inline SVG process illustration | PARTIAL / ILLUSTRATIVE | PDD-01 / UX-01 | Meaningful selection, non-3D equivalent, real user task, never imply actual plant | | T-VIS-001 (planned) | T-VIS-001 (planned) |
-| FR-017 Role avatars/contextual visuals | Design assets and design direction | NOT VERIFIED | PDD-01 | Local licensed assets; no fake team presence | | T-AST-001 (planned) | T-AST-001 (planned) |
-| FR-018 Advanced analytics | Dashboard metrics from local records | PARTIAL / NOT ACCEPTED | PM-01 / QAA-01 | Metric dictionary, denominator, period, scope, source links and empty state | | T-MET-001 (planned) | T-MET-001 (planned) |
+| FR-001 Establishment profile create/edit/reopen | Setup route and local state | PARTIAL | OP-01 / DSA-01 | Create/edit/reopen/reload tests; no loss | T-SET-001 (planned) |
+| FR-002 Dependent audit scope | Industry/product/process selectors and catalog | PARTIAL | DSA-01 | Parent change invalidation, applicability and snapshot tests | T-SET-002 (planned) |
+| FR-003 Search/filter | Search and filters in app source | SOURCE PRESENT / UNVERIFIED | DSA-01 / QAA-01 | Positive, negative, reset, count, empty and combined-filter tests | T-FLT-001 (planned) |
+| FR-004 Inspection run | Audit route, modules and status state | PARTIAL | OP-01 / FS-01 | Full journey with saved state and reopen | T-AUD-001 (planned) |
+| FR-005 Objective evidence | Evidence fields/notes in UI | PARTIAL | OP-01 / DSA-01 | Correct requirement/finding linkage, ownership/timestamp, retention and backup restore | T-EVD-001 (planned) |
+| FR-006 Requirement-to-source traceability | Reference library and requirement schema | PARTIAL / HOLD | FS-01 / RA-STD-01 | Exact source/version/clause/applicability/provenance verification | T-REF-001 (planned) |
+| FR-007 Prevent fabricated standards claims | Mapping disabled in library; needs-review flags in sample content | PARTIAL CONTROL / HIGH RISK | FS-01 / FE-01 | Verify UI cannot display provisional clause as verified; no compliance metrics from unverified data | T-REF-002 (planned) |
+| FR-008 Nonconformity record | NC route and fields | PARTIAL | OP-01 / FS-01 | Linked audit/requirement, evidence, rationale, owner, due date | T-NC-001 (planned) |
+| FR-009 CAPA lifecycle gates | CAPA interface/source and prior IVV findings | PARTIAL / DEMO | FS-01 / DSA-01 | Gate tests for containment, RCA, action, implementation evidence, effectiveness and independent verification | T-CAPA-001 (planned) |
+| FR-010 Audit report | Reports route and print source | PARTIAL | PM-01 / QAA-01 | Scope, samples, coverage, findings, evidence, limitations and no certification claim | T-RPT-001 (planned) |
+| FR-011 Local save and recovery | LocalStorage and JSON export/import source | PARTIAL | DSA-01 / QAA-01 | Exact-HEAD round-trip, corruption, validation, atomic restore and failed-import preserves prior data | T-BKP-001 (planned) |
+| FR-012 Offline operation | Service worker/PWA assets and cache workflow | PARTIAL | DV-01 / QAA-01 | Fresh install, offline reload, cache update, stale data and no-network tests | T-OFF-001 (planned) |
+| FR-013 Controlled documents | Library/editor/revision source | PARTIAL | PM-01 / OP-01 | Draft/approved separation, revision history, approval metadata, print/export | T-DOC-001 (planned) |
+| FR-014 Audit history | Local data and status transitions | NOT VERIFIED | DSA-01 / IA-01 | Append-only event model or equivalent trace; tamper/revision tests | T-HIS-001 (planned) |
+| FR-015 Role ownership | Static owner/reviewer fields and conceptual roles | PARTIAL / NO AUTH | HR-01 / DSA-01 | Explicitly label local role attribution; no false authenticated segregation | T-ROL-001 (planned) |
+| FR-016 Production context visualization | Inline SVG process illustration | PARTIAL / ILLUSTRATIVE | PDD-01 / UX-01 | Meaningful selection, non-3D equivalent, real user task, never imply actual plant | T-VIS-001 (planned) |
+| FR-017 Role avatars/contextual visuals | Design assets and design direction | NOT VERIFIED | PDD-01 | Local licensed assets; no fake team presence | T-AST-001 (planned) |
+| FR-018 Advanced analytics | Dashboard metrics from local records | PARTIAL / NOT ACCEPTED | PM-01 / QAA-01 | Metric dictionary, denominator, period, scope, source links and empty state | T-MET-001 (planned) |
 
 ## 4. Non-functional requirements coverage
 
