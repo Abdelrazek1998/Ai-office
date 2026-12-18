@@ -255,3 +255,11 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - Recent audit cards were changed from clickable divs to semantic buttons with visible focus styling, improving keyboard operation. The main Playwright suite now opens a recent audit using Enter and verifies the audit context is restored.
 - Toolchain run #12 is required to revalidate the semantic-button change on the latest source; manual screen-reader and physical Android testing remain outstanding.
 - The expanded canonical Playwright run #310 passed all existing and added interaction tests; the latest run #317 is verifying the semantic recent-audit button and updated responsive route coverage.
+
+
+## 17. Latest accessibility result and responsive defect
+
+- Toolchain verification run #12 (ID 50408545841) passed. axe-core reported zero violations across 12 states: six canonical routes at 390px and 1440px. It includes the latest semantic recent-audit button and keyboard Enter activation check.
+- Main browser run #317 failed on an actual responsive defect: Reports route overflowed at 320px (body/html width 352px).
+- Corrective CSS added fixed-layout report tables, constrained report preview width and forced long evidence/clause text to wrap. Latest canonical browser run #318 is queued to verify this repair.
+- Manual accessibility review and physical Android testing remain outstanding.
