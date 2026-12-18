@@ -24,7 +24,7 @@
 - `LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md` — desk-research source register and technical review; legal adoption and site applicability remain open.
 - `LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md` — prior laboratory-document review.
 - `LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md` — root-cause and corrective-action plan.
-- `IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md` — broader repository and FSSC V7 document review.
+- `FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv` — 18 main-clause rows with detailed subclause summaries, conditional applicability and audit evidence prompts; working crosswalk only.\n- `IA-01_INTERNAL_AUDIT_CHECKLIST.md` — internal audit template with subclause-focused Section G; not an executed audit.\n- `IVV-002_FSSC_ADDITIONAL_REQUIREMENTS_TECHNICAL_CROSSCHECK.md` — virtual technical desk cross-check against official V7 Part 2; independent human review remains pending.\n- `IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md` and `IA-002_CORRECTIVE_ACTION_PLAN.md` — repository review findings and corrective-action tracking.\n- `.github/workflows/lab-matrix-validation.yml` and `tools/validate_lab_matrix.py` — zero-dependency structural quality gate; hosted run remains unverified.
 
 **Control:** No laboratory schedule is approved for routine use. The matrix is not a substitute for current law, controlled methods, site hazard analysis, product specifications or authorized site approval.
 
