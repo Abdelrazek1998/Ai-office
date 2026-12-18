@@ -137,3 +137,20 @@ A commit proves a file change, not that the feature works. A test plan is not a 
 ## 7. Current release boundary
 
 The rebuild branch remains isolated. Main, existing deployment, GitHub settings, repository permissions and external account connections are not to be changed during prototype execution. Release preparation is permitted only after all product, technical, food-safety, security and independent verification gates pass. Zero-cost and privacy rules remain in force.
+
+
+## 8. Product design director and database authority
+
+A dedicated **PDD-01 — Product Design Director** role is now established under GM-01. PDD-01 owns product identity, dashboard concept, information architecture, component/button behavior, visual direction, interaction/motion rules, responsive design and design critique. The role must direct implementation, inspect rendered outputs, require revisions and document at least two critique/revision rounds for the primary dashboard, scope builder and inspection workspace. It cannot self-approve its own implementation.
+
+Required review chain: PDD-01 directs; DSA-01 implements and owns technical architecture; OP-01/PM-01 assess workflow fit and traceability; IVV-01 independently tests; IA-01 reviews accessibility/security/privacy/cost; GM-01 integrates; PCH-01 challenges; Board records the release decision.
+
+PDD-01 and DSA-01 must map the data model to the dashboard before visual acceptance. The dashboard may show only metrics calculated from defined, traceable records; no invented KPIs or fake activity.
+
+The current rebuild branch is a static prototype, not a production database application. The approved architecture direction is local-first IndexedDB behind typed repository services, with explicit migrations and backup/restore, subject to implementation and independent tests. A hosted PostgreSQL/API/auth/object-storage stack is deferred until a current zero-cost/no-billing-risk assessment is completed and the required approval is obtained. Object storage is not a relational database; privileged credentials must never enter the browser bundle.
+
+See `PRODUCT_DESIGN_DIRECTOR_MANDATE_01.md` and `DATA_ARCHITECTURE_DIRECTION_01.md`.
+
+## 9. Release request and evidence rule
+
+The Principal has requested that the next project-level report be withheld until the application is actually published. This is a delivery target, not permission to bypass release gates, spend money, expose secrets, or replace the live app before acceptance. Continue work sequentially and tool-assisted; do not claim background agents. If an external blocker prevents publication, preserve the current production app and record the blocker rather than falsely claiming completion.
