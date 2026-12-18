@@ -120,6 +120,12 @@ const server = http.createServer((req,res)=>{
 
   await page.locator("#question-list .question").first().locator("select").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
+  await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.9");
+  await page.locator("#question-list .question").first().locator("[data-fssc-paragraph]").selectOption("b");
+  if(await page.locator("#question-list .question").first().locator("[data-clause]").inputValue()!=="2.5.9")throw new Error("FSSC clause selection was not saved to the audit question");
+  if(await page.locator("#question-list .question").first().locator("[data-subclause]").inputValue()!=="b")throw new Error("FSSC paragraph selection was not saved to the audit question");
+  if(!(await page.locator("#question-list .question").first().locator("[data-related]").inputValue()).includes("5.2"))throw new Error("FSSC cross-reference mapping was not populated");
+
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-100:2025"))throw new Error("Common PRP reference was not displayed");
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-1:2025"))throw new Error("Food manufacturing PRP reference was not displayed");
   await page.locator("#audit-filter-status").selectOption("yes");
