@@ -391,3 +391,5 @@ main{min-width:0}
 .nc-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .nc-card-actions button{margin:0}
 @media(max-width:700px){.nc-card-actions{flex-direction:column}.nc-card-actions button{width:100%}}
+
+.score-disclaimer{grid-column:1/-1;margin:0;padding-top:8px;border-top:1px solid var(--line);color:#d5bd8f;font-size:9px;line-height:1.7}
