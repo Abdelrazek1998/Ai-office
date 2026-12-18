@@ -74,6 +74,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#section-tabs [data-section=\"prp\"]").click();
   if(await page.locator("#question-list .question").count()<40)throw new Error("Detailed ISO 22002 PRP question bank was not loaded for manufacturing category");
   if(await page.locator("#question-list .question").first().locator("[data-clause]").inputValue()!=="4.1")throw new Error("Primary PRP clause 4.1 was not prefilled from ISO 22002-100");
+  if(!(await page.locator("#question-list .question").first().locator(".reference-catalogue").innerText()).includes("الإحالة الرقمية تحتاج تحققًا"))throw new Error("Provisional PRP clause suggestion was incorrectly marked as verified");
   await page.locator("#question-list .question").first().locator("[data-status]").selectOption("yes");
   const sectionIds=await page.locator("#section-tabs [data-section]").evaluateAll(nodes=>nodes.map(node=>node.dataset.section));
   if(sectionIds.length<2)throw new Error("Audit fixture must contain at least two sections");
