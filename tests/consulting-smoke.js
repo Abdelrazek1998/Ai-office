@@ -299,6 +299,13 @@ const server = http.createServer((req,res)=>{
   await page.locator("#confirm-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not close after confirmation");
 
+  await page.locator('[data-page="home"]').click();
+  const recentAudit=page.locator("#recent-audits [data-open]").first();
+  if(await recentAudit.evaluate(el=>el.tagName)!=="BUTTON")throw new Error("Recent audit record is not a semantic button");
+  await recentAudit.focus();
+  await recentAudit.press("Enter");
+  await page.locator("#page-audit.active").waitFor();
+  if(await page.locator("#audit-meta").innerText()==="لا توجد مراجعة محددة.")throw new Error("Keyboard activation did not open the selected audit");
   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")==="true")await page.locator("#gf-toggle").click();
   await page.waitForFunction(()=>!document.querySelector("#toast")?.classList.contains("show"));
   for(const width of [320,360,390,768,1024]){
