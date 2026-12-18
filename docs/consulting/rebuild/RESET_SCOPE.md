@@ -71,3 +71,27 @@ Design skill references are retained as training material, subject to license/so
 - Do not force-push, rewrite Git history, delete branches or close/merge existing PRs as part of this reset.
 - Keep employee roster, knowledge/memory, operating policies, zero-cost policy, useful technical reference data and test assets.
 - Never copy private/source-only FSSC project files into the public application.
+
+
+## Updated visual experience requirement — 2026-12-19
+
+This section supersedes any earlier wording in this file that rejects 3D, imagery or avatars categorically. The approved direction is a creative, premium 3D-capable operations experience, provided that every visual element serves a clear product purpose.
+
+### Visual direction
+- Dark, immersive, Arabic-first RTL workspace with a distinctive visual identity; avoid generic admin-template styling.
+- Purposeful 3D scenes and spatial representations for factories, production lines, zones, equipment, process flows and inspection status. 3D must explain or enable an operation, not merely decorate the screen.
+- Use a progressive enhancement strategy: a lightweight 2D/static fallback must remain fully usable when WebGL is unavailable, disabled, slow or unsupported.
+- Use professional role avatars/illustrations for the virtual office team, with consistent identity, accessible labels and clear status. Avatars are interface representations only; never imply autonomous background execution.
+- Use relevant, high-quality food manufacturing, hygiene, equipment and inspection imagery where it improves comprehension. Prefer locally stored, properly licensed assets; document provenance and license. Do not rely on remote image CDNs or unlicensed stock images.
+- Motion should be purposeful and restrained: clear state transitions, feedback, spatial navigation and micro-interactions. Respect prefers-reduced-motion and provide pause/disable behavior for nonessential animation.
+- D3.js may be evaluated for data-driven 2D visualizations where it provides value. Do not assume that a product/library called “D5” is identified: confirm the exact technology and its license, browser compatibility, offline behavior and cost before adopting it. Do not add dependencies solely for trend value.
+- Evaluate WebGL/Three.js or an equivalent 3D engine only after a working prototype demonstrates measurable user value and acceptable performance.
+- Keep core audit workflows, filtering, evidence entry and CAPA usable without 3D. No 3D overlay may obscure critical controls or reference text.
+
+### Performance, accessibility and security acceptance
+- Lazy-load 3D scenes and large images; use compressed, responsive assets, texture budgets and graceful loading/error states.
+- Establish performance budgets and test on representative low/mid-range mobile hardware as well as desktop. Avoid blocking the main thread during inspection.
+- Test WebGL fallback, context loss, offline mode, slow connections, reduced motion, keyboard navigation, touch targets, contrast and RTL layout.
+- No telemetry, external asset host, paid API, card-required service or potentially billable dependency without explicit approval under the zero-cost policy.
+- Record library versions, license, bundle impact, security review and reason for adoption for every new dependency.
+- 3D/imagery/avatars pass review only when they improve task comprehension, navigation or decision quality; visual novelty alone is not an acceptance criterion.
