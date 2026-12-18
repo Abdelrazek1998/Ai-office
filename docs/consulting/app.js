@@ -79,9 +79,10 @@ function go(p){$$(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"
 $$("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));$$("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function score(a){const all=a.sections.flatMap(s=>s.items),done=all.filter(q=>["yes","no"].includes(q.status)),yes=done.filter(q=>q.status==="yes").length,no=done.filter(q=>q.status==="no").length,na=all.filter(q=>q.status==="na").length;return{pct:done.length?Math.round(yes/done.length*100):0,yes,no,na,pending:all.length-done.length-na,total:all.length,assessed:done.length}}
 
-function auditHasStatus(a,status){
+function auditHasStatus(a,status,sectionId=""){
  if(!status)return true;
- return a.sections.some(sec=>sec.items.some(q=>q.status===status));
+ const sections=sectionId?a.sections.filter(sec=>sec.id===sectionId):a.sections;
+ return sections.some(sec=>sec.items.some(q=>q.status===status));
 }
 function auditMatchesGlobal(a){
  const f=globalFilters, ncs=db.ncs.filter(n=>n.auditId===a.id);
@@ -89,7 +90,7 @@ function auditMatchesGlobal(a){
  if(f.section&&!a.sections.some(s=>s.id===f.section))return false;
  if(f.product&&!(a.products||[]).includes(f.product))return false;
  if(f.process&&!(a.processes||[]).includes(f.process))return false;
- if(f.status&&!auditHasStatus(a,f.status))return false;
+ if(f.status&&!auditHasStatus(a,f.status,f.section))return false;
  if(f.from&&String(a.date||"")<f.from)return false;
  if(f.to&&String(a.date||"")>f.to)return false;
  if(f.search){
@@ -103,7 +104,7 @@ function ncMatchesGlobal(n){
  const a=db.audits.find(x=>x.id===n.auditId);
  if(a&&!auditMatchesGlobal(a))return false;
  if(!a&&Object.values(globalFilters).some(Boolean))return false;
- if(globalFilters.status&&a&&!auditHasStatus(a,globalFilters.status))return false;
+ if(globalFilters.status&&a&&!auditHasStatus(a,globalFilters.status,globalFilters.section))return false;
  if(globalFilters.search){
   const q=[n.description,n.clause,n.relatedClauses,n.owner,n.root,n.action,n.status].join(" ").toLocaleLowerCase("ar");
   const aq=a?[a.org,a.standard,a.industryLabel,(a.products||[]).join(" "),(a.processes||[]).join(" ")].join(" ").toLocaleLowerCase("ar"):"";
@@ -118,25 +119,29 @@ function refreshGlobalFilterOptions(){
   if(unique.some(x=>x.value===old))el.value=old;
  };
  fill("gf-industry",db.audits.map(a=>({value:a.industry,label:a.industryLabel||a.industry})),"كل الأنشطة");
- fill("gf-section",db.audits.flatMap(a=>a.sections.map(s=>({value:s.id,label:s.name}))),"كل الأقسام");
  if(globalFilters.industry&&!db.audits.some(a=>a.industry===globalFilters.industry))globalFilters.industry="";
- if(globalFilters.section&&!db.audits.some(a=>a.sections.some(s=>s.id===globalFilters.section)))globalFilters.section="";
- const scopedAudits=db.audits.filter(a=>!globalFilters.industry||a.industry===globalFilters.industry);
- const productValues=new Set(scopedAudits.flatMap(a=>a.products||[]));
- const processValues=new Set(scopedAudits.flatMap(a=>a.processes||[]));
+ const industryAudits=db.audits.filter(a=>!globalFilters.industry||a.industry===globalFilters.industry);
+ fill("gf-section",industryAudits.flatMap(a=>a.sections.map(s=>({value:s.id,label:s.name}))),"كل الأقسام");
+ if(globalFilters.section&&!industryAudits.some(a=>a.sections.some(s=>s.id===globalFilters.section)))globalFilters.section="";
+ const sectionAudits=industryAudits.filter(a=>!globalFilters.section||a.sections.some(s=>s.id===globalFilters.section));
+ const productValues=new Set(sectionAudits.flatMap(a=>a.products||[]));
  const products=[...$("#products").options].filter(o=>productValues.has(o.value)).map(o=>({value:o.value,label:o.textContent}));
+ fill("gf-product",products,"كل المنتجات");
+ if(globalFilters.product&&!products.some(x=>x.value===globalFilters.product))globalFilters.product="";
+ const productAudits=sectionAudits.filter(a=>!globalFilters.product||(a.products||[]).includes(globalFilters.product));
+ const processValues=new Set(productAudits.flatMap(a=>a.processes||[]));
  const processes=[...$("#processes").options].filter(o=>processValues.has(o.value)).map(o=>({value:o.value,label:o.textContent}));
- fill("gf-product",products,"كل المنتجات");fill("gf-process",processes,"كل العمليات والخطوط");
- if(!products.some(x=>x.value===globalFilters.product))globalFilters.product="";
- if(!processes.some(x=>x.value===globalFilters.process))globalFilters.process="";
+ fill("gf-process",processes,"كل العمليات والخطوط");
+ if(globalFilters.process&&!processes.some(x=>x.value===globalFilters.process))globalFilters.process="";
 }
 function syncGlobalFilterUI(){
  for(const [key,id] of Object.entries({search:"gf-search",industry:"gf-industry",section:"gf-section",product:"gf-product",process:"gf-process",status:"gf-status",from:"gf-from",to:"gf-to"})){const el=$("#"+id);if(el)el.value=globalFilters[key]||""}
 }
 function applyGlobalFilterChange(){
- globalFilters={search:$("#gf-search").value.trim(),industry:$("#gf-industry").value,section:$("#gf-section").value,product:$("#gf-product").value,process:$("#gf-process").value,status:$("#gf-status").value,from:$("#gf-from").value,to:$("#gf-to").value};
+ const draft={search:$("#gf-search").value.trim(),industry:$("#gf-industry").value,section:$("#gf-section").value,product:$("#gf-product").value,process:$("#gf-process").value,status:$("#gf-status").value,from:$("#gf-from").value,to:$("#gf-to").value};
+ if(draft.from&&draft.to&&draft.from>draft.to){$("#gf-feedback").textContent="تاريخ البداية يجب ألا يتجاوز تاريخ النهاية. لم يتم تطبيق التغيير.";syncGlobalFilterUI();return}
+ globalFilters=draft;
  refreshGlobalFilterOptions();syncGlobalFilterUI();
- if(globalFilters.from&&globalFilters.to&&globalFilters.from>globalFilters.to){$("#gf-feedback").textContent="تاريخ البداية يجب ألا يتجاوز تاريخ النهاية.";return}
  $("#gf-feedback").textContent="";
  refreshGlobalFilterCounts();
  renderHome();renderNC();renderDocs();
