@@ -39,14 +39,14 @@ jobs:
           const js = fs.readFileSync('docs/consulting/app.js', 'utf8');
           const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
           const sw = fs.readFileSync('docs/consulting/sw.js', 'utf8');
-          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(m => m[1]);
+          const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
           const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicateIds.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicateIds)].join(', '));
-          const selectors = [...js.matchAll(/\\$\\(?\\s*["']#([A-Za-z][\\w-]*)["']\\s*\\)?/g)].map(m => m[1]);
+          const selectors = [...js.matchAll(/\$\(?\s*["']#([A-Za-z][\w-]*)["']\s*\)?/g)].map(m => m[1]);
           const missing = [...new Set(selectors)].filter(id => !ids.includes(id));
           if (missing.length) throw new Error('JavaScript selectors without HTML IDs: ' + missing.join(', '));
           const duplicateAttributes = [...html.matchAll(/<[^>]+>/g)].flatMap(tag => {
-            const attrs = [...tag[0].matchAll(/\\s([A-Za-z_:][-A-Za-z0-9_:.]*)\\s*=/g)].map(m => m[1].toLowerCase());
+            const attrs = [...tag[0].matchAll(/\s([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=/g)].map(m => m[1].toLowerCase());
             return [...new Set(attrs.filter((a, i) => attrs.indexOf(a) !== i))];
           });
           if (duplicateAttributes.length) throw new Error('Duplicate HTML attributes detected');
@@ -58,6 +58,6 @@ jobs:
           for (const asset of ['./', './index.html', './app.css', './app.js', './design-system/tokens.css', './manifest.webmanifest']) {
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
-          if (!/const CACHE="fsco-shell-v\\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
+          if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
           console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
           NODE
