@@ -36,6 +36,13 @@ These are development-time reference skills stored in the repository. They are n
 
 The UI/UX Pro Max quick reference and professional UI review rules are also included beside its skill file.
 
+
+8. **Impeccable** — `design-skills/impeccable/`
+   - Existing-product critique, Operate-mode product UI rules, craft/finish checks, cognitive-load rubric, accessibility and responsive audit guidance.
+   - Source: https://github.com/pbakaus/impeccable
+   - Repository metadata checked 2026-12-18: 127,866 stars; Apache-2.0 (license preserved in the folder).
+   - Selected reference files are copied into the project. The upstream CLI/detector/browser overlay is **not** installed or claimed to be active. No runtime dependency was added.
+
 ## Owl-Listener status
 
 The earlier reference named an Owl-Listener designer-skills repository, but the available public repository copies did not expose a verifiable `SKILL.md` or readable skill instructions during this installation. It is therefore **not marked as installed** and no rules are attributed to it. This avoids pretending an unverified package was installed.
