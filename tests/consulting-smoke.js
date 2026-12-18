@@ -81,7 +81,6 @@ const server = http.createServer((req,res)=>{
   await page.locator("#gf-reset").click();
 
   // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
-   await page.locator("#gf-toggle").click();
   await page.locator("#gf-industry").selectOption("CIV-4");
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
   const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
