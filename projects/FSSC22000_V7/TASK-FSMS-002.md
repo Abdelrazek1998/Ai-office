@@ -1,6 +1,6 @@
 # TASK-FSMS-002 — Verify V7 Category and PRP Applicability Framework
 
-**Status:** ASSIGNED  
+**Status:** BLOCKED — portfolio-wide review-first gate must be completed before further scope/category research is expanded.  
 **Priority:** P0  
 **Accountable:** RA-01 Research Analyst  
 **Technical co-owner:** FS-01 Food Safety Expert  
