@@ -8,44 +8,52 @@
 
 ## Retrieved Principal instructions
 
-1. Before continuing existing work, KM-01 retrieves prior decisions and briefs PCH-01.
-2. The Board has delegated authority over ordinary project decisions, technical/design choices, sequencing, implementation, rework and internal acceptance on the isolated rebuild branch.
-3. The user must not be asked to re-approve routine reversible choices.
-4. Every task needs one owner, acceptance criteria, objective evidence, independent verification, repository read-back and explicit GM-01 disposition.
-5. No task is complete merely because a role was named, a tool installed, or a workflow file created.
-6. Hard constraints remain absolute: zero cost/no billing exposure, no secrets or private data exposure, no account/permission/security changes, no destructive changes to main/history/unrelated branches/current production, no unsupported success claims, no premature publication.
-7. Roles are virtual and tool-assisted during active sessions; never imply continuous background execution.
+1. KM-01 retrieves prior decisions before continuation and briefs PCH-01.
+2. The Board controls routine technical, design, sequencing, implementation, rework and internal acceptance decisions within delegated scope.
+3. The Principal is not asked to re-approve routine reversible decisions.
+4. Every task requires a single accountable owner, acceptance criteria, evidence, independent review, repository readback and GM-01 disposition.
+5. Hard constraints remain: zero-cost/no billing exposure, privacy and secret protection, no account/permission/security changes, no destructive changes to main/history/unrelated branches/current production, no unsupported claims and no premature publication.
+6. Roles are virtual and tool-assisted during active sessions, not always-on background agents.
 
-## Project state retrieved — refreshed 2026-12-19
+## Final project state — DEV-ENV-001
 
-- Canonical app remains protected; all changes remain on `rebuild/consulting-app-from-zero`.
-- The later canonical browser run #308 passed on its exact commit; the later prototype run #23 also passed. The former filter-state and backup/menu failures are therefore not current open defects unless a new run reproduces them.
-- Toolchain run #10 (ID `50407989332`, commit `2126d62951a19f89db5e89de1bf74c3ec1a3170c`) failed at axe. Artifact `17275896074` was downloaded and inspected.
-- Triage found transient page-reveal opacity in the accessibility test's 50ms route wait, critical unnamed generated audit status selects and document filter, one heading hierarchy issue on document cards, and one small FSSC reference link target.
-- The test now sets reduced-motion at browser-context creation and waits for active animations to finish before each scan. It still runs all configured WCAG and best-practice tags.
-- Current source read-back confirms generated status controls and the document filter have accessible names, document cards use h3 after the library h2, and FSSC reference links have a 32px minimum target with responsive layout.
-- The workflow now watches the canonical app's index.html, app.css and app.js in both push and pull_request events, alongside the test and workflow itself. It no longer uses the broad docs/consulting/** filter.
-- Toolchain run #14 (ID `50409155018`) completed with one serious mobile target-size finding on `#nc-clause`; the other 11 route/viewport states were clean. Canonical quality run #320 (ID `50409137568`) passed on its exact earlier commit. FE-01 fixed the mobile route scroll retention by resetting the document/body scroll positions in `go(p)`; exact-commit toolchain run #15 (ID `50409384984`) and canonical quality run #321 (ID `50409385058`) were queued on commit `0cd42658a4eeeb83650bec383b8d759f36f6fb1e` at last observation. Run #13 was superseded/cancelled by concurrency.
-- No root build framework, production database, API, auth, sync or hosted evidence store is being introduced by DEV-ENV-001. No external service, billing, secrets or account settings were changed.
+**Status: CLOSED — GM-01 FINAL ACCEPT on 2026-12-19.**
 
-## KM-01 briefing to PCH-01
+### Verified workflow evidence
 
-The old baseline in this brief has been superseded by the run #308/#23 evidence and the run #10 accessibility artifact. The Board-approved execution plan BR-DEV-ENV-002 is now being executed. Steps 1–8 are recorded complete in `EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`; step 9 is in progress with one final mobile target-size fix awaiting exact-commit reruns; step 10 (independent audit and GM-01 disposition) has not started.
+- Toolchain run #21 — ID `50410418206`, commit `881717d501dc31fb9838eef1bb66302d52455f4a`, SUCCESS.
+- Accessibility artifact #17276277630 inspected: 12 route/viewport states (six routes at 390px and 1440px), zero axe violations.
+- Canonical app quality run #328 — ID `50410430216`, commit `29dc9858ec0bdd9413ec9c7278067ad9fcce209f`, SUCCESS. Browser smoke and source/offline checks all passed.
+- Prototype quality run #23 — ID `50407400057`, commit `342436cfc1f1382b8e7fe8f164d04a831eb2a57e`, SUCCESS. Backup and prototype browser smoke passed.
+- Toolchain and canonical evidence commits differ only by the service-worker cache version bump; the latest canonical run verifies the new shell cache and offline reload. Application HTML/CSS/JS and accessibility test source were unchanged between the two commits.
 
-## Current controlled decisions
+### Independent assurance
 
-- BR-TOOLCHAIN-01: ACCEPT WITH CONDITIONS; DEV-ENV-001 remains OPEN.
-- BR-DEV-ENV-002: ACCEPT WITH CONDITIONS; bounded ten-step execution plan approved.
-- HR-01: no additional virtual role justified; existing roles assigned in the execution log.
-- IVV-01 and IA-01: final acceptance remains on HOLD pending exact-commit verification and independent review.
-- No merge to main, no production deployment, no Pages configuration changes, no permissions or collaborator changes.
+- IVV-01: ACCEPT for this toolchain task based on run logs, artifact and latest canonical/prototype regressions.
+- IA-01: ACCEPT WITH LIMITATIONS. Read-only CI permissions and ephemeral dependencies confirmed. Account-specific billing settings and production security posture cannot be established from repository evidence.
+- GM-01: FINAL ACCEPT; DEV-ENV-001 CLOSED.
+- PCH-01: closeout accepted; no open blocker remains within the defined toolchain acceptance criteria.
 
-## Latest execution record
+## Approved tool decisions
 
-`docs/consulting/rebuild/EXECUTION_PLAN_DEV_ENV_002.md`  
-`docs/consulting/rebuild/BOARD_MINUTES_BR-DEV-ENV-002.md`  
-`docs/consulting/rebuild/EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`
+- Adopted: Playwright Test/Library as the primary browser regression harness; official Playwright CLI as an ephemeral auxiliary; axe-core as an ephemeral accessibility scan.
+- Deferred: Context7 (hosted auth/usage not justified), Strix (local model lab not verified), Lighthouse CI (preview/baseline pending), OWASP ZAP (disposable target pending), Semgrep CE (compatible rule licensing pending), Vitest (no modular build requirement).
+- D3 and Three.js remain separate product-use-case decisions, not toolchain dependencies.
+- No permanent app dependencies, root package manifest or lockfile were added for this toolchain task.
+
+## Residual limitations and separate release gates
+
+1. Real assistive-technology/screen-reader review remains outstanding; automated axe is not full WCAG conformance.
+2. No SAST/DAST clearance is claimed; security scanning requires a separately scoped task and safe local target.
+3. Performance budgets and Lighthouse CI require a deterministic preview and baseline.
+4. The application remains a static/local-first prototype using LocalStorage. IndexedDB, production database, authentication, sync and secure evidence storage are not implemented by DEV-ENV-001.
+5. Toolchain success does not establish standards-clause accuracy, food-safety compliance or production readiness.
+6. Account billing configuration and local machine versions are not visible to repository workflows.
+
+## Safety and release boundaries
+
+All task changes remain on `rebuild/consulting-app-from-zero`. No merge to main, deployment, Pages configuration, permission/collaborator change, secrets action, billing change or external service connection occurred. Published application remains untouched. DEV-ENV-001 closure is not release authorization.
 
 ## Continuity rule
 
-At the next continuation, retrieve this brief and the latest Operating Board, then report the actual workflow state from GitHub. Do not repeat already completed work, and do not ask the Principal to restate the delegation.
+For the next task, retrieve this brief and the latest Operating Board, then verify the current repository state before execution. Do not repeat completed toolchain work or ask the Principal to restate the delegation.
