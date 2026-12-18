@@ -263,3 +263,14 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - Main browser run #317 failed on an actual responsive defect: Reports route overflowed at 320px (body/html width 352px).
 - Corrective CSS added fixed-layout report tables, constrained report preview width and forced long evidence/clause text to wrap. Latest canonical browser run #318 is queued to verify this repair.
 - Manual accessibility review and physical Android testing remain outstanding.
+
+
+## 18. Responsive gate closure — run #318
+
+- Canonical browser run #318 (ID 50408630740) completed **PASS**.
+- Playwright tested all six routes (Home, Setup, Audit, NC/CAPA, Library, Reports) at 320, 360, 390, 768 and 1024 CSS-pixel widths.
+- Six 390px mobile screenshots were captured after opening an actual recent audit with Enter; audit/report screenshots therefore include active audit context.
+- Direct controls tested: desktop filter collapse/expand, mobile filter state, filter share without site records, module select-all/restore, NC edit cancel, document print/TXT export/close, report print, header JSON backup, import preview cancel/confirm, and recent-audit keyboard activation.
+- Report table overflow at 320px was fixed; all routes passed the no-horizontal-overflow assertion.
+- Source integrity: 145 HTML IDs, 126 static JS selectors, 408 CSS blocks, 12 WCAG contrast pairs, offline cache fsco-shell-v59.
+- Iteration 03 screenshot review found the collapsed filter summary still too tall on mobile; compact one-row summary CSS was committed and awaits run #319.
