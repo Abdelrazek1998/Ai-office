@@ -107,4 +107,4 @@ The previously named Owl-Listener designer-skills candidate could not be verifie
 The consulting sub-app now has a dedicated product-specific design system, local CSS tokens, responsive visual refinements, reduced-motion support, and three interactive illustrative factory annotations. The diagram is explicitly labelled as generic and not the Principal's actual plant layout.
 
 ### Evidence and release status
-Latest commit: `5d55c46371b2988751452fbce201591514fdc089`. Files were read back from GitHub. Static source-presence checks passed. Browser/device testing, JS parser execution, screen-reader testing and public Pages deployment are still **NOT TESTED / NOT APPROVED**. The user must not be told the public preview is updated until a real deployment is verified.
+Latest code/cache commit: `f6f756fe8df6120cb102a28178319931ef50d744`. Files were read back from GitHub. Static source-presence checks passed. Browser/device testing, JS parser execution, screen-reader testing and public Pages deployment are still **NOT TESTED / NOT APPROVED**. The user must not be told the public preview is updated until a real deployment is verified.
