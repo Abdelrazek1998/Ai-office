@@ -119,3 +119,21 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Remaining source-only paths at last parity check:** TEST_WRITE_ACCESS.md; FOOD_CHAIN_CATEGORY_ASSESSMENT.md; PROJECT_BRIEF.md; OPS-001_OPERATIONAL_REVIEW.md; PROVISIONAL_PRODUCTION_LINE_LAYOUT_MODEL.md; and TASK-FSMS-001 through TASK-FSMS-007. A fresh tree comparison is required before declaring migration complete.
 
 **Next handoff:** IA-01 reviews privacy and sanitization; FS-01 validates technical requirements and V7 source references; DSA-01 reconciles remaining paths without overwrites; GM-01 enforces the APPROVE / REVISE / HOLD gate. KM-01 briefs this state before the next work item.
+
+
+## Migration batch AO-MIG-007 — 2026-12-18
+
+**Role:** DSA-01; FS-01 technical owner; PM-01 coordination; KM-01 record.  
+**Status:** CREATED — all seven task-definition paths are present in the target repository tree. Individual content read-back verification is still pending and must be completed before marking this batch VERIFIED.
+
+- TASK-FSMS-001.md
+- TASK-FSMS-002.md
+- TASK-FSMS-003_SCOPE_AND_SITE_BASELINE.md
+- TASK-FSMS-004_REQUIREMENTS_AND_PRP_MAPPING.md
+- TASK-FSMS-005_HACCP_STUDIES.md
+- TASK-FSMS-006_FSSC_ADDITIONAL_REQUIREMENTS.md
+- TASK-FSMS-007_INTERNAL_ASSURANCE.md
+
+**Privacy boundary:** These task definitions were inspected before migration. They contain project workflow and evidence requirements; they do not authorize sharing confidential site records. No site evidence was added.
+
+**Next handoff:** DSA-01 performs individual read-back checks; FS-01 verifies technical references against controlled official V7 sources; IA-01 reviews public exposure; GM-01 withholds final migration approval until content verification and parity checks are complete.
