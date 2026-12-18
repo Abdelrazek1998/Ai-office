@@ -102,3 +102,11 @@ This is not a visual screenshot critique. Browser rendering and GitHub Pages dep
 - F8 Field-level validation: **open**. Existing browser/toast validation remains; full inline error handling is pending.
 - F9 Data freshness and partial states: **partially remediated**. The new insight modules show local data counts and explicit empty states; last-save time is not yet displayed.
 - F10 Browser QA: **open**. Static source checks pass, but no browser rendering or device test has been performed.
+
+## Final verification update — 2026-12-18
+- Browser smoke tests now pass for setup, pickers, audit evidence, CAPA stage gates and edit flow, document authoring, backup/restore preview, legacy backup normalization, local persistence and offline reload.
+- Viewport widths 320, 360, 390, 768 and 1024 CSS pixels passed the page-level horizontal-overflow check.
+- CI source checks report 118 HTML IDs, 99 static JS selector IDs and 450 balanced CSS blocks; no duplicate IDs, missing static selector hooks or duplicate HTML attributes.
+- Twelve semantic token color pairs passed the 4.5:1 contrast threshold. This is not a full WCAG audit.
+- Screenshots reviewed for desktop home, mobile home, audit execution, CAPA and document editor.
+- Remaining gaps are listed in VISUAL_QA_REPORT.md. GitHub Pages deployment, print/PDF output and manual assistive-technology review remain unverified.
