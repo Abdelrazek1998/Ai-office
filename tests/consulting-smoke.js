@@ -67,6 +67,11 @@ const server = http.createServer((req,res)=>{
   await page.locator("#industry").selectOption("CIV-4");
   await page.locator('#setup-form button[type="submit"]').click();
   await page.locator("#page-audit.active").waitFor();
+  await page.locator("#section-tabs [data-section=\"prp\"]").click();
+  const prpQuestion=page.locator("#question-list .question").first();
+  if(await prpQuestion.locator("[data-clause]").inputValue()!=="4.1")throw new Error("PRP clause suggestion was not retained as the primary reference");
+  if(!(await prpQuestion.locator(".reference-catalogue").innerText()).includes("الإحالة الرقمية تحتاج تحققًا"))throw new Error("Provisional PRP clause suggestion was incorrectly marked as verified");
+  await page.locator("#section-tabs [data-section]").first().click();
   await page.setViewportSize({width:1440,height:1000});
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:"artifacts/audit-desktop.png"});
