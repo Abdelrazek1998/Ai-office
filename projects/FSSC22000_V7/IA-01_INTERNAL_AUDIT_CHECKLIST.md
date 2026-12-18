@@ -98,24 +98,36 @@ Every answer must include evidence reference, record/document ID and revision wh
 7. Are product formulation, labels, claims, packaging suitability, coding, shelf-life, and storage instructions checked before release?
 8. Are environmental monitoring and microbiological controls established where required by risk, product, process, and applicable requirements?
 
-### G. FSSC V7 additional-requirement topics
-For every topic, first confirm exact applicability and wording against the current controlled Scheme Part 2, BoS Decision List, and mandatory interpretations:
-1. Purchasing and management of externally provided processes/products/services.
-2. Product labelling and printed packaging control.
-3. Food defence threat assessment and mitigation.
-4. Food fraud vulnerability assessment and mitigation.
-5. Management of allergens.
-6. Environmental monitoring.
-7. Food safety and quality culture.
-8. Quality control and product quality parameters.
-9. Transport, storage, and warehousing.
-10. Equipment management and hygienic design.
-11. Food loss and waste management.
-12. Communication requirements and relevant event escalation.
-13. Product design/development and packaging-related principles, where applicable.
-14. Hazard control and measures to prevent cross-contamination.
-15. FSSC logo use, if relevant.
-16. Any new/changed V7 requirement or applicable BoS decision not listed above.
+### G. FSSC V7 additional requirements — clause-level audit prompts
+
+For every clause, record the exact criterion, applicable category/subcategory, evidence sampled, and result C / NC / OFI / NA / NV. Do not mark a conditional clause NA without documented applicability rationale. Verify against the current controlled Scheme and BoS decisions.
+
+| Clause | Applicability gate | Audit prompts / evidence |
+|---|---|---|
+| 2.5.1(a) | All categories, when food-safety-critical laboratory analysis is used | Is the internal/external laboratory competent for the analysis? Are methods validated, precise/repeatable and performed to applicable ISO/IEC 17025 requirements? Check matrix/test scope, PT/accreditation where relevant, analyst competence and raw data. |
+| 2.5.1(b),(d) | BIII, C, D, I, FII, G, K | Is emergency procurement controlled where applicable? Is there a documented review of raw-material and finished-product specifications for food safety, quality, legal and customer compliance? Are food-safety specifications scientifically based when legislation is absent? |
+| 2.5.1(c) | C0, CI, CIII, CIV | Is there a policy for procurement of animals, fish and seafood subject to prohibited-substance controls? |
+| 2.5.1(e) | I | Are criteria for recycled packaging as a raw material established and legal/customer requirements met? |
+| 2.5.2 | All categories | Are finished labels compliant in each intended sale country? Are allergen/customer requirements covered? Are claims validated and verified? If printing labels/materials, are artwork and print controls implemented? |
+| 2.5.3 | All categories | Was the food-defence threat assessment/plan prepared and maintained by competent personnel? Does the plan cover the scope, meet law and operate within the FSMS? |
+| 2.5.4 | All categories | Was the food-fraud vulnerability assessment/mitigation plan prepared and maintained by competent personnel and reviewed? |
+| 2.5.5 | All categories, if logo use applies | Is the FSSC logo used only as permitted, using current approved artwork and without implying certification before it is granted? |
+| 2.5.6 | All categories | Is there a documented allergen plan with site allergen list, cross-contact risk assessment, controls, validation/verification and suitable risk-based testing? Are analytical methods allergen-specific and matrix-suitable? |
+| 2.5.7 | BIII, C, I, K only | Is there a risk-based environmental monitoring programme for relevant pathogens/spoilage/indicators, a documented evaluation of environmental controls, trend analysis, at least annual review and trigger-based review? |
+| 2.5.8 | All categories | Are food safety and quality culture objectives supported by a documented plan with targets/timelines, management review and continual improvement? Is personnel commitment demonstrable? |
+| 2.5.9 | All categories | Are quality policy/objectives and finished-product quality parameters established for all in-scope products/groups, linked to release, analysis, management review and internal audit? Are quantity controls, equipment calibration/verification and line start-up/changeover controls implemented? |
+| 2.5.10 | All categories | Is stock management implemented with specified rotation including FEFO together with FIFO? Are other applicable transport/storage/warehousing controls evidenced? |
+| 2.5.11 | All except FII; apply subclause-specific category triggers | Are hazard-control and cross-contamination controls implemented? For BIII/C/I, where packaging imparts a functional effect on food, are specific requirements established? Check every applicable subclause individually. |
+| 2.5.12 | BIII, C, D, E, FI, G, I, K | Are routine risk-based site inspections/PRP checks established with defined sampling criteria linked to technical specifications? Do they cover internal/external site, production environment and processing equipment? |
+| 2.5.13(a)-(d),(f)-(g) | BIII, C, D, E, F, I, K | Is product/process design and change control documented, including hazard/flow/resource/training/equipment impacts? Are ready-to-cook instructions validated where applicable? If primary packaging is designed, are packaging design principles considered? |
+| 2.5.13(e) | BIII, C, D, K only | Are production/shelf-life trials and ongoing risk-based shelf-life verification applied in the relevant product design/development context? |
+| 2.5.14 | C0 only | Is traceability of all edible carcass parts maintained until deemed fit for human consumption, including blood for human consumption? |
+| 2.5.15 | All except FII | Are equipment purchase specifications addressing hygienic design, legal/customer requirements and intended use approved before installation? Is risk-based equipment change management and successful commissioning evidenced? |
+| 2.5.16 | All except I | Are food loss/waste policy and measurable time-bound objectives established? Are donated products and surplus/by-products intended for animal feed/food controlled safely and legally? |
+| 2.5.17 | All categories | Does the emergency/communication process notify the Certification Body within three working days of commencement of the specified serious events/situations? Is the start date/time and notification evidence retained? |
+| 2.5.18 | Multi-site certification only, categories BIII, E, F, G | If multi-site certification is used, does the central function have resources/defined responsibilities and a programme covering the management system, central function and all sites, with independent auditors assigned centrally? |
+
+**Audit control:** The above is a clause-level prompt set, not a substitute for the controlled Scheme wording. Where a clause is not applicable, record the actual site category, certification model and rationale. For multi-site applicability, confirm the certification model and included sites before sampling.
 
 ### H. Suppliers, purchasing and incoming materials
 1. Are suppliers approved using defined risk-based criteria and current evidence?
