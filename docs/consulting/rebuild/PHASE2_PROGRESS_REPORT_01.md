@@ -118,3 +118,14 @@ The Board does not mark Phase 2 step 11 or the prototype as complete. The next p
 | Release | NOT AUTHORIZED | All production and independent acceptance gates remain open |
 
 The next engineering increment must implement the new direction rather than merely add more features to the existing visual sketch. Do not publish until all Board release gates pass.
+
+
+## 8. Browser verification — actual first run
+
+- GitHub Actions workflow `Consulting Rebuild Prototype Quality`, run #1 (`50403580968`), executed on a GitHub-hosted runner.
+- JavaScript syntax validation: PASS.
+- Playwright and Chromium installation: PASS.
+- Browser test: FAIL at the first mobile sidebar click because the test did not open the off-canvas mobile menu.
+- Board decision BRD-06 classifies this as a test-harness defect based on the observed trace; the product assertion was not weakened.
+- Corrective test commit: `d588ef051bffd42ee0f6a310df081969573c54d5`; rerun #2 (`50404226193`) was queued when this report was updated.
+- Browser acceptance remains BLOCKED until rerun #2 (and any subsequent failures) are inspected and the complete suite passes.
