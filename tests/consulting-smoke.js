@@ -205,6 +205,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#nc-due").fill("2026-12-25");
   await page.locator("#nc-form button[type=submit]").click();
   await page.locator("#nc-list .nc-card").first().waitFor();
+  if(await page.locator("#nc-list .nc-card").count()!==1)throw new Error("Malformed nonconformity records were not filtered safely during import");
   await page.setViewportSize({width:1440,height:1000});
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:"artifacts/capa-desktop.png"});
@@ -295,6 +296,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#import-preview").waitFor({state:"visible"});
   await page.locator("#confirm-import").click();
   await page.locator('[data-page="home"]').click();
+  if(await page.locator(".audit-row").count()!==2)throw new Error("Malformed audit records were not filtered safely during import");
   await page.locator(".audit-row").first().click();
   await page.locator("#question-list .question").first().waitFor();
   await page.locator('[data-page="nc"]').click();
