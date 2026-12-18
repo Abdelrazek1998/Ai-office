@@ -386,3 +386,12 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **HR staffing authorized:** FS-ISO-01, FS-FSSC-01, FS-PRP-01, FS-CODEX-01, FS-BRC-01, FS-MAP-01, RA-STD-01. These are virtual task roles, not credentialed human hires. Competence evidence and independent review are mandatory before substantive assignment.
 **Recovery:** Ten-step plan and data acceptance contract recorded in `docs/consulting/rebuild/EMERGENCY_BOARD_MEETING_EBM-FS-001.md`; role charters in `docs/consulting/rebuild/HR_SPECIALIST_ROLE_CHARTERS_FS-001.md`.
 **KM-01:** Must retrieve this meeting record before any subsequent work; keep this as controlling decision until superseded by evidence-backed Board resolution.
+
+
+## IIC-001 — Independent Inspector Council — 2026-12-19
+**Governance correction:** The Principal correctly identified that the team must have independent inspectors who challenge focus drift and neglected requirements, object with evidence, and trigger reorientation and a revised plan.
+**Inspector roles established:** INSP-FS-01, INSP-STD-02, INSP-DATA-03, INSP-PROD-04, INSP-UX-05, INSP-SEC-06, INSP-QA-07, INSP-OPS-08. These are virtual review roles, not human or credentialed inspectors.
+**Authority:** STOP / REORIENT / REWORK / CONDITIONAL PASS / PASS within reviewed scope. Any critical finding requires a recorded GM-01 disposition and PCH-01 challenge. Implementers cannot inspect or approve their own work.
+**Mandatory triggers:** before work packages, after material scope/architecture changes, after two consecutive narrow-focus steps, at steps 5 and 10 of each ten-step cycle, and before completion claims.
+**Immediate requirement:** Apply IIC-001 to EBM-FS-001 recovery. Inspect the whole product, not only standards data; assess neglected product domains and revise priorities before proceeding beyond bounded inventory/containment.
+**Protocol:** `docs/consulting/rebuild/INDEPENDENT_INSPECTOR_COUNCIL_IIC-001.md`.
