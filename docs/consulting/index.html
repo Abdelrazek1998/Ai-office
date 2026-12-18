@@ -109,10 +109,16 @@
   <label class="full">وصف عدم المطابقة والدليل الموضوعي<textarea id="nc-description" required rows="3" placeholder="صف ما تمت ملاحظته، المكان، العينة، التاريخ، والسجل أو الدليل..."></textarea></label>
   <label>تصنيف FSSC V7<select id="nc-grade"><option value="Minor">Minor – بسيطة</option><option value="Major">Major – جسيمة</option><option value="Critical">Critical – حرجة</option></select></label>
   <label>تقييم نوع المراجعة<select id="nc-context"><option value="internal">مراجعة داخلية / استشارية</option><option value="cert">تدقيق تصديق FSSC</option></select></label>
-  <label>الاحتواء / التصحيح الفوري<input id="nc-correction" placeholder="ما الإجراء الفوري لحماية المنتج/العملية؟"></label>
-  <label>تحليل السبب الجذري<input id="nc-root" placeholder="5 Why / Fishbone / تحليل موثق"></label>
-  <label class="full">الإجراء التصحيحي المقترح<textarea id="nc-action" rows="2" placeholder="إزالة السبب ومنع التكرار، مع دليل التنفيذ..."></textarea></label>
-  <label>المسؤول<input id="nc-owner" placeholder="اسم / وظيفة"></label><label>موعد الاستحقاق الداخلي<input id="nc-due" type="date"></label>
+  <div class="nc-stage-title full"><span>01</span><div><b>الاحتواء والتصحيح</b><small>احمِ المنتج والعملية وسجّل الإجراء الفوري قبل التخطيط لمنع التكرار.</small></div></div>
+  <label class="full">الاحتواء / التصحيح الفوري<textarea id="nc-correction" rows="2" placeholder="ما الذي تم عزله أو تصحيحه؟ وما الدليل على حماية المنتج والعملية؟"></textarea></label>
+  <div class="nc-stage-title full"><span>02</span><div><b>تحليل السبب وخطة المعالجة</b><small>اربط الإجراء بالسبب الجذري، وحدد مسؤولًا وموعدًا.</small></div></div>
+  <label class="full">تحليل السبب الجذري<textarea id="nc-root" rows="2" placeholder="5 Why / Fishbone / تحليل موثق، مع الأدلة التي تدعم السبب..."></textarea></label>
+  <label class="full">الإجراء التصحيحي المقترح<textarea id="nc-action" rows="3" placeholder="ما الإجراء الذي يزيل السبب ويمنع التكرار؟"></textarea></label>
+  <label>المسؤول عن التنفيذ<input id="nc-owner" placeholder="اسم / وظيفة"></label><label>موعد الاستحقاق الداخلي<input id="nc-due" type="date"></label>
+  <div class="nc-stage-title full"><span>03</span><div><b>التنفيذ والتحقق من الفاعلية</b><small>لا تُغلق الحالة قبل تسجيل دليل التنفيذ والتحقق المستقل من الفاعلية.</small></div></div>
+  <label class="full">دليل تنفيذ الإجراء<textarea id="nc-implementation" rows="2" placeholder="رقم أمر العمل أو السجل أو صورة أو نتيجة تثبت التنفيذ..."></textarea></label>
+  <label class="full">دليل التحقق من الفاعلية<textarea id="nc-effectiveness" rows="2" placeholder="ما الدليل الموضوعي على عدم تكرار السبب أو خفض الخطر؟"></textarea></label>
+  <label>المتحقق من الفاعلية<input id="nc-verifier" placeholder="اسم شخص غير مسؤول التنفيذ"></label>
   <label>حالة التنفيذ<select id="nc-status"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label>
   <div id="fssc-deadline" class="full deadline-note"></div>
   <div class="full"><button class="primary" type="submit">حفظ حالة عدم المطابقة</button></div>
