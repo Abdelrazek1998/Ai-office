@@ -57,3 +57,12 @@ All task changes remain on `rebuild/consulting-app-from-zero`. No merge to main,
 ## Continuity rule
 
 For the next task, retrieve this brief and the latest Operating Board, then verify the current repository state before execution. Do not repeat completed toolchain work or ask the Principal to restate the delegation.
+
+
+## Critical incident continuity addendum — EBM-FS-001 — 2026-12-19
+**KM-01 readback:** Retrieved the prior continuity brief, Operating Board, Phase 2 directive/progress report and IVV-SR-002 before this action.
+**Incident:** Prototype sample catalogue is not a verified standards knowledge base. Twelve generic demo questions; no verified edition-specific clause register or validated cross-standard map. The architecture document is a proposed schema, not populated verified data. IVV-SR-002 confirms this. Do not claim the entire legacy/canonical repository is empty until inventory is complete.
+**Controlling decision:** EBM-FS-001 = CRITICAL / HOLD normative catalogue expansion and all verified-coverage claims; freeze demo/unverified items out of confirmed audit criteria and compliance metrics; preserve data and inventory; no merge/deploy/live replacement.
+**Authorized specialist role IDs:** FS-ISO-01, FS-FSSC-01, FS-PRP-01, FS-CODEX-01, FS-BRC-01, FS-MAP-01, RA-STD-01. These are virtual task roles, not human hires or credential claims. Competence evidence gate required.
+**Controlled records:** `docs/consulting/rebuild/EMERGENCY_BOARD_MEETING_EBM-FS-001.md`; `docs/consulting/rebuild/HR_SPECIALIST_ROLE_CHARTERS_FS-001.md`; Operating Board updated.
+**Next mandatory step:** HR-01 submits competence/evidence packs; PM-01/RA-STD-01 inventory all standard-related assets; then specialists verify source/edition availability before any content is entered. Zero-cost and copyright constraints remain absolute.
