@@ -75,6 +75,9 @@
 | J-06 | Report → export backup → import preview → confirm/cancel → restore | PARTIAL | exact-HEAD round-trip/corruption/atomicity and integrity checks |
 | J-07 | Offline operation → interruption → shift handover → resume | NOT VERIFIED | offline cache and handoff/re-entry scenarios |
 | J-08 | Admin/role ownership → reviewer conflict → escalation | NOT IMPLEMENTED AS AUTHENTICATED | static role labels are not identity, permissions or secure segregation |
+| J-09 | Source edition update → review → supersession → impact assessment | NOT IMPLEMENTED / SCOPE GAP | source update ownership, change notification, superseded editions and affected audit snapshots are not evidenced |
+| J-10 | Workspace export → data retention decision → clear/delete local data → verify result | NOT VERIFIED / SCOPE GAP | user control, retention policy, safe deletion, backup implications and recovery need product decision |
+| J-11 | First-run help/support → error report → recovery guidance | NOT VERIFIED / SCOPE GAP | no complete support/error-recovery journey is mapped |
 
 ## 6. Critical cross-domain issues discovered
 
@@ -110,3 +113,11 @@ Department heads must verify each employee's deliverable and interface before th
 - Every domain is marked implemented/partial/demo/not implemented/blocked with evidence.
 - All department heads submit employee-level packets and integration review.
 - PM-01 integrates; OP-01 checks operational coherence; inspectors challenge independently; IVV/IA review; Board and GM-01 decide.
+
+
+## 9. PM-01 matrix revision after department/inspector review
+
+- Added candidate journeys for source edition lifecycle, user-controlled local data retention/clear, and first-run support/error recovery. Their product scope remains pending Board decision; no functionality is assumed.
+- Expanded NFR mapping individually to journeys, owners and evidence gaps.
+- PM-01 reviewed RA-01 and ES-01 employee outputs in `C01-01_PM_PLANNING_DEPARTMENT_PACKET.md`; both accepted for planning integration with stated limits.
+- Independent challenge `INDEPENDENT_INSPECTOR_C01-01_EMPLOYEE_CHALLENGE.md` remains controlling; this revision does not close its findings.
