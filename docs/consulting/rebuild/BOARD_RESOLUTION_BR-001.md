@@ -115,3 +115,12 @@ No Principal approval is implied by recording this resolution.
 - `PHASE2_STEP11_DESIGN_SYSTEM_BRIEF.md`
 - `COST_AND_BUILD_PIPELINE_REVIEW.md`
 - `DECISION_LOG.md`
+
+
+## 9. Subsequent delegation clarification — BR-001-A1
+
+On 2026-12-19 the Principal explicitly directed that every material project decision that would otherwise require returning to the Principal be referred to the virtual Board, which must record and execute its decision. The Board therefore owns ordinary product, design, architecture, sequencing, implementation, rework, internal acceptance and release-readiness decisions within the approved project scope. Routine re-approval is not required.
+
+This supersedes any earlier wording that required the Principal to approve ordinary project choices. It does **not** waive the hard limits: zero spend/billing exposure, privacy/confidentiality, account/security/repository permission changes, destructive changes, truthful evidence, and food-safety/source integrity. Publication may proceed after all gates pass only through already authorized capabilities; settings/permission changes remain prohibited.
+
+See `BOARD_GOVERNANCE_ADDENDUM_01.md`. The current release remains unauthorized until the required evidence gates pass.
