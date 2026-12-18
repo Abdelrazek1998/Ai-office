@@ -27,7 +27,7 @@
 
 ## 3. Functional requirements traceability
 
-| Requirement | Current source evidence | Baseline status | Department owner | Acceptance proof still required |
+| Requirement | Current source evidence | Baseline status | Department owner | Acceptance proof still required | Planned test ID |
 |---|---|---|---|---|
 | FR-001 Establishment profile create/edit/reopen | Setup route and local state | PARTIAL | OP-01 / DSA-01 | Create/edit/reopen/reload tests; no loss |
 | FR-002 Dependent audit scope | Industry/product/process selectors and catalog | PARTIAL | DSA-01 | Parent change invalidation, applicability and snapshot tests |
@@ -52,16 +52,16 @@
 
 | Requirement | Evidence present | Status | Required proof |
 |---|---|---|---|
-| NFR-001 Zero cost | Zero-cost policy and local assets | POLICY PRESENT | Review every dependency/action for billing, paid tier and metered usage |
-| NFR-002 Data integrity | Import validation source and schema spec | PARTIAL | Schema validation, backup round-trip, corruption and migration tests |
-| NFR-003 Privacy by default | Local-first/no remote core assets in docs | PARTIAL | Network inspection, data-flow/threat model, browser storage/export exposure |
-| NFR-004 Mobile usability | Responsive CSS and prior route/viewport artifacts | PARTIAL | Current HEAD 320/360/390/768/1024/desktop visual and functional checks |
-| NFR-005 Accessibility | Test source, axe historical artifact, design gates | PARTIAL | Current HEAD keyboard/dialog/focus/labels/contrast and manual AT limitation report |
-| NFR-006 Reliability | CI and smoke test source | NOT VERIFIED CURRENT HEAD | Exact HEAD run; no uncaught errors; failure preserves data |
-| NFR-007 Performance | Design requirements only | NOT VERIFIED | Reproducible baseline and low-device tests |
-| NFR-008 Progressive enhancement | SVG/list fallback concept | PARTIAL | no-WebGL/reduced-motion/offline fallback tests |
-| NFR-009 Maintainability | Proposed modular architecture/spec | NOT IMPLEMENTED | approved boundaries, migration and test structure |
-| NFR-010 Responsive visual quality | Design system and responsive source | PARTIAL | Canonical screenshot and usability review across viewports |
+| NFR-001 Zero cost | Zero-cost policy and local assets | POLICY PRESENT | Review every dependency/action for billing, paid tier and metered usage  | T-COST-001 (planned) |
+| NFR-002 Data integrity | Import validation source and schema spec | PARTIAL | Schema validation, backup round-trip, corruption and migration tests  | T-DATA-001 (planned) |
+| NFR-003 Privacy by default | Local-first/no remote core assets in docs | PARTIAL | Network inspection, data-flow/threat model, browser storage/export exposure  | T-PRIV-001 (planned) |
+| NFR-004 Mobile usability | Responsive CSS and prior route/viewport artifacts | PARTIAL | Current HEAD 320/360/390/768/1024/desktop visual and functional checks  | T-MOB-001 (planned) |
+| NFR-005 Accessibility | Test source, axe historical artifact, design gates | PARTIAL | Current HEAD keyboard/dialog/focus/labels/contrast and manual AT limitation report  | T-A11Y-001 (planned) |
+| NFR-006 Reliability | CI and smoke test source | NOT VERIFIED CURRENT HEAD | Exact HEAD run; no uncaught errors; failure preserves data  | T-REL-001 (planned) |
+| NFR-007 Performance | Design requirements only | NOT VERIFIED | Reproducible baseline and low-device tests  | T-PERF-001 (planned) |
+| NFR-008 Progressive enhancement | SVG/list fallback concept | PARTIAL | no-WebGL/reduced-motion/offline fallback tests  | T-FALL-001 (planned) |
+| NFR-009 Maintainability | Proposed modular architecture/spec | NOT IMPLEMENTED | approved boundaries, migration and test structure  | T-MAINT-001 (planned) |
+| NFR-010 Responsive visual quality | Design system and responsive source | PARTIAL | Canonical screenshot and usability review across viewports  | T-VISUAL-001 (planned) |
 
 ## 5. End-to-end user journeys
 
@@ -121,3 +121,8 @@ Department heads must verify each employee's deliverable and interface before th
 - Expanded NFR mapping individually to journeys, owners and evidence gaps.
 - PM-01 reviewed RA-01 and ES-01 employee outputs in `C01-01_PM_PLANNING_DEPARTMENT_PACKET.md`; both accepted for planning integration with stated limits.
 - Independent challenge `INDEPENDENT_INSPECTOR_C01-01_EMPLOYEE_CHALLENGE.md` remains controlling; this revision does not close its findings.
+
+
+## 10. Test ID governance
+
+The test IDs added above are planned identifiers, not executed tests or PASS results. QAA-01 must create test cases with preconditions, steps, expected/actual results, exact commit, environment and evidence. IVV-01 independently verifies results. Any blocked/unexecuted test remains BLOCKED/NOT RUN, never PASS. IDs must be stable across later cycles.
