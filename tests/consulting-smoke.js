@@ -130,6 +130,14 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#question-list .question").first().locator("[data-subclause]").inputValue()!=="b")throw new Error("FSSC paragraph selection was not saved to the audit question");
   if(!(await page.locator("#question-list .question").first().locator(".question-top").innerText()).includes("2.5.9(b)"))throw new Error("FSSC clause reference was not formatted with the official paragraph notation");
   if(!(await page.locator("#question-list .question").first().locator("[data-related]").inputValue()).includes("5.2"))throw new Error("FSSC cross-reference mapping was not populated");
+  const paraSelect=page.locator("#question-list .question").first().locator("[data-fssc-paragraph]");
+  await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.1");
+  const p251=await paraSelect.locator("option").evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
+  if(p251.join(",")!=="a,b,c,d")throw new Error("FSSC 2.5.1 paragraph applicability is incorrect for category CIV");
+  await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.11");
+  const p2511=await paraSelect.locator("option").evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
+  if(p2511.join(",")!=="d(i),d(ii),d(iii)")throw new Error("FSSC 2.5.11 paragraph applicability is incorrect for category CIV");
+
 
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-100:2025"))throw new Error("Common PRP reference was not displayed");
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-1:2025"))throw new Error("Food manufacturing PRP reference was not displayed");
