@@ -228,3 +228,19 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - Prototype browser test: PENDING run #20.
 - Accessibility: no complete independent manual screen-reader/contrast review yet.
 - No merge, deployment or release authorization.
+
+
+## 15. Iteration 02 — browser evidence and responsive coverage
+
+- Fixed prototype mobile navigation overlap: the menu toggle previously covered the header backup button. The button was moved to a clear hit area; Playwright verified the actual SVG hit target resolves to the backup button.
+- Prototype browser run #23, ID 50407400057: PASS. Scope cascade, filters, evidence gate, CAPA gate, local persistence, backup download, keyboard focus, reduced motion, list fallback and responsive checks passed.
+- Canonical app test coverage expanded to directly exercise:
+  - Desktop filter collapse/expand.
+  - Global filter sharing without including site records.
+  - Select-all modules and restoration of prior selection.
+  - NC edit cancellation.
+  - Document print, TXT export and editor close.
+  - Report print and header backup button.
+  - All six canonical routes at 320, 360, 390, 768 and 1024 CSS-pixel widths; mobile screenshots at 390px.
+- Canonical run #308 (ID 50407429962) was still running at the time of this update. Do not claim the expanded test suite passes until its final result is inspected.
+- Home hierarchy iteration 02 moved the specialist-role disclosures below metrics, insight panels and recent audit queue; no content was removed.
