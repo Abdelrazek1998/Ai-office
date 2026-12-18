@@ -209,7 +209,7 @@ function renderHome(){
  $("#stat-docs").textContent=visibleDocs.length;
  renderInsights();
  const box=$("#recent-audits");
- box.innerHTML=visibleAudits.length?visibleAudits.slice().reverse().slice(0,8).map(a=>{const s=score(a);return '<div class="audit-row" data-open="'+esc(a.id)+'"><div><h4>'+esc(a.org)+'</h4><p>'+esc(a.industryLabel)+' • '+esc(a.standard)+' • '+esc(a.date)+'</p></div><div><span class="tag">'+s.pct+'% من البنود المقيمة</span> <span class="muted">'+s.no+' NC</span></div></div>'}).join(""):'<div class="empty-state">لا توجد مراجعات بعد. ابدأ بمراجعة جديدة.</div>';
+ box.innerHTML=visibleAudits.length?visibleAudits.slice().reverse().slice(0,8).map(a=>{const s=score(a);return '<button type="button" class="audit-row" data-open="'+esc(a.id)+'"><div><h4>'+esc(a.org)+'</h4><p>'+esc(a.industryLabel)+' • '+esc(a.standard)+' • '+esc(a.date)+'</p></div><div><span class="tag">'+s.pct+'% من البنود المقيمة</span> <span class="muted">'+s.no+' NC</span></div></button>'}).join(""):'<div class="empty-state">لا توجد مراجعات بعد. ابدأ بمراجعة جديدة.</div>';
  $$("[data-open]").forEach(x=>x.onclick=()=>{activeAudit=x.dataset.open;go("audit")})
 }
 function renderInsights(){
