@@ -395,3 +395,11 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **Mandatory triggers:** before work packages, after material scope/architecture changes, after two consecutive narrow-focus steps, at steps 5 and 10 of each ten-step cycle, and before completion claims.
 **Immediate requirement:** Apply IIC-001 to EBM-FS-001 recovery. Inspect the whole product, not only standards data; assess neglected product domains and revise priorities before proceeding beyond bounded inventory/containment.
 **Protocol:** `docs/consulting/rebuild/INDEPENDENT_INSPECTOR_COUNCIL_IIC-001.md`.
+
+
+## ISEP-001 — Integrated sequential whole-team execution — 2026-12-19
+**Principal direction:** During execution all relevant employees must be considered and work must proceed sequentially without concentrating on one area while neglecting other parts of the project.
+**Board decision:** APPROVED. ISEP-001 is the controlling execution method. It defines a permanent KM→PCH→HR→PM→GM→OP→owner/contributors→inspectors→IVV/IA→GM→KM loop for every stage; a whole-product domain coverage register; ten sequential stages; workload/attention controls; five-step inspector balance reviews; and formal ten-step Board meetings.
+**Critical rule:** A domain not directly changed in a stage must still receive an impact check and be marked NOT AFFECTED with rationale. No workstream may consume more than two consecutive stages without a cross-domain inspector review. HR-01 tracks assignment and performance; PM-01 owns one integrated backlog. No role may approve its own work.
+**Current execution start:** Stage 0 baseline inventory only. KM-01 readback, PM-01 inventory, HR-01 role mapping, INSP-DATA-03 and INSP-PROD-04 challenge, then GM-01 gate to Stage 1. Do not jump to implementation or focus only on standards research.
+**Controlled plan:** `docs/consulting/rebuild/INTEGRATED_SEQUENTIAL_EXECUTION_PLAN_ISEP-001.md`.
