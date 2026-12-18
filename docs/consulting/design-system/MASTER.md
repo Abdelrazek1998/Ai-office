@@ -1,43 +1,36 @@
-# AI Office — design system master
+# FIELDNOTES — Visual Design Master
 
-## Product sentence
-A food-safety / quality auditor uses this workspace to prepare an internal assessment, record objective evidence against the right requirement, and drive findings through corrective action; the first thing they should notice is the current work and the next useful action.
+## Product concept
+A field journal for food-safety professionals: part technical dossier, part operational command desk. It should feel authored by an editorial designer with manufacturing knowledge, not like a generic SaaS dashboard.
 
-## Attention order
-1. Current assessment and its next action.
-2. Evidence coverage, open findings, and document readiness.
-3. Specialist role guidance and process-area reference.
-
-## Visual direction
-- Product-specific operational language: production, hygiene, traceability, evidence, CCP/OPRP, CAPA.
-- Material: clean stainless / paper-neutral surfaces with deep process-green structure and restrained amber risk markers.
-- One accent role: process green for primary actions; amber only for caution/risk; red only for actual adverse status.
-- No generic gradient-card dashboard, stock office photography, decorative glassmorphism, or emoji icons.
-- The factory graphic is an explicitly illustrative teaching diagram, not a representation of the user's actual plant.
+## Art direction
+- Name: FIELDNOTES / Food Safety Consulting Office.
+- Material language: warm mineral paper, graphite ink, deep forest green, copper annotation.
+- Composition: editorial asymmetry, large Arabic headlines, disciplined grids, technical labels, numbered sections and deliberate negative space.
+- Dark graphite masthead and navigation; warm stone work surface; paper-like content panels; copper for navigation and annotation; green reserved for action and positive process states.
+- No generic gradient cards, glowing dashboards, glassmorphism, random decorative charts, emoji icons or stock photos.
+- Existing inline SVG factory illustration is retained as an explicitly illustrative process diagram, not a depiction of the user's actual plant.
+- Do not introduce remote fonts, images, CDNs, APIs or paid dependencies.
 
 ## Typography
-- Arabic-first system font stack with Tahoma fallback; no remote fonts because the product must work offline.
-- Roles: display, title, body, label, data. Use tabular numerals for scores and dates.
-- Prose remains readable at 15–16px minimum; compact metadata may be smaller but must remain legible.
+- Arabic-first system typography with Tahoma fallback.
+- Distinguish editorial display headings, operational section headings, labels, evidence text and tabular metrics.
+- Use large numerals only for actual operational metrics; never fabricate values.
+- Keep body copy readable and compact metadata subordinate.
 
-## Layout and density
-- Desktop: persistent navigation + dense content canvas.
-- Mobile: single-column priority order, touch targets >=44px, no horizontal page overflow.
-- Use cards only for selectable/repeated entities or floating surfaces. Use whitespace and dividers for grouping related content.
-- Forms always have visible labels; helper text and errors remain next to their field.
+## Layout
+- Desktop: dark masthead, narrow persistent navigation, broad editorial work canvas.
+- Mobile: compact six-item navigation grid; three-column fallback on narrow screens; single-column forms; no horizontal page overflow.
+- Use panels only to express real grouping. Prefer separators, labels and whitespace over nested cards.
+- Keep the next useful action obvious on every page.
 
-## Motion
-- Motion explains state changes or spatial relationships only.
-- Respect prefers-reduced-motion. Avoid continuous movement that distracts from audit work.
-- Interactive factory annotations reveal concrete, clearly labelled example notes.
+## Interaction
+- Controls have visible focus, hover, selected, disabled and invalid states.
+- Motion is restrained and honors prefers-reduced-motion.
+- All forms and operational workflows remain functional and offline-first.
+- Visualizations derive from local records or are clearly labelled as illustrative.
 
-## Trust and domain controls
-- Never invent clause numbers, legal limits, CCP critical limits, monitoring frequencies, or applicability.
-- Clearly distinguish illustrative training content from verified scheme/standard mappings.
-- The product is an internal assessment aid, not a certification decision.
-- Local-only data must be described as local-only; no cloud sync or background agents are implied.
-
-## Implementation
-- Vanilla HTML, CSS, and JavaScript; preserve the existing localStorage data model.
-- No paid API, external CDN, remote fonts, analytics, or runtime framework.
-- Use semantic HTML, keyboard-operable controls, visible focus, sufficient contrast, and meaningful empty/error states.
+## Non-negotiable constraints
+- Preserve current localStorage schema, backup/restore, document editing, CAPA gates, audit evidence and service-worker behavior.
+- Never infer standard clause references without verified, licensed sources.
+- The UI is not a certification body or an authenticated approval system.
