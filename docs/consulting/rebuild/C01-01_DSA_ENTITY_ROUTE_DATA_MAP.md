@@ -53,3 +53,22 @@ Document → Revision → Review/ApprovalState → AuditEvidence/RecordReference
 ## 6. DSA disposition
 
 **PARTIAL.** Current source and storage map accepted as a baseline. The future IndexedDB design remains a proposal/approved specification, not implementation. No migration or schema code is authorized in the current cycle.
+
+
+## 7. Exact current runtime object shape — source readback
+
+The canonical application initializes the root state from `normalizeDB(JSON.parse(localStorage.getItem("fsco_offline_v1")))`. The normalized root object retains other source properties through object spread and explicitly normalizes three collections:
+
+- `audits[]`: audit identity and setup fields (id, org, city, country, standard, date, industry, industryLabel, products, processes, referenceIds), with nested `sections[]` and `items[]`. Each question item carries question/status/referenceStandard/clause/subclause/relatedClauses/fsscClause/fsscParagraph/evidence/referenceIds and reference verification flags.
+- `ncs[]`: finding identity and links (id, auditId, questionId), description, clause/related clauses, owner, due date, correction and other CAPA fields normalized later in the same function.
+- `docs[]`: document identity/code/type/title/description/version/revision/state/approver/approvalDate and a nested content object with purpose/scope/responsibilities/procedure/monitoring/records/verification.
+
+Additional localStorage keys are `fsco_saved_at_v1`, `fsco_backup_at_v1`, and `fsco_global_filters_v1`. The root state is a single JSON blob; nested arrays are not separate persistent tables. This source map does not prove actual user's stored records, counts, uniqueness or relationship completeness.
+
+## 8. Import transaction behavior — source-level finding
+
+The import handler parses a JSON file, rejects files larger than 10 MiB, checks that `audits`, `ncs` and `docs` are arrays, and applies count limits (500 audits, 5,000 NCs, 2,000 docs). It stores the parsed object in `pendingImport` and asks for confirmation. On confirmation, current code assigns `db = normalizeDB(pendingImport)` **before** calling `save()`. If `localStorage.setItem` fails, the new imported state remains in memory for the current session while the previous persisted blob may remain unchanged. Therefore the import operation is not proven atomic and the active session may diverge from durable storage after a quota/storage exception. This is a source-observed defect, not a runtime test result.
+
+## 9. Required owner response
+
+DSA-01 / FE-01 must propose a non-destructive staged import transaction: preserve old in-memory state, normalize into a candidate, validate full schema, attempt persistence, then switch active state only after durable write succeeds. Test quota/security exceptions and verify both current UI state and persisted prior data remain coherent. This is a future fix proposal; no source change was made in this cycle.
