@@ -192,3 +192,11 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 **IA-003-OFI-05 — Canonical task statuses needed wider adoption.** TASK-FSMS-002, 003 and 005 used descriptive/noncanonical status strings. Corrected to ASSIGNED / BLOCKED / BLOCKED respectively. Other task and project statuses remain in review; do not assume this single correction completes consistency verification.
 
 **Next batch findings:** review the complete requirements/PRP/FSSC crosswalk architecture, reconcile document-register entries against actual file paths/revisions/owners, then review the remaining operational and assurance files.
+
+## 12. Review-record accuracy correction — 2026-12-18
+
+**IA-003-NC-03 — Major reporting accuracy gap, corrected.** During cross-check of the actual FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv, its header and row contents were found to contain 18 main-clause rows and 9 columns with high-level summaries; the file does not contain separate subclause-level fields or a complete subclause-to-evidence crosswalk. An earlier IA-002 follow-up sentence overstated the register as enumerating every subclause. That statement is now corrected. The IA-01 Section G checklist has detailed subclause-focused audit prompts, but it does not convert the CSV itself into a complete crosswalk. The document register description was corrected accordingly. Read-back verified.
+
+**Required future action (not started):** after portfolio review, either add a properly structured subclause-level crosswalk with exact clause IDs, applicability gates, requirement paraphrase, evidence, owner, source and status, or explicitly retain the current CSV as a high-level summary and link a separate controlled subclause register. Do not claim completeness until every row is tested against the controlled Scheme and current BoS list.
+
+This finding reinforces the management root cause: reporting a local artifact as more complete than its actual structure. It remains open pending independent review and effectiveness.
