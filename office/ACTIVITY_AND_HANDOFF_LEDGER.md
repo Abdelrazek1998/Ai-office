@@ -201,3 +201,23 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Integrity limitation:** Role-based review passes were executed sequentially by the assistant during this active session. This is not an independent human review, accredited lab assessment, certification audit or physical factory inspection. No background agents are running.
 
 **Next-session mandatory gate:** KM-01 briefs all roles on LAB-003; GM-01 issues task-specific acceptance criteria before assigning; FS-01/RA-01 produce sourced row-level technical data; IVV-01 reviews it; IA-01 inspects the records and controls without auditing its own work; OP-01 confirms operational facts; GM-01 accepts/rejects and only then reports to PCH-01/Principal.
+
+
+## Corrective action execution — LAB-004 — 2026-12-18
+
+**Root causes:** RC-01 deficient task governance/release gate allowed assignment to be confused with completed review; RC-02 missing machine-readable CSV/schema validation before commits.
+
+**Corrective action plan:** `projects/FSSC22000_V7/LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md` created and read-back verified (initial commit `f3853978661c4988f2dd96d85d21ef4ecfd51455`, subsequent status update `8e5d88c42b67c565a4aaf2328483d88d39f2fd8d`). Contains immediate corrections, Five Whys, CA-01–CA-10, LAB-CA-01–12, owners, due conditions, evidence and effectiveness criteria.
+
+**Implemented controls:**
+- CA-01: `workflows/TASK_WORKFLOW.md` updated with explicit independent review, CAPA and GM release gate; read-back verified (commit `960e2a824cdc003cb3fc7ce6106c3f3ac6bc23c4`).
+- CA-01: `workflows/SESSION_OPERATING_LOOP.md` updated with mandatory technical review, IA inspection, corrective action and release sequence; read-back verified (commit `6f0a08500b50a4a4f0866e8a0ef7bcc87860d5f9`).
+- CA-02: `templates/QUALITY_REVIEW_REPORT.md` created/read-back verified (commit `92f24088ed2be978c874b7e1f2a3475044ff8cf2`).
+- CA-04: `projects/FSSC22000_V7/tools/validate_lab_matrix.py` created/read-back verified (commit `bafbf8b9916e3763f7af8f0d15ab6b5e5e811387`). Script execution on local runtime and adversarial tests remain pending.
+- Matrix independently parsed after correction: 27 data rows, 20 columns per row, 27 unique Matrix_IDs, required columns populated, no CSV parse/structure errors.
+
+**Current action state:** CA-01–CA-04 IMPLEMENTED (not closed; effectiveness not yet demonstrated). CA-05–CA-10 OPEN. LAB-CA-01–LAB-CA-12 OPEN pending verified site scope, products, legal sources, methods, limits, frequencies and operational records.
+
+**Next handoff:** IVV-01 to verify workflow controls and validator design; IA-01 to perform an independent challenge of task gate and evidence records (not audit its own work); DSA-01/PM-01 to run the validator on repository copy and malformed test fixtures; OP-01/FS-01/RA-01 to collect verified site inputs and current legal/product criteria; GM-01 to reject closure until effectiveness evidence is available; KM-01 to brief all roles next session.
+
+**Limitation:** This is repository/document workflow implementation and static matrix parsing. It does not prove a real CI gate, background automation, factory inspection, site CAPA implementation or overall effectiveness.
