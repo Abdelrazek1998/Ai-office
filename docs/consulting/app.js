@@ -249,7 +249,7 @@ function auditReferenceIds(standard,industry,profile){
 }
 function formatClauseReference(clause,subclause){
  if(!subclause)return clause||"";
- const nested=/^([a-z])\\(([^)]+)\\)$/.exec(subclause);
+ const nested=/^([a-z])\(([^)]+)\)$/.exec(subclause);
  return nested?clause+"("+nested[1]+")("+nested[2]+")":clause+"("+subclause+")";
 }
 function fsscClauseData(a){
