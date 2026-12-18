@@ -294,6 +294,7 @@ main{padding-top:24px}
 .fssc-index-head p{margin:4px 0 12px;color:#536a62;font-size:12px;line-height:1.8}
 .fssc-index-head a{white-space:nowrap;color:#14665f;font-size:12px;font-weight:800;text-decoration:underline}
 .fssc-bos-alert{margin:8px 0 14px;padding:11px 13px;border:1px solid #e6d6a9;border-inline-start:4px solid #bd8b27;border-radius:10px;background:#fffaf0;color:#654d20;font-size:12px;line-height:1.9}
+.industry-scope-note{margin:8px 0 14px;padding:10px 12px;border:1px solid #d8e4df;border-inline-start:3px solid #4e8176;border-radius:9px;background:#f6faf8;color:#35564e;font-size:12px;line-height:1.9}
 .fssc-index-search{display:grid;gap:6px;margin:8px 0 14px;color:#36534b;font-size:12px;font-weight:700}
 .fssc-index-search input{height:40px;border:1px solid #d6e3dd;border-radius:9px;padding:8px 12px;background:#fff;color:#172d2a}
 .fssc-clause-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
