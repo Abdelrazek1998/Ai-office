@@ -55,7 +55,36 @@ function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");se
 function go(p){$$(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));$$(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));if(p==="home")renderHome();if(p==="audit")renderAudit();if(p==="nc")renderNC();if(p==="library")renderDocs();if(p==="reports")renderReport()}
 $$("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));$$("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function score(a){const all=a.sections.flatMap(s=>s.items),done=all.filter(q=>["yes","no"].includes(q.status)),yes=done.filter(q=>q.status==="yes").length,no=done.filter(q=>q.status==="no").length,na=all.filter(q=>q.status==="na").length;return{pct:done.length?Math.round(yes/done.length*100):0,yes,no,na,pending:all.length-done.length-na,total:all.length,assessed:done.length}}
-function renderHome(){$("#stat-audits").textContent=db.audits.length;$("#stat-checked").textContent=db.audits.reduce((n,a)=>n+score(a).assessed,0);$("#stat-open").textContent=db.ncs.filter(n=>n.status!=="مغلقة بعد التحقق").length;$("#stat-docs").textContent=db.docs.length;const box=$("#recent-audits");box.innerHTML=db.audits.length?db.audits.slice().reverse().slice(0,8).map(a=>{const s=score(a);return '<div class="audit-row" data-open="'+a.id+'"><div><h4>'+esc(a.org)+'</h4><p>'+esc(a.industryLabel)+' • '+esc(a.standard)+' • '+esc(a.date)+'</p></div><div><span class="tag">'+s.pct+'% من البنود المقيمة</span> <span class="muted">'+s.no+' NC</span></div></div>'}).join(""):'<div class="empty-state">لا توجد مراجعات بعد. ابدأ بمراجعة جديدة.</div>';$$("[data-open]").forEach(x=>x.onclick=()=>{activeAudit=x.dataset.open;go("audit")})}
+function renderHome(){
+ $("#stat-audits").textContent=db.audits.length;
+ $("#stat-checked").textContent=db.audits.reduce((n,a)=>n+score(a).assessed,0);
+ $("#stat-open").textContent=db.ncs.filter(n=>n.status!=="مغلقة بعد التحقق").length;
+ $("#stat-docs").textContent=db.docs.length;
+ renderInsights();
+ const box=$("#recent-audits");
+ box.innerHTML=db.audits.length?db.audits.slice().reverse().slice(0,8).map(a=>{const s=score(a);return '<div class="audit-row" data-open="'+a.id+'"><div><h4>'+esc(a.org)+'</h4><p>'+esc(a.industryLabel)+' • '+esc(a.standard)+' • '+esc(a.date)+'</p></div><div><span class="tag">'+s.pct+'% من البنود المقيمة</span> <span class="muted">'+s.no+' NC</span></div></div>'}).join(""):'<div class="empty-state">لا توجد مراجعات بعد. ابدأ بمراجعة جديدة.</div>';
+ $$("[data-open]").forEach(x=>x.onclick=()=>{activeAudit=x.dataset.open;go("audit")})
+}
+function renderInsights(){
+ const items=db.audits.flatMap(a=>a.sections.flatMap(s=>s.items));
+ const states=[["yes","مطابق"],["no","غير مطابق"],["na","لا ينطبق"],["pending","لم يفحص"]];
+ const counts=Object.fromEntries(states.map(([key])=>[key,items.filter(q=>q.status===key).length]));
+ const reviewed=counts.yes+counts.no+counts.na;
+ const coverage=items.length?Math.round(reviewed/items.length*100):0;
+ $("#insight-coverage-value").textContent=items.length?coverage+"%":"—";
+ $("#insight-coverage-bar").style.width=coverage+"%";
+ $("#insight-status-bars").innerHTML=items.length?states.map(([key,label])=>{
+  const count=counts[key],pct=Math.round(count/items.length*100);
+  return '<div class="insight-status-row"><div><span>'+label+'</span><b>'+count+'</b></div><div class="insight-mini-track"><i class="status-'+key+'" style="width:'+pct+'%"></i></div></div>'
+ }).join(""):'<p class="insight-empty">ستظهر المؤشرات بعد إنشاء مراجعة وإدخال نتائج فعلية.</p>';
+ const stages=["مفتوحة","قيد التنفيذ","بانتظار التحقق من الفاعلية","مغلقة بعد التحقق"];
+ $("#insight-nc-total").textContent=db.ncs.length;
+ $("#insight-nc-stages").innerHTML=db.ncs.length?stages.map((label,i)=>{
+  const count=db.ncs.filter(n=>n.status===label).length;
+  const pct=Math.round(count/db.ncs.length*100);
+  return '<div class="insight-stage-row"><div><span class="stage-index">0'+(i+1)+'</span><span>'+label+'</span><b>'+count+'</b></div><div class="insight-mini-track"><i class="stage-'+i+'" style="width:'+pct+'%"></i></div></div>'
+ }).join(""):'<p class="insight-empty">لا توجد حالات مسجلة حتى الآن. سيظهر توزيع المراحل بعد تسجيل أول حالة.</p>';
+}
 const picker=$("#module-picker");picker.innerHTML=modules.map(m=>'<label class="module-option"><input type="checkbox" value="'+m.id+'" checked><span><b>'+m.name+'</b><small>'+m.desc+'</small></span></label>').join("");
 $("#toggle-all").onclick=()=>{const boxes=$$("#module-picker input");const all=boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=!all);$("#toggle-all").textContent=all?"تحديد الكل":"إلغاء تحديد الكل"};
 $("#audit-date").value=new Date().toISOString().slice(0,10);
