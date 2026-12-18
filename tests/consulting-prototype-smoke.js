@@ -116,9 +116,9 @@ const server = http.createServer((req,res) => {
     const backupButtonDiag = await backupButton.evaluate(el => {
       const rect=el.getBoundingClientRect();
       const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
-      return {rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},hitId:hit?.id||"",hitClass:hit?.className?.toString()||"",blobApi:typeof URL.createObjectURL,blobType:typeof Blob};
+      return {rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},hitId:hit?.id||"",hitButton:hit?.closest("#backup-btn")?.id||"",hitTag:hit?.tagName||"",blobApi:typeof URL.createObjectURL,blobType:typeof Blob};
     });
-    if(backupButtonDiag.hitId!=="backup-btn") throw new Error("Backup button is not the actual hit target: "+JSON.stringify(backupButtonDiag));
+    if(backupButtonDiag.hitButton!=="backup-btn") throw new Error("Backup button is not the actual hit target: "+JSON.stringify(backupButtonDiag));
     const downloadPromise = page.waitForEvent("download");
     await backupButton.click();
     await page.waitForFunction(()=>document.querySelector("#toast")?.textContent.includes("نسخة احتياطية"));
