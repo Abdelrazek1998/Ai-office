@@ -122,12 +122,70 @@ $("#audit-date").value=new Date().toISOString().slice(0,10);
 $("#setup-form").onsubmit=e=>{e.preventDefault();const chosen=$$("#module-picker input:checked").map(x=>modules.find(m=>m.id===x.value));if(!chosen.length){toast("اختر قسمًا واحدًا على الأقل.");return}const industry=$("#industry"),a={id:uid(),contactName:$("#contact-name").value.trim(),org:$("#org-name").value.trim(),country:$("#org-country").value.trim(),city:$("#org-city").value.trim(),site:$("#org-city").value.trim(),industry:industry.value,industryLabel:industry.options[industry.selectedIndex].text,products:[...$("#products").selectedOptions].map(x=>x.value),processes:[...$("#processes").selectedOptions].map(x=>x.value),standard:$("#standard").value,type:$("#audit-type").value,date:$("#audit-date").value,created:new Date().toISOString(),sections:chosen.map(m=>({id:m.id,name:m.name,items:(qbank[m.id]||[]).map((q,i)=>({id:m.id+"-"+i,question:q,referenceStandard:$("#standard").value,clause:"",subclause:"",relatedClauses:"",status:"pending",evidence:""}))}))};db.audits.push(a);if(save()){activeAudit=a.id;activeSection=a.sections[0].id;toast("تم إنشاء المراجعة وحفظها محليًا.");go("audit")}};
 function current(){return db.audits.find(a=>a.id===activeAudit)}
 function renderAudit(){const a=current();$("#audit-empty").hidden=!!a;$("#audit-work").hidden=!a;if(!a){$("#audit-meta").textContent="لا توجد مراجعة محددة.";return}$("#audit-meta").textContent=a.org+" • "+a.city+", "+a.country+" • "+a.industryLabel+" • "+a.standard+" • "+a.date+" • المنتجات: "+(a.products||[]).join("، ")+" • العمليات: "+(a.processes||[]).join("، ");const s=score(a);$("#audit-score").textContent=s.pct+"%";$("#score-caption").textContent=s.assessed+" من "+s.total+" بند مقيم (لا تشمل غير المنطبق)";$("#score-bar").style.width=s.pct+"%";$("#score-stats").innerHTML='<span>مطابق: '+s.yes+'</span><span>غير مطابق: '+s.no+'</span><span>غير منطبق: '+s.na+'</span><span>لم يفحص: '+s.pending+'</span>';if(!a.sections.some(x=>x.id===activeSection))activeSection=a.sections[0]?.id;$("#section-tabs").innerHTML=a.sections.map(x=>'<button class="section-tab '+(x.id===activeSection?"active":"")+'" data-section="'+x.id+'">'+esc(x.name)+' ('+x.items.filter(q=>q.status!=="pending").length+'/'+x.items.length+')</button>').join("");$$("[data-section]").forEach(b=>b.onclick=()=>{activeSection=b.dataset.section;renderAudit()});const sec=a.sections.find(x=>x.id===activeSection);$("#question-list").innerHTML=sec?sec.items.map((q,i)=>'<article class="question"><div class="question-top"><div><h4>'+(i+1)+'. '+esc(q.question)+'</h4><small>المرجع: '+esc(q.referenceStandard||a.standard)+' | '+esc(q.clause||"رقم البند يحتاج تحققًا من النسخة المرجعية")+(q.subclause?"."+esc(q.subclause):"")+'</small></div><select data-status="'+q.id+'"><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></div><div class="reference-grid"><input data-clause="'+q.id+'" placeholder="رقم البند الدقيق" value="'+esc(q.clause)+'"><input data-subclause="'+q.id+'" placeholder="البند الفرعي / مستوى أدق" value="'+esc(q.subclause)+'"><input data-related="'+q.id+'" placeholder="بنود تابعة / مراجع متداخلة" value="'+esc(q.relatedClauses)+'"></div><input class="evidence" data-evidence="'+q.id+'" placeholder="الدليل الموضوعي: سجل/عينة/ملاحظة/مقابلة" value="'+esc(q.evidence)+'"></article>').join(""):"";$$("[data-status]").forEach(el=>{const q=sec.items.find(x=>x.id===el.dataset.status);el.value=q.status;el.onchange=()=>{q.status=el.value;save();renderAudit()}});$("[data-evidence]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.evidence);q.evidence=el.value;save()});$("[data-clause]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.clause);q.clause=el.value.trim();save()});$("[data-subclause]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.subclause);q.subclause=el.value.trim();save()});$("[data-related]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.related);q.relatedClauses=el.value.trim();save()})}
-function renderNC(){const sel=$("#nc-audit");sel.innerHTML=db.audits.map(a=>'<option value="'+a.id+'">'+esc(a.org)+' – '+esc(a.standard)+'</option>').join("")||'<option value="">لا توجد مراجعة</option>';$("#nc-count").textContent=db.ncs.length+" حالة";$("#nc-audit").onchange();$("#nc-list").innerHTML=db.ncs.length?db.ncs.slice().reverse().map(n=>'<article class="nc-card"><div class="nc-card-head"><h4>'+esc(n.description.slice(0,110))+'</h4><span class="grade '+n.grade+'">'+n.grade+'</span></div><p>المرجع: '+esc(n.clause||"غير محدد")+' • المسؤول: '+esc(n.owner||"غير محدد")+' • الاستحقاق: '+esc(n.due||"غير محدد")+'</p><p><b>المتطلبات المرتبطة:</b> '+esc(n.relatedClauses||"—")+'</p><p><b>السبب:</b> '+esc(n.root||"لم يسجل")+'</p><p><b>الإجراء:</b> '+esc(n.action||"لم يسجل")+'</p><p><b>الوثائق المقترحة:</b> '+esc(n.suggestions.join("، ")||"راجع مكتبة الوثائق")+'</p><label class="muted">حالة المتابعة <select data-nc-status="'+n.id+'"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label><button class="secondary" data-nc-delete="'+n.id+'">حذف الحالة</button></article>').join(""):'<div class="empty-state">لا توجد حالات عدم مطابقة مسجلة.</div>';$$("[data-nc-status]").forEach(el=>{const n=db.ncs.find(x=>x.id===el.dataset.ncStatus);el.value=n.status;el.onchange=()=>{n.status=el.value;save();renderNC();renderHome()}});$$("[data-nc-delete]").forEach(b=>b.onclick=()=>{if(confirm("حذف الحالة نهائيًا من هذا الجهاز؟")){db.ncs=db.ncs.filter(n=>n.id!==b.dataset.ncDelete);save();renderNC();renderHome()}});deadlineHint()}
+function ncGateMessage(n,next){
+ if(next==="مفتوحة")return "";
+ const missing=[];
+ if(!String(n.correction||"").trim())missing.push("الاحتواء / التصحيح الفوري");
+ if(!String(n.root||"").trim())missing.push("تحليل السبب الجذري");
+ if(!String(n.action||"").trim())missing.push("الإجراء التصحيحي");
+ if(!String(n.owner||"").trim())missing.push("مسؤول التنفيذ");
+ if(!String(n.due||"").trim())missing.push("موعد الاستحقاق");
+ if(["بانتظار التحقق من الفاعلية","مغلقة بعد التحقق"].includes(next)&&!String(n.implementationEvidence||"").trim())missing.push("دليل تنفيذ الإجراء");
+ if(next==="مغلقة بعد التحقق"){
+  if(!String(n.effectiveness||"").trim())missing.push("دليل التحقق من الفاعلية");
+  if(!String(n.verifier||"").trim())missing.push("اسم المتحقق من الفاعلية");
+  if(String(n.verifier||"").trim().toLowerCase()===String(n.owner||"").trim().toLowerCase())missing.push("يجب أن يختلف المتحقق عن مسؤول التنفيذ");
+ }
+ return missing.length?"لا يمكن نقل الحالة إلى «"+next+"» قبل استكمال: "+missing.join("، ")+".":"";
+}
+function renderNC(){
+ const sel=$("#nc-audit");
+ sel.innerHTML=db.audits.map(a=>'<option value="'+a.id+'">'+esc(a.org)+' – '+esc(a.standard)+'</option>').join("")||'<option value="">لا توجد مراجعة</option>';
+ $("#nc-count").textContent=db.ncs.length+" حالة";
+ $("#nc-audit").onchange();
+ $("#nc-list").innerHTML=db.ncs.length?db.ncs.slice().reverse().map(n=>{
+  const history=Array.isArray(n.history)?n.history:[];
+  return '<article class="nc-card"><div class="nc-card-head"><h4>'+esc(String(n.description||"").slice(0,110))+'</h4><span class="grade '+esc(n.grade||"Minor")+'">'+esc(n.grade||"غير مصنف")+'</span></div>'+
+  '<p>المرجع: '+esc(n.clause||"غير محدد")+' • المسؤول: '+esc(n.owner||"غير محدد")+' • الاستحقاق: '+esc(n.due||"غير محدد")+'</p>'+
+  '<p><b>المتطلبات المرتبطة:</b> '+esc(n.relatedClauses||"—")+'</p>'+
+  '<p><b>الاحتواء:</b> '+esc(n.correction||"لم يسجل")+'</p><p><b>السبب:</b> '+esc(n.root||"لم يسجل")+'</p><p><b>الإجراء:</b> '+esc(n.action||"لم يسجل")+'</p>'+
+  '<p><b>دليل التنفيذ:</b> '+esc(n.implementationEvidence||"لم يسجل")+'</p><p><b>التحقق من الفاعلية:</b> '+esc(n.effectiveness||"لم يسجل")+' • المتحقق: '+esc(n.verifier||"غير محدد")+'</p>'+
+  '<p><b>الوثائق المقترحة:</b> '+esc((n.suggestions||[]).join("، ")||"راجع مكتبة الوثائق")+'</p>'+
+  '<label class="muted">حالة المتابعة <select data-nc-status="'+n.id+'"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label>'+
+  (history.length?'<details class="nc-history"><summary>سجل التغييرات ('+history.length+')</summary>'+history.map(h=>'<p>'+esc(h.status||"تحديث")+' • '+esc(h.at?new Date(h.at).toLocaleString("ar-SA"):"وقت غير مسجل")+'</p>').join("")+'</details>':'<p class="muted">سجل انتقالات الحالة غير متاح لهذه الحالة القديمة.</p>')+
+  '<button class="secondary" data-nc-delete="'+n.id+'">حذف الحالة</button></article>'
+ }).join(""):'<div class="empty-state">لا توجد حالات عدم مطابقة مسجلة.</div>';
+ $$("[data-nc-status]").forEach(el=>{
+  const n=db.ncs.find(x=>x.id===el.dataset.ncStatus);if(!n)return;
+  el.value=n.status||"مفتوحة";
+  el.onchange=()=>{
+   const previous=n.status||"مفتوحة",next=el.value,reason=ncGateMessage(n,next);
+   if(reason){el.value=previous;toast(reason);return}
+   n.status=next;n.history=Array.isArray(n.history)?n.history:[];
+   n.history.push({status:next,at:new Date().toISOString()});
+   if(save()){renderNC();renderHome();toast("تم تحديث مرحلة الحالة وتسجيل الانتقال.")}
+  };
+ });
+ $$("[data-nc-delete]").forEach(b=>b.onclick=()=>{
+  if(confirm("حذف الحالة نهائيًا من هذا الجهاز؟")){db.ncs=db.ncs.filter(n=>n.id!==b.dataset.ncDelete);save();renderNC();renderHome()}
+ });
+ deadlineHint();
+}
 function deadlineHint(){const g=$("#nc-grade").value,c=$("#nc-context").value;const box=$("#fssc-deadline");if(c!=="cert"){box.textContent="مراجعة داخلية: لا تنطبق مواعيد جهة التصديق تلقائيًا. حدد موعدًا داخليًا وفق مستوى الخطر، وحالة المنتج، والضوابط المؤقتة.";return}const m={Minor:"FSSC V7: على جهة التصديق مراجعة واعتماد خطة CAP وأدلة التصحيح خلال 28 يومًا تقويميًا من آخر يوم تدقيق. تنفيذ CA ضمن المدة المتفق عليها، ومراجعة الفاعلية بحد أقصى التدقيق التالي.",Major:"FSSC V7: إغلاق جهة التصديق خلال 28 يومًا تقويميًا من آخر يوم تدقيق، مع متابعة ميدانية (أو مراجعة مكتبية إذا كفت الأدلة)؛ وإذا تعذر الإغلاق تُعلّق الشهادة. الضوابط المؤقتة تُقدم وتُقبل خلال 28 يومًا عند الحاجة.",Critical:"FSSC V7: تعليق الشهادة خلال 3 أيام عمل للمنشأة المعتمدة؛ تقديم التحقيق والسبب والمخاطر وخطة CAP خلال 14 يومًا تقويميًا من آخر يوم تدقيق؛ متابعة ميدانية منفصلة خلال 6 أسابيع إلى 6 أشهر."};box.textContent=m[g]+" المواعيد خاصة بعملية التصديق ولا تمثل مهلة داخلية تلقائية."}
 $("#nc-grade").onchange=deadlineHint;$("#nc-context").onchange=deadlineHint;
 $("#nc-audit").onchange=()=>{const a=db.audits.find(x=>x.id===$("#nc-audit").value);const opts=a?a.sections.flatMap(s=>s.items.map(q=>({id:q.id,label:s.name+" – "+q.question,clause:q.clause,subclause:q.subclause,standard:q.referenceStandard,related:q.relatedClauses}))):[];$("#nc-question").innerHTML='<option value="">اختر بندًا من المراجعة (اختياري)</option>'+opts.map(q=>'<option value="'+esc(q.id)+'">'+esc(q.label.slice(0,150))+'</option>').join("")};
 $("#nc-question").onchange=()=>{const a=db.audits.find(x=>x.id===$("#nc-audit").value),q=a?.sections.flatMap(s=>s.items).find(x=>x.id===$("#nc-question").value);if(q){$("#nc-clause").value=[q.referenceStandard||a.standard,q.clause,q.subclause].filter(Boolean).join(" – ");$("#nc-related").value=q.relatedClauses||""}};
-$("#nc-form").onsubmit=e=>{e.preventDefault();const a=db.audits.find(x=>x.id===$("#nc-audit").value),desc=$("#nc-description").value.trim();if(!desc){toast("أدخل وصف الحالة والدليل.");return}const text=desc+" "+$("#nc-clause").value;const suggestions=db.docs.filter(d=>/CAPA|عدم المطابقة|مراقبة|تنظيف|تتبع|استلام|معدن|وثائق/i.test(d.title+" "+d.desc)).slice(0,5).map(d=>d.code+" – "+d.title);const n={id:uid(),auditId:a?.id||"",clause:$("#nc-clause").value,relatedClauses:$("#nc-related").value,questionId:$("#nc-question").value,description:desc,grade:$("#nc-grade").value,context:$("#nc-context").value,correction:$("#nc-correction").value,root:$("#nc-root").value,action:$("#nc-action").value,owner:$("#nc-owner").value,due:$("#nc-due").value,status:$("#nc-status").value,suggestions,created:new Date().toISOString()};db.ncs.push(n);if(save()){e.target.reset();deadlineHint();renderNC();renderHome();toast("تم حفظ حالة عدم المطابقة.")}};
+$("#nc-form").onsubmit=e=>{
+ e.preventDefault();
+ const a=db.audits.find(x=>x.id===$("#nc-audit").value),desc=$("#nc-description").value.trim();
+ if(!desc){toast("أدخل وصف الحالة والدليل.");$("#nc-description").focus();return}
+ const suggestions=db.docs.filter(d=>/CAPA|عدم المطابقة|مراقبة|تنظيف|تتبع|استلام|معدن|وثائق/i.test(d.title+" "+d.desc)).slice(0,5).map(d=>d.code+" – "+d.title);
+ const n={id:uid(),auditId:a?.id||"",clause:$("#nc-clause").value.trim(),relatedClauses:$("#nc-related").value.trim(),questionId:$("#nc-question").value,description:desc,grade:$("#nc-grade").value,context:$("#nc-context").value,correction:$("#nc-correction").value.trim(),root:$("#nc-root").value.trim(),action:$("#nc-action").value.trim(),owner:$("#nc-owner").value.trim(),due:$("#nc-due").value,implementationEvidence:$("#nc-implementation").value.trim(),effectiveness:$("#nc-effectiveness").value.trim(),verifier:$("#nc-verifier").value.trim(),status:$("#nc-status").value,suggestions,created:new Date().toISOString(),history:[{status:$("#nc-status").value,at:new Date().toISOString()}]};
+ const reason=ncGateMessage(n,n.status);
+ if(reason){toast(reason);return}
+ db.ncs.push(n);
+ if(save()){e.target.reset();deadlineHint();renderNC();renderHome();toast("تم حفظ حالة عدم المطابقة مع سجلها الأولي.")}
+};
 function docContent(d){return d.content||{}}
 function docPreviewHTML(d){
  const c=docContent(d),sections=[["الغرض",c.purpose||d.desc],["النطاق",c.scope],["المسؤوليات والصلاحيات",c.responsibilities],["خطوات التنفيذ",c.procedure],["المراقبة ومعايير القبول",c.monitoring],["السجلات والنماذج المرتبطة",c.records],["التحقق ومراجعة الفاعلية",c.verification]];
