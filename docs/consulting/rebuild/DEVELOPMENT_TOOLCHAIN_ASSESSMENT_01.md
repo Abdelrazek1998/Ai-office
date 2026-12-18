@@ -194,3 +194,33 @@ These commands are not a substitute for the GitHub Actions evidence. The project
 - Semgrep Community Edition: https://semgrep.dev/products/community-edition/
 - Semgrep rule license notice: https://semgrep.dev/blog/2024/important-updates-to-semgrep-oss
 - GitHub Actions public runner billing: https://docs.github.com/en/actions/concepts/billing-and-usage
+
+
+## 11. Final verification update — 2026-12-19
+
+This section supersedes the earlier pending statements in this assessment.
+
+### Completed runs and evidence
+- Official Playwright CLI and pinned ephemeral Playwright/axe-core setup completed successfully in toolchain run #21 (ID `50410418206`).
+- The accessibility report artifact `17276277630` was downloaded and inspected. It contains six canonical routes at 390px and 1440px (12 states total), each with an empty violations array.
+- Canonical browser regression run #328 (ID `50410430216`) passed on code verification commit `29dc9858ec0bdd9413ec9c7278067ad9fcce209f`. Its log confirms setup validation, audit evidence, CAPA gates, document editing, backup/restore, hostile-backup sanitization, responsive layouts, local persistence and offline reload.
+- Prototype browser regression run #23 (ID `50407400057`) passed, including backup behavior and responsive/keyboard checks.
+- The toolchain run's commit `881717d501dc31fb9838eef1bb66302d52455f4a` differs from the canonical code verification commit only by the service-worker cache version bump. Canonical run #328 covers the latest cache/offline shell; HTML/CSS/application JS and accessibility test source were unchanged between the commits.
+
+### Independent assurance and disposition
+- IVV-01: ACCEPT for DEV-ENV-001, based on the completed runs and inspected artifact.
+- IA-01: ACCEPT WITH LIMITATIONS; read-only CI permission and ephemeral dependency installation verified by source review. Account-specific billing settings and production security posture are not visible from repository evidence.
+- GM-01: FINAL ACCEPT; DEV-ENV-001 CLOSED.
+- PCH-01: accepted closeout and confirmed no blocker remains within the defined toolchain task scope.
+
+### Remaining limitations — separate product/release gates
+- Real assistive-technology/screen-reader testing remains outstanding; axe is automated screening, not proof of full WCAG conformance.
+- No SAST/DAST clearance is claimed. ZAP remains deferred until a disposable local target is available; Semgrep CE remains deferred pending compatible rule licensing.
+- Lighthouse CI remains deferred until a deterministic preview and performance baseline exist.
+- Context7 and Strix remain deferred; no credentials or hosted services were connected.
+- The application remains a static/local-first prototype using LocalStorage; IndexedDB, production database, authentication, sync and secure evidence storage are outside this toolchain task.
+- Toolchain results do not establish standards-clause accuracy, food-safety compliance or production readiness.
+- Account-specific GitHub billing state and local developer machine versions were not independently inspected.
+
+### Release and safety boundary
+No merge to main, deployment, Pages configuration change, permission/collaborator change, secrets action, billing change or external service connection was performed. The published application remains untouched. Closing DEV-ENV-001 does not authorize release of the rebuilt application.
