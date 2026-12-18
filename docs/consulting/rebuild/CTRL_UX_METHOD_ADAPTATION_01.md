@@ -68,3 +68,17 @@ Never convert an inferred persona into a claim about actual customers. Never tre
 ## 5. Limitations
 
 No real customer interview, session recording, analytics, card sort, tree test or external usability panel is evidenced in the repository at this point. This first package is a source-based product audit and a set of hypotheses/design foundations. Human research is a release-readiness gap, not something to fabricate.
+
+
+## 6. Existing repository design skills integrated into the CTRL-UX-aligned cycle
+
+The project already includes locally stored, licensed design/review references. They are development-time guidance, not runtime dependencies:
+- Design Taste + Anti-slop: product-specific hierarchy, subtraction, avoidance of generic dashboard patterns.
+- Dashboard: operator queues, meaningful metrics, record-first information and filtering.
+- Frontend Design: subject-grounded visual identity and purposeful typography/layout.
+- UI/UX Pro Max: accessibility, touch, responsive, forms, navigation and data visualization review.
+- Typography: readable hierarchy, line measure and tabular data.
+- Motion: state-based movement and reduced-motion behavior.
+- Impeccable Audit / Critique / Operate / Craft Floor: technical quality, cognitive load, product UI states and final craft checks.
+
+These references are used as review lenses in the U/R/L/U/X stages. They do not replace real user research, browser tests or specialist judgment. The existing Operations Studio v2 decision is the canonical visual baseline; Atlas identity must be reconciled with it rather than creating a second competing theme.
