@@ -92,3 +92,9 @@
  .atlas-metrics-head{align-items:flex-start;flex-direction:column;gap:2px}
  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.nav-item .nav-icon{width:20px;height:20px;display:grid;place-items:center;flex:0 0 20px}
+.nav-item .nav-icon svg{width:18px;height:18px;display:block}
+.mobile-page-nav button{width:36px;height:34px;display:grid;place-items:center}
+.mobile-page-nav button svg{width:18px;height:18px}
+.mobile-page-nav button[aria-expanded="true"]{border-color:#4b766c;background:#18342f;color:#a9e0d0}
