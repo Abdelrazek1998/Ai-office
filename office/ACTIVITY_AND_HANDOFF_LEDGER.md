@@ -270,3 +270,24 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - CAPA IA2-CA-05 and IA2-CA-12 are now execution-tested; independent technical review remains pending. No CAPA is closed and no site-use approval is granted.
 
 **Next handoff:** independent human technical reviewer to inspect IVV-002, the 18-row requirements crosswalk, IA-01 Section G and the source references; RA-01 to map actual site products/processes and current category rules once authorized site evidence is available; IVV-01 to inspect the actual test evidence and matrix technical content; GM-01 to retain HOLD until all acceptance criteria are met.
+
+
+## Management corrective action AO-IA-003 — 2026-12-18
+
+**Finding:** The Principal asked for a review of all previously created work before further construction. The active work narrowed into laboratory-only follow-up and FSSC additional-requirement expansion without a completed portfolio review. This was a management scope-control failure, not a site laboratory finding.
+
+**Root causes:** latest-instruction priority was not rechecked; no portfolio review-coverage gate existed; GM-01 managed local deliverables rather than cross-workstream sequencing.
+
+**Actions actually implemented:**
+- Created IA-003 portfolio-wide review/CAPA record and exact inventory of 37 FSSC project paths (including IA-003 itself). This is inventory, not completion of the review.
+- Added a mandatory latest-instruction/portfolio-scope gate to SESSION_OPERATING_LOOP.md.
+- Added a portfolio-level scope/sequence control to GENERAL_MANAGER.md.
+- Corrected TASK-FSMS-001, 004, 006 and 007 to BLOCKED where site-specific work is not supported by verified scope/evidence; framework/template existence is no longer represented as site execution.
+- Updated OPERATING_BOARD.md: IA-003 is the P0 active task; FS-001 site-specific build is BLOCKED pending site baseline; next actions now cover all workstreams.
+- Added FSMS-037 to DOCUMENT_REGISTER.csv.
+
+**Read-back:** all modified files were fetched after writes and matched submitted content.
+
+**Not yet done:** substantive review of all 37 FSSC files and remaining office/dashboard/root files; independent human review; effectiveness verification. No AO-CA action is closed. New lab-only expansion is frozen.
+
+**Next handoff:** IA-01 and KM-01 perform the portfolio review; PM-01/GM-01 reconcile dependencies and work-package sequence; FS-01, RA-01, OP-01 and IVV-01 challenge the full technical/operational architecture. GM-01 must report cross-workstream findings, not only laboratory progress.
