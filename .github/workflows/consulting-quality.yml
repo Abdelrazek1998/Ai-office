@@ -1,4 +1,4 @@
-name: Consulting App Quality Gate
+name: Consulting App Quality Gate # Browser regression + static integrity
 
 on:
   push:
