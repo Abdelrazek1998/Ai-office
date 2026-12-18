@@ -57,7 +57,7 @@
 | INSP-QA-07 | Quality & Release | PCH-01 / Board | Not the tested build owner | Independent challenge role defined |
 | INSP-OPS-08 | Operations & CAPA | PCH-01 / Board | Not the workflow implementer | Independent challenge role defined |
 
-## D. Product design roles (8, distinct from the core roster)
+## D. Product design leadership and specialist roles (9, distinct from the core roster)
 
 | Role ID | Role | Department head | Required competence evidence |
 |---|---|---|---|
@@ -93,6 +93,6 @@ Performance dimensions: evidence quality, acceptance rate after independent revi
 
 ## G. HR disposition
 
-The consolidated register contains 13 core roster roles, 7 standards specialists, 8 independent inspectors, 8 design roles and 4 engineering/QA/security roles (PDD-01 is counted within the design group; UX-01 is the role holder of QA-DES-01, not a duplicate). Some role IDs overlap in operational reporting but each task must have one owner.
+The consolidated register contains 13 core roster roles, 7 standards specialists, 8 independent inspectors, 9 design leadership/specialist roles and 4 engineering/QA/security roles (PDD-01 is counted within the design group; UX-01 is the role holder of QA-DES-01, not a duplicate). Some role IDs overlap in operational reporting but each task must have one owner.
 
 **Current readiness:** bounded inventory/planning only. Competence packs are NOT EVIDENCED for standards specialists, design specialists, engineering/QA/security roles beyond their source/task outputs in this session. Independent inspector roles are review mandates, not credential claims.
