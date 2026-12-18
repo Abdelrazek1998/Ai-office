@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "docs/consulting/**"
+      - "tests/consulting-smoke.js"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
 
