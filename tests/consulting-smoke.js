@@ -48,7 +48,7 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true"||!(await page.locator("#global-filter-controls").isVisible()))throw new Error("Desktop global filters did not expand");
   await page.setViewportSize({width:390,height:844});
   await page.reload({waitUntil:"networkidle"});
-  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
+  await page.screenshot({path:"artifacts/home-mobile-initial.png",fullPage:true});
    if(!(await page.locator("#global-filter").evaluate(el=>el.classList.contains("is-collapsed"))))throw new Error("Mobile workspace filters should start collapsed");
    await page.locator("#gf-toggle").click();
    if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true")throw new Error("Mobile filter toggle did not expand the filter controls");
@@ -299,11 +299,14 @@ const server = http.createServer((req,res)=>{
   await page.locator("#confirm-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not close after confirmation");
 
+  if(await page.locator("#gf-toggle").getAttribute("aria-expanded")==="true")await page.locator("#gf-toggle").click();
+  await page.waitForFunction(()=>!document.querySelector("#toast")?.classList.contains("show"));
   for(const width of [320,360,390,768,1024]){
     await page.setViewportSize({width,height:900});
     for(const route of ["home","setup","audit","nc","library","reports"]){
       await page.locator('[data-page="'+route+'"]').click();
       await page.locator("#page-"+route+".active").waitFor();
+      await page.waitForTimeout(280);
       const overflow=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:window.innerWidth,html:document.documentElement.scrollWidth}));
       if(overflow.body>width+1||overflow.html>width+1)throw new Error("Horizontal overflow on "+route+" at "+width+"px: "+JSON.stringify(overflow));
       if(width===390)await page.screenshot({path:"artifacts/"+route+"-mobile.png",fullPage:true});
