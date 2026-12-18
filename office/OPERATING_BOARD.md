@@ -260,3 +260,9 @@ Verified repository artifacts:
 - To protect the zero-cost requirement and avoid recurring hosted-runner usage, `.github/workflows/lab-matrix-validation.yml` was removed after this one successful run. Validator and tests remain in the repository for manual execution; no ongoing hosted automation is active. This run may count against GitHub's included Actions quota; account billing state was not accessible/verified.
 - The official December 2026 BoS list was rechecked. Decisions #3–#5 affect CI-1/CIV-4 descriptions, FI wholesale scope and Category I active/intelligent packaging scope, all effective 1 May 2027. IVV-002 now records these impacts and explicitly avoids assigning a site category without actual site activity evidence.
 - CAPA IA2-CA-05 and IA2-CA-12 are now execution-tested; independent technical review remains pending. No CAPA is closed and no site-use approval is granted.
+
+
+## P0 management correction — 2026-12-18
+**IA-003 portfolio review-first control:** Created after a management scope-drift failure. The latest Principal instruction now overrides local task momentum. Exact FSSC project inventory established (37 paths); substantive review is still pending. No laboratory-only expansion or new FSSC subsystem is authorized before portfolio review and integrated GM-01 recovery decision.
+
+**Corrected task status:** TASK-FSMS-001, 004, 006 and 007 now show BLOCKED for site-specific execution where site scope/category/records are missing. Generic frameworks and templates remain preserved and are not represented as site implementation. Read-back verified.
