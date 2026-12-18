@@ -1,0 +1,174 @@
+# AI Office — Operating Board
+
+**Status:** DRAFT OPERATING CONTROL  
+**Last updated:** 2026-12-18  
+**Execution model:** Tool-assisted, turn-based. No always-on agent or background worker is claimed.
+
+## Current office-level decision
+**DECISION: APPROVE** the use of GM-01 as the internal task router and decision owner for reversible office operations.  
+**Boundary:** All external, paid, public, destructive, permission-changing, or real-world safety-critical actions remain approval-gated.
+
+## Active work
+
+| ID | Workstream | Accountable role | Supporting roles | Priority | Status | Acceptance condition |
+|---|---|---|---|---|---|---|
+| AO-001 | Establish bounded decision and escalation rules | GM-01 | HR-01, KM-01 | P0 | IN PROGRESS | Rules documented and committed |
+| FS-001 | Build FSSC 22000 V7 implementation framework | FS-01 | PM-01, RA-01, KM-01 | P0 | IN PROGRESS | Draft framework, evidence register, site unknowns explicitly controlled |
+| AO-002 | Define repeatable task execution and review loop | PM-01 | GM-01, ES-01 | P1 | DRAFT | Work intake, assignment, review, and closeout documented |
+| AO-003 | Assess free operating/deployment options | RA-01 | PM-01 | P1 | NOT STARTED | Options checked against free-tier limits; no service enabled without approval |
+
+## Current blockers / controls
+- Site legal name, exact certification scope, food-chain subcategory, product/process list, shifts/lines, and site records are not verified.
+- Do not infer site scope from the user's career experience.
+- No independent background execution, scheduler, or deployed application is verified.
+- Do not upload confidential plant records unless the user has authorization and sensitive details are redacted.
+
+## Next actions
+1. Finalize and review the GM decision protocol.
+2. Produce the FSSC V7 implementation plan and controlled open-items register.
+3. Build a practical document and evidence structure before drafting site-specific procedures.
+4. Test each repository change by reading it back.
+
+## Change control
+Update this board only after a tool-confirmed action. A planned action is not a completed action.
+
+
+## Leadership decision — 2026-12-18
+**PCH-01 Personal Chief of Staff / Office Director: APPOINTED.** Reports directly to the Principal and oversees GM-01, HR-01, KM-01, DSA-01, and CLA-01. GM-01 remains accountable for delivery coordination and review. This is a virtual role definition, not a continuously running agent.
+
+## Newly appointed capabilities
+- DSA-01: free-first digital architecture, integration feasibility, security, testing, and deployment assessment.
+- CLA-01: Saudi food quality/safety career development and professional learning support.
+- KM-01: maintains the curated, non-sensitive Principal working profile.
+
+## Chief of Staff's first directives
+1. **P0 — DSA-01:** assess the current repository and propose the simplest usable mobile-friendly office interface with zero required spend. Report actual capabilities, blockers, and test plan. Do not deploy publicly or connect additional accounts.
+2. **P0 — GM-01 / FS-01 / RA-01:** continue FSSC V7 category and PRP applicability research using current official FSSC documents; keep site category unconfirmed until scope evidence exists.
+3. **P1 — CLA-01:** prepare a concise career development baseline from already shared professional context; no job applications or external messages.
+4. **P1 — KM-01:** maintain the working profile and project facts; exclude sensitive personal details and credentials.
+5. **HR-01:** review role overlap after two completed work cycles; do not add further roles unless a real capability gap is demonstrated.
+
+## Approval boundary
+All spending, paid services, external communications, public deployment, new account connections, permission changes, and destructive actions require explicit Principal approval.
+
+
+## Memory governance — permanent instruction
+KM-01 is a permanent core role. Before continuing existing work or answering requests that depend on prior preferences, decisions, or project state, retrieve relevant available context, inspect the current project record, and brief PCH-01. Do not ask the Principal to repeat known facts. Unknown/conflicting details remain Pending Verification. Do not claim permanent memory storage unless the storage operation is confirmed.
+
+
+## Dashboard prototype update — 2026-12-18
+**AO-UI-001 — Mobile-first dashboard shell: COMPLETED (repository files created and read back).**
+- `docs/index.html`: Arabic-first dashboard and navigation to documented roles/projects.
+- `docs/styles.css`: responsive mobile layout.
+- `docs/app.js`: local-only task list using browser localStorage.
+- `docs/README.md`: scope, limitations, and deployment requirements.
+
+**Verified limitation:** Task entries are stored only in the current browser on the current device. They do not sync to GitHub, do not invoke ChatGPT, and do not activate/assign virtual employees. This is a static UI prototype, not an AI runtime.
+
+**Deployment:** NOT PUBLISHED. Repository Pages settings and public deployment have not been enabled by this work. Public deployment requires explicit Principal approval and an authorized settings action. Repository is Public; do not add private profile or confidential site data.
+
+**Next DSA-01 actions:**
+1. Validate dashboard links and local task behavior in a real mobile browser.
+2. Define a secure, free-first synchronization/runtime architecture; do not embed secrets in static JavaScript.
+3. Keep publishing blocked pending explicit approval.
+
+
+## Internal assurance departments — 2026-12-18
+**IVV-01 — Internal Validation & Verification Manager: APPOINTED (virtual role).** Responsible for validation protocols, verification programme design, evidence traceability, revalidation triggers, and effectiveness evidence. Reports to GM-01 with direct escalation to PCH-01.
+
+**IA-01 — Internal Audit Manager: APPOINTED (virtual role).** Responsible for risk-based internal audit programme, auditor impartiality, objective findings, follow-up, and effectiveness review. Reports to GM-01 with direct escalation to PCH-01.
+
+**Separation rule:** IA-01 must not audit their own work. IVV-01 must not be the sole independent reviewer of controls they designed or implemented. FS-01 provides technical support but cannot control audit conclusions. These are virtual role definitions, not factory appointments or proof of implementation.
+
+**New framework:** `projects/FSSC22000_V7/INTERNAL_ASSURANCE_FRAMEWORK.md` created. Site programme, personnel, frequencies, competence, and records remain Pending Verification / management approval.
+
+
+## FSSC V7 system build — execution started 2026-12-18
+**Project:** FSMS-V7-001. The office has created and verified the first controlled system-building assets:
+- Master FSMS requirement-family register.
+- PRP master programme assessment register.
+- FSSC V7 additional-requirements topic register.
+- HACCP study development and approval method.
+- Existing internal validation/verification and internal audit framework.
+
+**Task ownership:**
+- FS-01: technical owner; requirements mapping, PRP/HACCP/FSSC additional requirements.
+- RA-01: verify current official Scheme, BoS decisions, interpretation articles, legal and scientific sources.
+- PM-01: milestones, missing inputs, evidence index, dependencies and action log.
+- KM-01: document IDs, revisions, source records and continuity.
+- IVV-01: validation/verification programme and evidence quality.
+- IA-01: independent audit programme and impartial findings.
+- GM-01: integration review and quality gate.
+- PCH-01: priority and escalation.
+
+**Hold points:** No site scope/category conclusion, HACCP hazard ranking, CCP/OPRP decision, critical limit, legal compliance conclusion, validation pass, internal audit pass, or certification readiness statement without site-specific objective evidence and competent authorized approval.
+
+**Next execution gate:** Collect and verify authorized site profile, product/process families, actual flow diagrams, applicable legal/customer requirements, existing procedures/records, and current controlled normative documents. Use sanitized excerpts only; no confidential employer records should be uploaded without authorization.
+
+## FSSC V7 assurance checklists — 2026-12-18
+**Created and read-back pending:** 
+- FSMS-016 — IA-01 Internal Audit Checklist: risk-based audit prompts, evidence rules, sampling guidance, finding record, corrective-action and effectiveness follow-up.
+- FSMS-017 — IVV-01 Validation & Verification Checklist: protocol gate, validation execution/reporting, verification programme, revalidation triggers, conditional technical modules, independence and release gates.
+
+**Execution boundaries:**
+- These are controlled-template drafts, not an approved site audit programme and not completed audit/validation evidence.
+- Exact V7 clause references, current BoS decisions, mandatory interpretations, applicable PRP standards, legal/customer criteria, site scope, process applicability, auditor competence, frequencies, and approval authorities must be confirmed before formal use.
+- IA-01 cannot audit its own work. IVV-01 cannot be the sole independent reviewer of work it designed or executed.
+- No pass/fail conclusion, nonconformity classification, critical limit, CCP/OPRP decision, or product disposition may be invented. Product hold/release and real site authority remain with authorized site personnel.
+
+## Management tightening directive — 2026-12-18
+**Principal instruction:** increase management rigor because prior delivery quality and execution discipline were insufficient.
+
+**Effective internal rules:**
+1. GM-01 is accountable for every task's owner, output, acceptance criteria, evidence, review, rework, and closure.
+2. PCH-01 oversees GM-01 and challenges weak or unsupported completion claims.
+3. IA-01 and IVV-01 must produce evidence-backed work products, not status-only updates or checklist-only claims.
+4. No task may be marked COMPLETE without the artifact, required independent review, repository read-back, and applicable test/evidence.
+5. GM-01 must issue ACCEPT / REVISE / HOLD / ESCALATE and document the reason.
+6. Repeated failure after one correction cycle triggers reassignment or a documented capability/scope review by PCH-01.
+7. Safety, privacy, security, external-action, or evidence-integrity risks trigger immediate stop and escalation.
+8. These rules govern virtual roles during active tool-assisted sessions; they do not create continuously running agents or actual factory authority.
+
+**Updated role charters:** GM-01, PCH-01, IA-01, and IVV-01 have been strengthened with explicit rejection conditions, acceptance gates, accountability, and status controls.
+
+## FSSC V7 operational procedure pack — 2026-12-18
+**Created and read-back verification pending:** FSMS-018 Supplier Approval and Monitoring Procedure; FSMS-019 Traceability, Withdrawal and Recall Procedure; FSMS-020 Control of Nonconforming and Potentially Unsafe Product. All are draft templates, not approved site procedures or evidence of implementation.
+- FS-01: technical review of hazard/risk logic and exact applicability against controlled current sources.
+- PM-01: obtain authorized, redacted site inputs and maintain dependencies/open actions.
+- KM-01: register document IDs, revision/status, and evidence links.
+- IA-01: later audit implementation and records; do not audit own design work.
+- IVV-01: review validation/verification evidence and independence; no invented acceptance limits.
+- GM-01: reject unsupported PASS/COMPLETE claims; escalate overdue or weak deliverables.
+**Site authority boundary:** only authorized competent factory personnel may approve suppliers, place/release product holds, decide disposition, or initiate market actions.
+
+## Operations management function — 2026-12-18
+**OP-01 Operations Manager: APPOINTED (virtual role).** Reports to GM-01 with direct escalation to PCH-01. Owns operational reality-check of production line assumptions, process sequence, line/equipment register, material/personnel/product/waste flows, shared-equipment interfaces, changeovers, cleaning access, start-up/shutdown and abnormality controls. OP-01 does not exercise factory authority or access employer systems.
+
+**OPS-001 — Operational review of provisional production-line model: DESK REVIEW COMPLETE; SITE VERIFICATION ON HOLD.**
+- Candidate gum/biscuit/wafer/chocolate/cake/snack families remain unconfirmed at the Jeddah site.
+- The upstairs Fruity Pop example remains user-reported and requires confirmation of current configuration.
+- No floor plan, complete line register, shift/capacity data, or as-built drawing is available in the reviewed project files.
+- OP-01 issued a blank site walk-through checklist and evidence request matrix.
+- GM-01 must not accept the provisional layout as a verified site layout.
+- Role definition and OPS-001 review have been stored and read back.
+
+
+## Upstream skills and design integration — 2026-12-18
+**AO-UI-002 — INTEGRATION BASELINE CREATED; STATIC CHECKS PASSED; BROWSER VALIDATION PENDING.**
+
+Verified repository artifacts:
+- `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md`: high-star coding/design references, source provenance, compatibility and licensing gates.
+- `AGENTS.md`: repository-wide coding-agent instructions.
+- `.agents/skills/office-code-quality/SKILL.md`: original local engineering workflow skill.
+- `.agents/skills/office-ui-review/SKILL.md`: original local UI review skill.
+- `docs/DESIGN_SYSTEM.md`: Arabic-first visual system and role identity tokens.
+- Dashboard now displays all 13 roster roles exactly once and includes all 13 roles in task-owner choices.
+- README and dashboard navigation link to the integration and design documents.
+
+**Upstream selection:** mattpocock/skills, obra/superpowers, affaan-m/ECC, UI UX Pro Max, Impeccable, Awesome DESIGN.md and shadcn/ui were researched as relevant high-star references. Their README content was inspected where available. Star counts are approximate dated catalog snapshots, not quality guarantees.
+
+**Important boundary:** No upstream skill package was installed into ChatGPT or a coding-agent runtime, and no upstream source code was copied. The two local `SKILL.md` files are project-specific adaptations for compatible coding agents; they do not activate themselves in this ChatGPT session. The static dashboard remains non-agentic and browser-local.
+
+**Verification evidence:** all 13 role links resolve to existing employee files; all 13 owner options are present; no duplicate assurance cards or literal escaped newline artifacts remain; all new documents and changed files were read back from GitHub. A real mobile/desktop browser test has not yet been performed.
+
+**Release boundary:** GitHub Pages remains unpublished. No new services, paid APIs, secrets, account permissions or public deployment were enabled.
