@@ -239,3 +239,24 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Management disposition:** REVISE. All FSSC registers/checklists and laboratory matrix remain draft/HOLD. No finding has been corrected or closed by this review. Next handoff: FS-01/RA-01 correct clause register and source control; IVV-01 verifies technical references; DSA-01 repairs validator and dashboard links; KM-01/PM-01 align statuses and document register; IA-01 follows up only with independent human review for IA-01's own artifacts; GM-01 decides acceptance after evidence.
 
 **Integrity limitation:** IA-01 was simulated by the assistant in an active session; not an independent human auditor. No background role execution is claimed.
+
+
+## IA-002 corrective-action implementation — 2026-12-18
+
+**CAPA:** `projects/FSSC22000_V7/IA-002_CORRECTIVE_ACTION_PLAN.md` created and updated/read-back verified; latest commit `793e612f6899e6853c05df917665a104190b2bc8`. `LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md` also reconciled with the IA-002 findings (commit `8bbee456cf8fafb6712b2599dc9087f39d8851b5`).
+
+**Verified document corrections:**
+- FSSC additional requirements register rebuilt: 18 rows, exact clause IDs and category/subclause applicability (commit `d1baefb481daf0e931c69a1d7ca63bf8ccca5339`).
+- Official December 2026 BoS decisions #1–#5 added to source-control register with 1 May 2027 effective-date distinction (commit `07643fae3ca7dbf873de00e60b94f798b09f9147`).
+- IA checklist clause-level prompts added for 2.5.14, 2.5.17 and conditional 2.5.18 (commit `763b709935a0f22e7ae63525ac8a9825f51e2183`).
+- Matrix references corrected; SRC IDs added to all 27 rows; parsed result remains 27 × 20, all rows have unique IDs and all cells populated (commit `f139299fc0b3a9ee9af6f92f16e1fa97f531e44f`).
+- Strict validator committed with exact 20-column schema, cell-count, status and SRC-ID checks (commit `972175c48d58f867235052562fda572601211f6c`). Equivalent logic passed synthetic positive and negative fixtures; actual committed-script run on the repository CSV remains pending.
+- Task card, GM charter and office charter aligned to canonical task states/gates (commits `0685bae06321a0c2d58e4332c42312e2744f715c`, `e98a976768520559b9afe3efaf4baf28439d0071`, `91314e3298dd5f7b65aa8881be14448f3501010b`).
+- Dashboard links changed to canonical Ai-office; checked index contains 0 Office-ai links and 26 Ai-office links; all role/footer destinations sampled/fetched from target (commit `7532ad4bf09cee27f4dc3288674d390986c23672`).
+- PRP framework personal-context sentence removed; README duplicates removed and source status clarified; lab source register includes SRC-20 BoS list; lab plan clarifies ATP and 2.5.12 limitations.
+- DOCUMENT_REGISTER.csv extended to FSMS-033; 33 data rows and 11 columns each (commit `936486fb0e96af9fb81618425772a46bb9f63f49`).
+- Dashboard storage write errors now caught and shown to user; Node syntax check passed (commit `e02e3a9cc156cb2bda1595db9181b75a7b2ff929`).
+
+**Pending verification:** IVV technical review; independent human review of IA-01's own checklist/report; execution of committed validator against actual repository CSV; browser tests; Saudi legal applicability; real site scope/process/product data; three-deliverable workflow effectiveness. No corrective action closed; no operational approval claimed.
+
+**Next handoff:** IVV-01 to technically verify FSSC clauses/matrix/validator; RA-01 to recheck current BoS and legal source adoption; DSA-01 to run committed validator and browser checks; KM-01/PM-01 to reconcile document-control/status records; IA-01's own artefacts require independent human reviewer; GM-01 to accept/reject only on evidence.
