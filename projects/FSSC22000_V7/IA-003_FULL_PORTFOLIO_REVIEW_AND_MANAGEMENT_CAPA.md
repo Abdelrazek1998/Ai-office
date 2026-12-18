@@ -183,3 +183,12 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 - New build remains frozen except targeted correction of confirmed defects and required review records.
 
 **Next batch:** reconcile the FSSC master requirements register, PRP matrix, FSSC additional requirements register, source-control register, document register and seven task records as one connected architecture; then review laboratory records as one workstream among the rest, not as the whole project.
+
+
+## 11. Document-control register review — first batch
+
+**IA-003-NC-02 — Major document-control defect, corrected.** The 37-row DOCUMENT_REGISTER.csv contained duplicate IDs FSMS-016 and FSMS-027, while FSMS-015 and FSMS-026 were missing. This made document identity ambiguous and weakened traceability. Correction: retained the latest revision entries, removed duplicate stale rows from the current register (Git history preserves prior state), restored FSMS-015 for Internal Assurance Framework and FSMS-026 for PRP Applicability Framework, then sorted the register. Independent parse/read-back result: 37 data rows, 11 columns on every row, 37 unique IDs, no missing IDs in FSMS-001…FSMS-037, no duplicate IDs. This verifies register structure and identity only, not approval or technical correctness of each listed document.
+
+**IA-003-OFI-05 — Canonical task statuses needed wider adoption.** TASK-FSMS-002, 003 and 005 used descriptive/noncanonical status strings. Corrected to ASSIGNED / BLOCKED / BLOCKED respectively. Other task and project statuses remain in review; do not assume this single correction completes consistency verification.
+
+**Next batch findings:** review the complete requirements/PRP/FSSC crosswalk architecture, reconcile document-register entries against actual file paths/revisions/owners, then review the remaining operational and assurance files.
