@@ -318,3 +318,15 @@ Before publication, PCH-01/GM-01 must inspect the existing Pages source/deployme
 
 ### Truthful completion boundary
 The design implementation and automated quality gate are accepted. Human participant research, manual screen-reader certification and physical Android testing are not claimed as completed. These limitations must accompany any release note.
+
+
+## 16. Publication resolution BR-REL-01
+
+- Existing GitHub Pages deployment history was inspected: prior successful Pages build used the main branch commit `fe674b4c1bb7f9eab30046f5ca58e63ed8cbee89`.
+- Release PR #17 was limited to eight app/QA files; no rebuild notes, prototype, settings, permissions, secrets or collaborators were included.
+- PR #17 passed both pull-request workflows: Consulting App Quality Gate and Consulting Toolchain Verification; axe-core returned zero violations across 12 route/viewport states.
+- Board-approved squash merge completed: merge commit `fd591c8eb9646ba4e6c445331f931466e11964f6`.
+- Existing GitHub Pages build and deploy run #50411622185 completed **SUCCESS** on the merge commit. No Pages setting or repository permission was changed.
+- The main-branch post-merge Consulting App Quality Gate run #50411623733 was still reported as in progress at the time of this record; the same merge commit had already passed both PR checks and the Pages deployment build/deploy.
+
+**PCH-01 / GM-01 final decision:** RELEASE PUBLISHED through the existing authorized Pages path. Preserve the current deployment settings. Any remaining post-merge CI run should be inspected, but it does not invalidate the passing PR checks and successful Pages deployment.
