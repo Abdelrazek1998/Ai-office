@@ -293,7 +293,7 @@ main{padding-top:24px}
 .fssc-index-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
 .fssc-index-head h3{margin:4px 0;font-size:18px;color:#173d36}
 .fssc-index-head p{margin:4px 0 12px;color:#536a62;font-size:12px;line-height:1.8}
-.fssc-index-head a{white-space:nowrap;color:#14665f;font-size:12px;font-weight:800;text-decoration:underline}
+.fssc-index-head a{display:inline-flex;align-items:center;min-height:28px;padding:5px 7px;white-space:nowrap;color:#14665f;font-size:12px;font-weight:800;text-decoration:underline}
 .fssc-bos-alert{margin:8px 0 14px;padding:11px 13px;border:1px solid #e6d6a9;border-inline-start:4px solid #bd8b27;border-radius:10px;background:#fffaf0;color:#654d20;font-size:12px;line-height:1.9}
 .industry-scope-note{margin:8px 0 14px;padding:10px 12px;border:1px solid #d8e4df;border-inline-start:3px solid #4e8176;border-radius:9px;background:#f6faf8;color:#35564e;font-size:12px;line-height:1.9}
 .fssc-index-search{display:grid;gap:6px;margin:8px 0 14px;color:#36534b;font-size:12px;font-weight:700}
