@@ -3,12 +3,20 @@ name: Consulting App Quality Gate
 on:
   push:
     paths:
-      - "docs/consulting/**"
+      - "docs/consulting/index.html"
+      - "docs/consulting/app.css"
+      - "docs/consulting/app.js"
+      - "docs/consulting/sw.js"
+      - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
       - ".github/workflows/consulting-quality.yml"
   pull_request:
     paths:
-      - "docs/consulting/**"
+      - "docs/consulting/index.html"
+      - "docs/consulting/app.css"
+      - "docs/consulting/app.js"
+      - "docs/consulting/sw.js"
+      - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
@@ -91,5 +99,5 @@ jobs:
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
-          console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
+          console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, wcagPairs: contrastPairs.length, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
           NODE
