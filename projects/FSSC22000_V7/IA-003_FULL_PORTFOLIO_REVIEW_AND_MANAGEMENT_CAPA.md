@@ -125,17 +125,17 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 | 5 | projects/FSSC22000_V7/HACCP_STUDY_METHOD.md | FIRST-PASS REVIEWED — follow-up pending |
 | 6 | projects/FSSC22000_V7/IA-002_CORRECTIVE_ACTION_PLAN.md | FIRST-PASS REVIEWED — follow-up pending |
 | 7 | projects/FSSC22000_V7/IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md | FIRST-PASS REVIEWED — follow-up pending |
-| 8 | projects/FSSC22000_V7/IA-003_FULL_PORTFOLIO_REVIEW_AND_MANAGEMENT_CAPA.md | NOT REVIEWED |
+| 8 | projects/FSSC22000_V7/IA-003_FULL_PORTFOLIO_REVIEW_AND_MANAGEMENT_CAPA.md | SELF-REVIEW PROHIBITED — independent human review required |
 | 9 | projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md | FIRST-PASS REVIEWED — follow-up pending |
 | 10 | projects/FSSC22000_V7/INTERNAL_ASSURANCE_FRAMEWORK.md | FIRST-PASS REVIEWED — follow-up pending |
 | 11 | projects/FSSC22000_V7/IVV-002_FSSC_ADDITIONAL_REQUIREMENTS_TECHNICAL_CROSSCHECK.md | FIRST-PASS REVIEWED — follow-up pending |
 | 12 | projects/FSSC22000_V7/IVV-01_VALIDATION_VERIFICATION_CHECKLIST.md | FIRST-PASS REVIEWED — follow-up pending |
-| 13 | projects/FSSC22000_V7/LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md | NOT REVIEWED |
-| 14 | projects/FSSC22000_V7/LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md | NOT REVIEWED |
-| 15 | projects/FSSC22000_V7/LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv | NOT REVIEWED |
-| 16 | projects/FSSC22000_V7/LABORATORY_FORMS_AND_REGISTERS_PACK.md | NOT REVIEWED |
-| 17 | projects/FSSC22000_V7/LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md | NOT REVIEWED |
-| 18 | projects/FSSC22000_V7/LABORATORY_TESTING_MASTER_PLAN.md | NOT REVIEWED |
+| 13 | projects/FSSC22000_V7/LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md | FIRST-PASS REVIEWED — follow-up pending |
+| 14 | projects/FSSC22000_V7/LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md | FIRST-PASS REVIEWED — follow-up pending |
+| 15 | projects/FSSC22000_V7/LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv | FIRST-PASS REVIEWED — follow-up pending |
+| 16 | projects/FSSC22000_V7/LABORATORY_FORMS_AND_REGISTERS_PACK.md | FIRST-PASS REVIEWED — follow-up pending |
+| 17 | projects/FSSC22000_V7/LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md | FIRST-PASS REVIEWED — follow-up pending |
+| 18 | projects/FSSC22000_V7/LABORATORY_TESTING_MASTER_PLAN.md | FIRST-PASS REVIEWED — follow-up pending |
 | 19 | projects/FSSC22000_V7/MASTER_IMPLEMENTATION_PLAN.md | FIRST-PASS REVIEWED — follow-up pending |
 | 20 | projects/FSSC22000_V7/NONCONFORMING_PRODUCT_AND_PRODUCT_HOLD_PROCEDURE.md | FIRST-PASS REVIEWED — follow-up pending |
 | 21 | projects/FSSC22000_V7/OPEN_ITEMS.md | FIRST-PASS REVIEWED — follow-up pending |
@@ -153,8 +153,8 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 | 33 | projects/FSSC22000_V7/TASK-FSMS-007_INTERNAL_ASSURANCE.md | FIRST-PASS REVIEWED — follow-up pending |
 | 34 | projects/FSSC22000_V7/TRACEABILITY_WITHDRAWAL_RECALL_PROCEDURE.md | FIRST-PASS REVIEWED — follow-up pending |
 | 35 | projects/FSSC22000_V7/V7_SOURCE_CONTROL_REGISTER.md | FIRST-PASS REVIEWED — follow-up pending |
-| 36 | projects/FSSC22000_V7/tests/test_validate_lab_matrix.py | NOT REVIEWED |
-| 37 | projects/FSSC22000_V7/tools/validate_lab_matrix.py | NOT REVIEWED |
+| 36 | projects/FSSC22000_V7/tests/test_validate_lab_matrix.py | FIRST-PASS REVIEWED — follow-up pending |
+| 37 | projects/FSSC22000_V7/tools/validate_lab_matrix.py | FIRST-PASS REVIEWED — follow-up pending |
 
 **Count:** 37 files in this inventory. This exact list excludes office-level and dashboard files, which remain separate inventory domains in Section 4. The inventory must be refreshed if the repository tree changes.
 
@@ -247,3 +247,63 @@ This finding reinforces the management root cause: reporting a local artifact as
 Nine additional unique FSSC project files received first-pass review. Across batches 1–3, 28 unique files from the 37-file FSSC inventory have received first-pass substantive review. Nine files remain outside completed first-pass review: IA-003 itself (self-review prohibited), plus eight other files — six laboratory evidence/planning records and two validator source/test files. Office-level governance, dashboard and root-level engineering/integration inventory still require their own review.
 
 **Next action:** finish the remaining FSSC files without letting laboratory records displace the office-wide review; then review every root/office/dashboard/integration artifact and present a single consolidated findings matrix.
+
+
+
+## 15. Fourth review batch — remaining laboratory records and validation tooling
+
+**Files examined:** LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md; LAB-004_CORRECTIVE_ACTION_AND_EFFECTIVENESS_PLAN.md; LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv; LABORATORY_FORMS_AND_REGISTERS_PACK.md; LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md; LABORATORY_TESTING_MASTER_PLAN.md; tests/test_validate_lab_matrix.py; tools/validate_lab_matrix.py.
+
+### Findings
+
+**IA-003-OFI-13 — Laboratory matrix is structurally valid but substantively incomplete by design.** Independent parse of the current CSV: 27 data rows, 20 columns, 27 unique Matrix_IDs. All 27 rows remain HOLD. The current values show unresolved applicability for 26 rows (the remaining row is process-dependent); 12 rows have TBD method/version, 18 have TBD sample quantity/increments, 15 have TBD acceptance/action criterion and 24 have TBD turnaround. This confirms that the matrix is a candidate-test inventory only, not an operational schedule. The all-HOLD control is appropriate; the missing fields are not defects to fill by guessing.
+
+**IA-003-OFI-14 — Source-ID validation is syntactic, not referential.** The validator requires a token matching SRC-## but does not confirm that every referenced ID exists in the source register, that the cited clause is exact/current, or that the reference is applicable to the row. The test suite checks eight negative cases, but does not test a syntactically valid yet nonexistent source ID, malformed quoting, empty file, or a CSV with header only. Keep the validator classified as a structural pre-check, not technical or regulatory validation. Add referential and edge-case tests only after the portfolio review and without introducing paid/hosted runners.
+
+**IA-003-OFI-15 — Laboratory forms pack is a blank template set.** Chain of custody, raw data, OOS, equipment/calibration, method validation, analyst competence, external lab, environmental monitoring, utilities, shelf-life, retains and KPI forms are useful proposed controls. No completed sample records, analyst authorizations, calibration certificates, proficiency results or external lab scopes are present. No laboratory operation has been verified.
+
+**IA-003-OFI-16 — Source register remains a desk-source map, not a completed legal register.** The source file identifies scheme, ISO, Codex and candidate Gulf references, and explicitly leaves Saudi adoption of GSO 1016:2015 / draft successor unresolved. No binding legal limit may be copied into the matrix until jurisdiction, product, market, current adoption and exact source are verified. The December 2026 BoS list must be rechecked at formal approval.
+
+**IA-003-NC-07 — Document register did not distinguish planned documents from existing controlled records (corrected).** FSMS-001 through FSMS-010 were listed as DRAFT although no corresponding files existed, and the register did not include exact repository paths. This could make a planned document appear to exist. Correction: added Record_Existence and Repository_Path; marked FSMS-001…010 as PLANNED — NOT CREATED; mapped the other 27 records to exact repository paths. Independent structural check: 37 rows, 13 columns, 37 unique IDs, all 27 EXISTING paths resolve to files in the live Git tree, and 10 planned records are explicitly NOT CREATED. The change is read-back verified. This is an office document-control NC; it is not a site FSSC nonconformity.
+
+**IA-003-OFI-17 — CAPA status reconciliation.** LAB-004 now records the successful GitHub Actions execution #50227288013 for the committed validator and eight negative fixtures. CA-04 is marked IMPLEMENTED / EXECUTION-TESTED, with independent IVV review and effectiveness still OPEN. The hosted workflow was removed after that run; no recurring automation is active. Account billing state was not verified, so no claim of zero quota impact is made.
+
+### Disposition
+All eight remaining non-self-review FSSC files received first-pass review. Therefore 36 of 36 review-eligible files in the 37-file FSSC inventory have a first-pass desk review. IA-003 itself is excluded from self-review and requires an independent human reviewer. First-pass desk review does not equal clause-by-clause validation, independent audit or site approval.
+
+
+## 16. Fifth review batch — office governance, roles, dashboard, design and migration
+
+**Coverage:** all 39 non-FSSC files in the target repository were inspected at first-pass content/structure level: root charter/instructions/security/README; 13 role charters and roster; knowledge policy/profile; office board/ledger/decision and zero-cost policies; three workflows; two templates; dashboard HTML/CSS/JS/README/design system; local project skills; upstream integration register; migration record; and DSA-001 task brief. Some historical ledger and policy sections were sampled for consistency rather than independently re-audited line-by-line.
+
+### Confirmed strengths
+- Exactly 13 role IDs are listed in the roster; the dashboard contains 13 role cards, each linked to an existing role file, and its owner selector includes all 13 roles.
+- Dashboard explicitly labels itself a local prototype; local task metrics are derived from browser-local tasks. It does not claim agent execution, GitHub sync, background workers or public deployment.
+- Arabic RTL, viewport metadata, responsive breakpoints (700px and 390px), visible focus styling and reduced-motion CSS are present in the inspected source.
+- Local task storage now catches read/parse and write errors and prevents overwriting stored tasks when the prior read fails. Node syntax check was reported in the prior verified ledger; a real mobile-browser interaction test has not been evidenced.
+- Zero-cost and approval boundaries are explicit across charter, AGENTS.md, role charters and policy. No paid integration or public deployment was performed in this review.
+- Local .agents/skills/ files are clearly labelled as repository instructions for compatible coding environments, not as skills automatically active in ChatGPT.
+
+### Findings and corrections
+
+**IA-003-NC-08 — Office control records were stale or internally inconsistent (corrected).** The Operating Board's IA-003 row was outside its Markdown table, and its AO-001/AO-002/AO-003 statuses did not reflect current evidence. Correction: rebuilt the active-work table, made IA-003 the single P0 review task, marked site-specific FSMS and DSA architecture BLOCKED by the review-first/site-evidence gates, and recorded workflow design as VERIFIED with effectiveness still OPEN. Read-back verified.
+
+**IA-003-OFI-18 — Knowledge folder map did not match the actual repository.** The old policy described numbered folders that do not exist. Correction: replaced the map with the live repository structure and clarified that record lifecycle states are distinct from task workflow states. Read-back verified.
+
+**IA-003-OFI-19 — Migration record was stale and omitted privacy exclusions.** Live tree comparison: target Ai-office has 76 files; source Office-ai has 65; 60 paths are common (32 identical blobs, 28 differing); five source-only paths; 16 target-only paths. Four source-only FSSC documents contain user career/site context, employer identity or a specific incident and are withheld from direct migration into the public target. TEST_WRITE_ACCESS.md is a temporary test artifact and is not migrated. The migration record now records these facts and requires privacy-safe rewrites before any transfer. No sensitive source document was copied.
+
+**IA-003-OFI-20 — Upstream star evidence needed refreshing.** The integration register used approximate trend/catalog counts and included an ECC repository that could not be verified at the endpoint used. Correction: updated the six retained candidates with official GitHub API star snapshots dated 2026-12-18, sorted descending, and removed the unverified ECC entry. This does not install any upstream skill or copy code.
+
+**IA-003-OFI-21 — Public repository privacy hygiene.** The laboratory master plan contained product-family examples derived from the Principal's broader work history. Correction: removed those examples and replaced them with an explicit statement that no site product family is confirmed. Principal profile and career-advisor charter were previously sanitized. Four source-only FSSC files remain excluded pending privacy-safe rewrite. A complete secret-scanning/security audit has not been performed.
+
+**IA-003-OFI-22 — Dashboard behavior remains only partially tested.** Static source checks confirm the role directory, links, owner options, RTL and responsive/accessibility hooks. No browser automation, Android device test, keyboard-only test or screen-reader test was performed in this review. Public Pages deployment remains unapproved and was not attempted.
+
+### Overall review disposition
+- FSSC inventory: 36/36 review-eligible files received first-pass desk review; IA-003 self-review is prohibited.
+- Office/dashboard/governance inventory: 39/39 files received first-pass content/structure review, with the historical ledger sampling limitation above.
+- Whole target repository: 75 of 76 files have received first-pass desk review; the remaining IA-003 review record requires independent human review.
+- Source-target migration: parity differences and privacy exclusions are recorded; 28 changed common paths have not all received a dedicated source-to-target content reconciliation. Migration is NOT COMPLETE.
+- Independent human audit/technical review, full security scan, mobile browser tests, and effectiveness sampling remain OPEN.
+- No site-specific FSSC implementation, legal conformity, certification readiness, laboratory approval or product-release authority is claimed.
+
+**Management recommendation:** ACCEPT the portfolio review as a first-pass desk review with the above limitations; keep all site-specific FSMS tasks BLOCKED; keep AO-002 workflow effectiveness OPEN; do not resume dashboard redesign or migrate sensitive source documents until the Principal approves the next phase.
