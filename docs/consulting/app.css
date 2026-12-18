@@ -157,3 +157,13 @@ main{min-width:0}
 @media(min-width:621px) and (max-width:900px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{.topbar,.sidebar,.page-title,.report-actions,.notice,.toast{display:none!important}.shell{display:block;padding:0}.page{display:none!important}#page-reports{display:block!important}.report-preview{border:0;box-shadow:none}body{background:#fff}}
+
+/* Clause traceability and report tables */
+.reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.reference-grid input{min-width:0;width:100%;font-size:.88rem}
+.question .evidence{width:100%;box-sizing:border-box}
+#report-preview table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem}
+#report-preview th,#report-preview td{border:1px solid var(--border,#d8dee5);padding:8px;text-align:right;vertical-align:top}
+#report-preview th{font-weight:700;background:var(--surface-2,#eef2f5)}
+@media(max-width:680px){.reference-grid{grid-template-columns:1fr}#report-preview{overflow-wrap:anywhere}}
+@media print{#report-preview table{font-size:9pt;break-inside:auto}#report-preview tr{break-inside:avoid}}
