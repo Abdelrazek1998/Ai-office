@@ -46,7 +46,7 @@ const docsSeed=[
 ["CHK-START-001","Checklist","قائمة فحص بداية التشغيل","الخط والمعدة والمواد والملصق والنظافة والإعداد."],
 ["FRM-CAPA-001","Form","نموذج CAPA","وصف الحالة والأدلة والسبب والإجراء والفاعلية."]
 ].map(x=>({id:x[0],type:x[1],title:x[2],desc:x[3],version:"0.1",state:"مسودة"}));
-let db=load(),activeAudit=null,activeSection=null;
+let db=load(),activeAudit=null,activeSection=null,activeDocId=null;
 function load(){try{return JSON.parse(localStorage.getItem(DB))||{audits:[],ncs:[],docs:docsSeed}}catch{return{audits:[],ncs:[],docs:docsSeed}}}
 function save(){try{localStorage.setItem(DB,JSON.stringify(db));return true}catch{toast("تعذر الحفظ؛ مساحة التخزين قد تكون ممتلئة.");return false}}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -128,9 +128,51 @@ $("#nc-grade").onchange=deadlineHint;$("#nc-context").onchange=deadlineHint;
 $("#nc-audit").onchange=()=>{const a=db.audits.find(x=>x.id===$("#nc-audit").value);const opts=a?a.sections.flatMap(s=>s.items.map(q=>({id:q.id,label:s.name+" – "+q.question,clause:q.clause,subclause:q.subclause,standard:q.referenceStandard,related:q.relatedClauses}))):[];$("#nc-question").innerHTML='<option value="">اختر بندًا من المراجعة (اختياري)</option>'+opts.map(q=>'<option value="'+esc(q.id)+'">'+esc(q.label.slice(0,150))+'</option>').join("")};
 $("#nc-question").onchange=()=>{const a=db.audits.find(x=>x.id===$("#nc-audit").value),q=a?.sections.flatMap(s=>s.items).find(x=>x.id===$("#nc-question").value);if(q){$("#nc-clause").value=[q.referenceStandard||a.standard,q.clause,q.subclause].filter(Boolean).join(" – ");$("#nc-related").value=q.relatedClauses||""}};
 $("#nc-form").onsubmit=e=>{e.preventDefault();const a=db.audits.find(x=>x.id===$("#nc-audit").value),desc=$("#nc-description").value.trim();if(!desc){toast("أدخل وصف الحالة والدليل.");return}const text=desc+" "+$("#nc-clause").value;const suggestions=db.docs.filter(d=>/CAPA|عدم المطابقة|مراقبة|تنظيف|تتبع|استلام|معدن|وثائق/i.test(d.title+" "+d.desc)).slice(0,5).map(d=>d.code+" – "+d.title);const n={id:uid(),auditId:a?.id||"",clause:$("#nc-clause").value,relatedClauses:$("#nc-related").value,questionId:$("#nc-question").value,description:desc,grade:$("#nc-grade").value,context:$("#nc-context").value,correction:$("#nc-correction").value,root:$("#nc-root").value,action:$("#nc-action").value,owner:$("#nc-owner").value,due:$("#nc-due").value,status:$("#nc-status").value,suggestions,created:new Date().toISOString()};db.ncs.push(n);if(save()){e.target.reset();deadlineHint();renderNC();renderHome();toast("تم حفظ حالة عدم المطابقة.")}};
-function renderDocs(){const q=$("#doc-search").value.toLowerCase(),f=$("#doc-filter").value;const arr=db.docs.filter(d=>(!f||d.type===f)&&(!q||(d.title+" "+d.code+" "+d.desc).toLowerCase().includes(q)));$("#doc-list").innerHTML=arr.map(d=>'<article class="doc-card"><span class="tag">'+esc(d.type)+' • '+esc(d.version||"0.1")+'</span><h4>'+esc(d.title)+'</h4><p>'+esc(d.desc)+'</p><small class="muted">'+esc(d.code)+' • '+esc(d.state||"مسودة")+'</small><button class="secondary" data-doc="'+d.id+'">عرض / نسخ محتوى مختصر</button></article>').join("")||'<div class="empty-state">لا توجد وثائق مطابقة للبحث.</div>';$$("[data-doc]").forEach(b=>b.onclick=()=>{const d=db.docs.find(x=>x.id===b.dataset.doc);alert(d.code+" – "+d.title+"\n\n"+d.desc+"\n\nهذه بطاقة وصف أولية وليست إجراءً معتمدًا أو تعليمات تشغيل كاملة.")})}
+function docContent(d){return d.content||{}}
+function docPreviewHTML(d){
+ const c=docContent(d),sections=[["الغرض",c.purpose||d.desc],["النطاق",c.scope],["المسؤوليات والصلاحيات",c.responsibilities],["خطوات التنفيذ",c.procedure],["المراقبة ومعايير القبول",c.monitoring],["السجلات والنماذج المرتبطة",c.records],["التحقق ومراجعة الفاعلية",c.verification]];
+ return '<header class="doc-preview-title"><span>'+esc(d.type)+' • '+esc(d.code)+'</span><h2>'+esc(d.title)+'</h2><p>الإصدار '+esc(d.version||"0.1")+' • المراجعة '+esc(d.revision||1)+' • الحالة: '+esc(d.state||"مسودة")+'</p></header>'+sections.map(([name,value])=>'<section class="doc-preview-section"><h4>'+name+'</h4><p>'+esc(value||"لم يتم إدخال محتوى بعد.")+'</p></section>').join("")+'<footer class="doc-preview-footer"><span>المراجع / المعتمد: '+esc(d.approver||"غير محدد")+'</span><span>تاريخ الاعتماد: '+esc(d.approvalDate||"غير محدد")+'</span></footer><p class="doc-preview-disclaimer">نموذج محلي قابل للتخصيص؛ لا يصبح إجراءً معتمدًا إلا بعد المراجعة والاعتماد والتحقق وفق نظام المنشأة.</p>'
+}
+function docPlainText(d){
+ const c=docContent(d);
+ return [d.title,d.code+" | "+d.type+" | "+(d.version||"0.1")+" | "+(d.state||"مسودة"),"", "الغرض",c.purpose||d.desc,"النطاق",c.scope,"المسؤوليات والصلاحيات",c.responsibilities,"خطوات التنفيذ",c.procedure,"المراقبة ومعايير القبول",c.monitoring,"السجلات والنماذج المرتبطة",c.records,"التحقق ومراجعة الفاعلية",c.verification,"المراجع / المعتمد",d.approver,"تاريخ الاعتماد",d.approvalDate,"","نموذج محلي؛ يلزم مراجعته واعتماده قبل الاستخدام."].filter(x=>x!==undefined&&x!==null).join("\n");
+}
+function openDoc(id){
+ const d=db.docs.find(x=>x.id===id);if(!d)return;
+ activeDocId=id;const c=docContent(d);
+ $("#doc-edit-id").value=d.id;$("#doc-edit-title").value=d.title||"";$("#doc-edit-code").value=d.code||"";
+ $("#doc-edit-type").value=d.type||"SOP";$("#doc-edit-status").value=d.state||"مسودة";
+ $("#doc-edit-purpose").value=c.purpose||d.desc||"";$("#doc-edit-scope").value=c.scope||"";
+ $("#doc-edit-responsibilities").value=c.responsibilities||"";$("#doc-edit-procedure").value=c.procedure||"";
+ $("#doc-edit-monitoring").value=c.monitoring||"";$("#doc-edit-records").value=c.records||"";
+ $("#doc-edit-verification").value=c.verification||"";$("#doc-edit-approver").value=d.approver||"";
+ $("#doc-edit-approval-date").value=d.approvalDate||"";
+ $("#doc-editor-meta").textContent=(d.code||"بدون كود")+" • مراجعة "+(d.revision||1)+" • "+(d.state||"مسودة");
+ $("#doc-preview").innerHTML=docPreviewHTML(d);$("#doc-workspace").hidden=false;
+ $("#doc-workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderDocs(){
+ const q=$("#doc-search").value.toLowerCase(),f=$("#doc-filter").value;
+ const arr=db.docs.filter(d=>(!f||d.type===f)&&(!q||(d.title+" "+d.code+" "+d.desc).toLowerCase().includes(q)));
+ $("#doc-list").innerHTML=arr.map(d=>'<article class="doc-card"><span class="tag">'+esc(d.type)+' • مراجعة '+esc(d.revision||1)+'</span><h4>'+esc(d.title)+'</h4><p>'+esc(d.desc)+'</p><small class="muted">'+esc(d.code)+' • '+esc(d.state||"مسودة")+'</small><button class="secondary" data-doc="'+d.id+'">فتح محرر الوثيقة</button></article>').join("")||'<div class="empty-state">لا توجد وثائق مطابقة للبحث.</div>';
+ $$("[data-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.doc));
+}
 $("#doc-search").oninput=renderDocs;$("#doc-filter").onchange=renderDocs;
-$("#doc-form").onsubmit=e=>{e.preventDefault();const d={id:uid(),code:$("#doc-code").value.trim(),type:$("#doc-type").value,title:$("#doc-title").value.trim(),desc:$("#doc-desc").value.trim(),version:"0.1",state:"مسودة"};db.docs.push(d);if(save()){e.target.reset();renderDocs();renderHome();toast("أضيفت الوثيقة للمكتبة كمسودة.")}};
+$("#doc-form").onsubmit=e=>{e.preventDefault();const d={id:uid(),code:$("#doc-code").value.trim(),type:$("#doc-type").value,title:$("#doc-title").value.trim(),desc:$("#doc-desc").value.trim(),version:"0.1",revision:1,state:"مسودة",content:{purpose:$("#doc-desc").value.trim()}};db.docs.push(d);if(save()){e.target.reset();renderDocs();renderHome();toast("أضيفت الوثيقة للمكتبة كمسودة.")}};
+$("#doc-editor-form").onsubmit=e=>{
+ e.preventDefault();const d=db.docs.find(x=>x.id===$("#doc-edit-id").value);if(!d)return;
+ const state=$("#doc-edit-status").value,approver=$("#doc-edit-approver").value.trim(),approvalDate=$("#doc-edit-approval-date").value;
+ if(state==="معتمد داخليًا"&&(!approver||!approvalDate||!$("#doc-edit-procedure").value.trim()||!$("#doc-edit-scope").value.trim())){toast("للاعتماد الداخلي أدخل النطاق وخطوات التنفيذ واسم المعتمد وتاريخ الاعتماد.");return}
+ d.title=$("#doc-edit-title").value.trim();d.code=$("#doc-edit-code").value.trim();d.type=$("#doc-edit-type").value;d.state=state;
+ d.content={purpose:$("#doc-edit-purpose").value.trim(),scope:$("#doc-edit-scope").value.trim(),responsibilities:$("#doc-edit-responsibilities").value.trim(),procedure:$("#doc-edit-procedure").value.trim(),monitoring:$("#doc-edit-monitoring").value.trim(),records:$("#doc-edit-records").value.trim(),verification:$("#doc-edit-verification").value.trim()};
+ d.approver=approver;d.approvalDate=approvalDate;d.revision=(Number(d.revision)||1)+1;d.updatedAt=new Date().toISOString();
+ if(save()){renderDocs();$("#doc-editor-meta").textContent=d.code+" • مراجعة "+d.revision+" • "+d.state;$("#doc-preview").innerHTML=docPreviewHTML(d);renderHome();toast("تم حفظ محتوى الوثيقة محليًا.")};
+};
+$("#doc-editor-form").addEventListener("input",()=>{const d=db.docs.find(x=>x.id===$("#doc-edit-id").value);if(!d)return;const draft={...d,title:$("#doc-edit-title").value,code:$("#doc-edit-code").value,type:$("#doc-edit-type").value,state:$("#doc-edit-status").value,approver:$("#doc-edit-approver").value,approvalDate:$("#doc-edit-approval-date").value,content:{purpose:$("#doc-edit-purpose").value,scope:$("#doc-edit-scope").value,responsibilities:$("#doc-edit-responsibilities").value,procedure:$("#doc-edit-procedure").value,monitoring:$("#doc-edit-monitoring").value,records:$("#doc-edit-records").value,verification:$("#doc-edit-verification").value}};$("#doc-preview").innerHTML=docPreviewHTML(draft)});
+$("#doc-close").onclick=()=>{$("#doc-workspace").hidden=true;activeDocId=null};
+$("#doc-print").onclick=()=>{document.body.classList.add("print-doc");window.print();window.onafterprint=()=>document.body.classList.remove("print-doc")};
+$("#doc-export").onclick=()=>{const d=db.docs.find(x=>x.id===activeDocId);if(d)download((d.code||"document")+".txt",docPlainText(d),"text/plain;charset=utf-8")};
+
 function reportHTML(){const a=current();if(!a)return "<p>لا توجد مراجعة محددة.</p>";const s=score(a);return '<h2>تقرير مراجعة – '+esc(a.org)+'</h2><p>مقدم الطلب: '+esc(a.contactName||'')+' | '+esc(a.city||'')+', '+esc(a.country||'')+' | '+esc(a.industryLabel)+' | '+esc(a.standard)+' | '+esc(a.date)+'</p><p>المنتجات: '+esc((a.products||[]).join('، '))+'</p><p>العمليات: '+esc((a.processes||[]).join('، '))+'</p><h3>النتيجة: '+s.pct+'%</h3><p>مطابق '+s.yes+' | غير مطابق '+s.no+' | لا ينطبق '+s.na+' | لم يفحص '+s.pending+'</p>'+a.sections.map(sec=>'<h3>'+esc(sec.name)+'</h3><table><thead><tr><th>السؤال / المتطلب</th><th>المرجع</th><th>النتيجة</th><th>الأدلة الموضوعية</th></tr></thead><tbody>'+sec.items.map(q=>'<tr><td>'+esc(q.question)+'</td><td>'+esc(q.referenceStandard||a.standard)+' – '+esc(q.clause||"غير محدد")+(q.subclause?"."+esc(q.subclause):"")+(q.relatedClauses?"<br>متطلبات مرتبطة: "+esc(q.relatedClauses):"")+'</td><td>'+({yes:"مطابق",no:"غير مطابق",na:"لا ينطبق",pending:"لم يفحص"}[q.status])+'</td><td>'+esc(q.evidence||"لم يسجل")+'</td></tr>').join("")+'</tbody></table>').join("")+'<h3>سجل عدم المطابقة</h3><table><thead><tr><th>المرجع الأكثر تحديدًا</th><th>البنود المرتبطة</th><th>الوصف والدليل</th><th>التصنيف</th><th>الحالة</th></tr></thead><tbody>'+db.ncs.filter(n=>n.auditId===a.id).map(n=>'<tr><td>'+esc(n.clause)+'</td><td>'+esc(n.relatedClauses||"—")+'</td><td>'+esc(n.description)+'</td><td>'+esc(n.grade)+'</td><td>'+esc(n.status)+'</td></tr>').join("")+'</tbody></table><p><small>تقييم داخلي استرشادي؛ لا يمثل قرار جهة تصديق ولا شهادة مطابقة. يجب التحقق من كل إحالة معيارية مع النسخة المعتمدة.</small></p>'}
 function renderReport(){$("#report-preview").innerHTML=reportHTML()}
 $("#print-report").onclick=()=>{renderReport();window.print()};
