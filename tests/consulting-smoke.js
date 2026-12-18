@@ -185,6 +185,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#nc-description").fill("احتمال تلامس تبادلي لمسببات الحساسية بعد تغيير المنتج");
   await page.locator("#nc-advisor-run").click();
   if(!(await page.locator("#nc-advisor").innerText()).includes("مصفوفة الحساسية"))throw new Error("CAPA advisor did not identify allergen-specific controls");
+  if(await page.locator("#nc-advisor [data-apply-capa]").count()!==4)throw new Error("CAPA advisor did not render all four apply controls");
+  await page.locator("#nc-advisor [data-apply-capa=\"root\"]").click();
+  if(!(await page.locator("#nc-root").inputValue()).includes("مصفوفة الحساسية"))throw new Error("CAPA advisor root-cause suggestion did not transfer to its field");
   await page.locator("#nc-description").fill("فشل اختبار كاشف المعادن ومرور منتج غير مطابق");
   await page.locator("#nc-correction").fill("تم عزل الحالة التجريبية");
   await page.locator("#nc-root").fill("سبب تجريبي موثق");
