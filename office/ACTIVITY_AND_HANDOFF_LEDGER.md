@@ -96,3 +96,26 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Scope limitation:** These are baseline methods/registers, not proof of site implementation, compliance, or audit readiness. Site-specific records remain subject to confidentiality and evidence review before public migration.
 
 **Next handoff:** IA-01 review remaining project procedures, checklists, site assumptions and public exposure; FS-01 validate technical applicability and V7 references; DSA-01 continue only with cleared files; GM-01 reject any unsupported claim of conformity. KM-01 brief these changes to the next role.
+
+
+## Migration batch AO-MIG-006 — 2026-12-18
+
+**Role:** DSA-01; IA-01 privacy gate; FS-01 technical handoff; KM-01 continuity record.  
+**Status:** VERIFIED — source/target content matched on read-back.
+
+| Source path | Target result |
+|---|---|
+| projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md | Created and read-back verified |
+| projects/FSSC22000_V7/IVV-01_VALIDATION_VERIFICATION_CHECKLIST.md | Created and read-back verified |
+| projects/FSSC22000_V7/SUPPLIER_APPROVAL_AND_MONITORING_PROCEDURE.md | Created and read-back verified |
+| projects/FSSC22000_V7/TRACEABILITY_WITHDRAWAL_RECALL_PROCEDURE.md | Created and read-back verified |
+| projects/FSSC22000_V7/NONCONFORMING_PRODUCT_AND_PRODUCT_HOLD_PROCEDURE.md | Created and read-back verified |
+| projects/FSSC22000_V7/SITE_DATA_REQUEST.md | Created and read-back verified |
+| projects/FSSC22000_V7/MASTER_IMPLEMENTATION_PLAN.md | Created and read-back verified |
+| projects/FSSC22000_V7/OPEN_ITEMS.md | Created and read-back verified |
+
+**Privacy hold:** PROJECT_BRIEF.md, OPS-001_OPERATIONAL_REVIEW.md, PROVISIONAL_PRODUCTION_LINE_LAYOUT_MODEL.md, and FOOD_CHAIN_CATEGORY_ASSESSMENT.md were inspected but not copied because they contain employer-specific or user-reported operational context. They need sanitization or explicit private-repository approval. No factory systems were accessed and no factory personnel were contacted.
+
+**Remaining source-only paths at last parity check:** TEST_WRITE_ACCESS.md; FOOD_CHAIN_CATEGORY_ASSESSMENT.md; PROJECT_BRIEF.md; OPS-001_OPERATIONAL_REVIEW.md; PROVISIONAL_PRODUCTION_LINE_LAYOUT_MODEL.md; and TASK-FSMS-001 through TASK-FSMS-007. A fresh tree comparison is required before declaring migration complete.
+
+**Next handoff:** IA-01 reviews privacy and sanitization; FS-01 validates technical requirements and V7 source references; DSA-01 reconciles remaining paths without overwrites; GM-01 enforces the APPROVE / REVISE / HOLD gate. KM-01 briefs this state before the next work item.
