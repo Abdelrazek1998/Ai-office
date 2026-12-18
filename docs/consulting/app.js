@@ -250,7 +250,7 @@ function auditReferenceIds(standard,industry,profile){
 function fsscClauseData(a){
  const lib=window.FSCO_REFERENCE_LIBRARY?.fsscV7;
  if(!lib||a?.standard!=="FSSC 22000 V7")return [];
- const code=a.industry,group=code.startsWith("C")?"C":code.startsWith("F")?"F":code;
+ const code=a.industry||"",group=code.startsWith("C")?"C":code.startsWith("F")?"F":code;
  const applies=r=>{const scopes=r.appliesTo||[];if(scopes.includes("ALL"))return true;if(scopes.includes("ALL_EXCEPT_FII"))return code!=="FII";if(scopes.includes("ALL_EXCEPT_I"))return code!=="I";return scopes.includes(code)||(scopes.includes("C")&&group==="C")||(scopes.includes("F")&&group==="F")};
  return (lib.additionalRequirements||[]).filter(applies);
 }
