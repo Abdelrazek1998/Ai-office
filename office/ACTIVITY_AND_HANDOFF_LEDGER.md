@@ -28,7 +28,7 @@
 - Source baseline: Abdelrazek1998/Office-ai.
 - Both are reachable through the connected GitHub integration at this review.
 - Target write access has been tested and verified.
-- Target currently contains only a partial subset of the source baseline plus the newly added memory/handoff controls. Full migration is not complete.
+- Live tree comparison: target Ai-office has 76 files; source Office-ai has 65; 60 common paths (32 identical blobs, 28 differing), five source-only paths and 16 target-only paths. Four source-only FSSC documents are withheld pending privacy-safe rewrite; TEST_WRITE_ACCESS.md is not migrated. Full migration is not complete.
 
 ### Role status
 - KM-01: mandatory continuity gate defined and read-back verified.
@@ -38,10 +38,10 @@
 - Other specialists: receive relevant context briefs before assignment; no independent background activity is implied.
 
 ### Immediate next actions
-1. DSA-01: complete a file inventory and source-to-target parity matrix without overwriting existing target files.
-2. IA-01: review the migration plan for public-repository data exposure and completeness.
-3. GM-01: approve each migration batch only after read-back and checks.
-4. KM-01: update this ledger after each verified batch and brief all affected roles.
+1. Obtain independent human review of IA-003 and IA-01-authored review records.
+2. Reconcile the 28 changed common source/target paths and decide which target-only records are authoritative additions.
+3. Keep the four sensitive source-only FSSC documents excluded until privacy-safe replacements are approved.
+4. Run a real Android/browser test only after the Principal authorizes the next phase; keep public deployment blocked.
 
 ## Status definitions
 VERIFIED = directly checked. REPORTED = user/role statement not independently checked. PLANNED = not executed. BLOCKED = cannot proceed. PENDING VERIFICATION = evidence incomplete or conflicting. NOT TESTED = artifact exists but test not run.
@@ -291,3 +291,24 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Not yet done:** substantive review of all 37 FSSC files and remaining office/dashboard/root files; independent human review; effectiveness verification. No AO-CA action is closed. New lab-only expansion is frozen.
 
 **Next handoff:** IA-01 and KM-01 perform the portfolio review; PM-01/GM-01 reconcile dependencies and work-package sequence; FS-01, RA-01, OP-01 and IVV-01 challenge the full technical/operational architecture. GM-01 must report cross-workstream findings, not only laboratory progress.
+
+
+## Portfolio-wide review closeout — IA-003 — 2026-12-18
+
+**Role passes:** KM-01 context retrieval; IA-01 first-pass desk review; IVV-01 technical/validation challenge; DSA-01 dashboard/code and migration review; OP-01 operational reality check; FS-01/RA-01 review of FSSC technical/source records; PM-01 dependency/status reconciliation; GM-01 portfolio disposition; PCH-01 final reporting. These are sequential virtual role passes performed by the assistant in an active session, not independent human employees or background agents.
+
+**Actual coverage and evidence:**
+- FSSC project inventory: 36 of 36 review-eligible files first-pass reviewed; IA-003 itself excluded from self-review.
+- Office/governance/dashboard inventory: 39 of 39 files first-pass content/structure reviewed; historical ledger sections were sampled, not re-audited line-by-line.
+- Total target repository: 75 of 76 files received first-pass desk review. Independent human review of IA-003 remains required.
+- Live source-target comparison: target 76 files, source 65, 60 common paths (32 identical, 28 different), 5 source-only and 16 target-only.
+- Four source-only FSSC files were inspected and withheld from direct migration because they include employer/site incident or user career/location context. Temporary TEST_WRITE_ACCESS.md is not migrated.
+- DOCUMENT_REGISTER.csv now has 37 records, 13 columns, unique IDs; 10 planned records are explicitly NOT CREATED; 27 existing records have exact paths resolving to the live tree.
+- The 27-row laboratory matrix remains HOLD in every row; it is not approved for routine use.
+- Dashboard has 13 role cards and owner options; no browser/mobile interaction test or public deployment was performed.
+
+**Corrections read-back verified:** document register existence/path fields; LAB-004 CA-04 execution status; removal of career-history-derived product examples from public lab plan; knowledge policy repository map; Operating Board active task table; migration parity/privacy record; upstream star snapshot refresh and removal of unverified ECC candidate.
+
+**Open:** independent human review; complete source/target content reconciliation of 28 changed paths; full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness challenge; Saudi legal applicability and actual site scope/product/process evidence. No FSSC operational approval, site conformity or certification readiness is claimed.
+
+**Next handoff:** PCH-01 to present IA-003 review disposition and recommend the next phase only after independent human review and Principal decision.
