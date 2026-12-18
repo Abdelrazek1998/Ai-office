@@ -176,6 +176,15 @@ const server = http.createServer((req,res)=>{
   await page.locator("#audit-filter-reset").click();
 
   await page.locator('[data-page="nc"]').click();
+  await page.locator("#nc-context").selectOption("cert");
+  await page.locator("#nc-grade").selectOption("Minor");
+  if(!(await page.locator("#fssc-deadline").innerText()).includes("Part 3, 6.2.1"))throw new Error("Minor FSSC V7 deadline is missing its verified scheme reference");
+  await page.locator("#nc-grade").selectOption("Major");
+  if(!(await page.locator("#fssc-deadline").innerText()).includes("Part 3, 6.2.2"))throw new Error("Major FSSC V7 deadline is missing its verified scheme reference");
+  await page.locator("#nc-grade").selectOption("Critical");
+  if(!(await page.locator("#fssc-deadline").innerText()).includes("Part 3, 6.2.3"))throw new Error("Critical FSSC V7 deadline is missing its verified scheme reference");
+  await page.locator("#nc-context").selectOption("internal");
+  if((await page.locator("#fssc-deadline").innerText()).includes("28 يومًا تقويميًا"))throw new Error("Certification-body deadlines were incorrectly applied to internal reviews");
   await page.locator("#nc-description").fill("فشل اختبار كاشف المعادن ومرور منتج غير مطابق");
   await page.locator("#nc-advisor-run").click();
   const metalAdvice=await page.locator("#nc-advisor").innerText();
