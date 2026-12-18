@@ -1,148 +1,140 @@
-# FOOD SAFETY ATLAS — Design System 01
+# FOOD SAFETY ATLAS — Design System 02
 
-Status: PROPOSED FOUNDATION / NOT FULLY IMPLEMENTED
+Status: CANONICAL DIRECTION / IMPLEMENTATION SYNC REQUIRED
 Owner: Design System Engineer; approver: Design Director
+Canonical visual baseline: Operations Studio v2 on main
 Date: 2026-12-19
 
-## 1. Product identity
+## 1. Identity and design thesis
 
-**Name:** FOOD SAFETY ATLAS
-**Descriptor:** The Operational Control Room
-**Design principle:** Make complex food-safety work legible, traceable and calm. The interface should feel like a professional operational instrument, not a generic analytics dashboard or decorative 3D demo.
+Product identity: **FOOD SAFETY ATLAS**
+Descriptor: **Operational Food Safety Workspace**
 
-Brand mark direction: a geometric compass/atlas mark. Use as a consistent local SVG asset; no external icon/font/CDN dependency. The process map is a working navigation and context surface, not decoration. A fully accessible 2D/list alternative is mandatory.
+Visual thesis: a calm, light operational workspace for complex food-safety work. The product should feel precise, trustworthy and task-led—not like a generic admin template, not like a dark neon dashboard, and not like a decorative 3D showcase.
 
-## 2. Foundation tokens
+The identity may use a compass/atlas-inspired mark and an interactive process map only where the visual helps users understand scope, process or workflow. Do not imply that an illustrative process diagram is the user's actual factory layout. The canonical v2 direction removes the illustrative factory scene from first-screen dominance; if an Atlas map is reintroduced, it must be compact, evidence-linked and paired with a full semantic list alternative.
 
-These tokens extend the current prototype palette; values are CSS-ready proposals. Existing CSS is not yet fully tokenized.
+## 2. Canonical palette (from current main design tokens)
 
-| Token | Value | Use |
+| Token | Value | Role |
 |---|---|---|
-| color.canvas | #0A1118 | App background |
-| color.surface | #101C26 | Main panels |
-| color.surface-raised | #14232E | Cards / raised areas |
-| color.surface-emphasis | #1B303B | Hover / selected backgrounds |
-| color.border | #263B47 | Dividers |
-| color.border-strong | #36515D | Emphasized borders |
-| color.text-primary | #E9F0F2 | Main text |
-| color.text-secondary | #91A5AD | Supporting text |
-| color.text-soft | #BAC9CC | Secondary emphasis |
-| color.brand-primary | #70C9B4 | Main brand / action |
-| color.brand-bright | #A3E0CE | High contrast brand accent |
-| color.warning | #D9B57A | Caution / pending verification |
-| color.danger | #E58D83 | Error / destructive |
-| color.info | #88B8D0 | Informational state |
-| color.success | #70C9B4 | Verified success (pair with text/icon) |
+| bg | #F4F6F8 | Cool neutral app canvas |
+| surface | #FFFFFF | Work surfaces |
+| surface-2 | #EDF1F5 | Grouped/secondary surfaces |
+| surface-3 | #DCE4EA | Hover/selected neutral surface |
+| ink | #172B3A | Primary text |
+| ink-2 | #405465 | Secondary text |
+| muted | #596D7B | Supporting text |
+| line | #DCE4EA | Dividers/borders |
+| line-strong | #C5D1DA | Stronger boundaries |
+| brand | #2456D7 | Primary actions and selected navigation |
+| brand-hover | #1946BD | Primary hover |
+| brand-soft | #E9EFFF | Soft selected/brand surface |
+| focus / brass | #E46A3B | Focus and attention accent |
+| success | #18794E | Success state |
+| warning | #805200 | Warning state |
+| danger | #BD3D36 | Error/destructive state |
+| info | #176B91 | Information state |
 
-Semantic colors must never be used as the sole carrier of meaning; add label/icon/state text. Confirm contrast ratios on actual component backgrounds before acceptance.
+Use semantic color only to reinforce labels and icons; never rely on color alone. Do not reintroduce the old dark teal tokens as a competing theme. Any Atlas accent must be approved as an extension, not a second palette.
 
 ## 3. Typography
 
-- Arabic-first system stack: Tahoma, Arial, sans-serif; no remote font dependency.
-- Use a clear Arabic UI font fallback chain available on platform.
-- Suggested scale: 12, 13, 14, 16, 18, 22, 28, 34 px; avoid microcopy below 12px for essential controls.
-- Body line-height 1.6–1.8 for Arabic legibility.
-- Use tabular numerals for measurements, dates and KPI values.
-- Technical abbreviations and standard IDs retain Latin direction and use bidi isolation where needed.
-- Heading levels are semantic, not only visually styled.
+- Arabic-first Tahoma, Arial, sans-serif system stack; no remote fonts.
+- Product UI uses one consistent family and a compact role-based scale.
+- Current body baseline: 15px / 1.7; essential controls and helper text must remain readable.
+- Use fixed type roles for display/title/body/label/data; no arbitrary section-specific sizes.
+- Tabular numerals for metrics, dates, measurements and identifiers.
+- Keep prose lines readable; avoid truncation of names, clauses or audit evidence.
 
-## 4. Layout and spacing
+## 4. Layout and density
 
-- 4px base spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48.
-- Desktop content max-width: 1440px; page gutters 24–36px.
-- Main desktop navigation: persistent sidebar; context remains visible in header or context spine.
-- Tablet: collapse sidebar; retain clear page navigation and context.
-- Mobile: single-column flow, drawer navigation, no horizontal page overflow at 320px.
-- Panel radius: 12–16px; use borders and tonal surfaces before heavy shadows.
-- Dense data tables may remain dense, but alignment, hierarchy, filters and detail-on-demand must be consistent.
+- Use one primary navigation system and one clear page title/primary action.
+- Preserve the global filter model and responsive collapse behavior.
+- Home is an overview that directs users to real records; queues/lists remain the main work surface.
+- Setup uses grouped, progressive sections; audit supports dense technical content with clear hierarchy.
+- NC/CAPA uses a staged workflow; library uses an editor/preview workspace; reports uses preview plus data actions.
+- Use panels only for meaningful grouping; avoid nested cards and repeated equal-sized decorative grids.
+- Keep context visible so users do not need to remember details from a prior screen.
 
-## 5. Breakpoints (proposed)
+## 5. Component contracts
 
-| Breakpoint | Behavior |
-|---|---|
-| >= 1151px | Full desktop shell; multi-column panels |
-| 851–1150px | Compact sidebar/context; reduced panel columns |
-| 561–850px | Tablet/mobile navigation model; stack main work areas |
-| <= 560px | Single-column mobile; compact cards and full-width actions |
-| 320px | Minimum supported viewport; no horizontal overflow |
-
-Breakpoints must be validated with Playwright screenshots and real devices before release.
-
-## 6. Component inventory and variants
+Every interactive component must define: default, hover, focus-visible, active/pressed, disabled, loading, error, empty and selected states as applicable.
 
 ### Navigation
-- Primary nav item: default, hover, active, focus, disabled.
-- Mobile drawer: closed, open, focus-visible, dismissible, backdrop.
-- Breadcrumb/context chip: current facility/process, stale/unsaved state.
+- Primary nav active state is restrained and readable.
+- Mobile nav and global filter toggles expose expanded/collapsed state.
+- Focus must not be hidden behind sticky bars, drawer backdrops or overlays.
 
 ### Buttons
-- Primary: one dominant action per screen/stage.
+- Primary: one dominant action per view.
 - Secondary: safe alternate action.
-- Tertiary / text: low-emphasis actions.
-- Icon-only: accessible name, tooltip where appropriate, minimum touch target.
-- Destructive: explicit consequence and confirmation/undo strategy.
-- Workflow gate: disabled with visible reason; never silently blocked.
-- Filter chip: selected/unselected/clearable.
-- Save state: idle/saving/saved/error/local-only.
+- Tertiary: low-emphasis.
+- Icon-only: accessible name and adequate hit area.
+- Destructive: consequence clearly described and confirmed.
+- Workflow gate: disabled with explicit reason, not a silent dead button.
 
-### Forms
-- Text input, textarea, select, date input, search.
-- Default, focus, filled, invalid, disabled, read-only, helper, error.
-- Field labels persistent; placeholders are examples, not labels.
-- Validation appears near field and in a summary for long forms.
-- Parent selector changes explain cleared child selections.
+### Forms and pickers
+- Persistent visible labels, helper text and field-level validation.
+- Searchable multi-select controls expose selected count and clear action.
+- Keep the existing data model synchronized with the visual picker.
+- Error messages associate with fields through aria-invalid / aria-describedby.
 
-### Data and workflow
-- Requirement row/card, selected requirement, verification badge.
-- Evidence entry and evidence status.
-- Finding/CAPA stage, owner label, due date, blocked reason.
-- Reference provenance card with source/edition/license/verification.
-- Empty, loading, error, no-results and offline/local states.
+### Data components
+- Metrics derive from local database records and active filters.
+- Each metric must expose definition, denominator, scope and time window; omit or qualify unsupported figures.
+- Audit question rows preserve status, evidence, clause mapping and reference verification.
+- CAPA stages preserve linked finding, owner, due date, evidence and history.
+- Document editor preserves revision and preview behavior.
+- Restore preview states the record replacement consequence and requires explicit confirmation.
 
-### Metrics
-- Metric card must declare metric definition, numerator/denominator, scope, time window and source.
-- If any element is missing, do not render a numeric KPI as authoritative.
-- Sample metrics must be labeled as sample data.
+## 6. Iconography and illustration
 
-## 7. Iconography and illustration
+- Use consistent inline SVG icons; no emoji as structural navigation or status icons.
+- One icon family, consistent stroke and optical size.
+- Decorative icons are hidden from assistive technology; meaningful icons have text alternatives; icon buttons have accessible names.
+- Illustrations must explain a real workflow or process concept and remain explicitly illustrative.
+- Charts must use real database values and accessible labels/alternatives.
 
-- Prefer locally authored SVG line icons with consistent 1.6–1.8 stroke and 18–20px optical size.
-- No emoji as the only icon in core product navigation or compliance status.
-- Each icon-only control needs accessible name and tooltip/visible label on mobile.
-- Atlas process illustration must encode actual process zones and selected state; provide equivalent semantic list and textual description.
-- Do not use 3D motion to convey critical compliance status; 2D remains fully functional fallback.
+## 7. Motion
 
-## 8. Motion and interaction principles
+- Motion communicates state, feedback, reveal or spatial continuity only.
+- Use shared quick transitions (typically 140–220ms) and avoid orchestrated page-load sequences.
+- Avoid layout-shifting animation.
+- Honor prefers-reduced-motion while preserving state feedback.
+- Drawer, filter panel and editor transitions must never block focus or task completion.
 
-- Motion communicates state change, spatial relationship or feedback only.
-- Typical duration: 120–200ms for hover/press; 180–260ms for drawer/panel transition.
-- Use ease-out for entry and ease-in for exit; avoid parallax/continuous motion.
-- Respect prefers-reduced-motion by removing nonessential transitions and animations.
-- Never delay a critical save or gate behind animation.
-- Focus, pressed, loading, disabled and error states must be visible.
-- Mobile drawer must remain dismissible while open; close button must be above backdrop and keyboard-accessible.
+## 8. Responsive behavior
+
+| Range | Expected behavior |
+|---|---|
+| >= 1151px | Full desktop shell and multi-column work areas |
+| 851–1150px | Compact navigation and responsive content columns |
+| 561–850px | Collapsed navigation; stacked task surfaces |
+| <= 560px | Single-column forms, cards and full-width actions |
+| 320px minimum | No horizontal overflow; controls remain operable |
+
+The main application CI has already tested 320, 360, 390, 768 and 1024 CSS-pixel widths at a previously passing commit. Re-run after every style change; emulated viewport is not a physical-device test.
 
 ## 9. Accessibility baseline
 
-Target WCAG 2.2 AA as the project acceptance baseline (with 2.1 AA compatibility where the public CTRL UX reference specifically describes 2.1 AA). This is a project target, not a claim of conformance.
+Target WCAG 2.2 AA as the project baseline, with 2.1 AA compatibility where required. This is a target, not a conformance claim.
 
-- Semantic landmarks, headings and labels.
+- Semantic landmarks, heading hierarchy and labels.
 - Full keyboard operation and visible focus.
-- Logical focus order and focus restoration after dialogs/drawers.
-- Text contrast at least 4.5:1 for normal text and 3:1 for large text/UI components where applicable.
-- Touch targets at least 24×24 CSS px minimum under WCAG 2.2 AA (with 44×44px preferred for primary mobile actions).
+- Logical focus order and restoration after dialogs/menus.
+- Contrast: 4.5:1 normal text, 3:1 large text; meaningful UI boundaries/icons 3:1 where applicable.
 - No color-only status.
-- Reduced motion support.
-- Screen-reader announcements for save/error/toast changes.
-- Form errors programmatically associated with fields.
-- Charts/maps have text alternatives.
+- Touch targets 24×24 CSS px minimum where WCAG 2.2 AA applies; prefer 44×44px for frequent mobile actions.
+- Reduced motion, screen-reader names, live announcements and field-level validation.
+- Charts/process diagrams have text alternatives.
 
-## 10. Quality and implementation rules
+## 10. Preservation and implementation
 
-- CSS custom properties are the source of truth for tokens.
-- Components share states and spacing; no one-off color values without a documented exception.
-- No external paid dependency, CDN, remote fonts or analytics.
-- Keep all icons/assets local.
-- Design system changes require screenshot review on desktop and mobile.
-- Any component with a disabled state must explain why.
-- Design system is not accepted until actual implemented components match these specifications and pass accessibility/visual QA.
+- Keep the existing vanilla HTML/CSS/JS architecture and localStorage data contract.
+- Preserve all 145 current HTML IDs, data attributes, page routes, selectors, backup/restore, print and offline workflows.
+- Do not change keys fsco_offline_v1, fsco_saved_at_v1, fsco_backup_at_v1 or fsco_global_filters_v1 without migration tests.
+- Keep the service worker cache manifest synchronized whenever app assets change.
+- No paid services, remote fonts, CDNs, runtime APIs or framework migration.
+- Reuse the repository's existing design skills: Design Taste, Dashboard, Frontend Design, UI/UX Pro Max, Typography, Motion, Anti-slop and Impeccable.
+- This document is accepted as the design-system direction only. Actual components and screens remain subject to browser, accessibility and independent visual QA.
