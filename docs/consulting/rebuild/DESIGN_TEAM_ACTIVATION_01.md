@@ -71,3 +71,25 @@ DD-01 preliminary decision: ACCEPT DIRECTION / REVISE IMPLEMENTATION. The FOOD S
 - No paid services, external CDNs, remote fonts or metered APIs.
 - Preserve existing functionality and local data model unless a reproducible defect or approved migration plan justifies change.
 - The published app and main branch remain untouched until all release gates are passed.
+
+
+## 5. Canonical product correction — BR-UX-03
+
+The initial UX package used the prototype's six route IDs. A full repository audit found that the canonical application has a different and richer six-route structure:
+- home
+- setup
+- audit
+- nc
+- library
+- reports
+
+The prototype is explicitly an experimental visual surface and must not replace the canonical application. The team corrected the IA, user journeys and wireframes to cover the canonical routes and their existing controls/data hooks. The canonical data contract is localStorage-backed and must be preserved.
+
+### Updated team decisions
+- UXA-01: ACCEPT revised IA v02 for source-based baseline; human card sorting/tree testing still pending.
+- SPD-01: ACCEPT revised wireframes v02 for all six canonical routes.
+- UXR-01: ACCEPT revised journeys v02; no direct user evidence is fabricated.
+- DSE-01: REVISE design system v01 to align with Operations Studio v2 light palette and existing tokens.
+- DD-01: ACCEPT light Operations Studio v2 as canonical visual base; FOOD SAFETY ATLAS remains a brand/interaction layer, not a competing dark theme.
+- OP-01: ACCEPT canonical app as behavior/data baseline; prototype cannot replace audit, CAPA, document editor, reports, restore or offline behavior.
+- GM-01: PROCEED WITH CONTROLLED SYNC of main-branch canonical visual assets and test coverage onto the isolated rebuild branch. Do not modify main or the public app.
