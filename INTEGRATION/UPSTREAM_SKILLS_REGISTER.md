@@ -86,3 +86,25 @@ Use an executive operations-room aesthetic rather than a generic AI landing page
 ## 8. Current status
 
 **REGISTER CREATED — NOT AN INSTALLATION.** Upstream sources were identified and their repository READMEs inspected. No third-party skill/plugin was installed into ChatGPT or a coding-agent runtime. No upstream source code was copied. The next step is to finish the portfolio review and reconcile the existing repository. No dashboard redesign, framework migration or upstream skill installation is authorized until that review is accepted. Preserve the current vanilla front end and zero-cost architecture in the meantime.
+
+
+## 9. Explicitly authorized consulting-app skill integration — 2026-12-18
+
+The Principal subsequently authorized the design-skill integration and code work for the **consulting sub-application only**. This supersedes the earlier hold for that limited scope; it does not authorize a redesign of the main office dashboard, a framework migration, public deployment, new account permissions, or paid services.
+
+### Reference skills copied into `docs/consulting/design-skills/`
+- Anthropic Frontend Design — exact upstream `SKILL.md` and its Apache-2.0 license.
+- NextLevelBuilder UI/UX Pro Max — exact upstream `SKILL.md`, MIT license, quick-reference rules and professional UI review rules.
+- Imran Ahmed Design Taste and Typography — exact upstream skill documents and MIT license.
+- Imran Ahmed Dashboard, Motion and Anti-slop — exact upstream skill documents, covered by the same MIT license.
+
+These are repository-local **development reference documents**. They are not activated inside ChatGPT, do not execute in the static web app, and do not install the UI/UX Pro Max Python CLI or its full searchable dataset. No npm package, Python dependency, CDN, API, or paid service was added.
+
+### Owl-Listener
+The previously named Owl-Listener designer-skills candidate could not be verified to contain a readable skill file during this session. It is not installed or attributed.
+
+### Implemented consulting-app changes
+The consulting sub-app now has a dedicated product-specific design system, local CSS tokens, responsive visual refinements, reduced-motion support, and three interactive illustrative factory annotations. The diagram is explicitly labelled as generic and not the Principal's actual plant layout.
+
+### Evidence and release status
+Latest commit: `5d55c46371b2988751452fbce201591514fdc089`. Files were read back from GitHub. Static source-presence checks passed. Browser/device testing, JS parser execution, screen-reader testing and public Pages deployment are still **NOT TESTED / NOT APPROVED**. The user must not be told the public preview is updated until a real deployment is verified.
