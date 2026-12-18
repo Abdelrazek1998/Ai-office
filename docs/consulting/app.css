@@ -385,3 +385,9 @@ main{min-width:0}
 .nc-history{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#0d1c18}
 .nc-history summary{color:var(--brand);font-size:10px;font-weight:750;cursor:pointer}
 .nc-history p{margin:6px 0 0;padding-top:5px;border-top:1px solid #294238;color:var(--muted);font-size:9px}
+
+.nc-form-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.nc-form-head h3{margin:0;color:var(--ink);font-size:14px}
+.nc-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.nc-card-actions button{margin:0}
+@media(max-width:700px){.nc-card-actions{flex-direction:column}.nc-card-actions button{width:100%}}
