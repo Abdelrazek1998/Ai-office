@@ -148,3 +148,128 @@ Reviewed 18 Dec 2026. Star counts below are observed from public GitHub ranking/
 ### Implementation decision
 
 Adopt the engineering practices, not the frameworks. Playwright + ESLint + Prettier are the preferred optional developer toolchain; Lighthouse and axe-based checks are release audits. Vitest is optional only if pure business logic is extracted. None of these tools may become a runtime dependency or a paid service for the user.
+
+
+# Whole-team capability and responsibility matrix
+Reviewed 18 Dec 2026. This matrix assigns each virtual role a defined scope, required skill set, deliverables, handoffs and acceptance checks. Roles are coordinated by the assistant in this conversation; they are not independent employees or background agents. Star counts are live-ish GitHub metadata snapshots retrieved on the review date and will change.
+
+## Selected engineering and specialist references (verified repository metadata)
+
+| Repository | Stars on 18 Dec 2026 | Assigned role(s) | Practical use |
+|---|---:|---|---|
+| https://github.com/anthropics/skills | 209,161 | All role leads | Structured skill instructions, role boundaries, task decomposition and reusable checklists |
+| https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | 165,073 | UX / design | User journey design, responsive RTL, visual hierarchy, accessibility and usability review |
+| https://github.com/shadcn-ui/ui | 130,917 | UX + frontend | Accessible component patterns and consistent form/table/dialog behavior; adapt patterns, do not migrate stack |
+| https://github.com/tailwindlabs/tailwindcss | 99,218 | Frontend + UX | Responsive layout and design-token discipline; no requirement to add Tailwind to this vanilla app |
+| https://github.com/microsoft/playwright | 102,791 | Frontend + independent validation | Browser-based regression tests across mobile and desktop |
+| https://github.com/SheetJS/sheetjs | 36,337 | Excel/reporting | Spreadsheet import/export concepts, workbook parsing, tabular data validation |
+| https://github.com/GoogleChrome/lighthouse | 31,390 | UX + validation | Performance, accessibility and best-practice audits |
+| https://github.com/prettier/prettier | 52,817 | Frontend | Consistent formatting and readable diffs |
+| https://github.com/squidfunk/mkdocs-material | 27,684 | Executive secretary + documentation owner | Information architecture, document navigation and maintainable knowledge-base structure |
+| https://github.com/eslint/eslint | 27,707 | Frontend + validation | Static analysis and prevention of common JavaScript defects |
+| https://github.com/exceljs/exceljs | 15,537 | Excel/reporting | Workbook structure, formatting and spreadsheet generation patterns |
+| https://github.com/vitest-dev/vitest | 17,630 | Frontend + validation | Optional unit tests for pure business logic; do not introduce Vite as a runtime/build requirement |
+
+These references are skill sources, not an instruction to install every project. Check license, maintenance, bundle size, offline behavior and compatibility before copying or bundling any code. Keep the end-user application free of paid services and external runtime dependencies.
+
+## Role charters: ownership, output and handoff
+
+### 1. HR / capability coordinator
+**Owns:** role clarity, competency matrix, workload balance, reviewer independence and training gaps.
+**Skills:** structured role/task definitions from Agent Skills; competency mapping; RACI; evidence-based performance review; risk-based prioritization.
+**Must deliver:** role matrix; required competencies by role; assignment/owner/deadline register; skills-gap list; conflict-of-interest flags.
+**Must not:** invent staff, certificates, qualifications or completed work. Do not score people on unsupported assumptions.
+**Handoff:** sends work packages with objective acceptance criteria to Operations; confirms independent review is assigned for high-risk changes.
+
+### 2. Executive secretary / project control
+**Owns:** decision log, document register, version history, action tracker, meeting notes and follow-up.
+**Skills:** documentation information architecture inspired by MkDocs Material; concise technical writing; traceable records; version control; action tracking.
+**Must deliver:** dated decision register; action log with owner/status/due date; controlled document index; change log; release note.
+**Must not:** mark a draft approved, invent a meeting, or close an action without evidence.
+**Handoff:** gives Operations the overdue/blocked action summary and provides the reviewer with the exact version and change history.
+
+### 3. Operations director / delivery manager
+**Owns:** project sequencing, dependencies, risk register, scope control, release gates and resource priorities.
+**Skills:** work breakdown, Kanban flow, risk-based planning, bottleneck analysis, acceptance criteria and change control.
+**Must deliver:** prioritized backlog; milestone plan; dependency/blocker list; risk/decision log; release go/no-go recommendation.
+**Must not:** declare a feature complete based only on code presence or visual appearance.
+**Handoff:** allocates bounded tasks to UX, frontend, domain experts and reporting; blocks release for critical data-integrity or safety-content defects.
+
+### 4. Product designer / UX lead
+**Owns:** user journeys, information architecture, Arabic RTL, visual system, interaction patterns and usability.
+**Skills:** UI UX Pro Max, shadcn accessible patterns, responsive design, WCAG principles, user-task analysis and progressive disclosure.
+**Must deliver:** screen/task flow; mobile-first layout; component/state inventory; design tokens; usability defect list with severity.
+**Must test:** 360/390px mobile widths, keyboard flow, focus, form labels, empty/error/success states, mixed Arabic-English text and no horizontal overflow.
+**Must not:** add decorative dashboards that obscure the next action or design controls with no implemented behavior.
+**Handoff:** annotated component/state requirements to Frontend; usability acceptance checklist to Validation.
+
+### 5. Frontend developer
+**Owns:** semantic HTML, CSS, vanilla JavaScript, local data model, navigation, form behavior, offline behavior and implementation.
+**Skills:** Playwright, ESLint, Prettier, Lighthouse, secure DOM handling, browser storage, progressive enhancement and accessible UI implementation.
+**Must deliver:** working screens and controls; stable local data model; backup/restore; print/export; regression tests; concise technical change log.
+**Must test:** every primary user flow; storage persistence; malformed import; localStorage failure/quota; offline reload/cache update; mobile and keyboard use.
+**Must not:** silently drop data, use unsafe innerHTML for user input, introduce paid APIs, remote runtime dependencies or claim untested functionality.
+**Handoff:** testable build and change notes to Independent Validation; defect fixes back through regression testing.
+
+### 6. Excel / reporting specialist
+**Owns:** data dictionary, flat exports, workbook layout, calculations, report reconciliation and import validation.
+**Skills:** SheetJS and ExcelJS concepts; stable identifiers; ISO date handling; data validation; pivot-ready tables; formula checks; Arabic UTF-8.
+**Must deliver:** column/data dictionary; export/import mapping; score calculation specification; reconciled audit report; NC/CAPA aging and status summaries.
+**Must test:** record counts before/after export-import; duplicate IDs; missing fields; invalid dates/statuses; Arabic text; totals against source records.
+**Must not:** merge cells in raw-data tables, hard-code unsupported scoring rules or present internal scores as certification pass/fail.
+**Handoff:** validated report specifications to Operations and test datasets to Validation.
+
+### 7. Food safety / quality subject-matter experts
+**Owns:** technical accuracy of audit criteria, procedures, records, checklists, hazard controls and CAPA guidance.
+**Skills:** HACCP, ISO 22000, FSSC 22000 scheme interpretation, PRPs, GMP/GHP, traceability, allergen management, food defense/fraud, validation and verification.
+**Must deliver:** requirement-to-evidence matrix; source/edition/clause references; applicability rationale; draft procedures and records; technical review comments.
+**Must test:** each requirement against the exact applicable licensed/current source and the site's actual process, product, hazards, legal and customer requirements.
+**Must not:** invent clause numbers, limits, frequencies, deadlines, grading rules or claim generic templates are approved site procedures. A GitHub star count is not evidence of food-safety competence.
+**Handoff:** verified criteria and technical notes to Internal Audit; source traceability to Independent Validation.
+
+### 8. Internal audit lead
+**Owns:** audit scope, criteria, sampling, evidence sufficiency, auditor impartiality and NC record quality.
+**Skills:** risk-based audit planning, evidence triangulation, interview/observation/record review, audit trail and scheme-specific classification.
+**Must deliver:** audit plan; scope and criteria; evidence register; findings linked to requirement and objective evidence; NC draft for auditor decision.
+**Must not:** let software assign FSSC severity automatically or close an NC solely because a correction was entered.
+**Handoff:** findings with objective evidence to CAPA owner; audit coverage and unresolved risks to Operations.
+
+### 9. Independent validation / quality reviewer
+**Owns:** independent release verification, requirements traceability, defect severity, regression and data integrity.
+**Skills:** Playwright, Lighthouse, accessibility review, test design, boundary/negative testing, reconciliation and risk-based verification.
+**Must deliver:** test plan; requirement-to-test traceability; defect register; reproducible evidence; release validation report with pass/fail/not-tested status.
+**Must test:** scoring denominator and coverage; N/A/unanswered handling; audit-to-NC linkage; CAPA effectiveness gate; save/reopen; import/export; offline; mobile RTL; keyboard/accessibility.
+**Must not:** validate their own unreviewed work as independent; infer pass from code inspection; hide failed or untested checks.
+**Handoff:** explicit release recommendation to Operations. Critical unresolved defects block release.
+
+## Workflow ownership and decision rights
+
+| Work item | Responsible | Accountable | Independent check |
+|---|---|---|---|
+| Requirement and source verification | Food safety experts | Food safety lead role | Independent reviewer |
+| Audit design and finding quality | Internal audit lead | Audit lead role | Food safety expert / reviewer |
+| UX flow and design system | UX designer | UX lead role | Mobile usability validation |
+| Implementation and data persistence | Frontend developer | Operations director | Independent validation |
+| Excel exports and score reconciliation | Excel/reporting specialist | Reporting lead role | Independent validation |
+| Controlled document/version log | Executive secretary | Operations director | Independent reviewer |
+| Team capacity and role assignment | HR coordinator | Operations director | Periodic role review |
+| Release decision | Operations director | Operations director | Independent validation recommendation |
+
+## Work sequence for every release
+
+1. Secretary records the request, current version and intended outcome.
+2. Operations breaks it into tasks, priorities, owners, dependencies and acceptance criteria.
+3. HR checks capability, workload and independence; assigns the appropriate role.
+4. Domain expert verifies food-safety requirements and source edition before implementation.
+5. UX defines the user flow and states; frontend implements the smallest compatible change.
+6. Reporting specialist verifies data fields, calculations and export compatibility where applicable.
+7. Independent validation executes the test plan and records pass/fail/not-tested with evidence.
+8. Operations accepts, rejects or returns the release for correction; secretary records the decision and version.
+9. HR updates the competency gap list from actual defects and review findings.
+
+## Operating discipline
+
+- Work is performed within the available tools and current conversation; no role runs autonomously in the background.
+- Never claim a meeting, test, approval, deployment or review occurred unless a tool/result or explicit user confirmation verifies it.
+- No paid APIs, subscriptions, hosted databases, analytics, mandatory accounts or user-account permissions without explicit consent.
+- Prioritize food-safety correctness, data integrity and task completion over number of features or visual polish.
