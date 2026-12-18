@@ -1,16 +1,44 @@
 /* OPERATIONS STUDIO v2 — semantic interface palette */
-:root{
- color-scheme:light;
- --bg:#f4f6f8;--surface:#ffffff;--surface-2:#edf1f5;--surface-3:#dce4ea;
- --ink:#172b3a;--ink-2:#405465;--muted:#596d7b;--muted-2:#596d7b;
- --line:#dce4ea;--line-strong:#c5d1da;
- --brand:#2456d7;--brand-hover:#1946bd;--brand-ink:#ffffff;--brand-soft:#e9efff;
- --nav:#ffffff;--nav-2:#f4f7fb;--nav-text:#344b5c;
- --success:#18794e;--success-bg:#e5f5ec;--warning:#805200;--warning-bg:#fff3d9;
- --danger:#bd3d36;--danger-bg:#fff0ed;--info:#176b91;--info-bg:#e7f4fa;
- --focus:#e46a3b;--brass:#9a3d1c;--brass-soft:#fff0e9;
- --shadow-sm:0 1px 3px #172b3a0b;--shadow:0 8px 24px #172b3a0c;--shadow-lg:0 18px 48px #172b3a16;
- --r-xs:5px;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;
- --font-ui:Tahoma,Arial,sans-serif;--font:var(--font-ui);
- --motion-fast:140ms ease;--motion-base:200ms ease
+:root {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #edf1f5;
+  --surface-3: #dce4ea;
+  --ink: #172b3a;
+  --ink-2: #405465;
+  --muted: #596d7b;
+  --muted-2: #596d7b;
+  --line: #dce4ea;
+  --line-strong: #c5d1da;
+  --brand: #2456d7;
+  --brand-hover: #1946bd;
+  --brand-ink: #ffffff;
+  --brand-soft: #e9efff;
+  --nav: #ffffff;
+  --nav-2: #f4f7fb;
+  --nav-text: #344b5c;
+  --success: #18794e;
+  --success-bg: #e5f5ec;
+  --warning: #805200;
+  --warning-bg: #fff3d9;
+  --danger: #bd3d36;
+  --danger-bg: #fff0ed;
+  --info: #176b91;
+  --info-bg: #e7f4fa;
+  --focus: #e46a3b;
+  --brass: #9a3d1c;
+  --brass-soft: #fff0e9;
+  --shadow-sm: 0 1px 3px #172b3a0b;
+  --shadow: 0 8px 24px #172b3a0c;
+  --shadow-lg: 0 18px 48px #172b3a16;
+  --r-xs: 5px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --font-ui: Tahoma, Arial, sans-serif;
+  --font: var(--font-ui);
+  --motion-fast: 140ms ease;
+  --motion-base: 200ms ease;
 }
