@@ -85,4 +85,4 @@ Use an executive operations-room aesthetic rather than a generic AI landing page
 
 ## 8. Current status
 
-**REGISTER CREATED — NOT AN INSTALLATION.** Upstream sources were identified and their repository READMEs inspected. No third-party skill/plugin was installed into ChatGPT or a coding-agent runtime. No upstream source code was copied. The next executable step is a controlled dashboard redesign and validation within the current vanilla front end.
+**REGISTER CREATED — NOT AN INSTALLATION.** Upstream sources were identified and their repository READMEs inspected. No third-party skill/plugin was installed into ChatGPT or a coding-agent runtime. No upstream source code was copied. The next step is to finish the portfolio review and reconcile the existing repository. No dashboard redesign, framework migration or upstream skill installation is authorized until that review is accepted. Preserve the current vanilla front end and zero-cost architecture in the meantime.
