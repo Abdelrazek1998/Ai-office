@@ -23,17 +23,24 @@ const server = http.createServer((req,res)=>{
   try{
     await new Promise(resolve=>server.listen(4174,"127.0.0.1",resolve));
     browser=await chromium.launch({headless:true});
-    const context=await browser.newContext({viewport:{width:390,height:844}});
+    const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
     const page=await context.newPage();
     await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
-    // Avoid scanning transient opacity during the 200ms route-reveal animation.
-    // Reduced-motion preserves final colors and layout while making the audit deterministic.
-    await page.emulateMedia({reducedMotion:"reduce"});
-    await page.waitForTimeout(50);
+    // Scan only after route-reveal animations settle; otherwise intermediate opacity
+    // values create false color-contrast failures unrelated to the final rendered UI.
+    async function settlePage(){
+      await page.evaluate(async()=>{
+        const active=document.getAnimations().filter(animation=>animation.playState==="running");
+        await Promise.all(active.map(animation=>animation.finished.catch(()=>{})));
+      });
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    }
+    await settlePage();
     await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
 
     async function scan(route,width){
       await page.setViewportSize({width,height:width<600?844:1000});
+      await settlePage();
       const result=await page.evaluate(async()=>{
         const result=await window.axe.run(document,{
           runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa","best-practice"]}
@@ -50,7 +57,7 @@ const server = http.createServer((req,res)=>{
     await scan("home",390);
     await scan("home",1440);
     await page.locator('[data-page="setup"]').click();
-    await page.waitForTimeout(50);
+    await settlePage();
     await scan("setup",390);
     await scan("setup",1440);
     await page.locator("#contact-name").fill("اختبار الوصول");
@@ -64,25 +71,26 @@ const server = http.createServer((req,res)=>{
     await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
     await page.locator('#setup-form button[type="submit"]').click();
     await page.locator("#page-audit.active").waitFor();
+    await settlePage();
     await page.locator('[data-page="home"]').click();
     const recentAudit=page.locator("#recent-audits [data-open]").first();
     if(await recentAudit.evaluate(el=>el.tagName)!=="BUTTON")throw new Error("Recent audit entry is not a semantic keyboard-operable button");
     await recentAudit.focus();
     await recentAudit.press("Enter");
     await page.locator("#page-audit.active").waitFor();
-    await page.waitForTimeout(50);
+    await settlePage();
     await scan("audit",390);
     await scan("audit",1440);
     await page.locator('[data-page="nc"]').click();
-    await page.waitForTimeout(50);
+    await settlePage();
     await scan("nc",390);
     await scan("nc",1440);
     await page.locator('[data-page="library"]').click();
-    await page.waitForTimeout(50);
+    await settlePage();
     await scan("library",390);
     await scan("library",1440);
     await page.locator('[data-page="reports"]').click();
-    await page.waitForTimeout(50);
+    await settlePage();
     await scan("reports",390);
     await scan("reports",1440);
 
