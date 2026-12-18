@@ -318,3 +318,17 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - QA: ACCEPT automated browser/responsive suite.
 - Accessibility: ACCEPT automated axe and keyboard baseline with manual review limitations explicitly disclosed.
 - General Manager: ACCEPT implementation as a release candidate on the isolated branch. Deployment/merge decision remains subject to checking the existing Pages deployment path and preserving all account/repository settings.
+
+
+## 20. Release published
+
+- Release branch: `release/food-safety-atlas-rc-01`.
+- Pull request: [#17 — Release FOOD SAFETY ATLAS UI and responsive QA](https://github.com/Abdelrazek1998/Ai-office/pull/17).
+- PR merged using squash after both PR checks passed.
+- Merge commit on main: `fd591c8eb9646ba4e6c445331f931466e11964f6`.
+- GitHub Pages deployment run #50411622185: **SUCCESS** (build and deploy completed).
+- Published app URL: https://abdelrazek1998.github.io/Ai-office/consulting/
+- No Pages settings, repository permissions, secrets or collaborators were changed.
+- Main branch post-merge quality run #50411623733 was still in progress at this note; equivalent app and accessibility checks passed on the PR head, and the Pages deployment completed successfully.
+
+The release is published. Human research, manual screen-reader certification and physical Android testing remain explicitly outside the verified scope.
