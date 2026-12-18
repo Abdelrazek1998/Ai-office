@@ -25,12 +25,12 @@
 - The test now sets reduced-motion at browser-context creation and waits for active animations to finish before each scan. It still runs all configured WCAG and best-practice tags.
 - Current source read-back confirms generated status controls and the document filter have accessible names, document cards use h3 after the library h2, and FSSC reference links have a 32px minimum target with responsive layout.
 - The workflow now watches the canonical app's index.html, app.css and app.js in both push and pull_request events, alongside the test and workflow itself. It no longer uses the broad docs/consulting/** filter.
-- Latest exact-commit verification is pending: toolchain run #14 (ID `50409155018`) was queued at last check; canonical quality run #320 (ID `50409137568`) was in progress. Run #13 was superseded/cancelled by concurrency.
+- Toolchain run #14 (ID `50409155018`) completed with one serious mobile target-size finding on `#nc-clause`; the other 11 route/viewport states were clean. Canonical quality run #320 (ID `50409137568`) passed on its exact earlier commit. FE-01 fixed the mobile route scroll retention by resetting the document/body scroll positions in `go(p)`; exact-commit toolchain run #15 (ID `50409384984`) and canonical quality run #321 (ID `50409385058`) were queued on commit `0cd42658a4eeeb83650bec383b8d759f36f6fb1e` at last observation. Run #13 was superseded/cancelled by concurrency.
 - No root build framework, production database, API, auth, sync or hosted evidence store is being introduced by DEV-ENV-001. No external service, billing, secrets or account settings were changed.
 
 ## KM-01 briefing to PCH-01
 
-The old baseline in this brief has been superseded by the run #308/#23 evidence and the run #10 accessibility artifact. The Board-approved execution plan BR-DEV-ENV-002 is now being executed. Steps 1–8 are recorded complete in `EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`; step 9 is in progress; step 10 (independent audit and GM-01 disposition) has not started.
+The old baseline in this brief has been superseded by the run #308/#23 evidence and the run #10 accessibility artifact. The Board-approved execution plan BR-DEV-ENV-002 is now being executed. Steps 1–8 are recorded complete in `EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`; step 9 is in progress with one final mobile target-size fix awaiting exact-commit reruns; step 10 (independent audit and GM-01 disposition) has not started.
 
 ## Current controlled decisions
 
