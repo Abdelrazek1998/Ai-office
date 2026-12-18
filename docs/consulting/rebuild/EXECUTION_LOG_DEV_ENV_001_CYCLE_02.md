@@ -4,62 +4,86 @@
 **Branch:** `rebuild/consulting-app-from-zero`  
 **Plan / board decision:** BR-DEV-ENV-002  
 **Cycle:** 1–10  
-**Current status:** Step 9 IN PROGRESS; task remains OPEN.
+**Final status:** COMPLETE — GM-01 ACCEPT; residual limitations are recorded below.  
+**Code verification commit:** `29dc9858ec0bdd9413ec9c7278067ad9fcce209f`
 
-## Evidence baseline and work completed
+## Ten-step execution record
 
 | Step | Role / owner | Action | Evidence | Status |
 |---:|---|---|---|---|
-| 1 | KM-01 | Read back board resolution, continuity brief, workflow, test sources and latest Actions evidence | BR-TOOLCHAIN-01; BR-DEV-ENV-002; run #308/#23/#9 records | COMPLETE |
-| 2 | PCH-01 | Reconcile current defects against later passing runs and review risks | Canonical #308 PASS; prototype #23 PASS; toolchain #9/#10 fail at axe | COMPLETE |
-| 3 | HR-01 / PM-01 | Confirm roles and assign owners | FE-01, QAA-01, UX-01, DV-01, ATR-01, AS-01, IVV-01, IA-01, KM-01 | COMPLETE |
-| 4 | GM-01 / Board | Approve bounded ten-step plan before code changes | BR-DEV-ENV-002, ACCEPT WITH CONDITIONS | COMPLETE |
-| 5 | DV-01 | Narrow workflow trigger paths and align push / pull_request; then include canonical UI source files | Workflow read-back; current path list includes accessibility test, workflow, index.html, app.css, app.js | COMPLETE |
-| 6 | QAA-01 | Run and inspect accessibility artifact | Toolchain run #10, ID 50407989332, commit 2126d62951a19f89db5e89de1bf74c3ec1a3170c; artifact ID 17275896074 | COMPLETE — FAIL findings preserved |
-| 7 | QAA-01 / UX-01 / FE-01 | Triage axe report and separate transient animation effects from real defects | 25 contrast nodes on setup; 105 contrast nodes + 4 unnamed selects on audit; 200 contrast nodes on reports; 1 target-size issue; 1 heading-order issue; contrast colors show active route fade opacity | COMPLETE |
-| 8 | FE-01 / QAA-01 / UX-01 | Make bounded fixes without suppressions or weakened assertions | Test waits for active route animations to settle; audit select gets descriptive aria-label; doc filter gets aria-label; document cards use h3; FSSC reference links now have >=32px targets and responsive layout | COMPLETE — read-back verified |
-| 9 | QAA-01 / IVV-01 | Re-run toolchain, all 12 axe states, canonical smoke and relevant regression on final commit | Toolchain run #14 ID 50409155018 queued at last check; canonical quality run #320 ID 50409137568 in progress | IN PROGRESS |
-| 10 | IA-01 / GM-01 / KM-01 | Independent audit, board review, final decision and continuity record | Must use exact final commit and completed logs | NOT STARTED |
+| 1 | KM-01 | Retrieve prior Board decisions, continuity brief, workflow and test state | BR-TOOLCHAIN-01; BR-DEV-ENV-002; prior run records | COMPLETE |
+| 2 | PCH-01 | Reconcile defects and superseded evidence | Runs #308/#23 and later exact workflow evidence; stale failures excluded | COMPLETE |
+| 3 | HR-01 / PM-01 | Confirm role coverage and assign owners | FE-01, QAA-01, UX-01, DV-01, ATR-01, AS-01, IVV-01, IA-01, PM-01, KM-01 | COMPLETE |
+| 4 | GM-01 / Board | Approve bounded ten-step execution plan before changes | BR-DEV-ENV-002; ACCEPT WITH CONDITIONS | COMPLETE |
+| 5 | DV-01 | Narrow push/PR triggers to relevant code and workflow paths | Both workflow definitions read back; read-only permissions retained | COMPLETE |
+| 6 | QAA-01 | Inspect failed accessibility run and preserve findings | Run #10 / artifact 17275896074 | COMPLETE |
+| 7 | QAA-01 / UX-01 / FE-01 | Triage contrast, accessible-name, heading-order and target-size findings | Findings mapped to transient route animation and real markup/target issues | COMPLETE |
+| 8 | FE-01 / QAA-01 / UX-01 | Apply bounded fixes without suppressions or weakened assertions | Reduced-motion scan settling; Arabic accessible names; h3 hierarchy; 32px FSSC link targets; mobile scroll reset | COMPLETE |
+| 9 | QAA-01 / IVV-01 | Re-run toolchain and canonical browser regression; inspect logs and artifacts | Toolchain #21 PASS, 12/12 axe states with 0 violations; canonical #328 PASS on code verification commit; prototype #23 PASS | COMPLETE |
+| 10 | IA-01 / GM-01 / KM-01 | Independent assurance, Board closeout and continuity update | IVV-01 and IA-01 readbacks recorded below; GM-01 FINAL ACCEPT | COMPLETE |
 
-## Detailed accessibility triage
+## Verified evidence
 
-The run #10 artifact is from an earlier commit than the current source fixes. It showed:
-- The repeated low-contrast values on setup, audit and reports correspond to a page-reveal opacity transition sampled before the 200ms animation completed. The test now emulates reduced motion from browser-context creation and waits for running Web Animations plus two animation frames before scanning.
-- Critical `select-name` findings for generated audit status controls and the document-type filter. The current branch source now provides explicit Arabic accessible names.
-- A moderate heading-order finding on document cards. Their generated title heading is now h3, following the library page's h2.
-- A serious target-size finding for the FSSC source links. Their container now uses a vertical flex layout, 32px minimum target height and responsive full-width links on narrow screens.
-- No axe rule was disabled, no violation was suppressed, and no assertion was weakened.
-- Run #14 completed with 11/12 route/viewport states clean. The only remaining serious issue was `#nc-clause` on mobile, reported as partially obscured with inadequate safe clickable area. FE-01 traced the issue to page navigation retaining the previous scroll offset while the mobile sidebar is sticky. `go(p)` now resets both document and body scroll positions to the top before rendering the selected page. The fix is committed as `0cd42658a4eeeb83650bec383b8d759f36f6fb1e` and awaits run #15.
+### Toolchain and accessibility
 
-## Current exact source read-back
+- **Toolchain run #21:** ID `50410418206`; commit `881717d501dc31fb9838eef1bb66302d52455f4a`; conclusion SUCCESS.
+- Job `toolchain-and-accessibility` completed every step, including official Playwright CLI installation/help check, pinned ephemeral Playwright/axe dependencies, Chromium installation, script syntax check, axe scan and artifact upload.
+- Artifact `17276277630` was downloaded and inspected. It contains 12 route/viewport records: home, setup, audit, NC, library and reports at 390px and 1440px. Every record has an empty violations array; aggregate result is **0 violations**.
+- No axe rules were disabled and no findings were suppressed.
+- The latest code verification commit `29dc9858ec0bdd9413ec9c7278067ad9fcce209f` differs from the toolchain scan commit only by the service-worker shell cache version bump from v59 to v60. The canonical browser suite tested the latest commit and verified offline reload/service-worker control. The HTML, CSS, application JS and accessibility test source were unchanged between those commits.
 
-| File | Current blob SHA | Verified state |
-|---|---|---|
-| `tests/consulting-accessibility.js` | `d3c8386c5ebe84ae19a577e0422734fb6b9f47ff` | Reduced-motion context and animation settling; all WCAG tags retained |
-| `docs/consulting/app.css` | `9738493d4e691adc51ef3ab960826dfb9de34550` | FSSC links >=32px |
-| `docs/consulting/app.js` | `993fa0db038a5db094937aa8ac91ea25da128067` | Generated status select has descriptive aria-label; doc cards use h3 |
-| `docs/consulting/index.html` | `363a707f57b185de1b7ddbcc737699c0eb36864a` | Document filter has explicit aria-label |
-| `.github/workflows/consulting-toolchain-quality.yml` | `e9d9a403c123dbc151fd80c4497510a5459ad933` | push and pull_request watch relevant canonical UI source paths |
+### Canonical application regression
 
-## Runs and current gate
+- **Quality run #328:** ID `50410430216`; commit `29dc9858ec0bdd9413ec9c7278067ad9fcce209f`; conclusion SUCCESS.
+- All job steps passed: JavaScript syntax, browser smoke, screenshot artifact upload, HTML hooks, CSS structure, contrast-token pairs and offline cache checks.
+- Browser log confirms: keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA evidence/closure gates and editing, document editor, backup/restore review, hostile-backup sanitization, five viewport widths, local persistence, offline reload and legacy-backup normalization.
+- UI screenshot artifact: `17277006612`.
 
-- Run #10: FAIL at axe on old commit; used for triage only.
-- Run #13: cancelled by concurrency after a newer commit superseded it.
-- Run #14: FAIL on axe with one remaining mobile NC target-size finding; all other 11 route/viewport states clean.
-- Canonical quality run #320: PASS on its exact earlier commit (not the final navigation-fix commit).
-- Navigation scroll-reset fix committed as `0cd42658a4eeeb83650bec383b8d759f36f6fb1e`.
-- Toolchain run #15 and canonical quality run #321 were queued on the navigation-fix commit at last observation.
-- No final PASS is claimed until run #14 and canonical regression complete on the latest exact commit.
+### Prototype regression
+
+- **Prototype run #23:** ID `50407400057`; commit `342436cfc1f1382b8e7fe8f164d04a831eb2a57e`; conclusion SUCCESS.
+- Log confirms prototype browser smoke PASS for scope cascade, filters, evidence gate, CAPA gate, persistence, backup, keyboard focus, reduced motion, fallback and responsive width.
+- Prototype evidence is limited to prototype behavior; it does not establish production database security, reviewer identity, normative-reference accuracy or production readiness.
+
+## Independent review and Board disposition
+
+### IVV-01 — independent verification
+
+**Result: ACCEPT for DEV-ENV-001 test-tooling acceptance.**
+- Read back completed toolchain run #21 and its machine-readable artifact.
+- Confirmed all 12 configured axe scans returned zero violations.
+- Read back canonical run #328 and its complete browser smoke success log on the latest code verification commit.
+- Read back prototype run #23 and its successful browser smoke log.
+- Confirmed that the older failed/cancelled runs were superseded by later successful runs and were not misrepresented as current passes.
+- Limitation: automated axe and browser checks do not prove complete WCAG conformance or substitute for a real assistive-technology review.
+
+### IA-01 — independent controls audit
+
+**Result: ACCEPT WITH LIMITATIONS.**
+- Workflow source uses `permissions: contents: read`; test packages are installed ephemerally with pinned versions and without modifying project manifests/lockfiles.
+- No API keys, secrets, production records, paid external services, account permission changes or billing-setting changes were introduced by this task.
+- Context7, Strix, Lighthouse CI, ZAP and Semgrep CE remain deferred for the documented authentication, environment, licensing or target-scope reasons.
+- Account-specific GitHub billing settings cannot be inspected from repository evidence. No claim is made that the account's wider billing configuration was independently verified.
+- No production security clearance is claimed; active security scanning remains a separate gated task.
+
+### GM-01 — final executive decision
+
+**ACCEPT — DEV-ENV-001 CLOSED.** The approved acceptance criteria are satisfied by completed workflow evidence, triaged and retested axe findings, canonical browser regression, prototype backup regression, independent IVV/IA reviews and repository readback.
+
+## Residual limitations — not blockers to closing the toolchain task
+
+1. Screen-reader testing with real assistive technology has not been performed; retain it as a product accessibility/release-readiness gate.
+2. No SAST/DAST security clearance is claimed. ZAP remains deferred until a disposable local target exists; Semgrep remains deferred pending compatible rule licensing.
+3. Lighthouse CI remains deferred until a deterministic preview and performance baseline exist.
+4. Context7 and Strix remain deferred; no credentials, subscriptions or hosted services were connected.
+5. The current application remains a static/local-first prototype using LocalStorage; this task does not implement IndexedDB, hosted database, authentication, synchronization or production evidence storage.
+6. No normative standard clause accuracy, food-safety compliance, production readiness or application release approval is implied by toolchain success.
+7. Local developer machine versions and account-specific billing state are not visible in this repository workflow.
 
 ## Safety and release boundaries
 
-No merge to main, no production deployment, no Pages configuration change, no permissions or collaborator changes, no secrets, no billing or external service connection. The published app remains untouched.
+All changes remain on `rebuild/consulting-app-from-zero`. No merge to `main`, production deployment, Pages configuration change, permission/collaborator change, secrets action, billing change or external service connection was performed. The currently published application remains untouched. Toolchain closeout does not authorize release of the rebuilt application.
 
-## Next actions
+## Cycle meeting outcome
 
-1. Wait for run #15 and canonical quality run #321 to complete.
-2. If either fails, inspect the full logs and artifact, update the defect ledger, and fix the underlying issue only.
-3. Re-run on a new exact commit; do not accept stale passing evidence.
-4. IVV-01 verifies independently; IA-01 audits the workflow and evidence.
-5. GM-01 issues ACCEPT / REVISE / HOLD. Only ACCEPT closes DEV-ENV-001.
-6. Hold the formal cycle meeting/report at step 10 before opening the next ten-step cycle.
+The ten-step cycle review was completed at step 10. GM-01 accepted DEV-ENV-001. KM-01 updated the continuity brief and Operating Board. Any subsequent work is a new separately scoped task with its own plan and acceptance gates.
