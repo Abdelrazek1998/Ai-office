@@ -55,14 +55,14 @@ const server = http.createServer((req,res)=>{
   await page.locator("#org-name").fill("منشأة اختبار");
   await page.locator("#org-country").fill("السعودية");
   await page.locator("#org-city").fill("جدة");
-  const moduleBoxes=page.locator("#module-picker input[type="checkbox"]");
+  const moduleBoxes=page.locator('#module-picker input[type="checkbox"]');
   const moduleTotal=await moduleBoxes.count();
-  const moduleCheckedBefore=await page.locator("#module-picker input[type="checkbox"]:checked").count();
+  const moduleCheckedBefore=await page.locator('#module-picker input[type="checkbox"]:checked').count();
   await page.locator("#toggle-all").click();
-  const moduleCheckedAfter=await page.locator("#module-picker input[type="checkbox"]:checked").count();
+  const moduleCheckedAfter=await page.locator('#module-picker input[type="checkbox"]:checked').count();
   if(moduleCheckedAfter!==(moduleCheckedBefore===moduleTotal?0:moduleTotal))throw new Error("Select-all modules control did not toggle all modules");
   await page.locator("#toggle-all").click();
-  if(await page.locator("#module-picker input[type="checkbox"]:checked").count()!==moduleCheckedBefore)throw new Error("Select-all modules control did not restore the original selection");
+  if(await page.locator('#module-picker input[type="checkbox"]:checked').count()!==moduleCheckedBefore)throw new Error("Select-all modules control did not restore the original selection");
   await page.locator("#industry").selectOption("CIV-4");
   await page.locator("#products-search").fill("بسكويت");
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
