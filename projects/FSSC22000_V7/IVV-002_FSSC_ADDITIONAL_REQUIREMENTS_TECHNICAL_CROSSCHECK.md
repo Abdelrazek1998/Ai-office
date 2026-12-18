@@ -61,3 +61,17 @@ This is a technical desk cross-check by a virtual role in the same assistant ses
 **GM-01 operational approval: NOT GRANTED.**
 
 No FSSC V7 document is authorized for operational use by this report.
+
+
+## 6. Follow-up BoS scope-change check — 18 December 2026
+
+The official FSSC Scheme Documents page and December 2026 BoS Decision List were rechecked on 18 December 2026. The official list contains five mandatory decisions, all effective 1 May 2027 (with the transition periods stated in the list).
+
+- **Decision #3:** Part 1, Table 1.1 changes the CI-1 description to include insect-derived products and CIV-4 to include snack products alongside extruded, bakery and confectionary products. This is a scope-classification change to consider when determining a site's category/subcategory; it does not, by itself, assign a site to CIV-4. Actual process/product details and the applicable effective date must be checked.
+- **Decision #4:** Part 1, clause 3.5 changes FI wholesale-scope wording for manufacturers/caterers with wholesale activities at the main site. The site must assess whether it performs wholesale activities and whether FI is required; no conclusion is possible without site activity evidence.
+- **Decision #5:** Part 1, clause 3.7(a) clarifies Category I packaging scope to include active/intelligent packaging materials, including oxygen absorbers and time-temperature indicators. Assess packaging manufacture and intended use before applying the category.
+- **Decisions #1 and #2:** Upgrade-process and normative-reference changes are effective on 1 May 2027; maintain transition controls and do not apply future-effective text prematurely.
+
+**Source:** official FSSC December 2026 BoS Decision List, pages 2–3: https://www.fssc.com/wp-content/uploads/2026/04/BoS-list-FSSC-22000-V7_December-2026.pdf. The official Scheme Documents page currently lists the December 2026 list updated 11 December 2026: https://www.fssc.com/fssc-22000/scheme-documents/.
+
+**Review limitation:** This is a desk interpretation of the published change text, not a site category decision or certification-body ruling. Reconfirm the latest BoS list at the time of scope approval/audit.
