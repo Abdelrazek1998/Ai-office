@@ -114,3 +114,15 @@ The Board will not convert the Principal's instruction to return only after publ
 **Decision:** Treat as a genuine mobile UX defect. Keep the menu toggle reachable above the overlay and place it on the left side of the mobile page header, away from the right-side drawer. Preserve normal click behavior; do not use forced clicks in the test.
 
 **Implementation:** CSS correction committed separately. Browser acceptance remains BLOCKED until the next full run passes.
+
+
+## 10. Board Decision BRD-10 — Approve normalized local-first data model specification
+
+**Proposal:** DSA-W03 — normalized IndexedDB model and transactional repository boundaries.  
+**Specialist review:** PDD-01 (dashboard needs explicit domain-query contract); OP-01/PM-01 (facility/audit/scope workflow); FS-01 (requirement/applicability/inspection/finding/CAPA relationships); IA-01 (local-only privacy, import trust, storage-loss risks); IVV-01 (independent acceptance tests).
+
+**Decision:** ACCEPT SPECIFICATION FOR IMPLEMENTATION. Adopt the object stores, relationship rules, transaction boundaries, event policy, metric definitions, migration rules and acceptance suite documented in `DATA_MODEL_IMPLEMENTATION_SPEC_01.md`.
+
+**Qualifications:** This is an implementation specification only. No IndexedDB database or normalized repository has yet been implemented. Local browser storage does not provide verified identity, multi-user authorization, tamper-proof audit logs or centralized backups. Cloud services remain deferred under the zero-cost constraint.
+
+**Next work:** DSA-01 implements the database adapter and repository layer on the isolated branch. IVV-01 creates executable tests for transactions, migration, backup/restore and hostile imports. IA-01 reviews storage-loss and privacy controls. No production data claim until these pass.
