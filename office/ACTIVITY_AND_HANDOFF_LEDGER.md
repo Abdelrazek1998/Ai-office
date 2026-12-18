@@ -366,3 +366,14 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Owl-Listener:** Not installed. The candidate public repository copies did not expose a verifiable `SKILL.md` or readable skill instructions during this session. No claim of installation is made.
 
 **Next owner / handoff:** IVV-01 (virtual role) should independently review the actual browser behavior when a browser test environment is available; DSA-01 should run syntax and responsive checks; GM-01 should accept or return findings. Keep Pages deployment approval-gated.
+
+
+### AO-UI-002 follow-up verification — 2026-12-18
+
+- Corrected factory annotation event-handler placement after source review identified a malformed insertion point.
+- Compiled the latest `app.js` source with the JavaScript parser in a non-executing check: **PASS**.
+- Checked CSS brace balance and token references: **PASS**; all referenced CSS custom properties are defined in `design-system/tokens.css`.
+- Confirmed HTML contains the local token stylesheet, three annotation buttons with explicit `aria-pressed` state, and service worker precaches the token stylesheet.
+- Bumped service worker cache to `fsco-shell-v7` to invalidate the previous cached JavaScript/CSS.
+- Latest code/cache commit: `f6f756fe8df6120cb102a28178319931ef50d744`.
+- Browser runtime, actual mobile layout, screen-reader behavior and public Pages deployment remain **NOT TESTED**. Syntax compilation does not prove runtime correctness.
