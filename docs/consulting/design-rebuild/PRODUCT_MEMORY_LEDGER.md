@@ -82,5 +82,23 @@ Premium Industrial Editorial Console: graphite / midnight teal, process-green ac
 - Not verified: JS runtime execution, visual rendering, touch/keyboard interaction, browser console, offline reload, PDF printing, and Pages deployment. These require a real browser / successful Actions or Pages evidence.
 - Next priority: validate all interactive flows in a browser; improve save-state/backup recovery and field-level validation; test legacy localStorage records and document/NC migration behavior.
 
+
+## Consolidated stage status — 2026-12-18
+- Stage 0 baseline inventory: complete for current HTML/CSS/JS/tokens/service worker and static hook inventory.
+- Stage 1 information architecture: documented; page-level flows implemented in part, but the setup is grouped rather than a full wizard.
+- Stage 2 art direction: Premium Industrial Editorial Console selected and applied; desktop/mobile screenshots reviewed.
+- Stage 3 design system: semantic dark tokens and consolidated CSS applied. CI now checks 12 semantic color pairs against 4.5:1 contrast.
+- Stage 4 shell: desktop/mobile navigation, inline SVG icons, local-save indicator and responsive navigation implemented.
+- Stage 5 page work: home data visualization, searchable setup pickers, audit evidence binding correction, document authoring, CAPA editing and stage gates, backup/restore preview implemented.
+- Stage 6 visualizations: live audit coverage and CAPA status distribution derive from local records; isometric SVG factory illustration uses interactive zone hotspots and restrained CSS perspective. It is not a true 3D scene.
+- Stage 7 data/offline: local save timestamp, unsaved-change warning, backward-compatible document code normalization, restore normalization, and service worker fsco-shell-v28.
+- Stage 8 QA: Playwright browser smoke suite and source checks passed in GitHub Actions run 50243556076 on source commit 016cdf009fd2b4d10d2ef83f87438a24bea0a17b. Tests cover setup/pickers, audit evidence, CAPA gates/edit, document editor, backup/restore, legacy backup normalization, 5 viewport widths, local persistence, offline reload and browser console/page errors.
+- Static quality report: 118 HTML IDs, 99 static JS selector IDs, 450 balanced CSS blocks; no duplicate IDs or missing selector hooks; 12 contrast pairs checked.
+- Playwright 1.66.1 is installed only in the CI runner; no runtime package, API, CDN or paid service was added.
+- Team role assignment and sequential handoff rules are documented in TEAM_OPERATING_MODEL.md.
+- Screenshot and test evidence are documented in VISUAL_QA_REPORT.md.
+- Current source updates are committed. GitHub Pages publication is not verified; do not claim the public URL is current.
+- Remaining: full field-level validation, complete multi-step wizard, licensed/versioned clause mapping, authenticated approval model, manual keyboard/screen-reader review, print/PDF QA, and verified Pages deployment.
+
 ## Update protocol
 After each completed step append: date, files changed, commit SHA, what was verified, what remains unverified, and the next gate. Never rewrite a pending item as complete without evidence.
