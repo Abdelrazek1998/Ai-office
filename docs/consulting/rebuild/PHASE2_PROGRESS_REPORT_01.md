@@ -68,3 +68,27 @@ FS-01/RA-01 independently verify a small representative sample of standards refe
 **PCH-01 oversight: maintain isolated branch and do not claim production readiness.**
 
 The Board does not mark Phase 2 step 11 or the prototype as complete. The next progress update must contain browser evidence or explicitly state why the browser test remains blocked.
+
+
+## 5. Progress Report 02 — design leadership, data architecture and browser gate
+
+**New governance and architecture records**
+- PDD-01 Product Design Director mandate created. Design direction now has one accountable owner and a mandatory critique/revision/independent-review cycle.
+- Data architecture direction created. IndexedDB/local-first is the proposed first persistence layer; hosted database/auth/object storage is deferred under the strict zero-cost policy.
+- The data model identifies workspace, organization/facility, product, process/line, audit/scope, standard edition, requirement, applicability, inspection, evidence, finding, CAPA, effectiveness check, document/revision, approval, role and audit-event entities.
+- The dashboard contract requires metrics to come from defined domain queries with denominator, scope, time window, source and empty state.
+
+**Browser test infrastructure added**
+- `tests/consulting-prototype-smoke.js` covers cascading scope selectors, search/group/status filters, evidence requirement for nonconformity, CAPA completion gate, LocalStorage persistence, JSON backup, keyboard focus, reduced motion, 2D/list fallback and narrow viewport overflow.
+- `.github/workflows/consulting-prototype-quality.yml` is scoped to the isolated rebuild branch and prototype paths. It uses a standard runner, installs Playwright ephemerally, and does not upload artifacts.
+- JavaScript syntax and browser assertions have NOT yet been executed by this session. GitHub returned no workflow runs for the new workflow/test commits at the time checked. Do not mark browser tests PASS.
+
+**New blockers / factual findings**
+- Root `package.json` is absent at the inspected branch reference; React/TypeScript/Vite application and dependency lockfile have not been created.
+- Current prototype remains plain HTML/CSS/JS and LocalStorage; IndexedDB is not implemented.
+- No genuine Three.js scene exists; current process graphic is SVG.
+- CAPA reviewer is currently a typed text field; this is not identity authentication or proof of reviewer independence.
+- The existing older quality workflow targets the currently existing app paths, not the new prototype. The new workflow has been added for the rebuild branch, but execution result is pending.
+- No production database, server API, auth, cloud synchronization, secure evidence upload or multi-user permission layer exists.
+
+**Current status:** CONTINUE WITH CORRECTIONS. PDD-01 design acceptance, browser verification, React/Vite migration, IndexedDB implementation, Three.js proof, verified standards catalogue, production workflows, security review and release approval remain OPEN. No deployment is claimed.
