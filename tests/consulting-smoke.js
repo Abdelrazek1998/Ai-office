@@ -134,6 +134,8 @@ const server = http.createServer((req,res)=>{
   await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.1");
   const p251=await paraSelect.locator("option").evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
   if(p251.join(",")!=="a,b,c,d")throw new Error("FSSC 2.5.1 paragraph applicability is incorrect for category CIV");
+  await paraSelect.selectOption("c");
+  if(!(await page.locator("#question-list .question").first().locator("[data-related]").inputValue()).includes("ISO 22002-1:2025 10"))throw new Error("FSSC 2.5.1(c) cross-reference was not linked to ISO 22002-1:2025 clause 10");
   await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.11");
   const p2511=await paraSelect.locator("option").evaluateAll(nodes=>nodes.map(n=>n.value).filter(Boolean));
   if(p2511.join(",")!=="d(i),d(ii),d(iii)")throw new Error("FSSC 2.5.11 paragraph applicability is incorrect for category CIV");
