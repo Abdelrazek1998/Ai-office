@@ -25,7 +25,7 @@ The project repository does not yet contain an approved site profile, final prod
 
 - This document is a controlled design framework, not an approved site sampling schedule.
 - No site-specific numerical acceptance limit, legal limit, test frequency, sample quantity, incubation condition or release rule is invented here.
-- Product families such as gum, biscuits, wafers, chocolate/confectionery, cakes/bakery and snacks are examples for applicability screening only; they are not treated as confirmed site products.
+- No site product family is confirmed in this public planning record. Any later examples must be labelled as generic scenarios only and must not be inferred as the site's product inventory.
 - Previously mentioned equipment/process details remain unverified until confirmed against current site records and on-site observation.
 - Every field marked **TBD / PENDING VERIFICATION** must be resolved by an authorized site owner before operational use.
 
