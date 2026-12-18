@@ -8,6 +8,23 @@
 **Oversight:** OP-01 / GM-01 / PCH-01  
 **Status:** PARTIAL IMPLEMENTATION — toolchain CI added; first run pending
 
+## 0. Specialist assignment and accountability
+
+These are project-specific specialist hats performed sequentially within the existing virtual office governance; they do not create duplicate permanent employees or imply background agents.
+
+| Specialist | Accountable scope | Required evidence |
+|---|---|---|
+| DevOps Engineer (DV-01) | CI workflows, runner selection, reproducible setup, artifacts and rollback | Workflow YAML, runner/billing check, completed run links |
+| Senior Frontend Engineer (FE-01) | Preserve canonical vanilla app, assess browser compatibility and dependency impact | Source diff, runtime behavior, regression evidence |
+| UI/UX Designer (UX-01) | Apply existing design skills and PDD-approved system without introducing a competing design language | Design-system mapping, route/state review, visual evidence |
+| QA Automation Engineer (QAA-01) | Playwright smoke/regression, screenshots, responsive checks and axe automation | Re-runnable tests, reports, failure logs and retests |
+| Application Security Engineer (AS-01) | Threat review, secrets hygiene, dependency/supply-chain checks and scoped ZAP assessment | Scope statement, scan configuration, findings and remediation |
+| AI Tools & Skills Researcher (ATR-01) | Verify upstream source, license, data access, authentication, cost ceilings and compatibility | Source URLs, license evidence, cost decision and install/readback proof |
+| DSA-01 | Overall architecture and integration owner; resolves conflicts and protects existing data contracts | Approved implementation plan and readback |
+| PM-01 | Task IDs, dependencies, owners, acceptance criteria and change/rollback log | Task register and stage-gate record |
+
+No specialist may approve its own implementation. OP-01 checks operational preservation; IVV-01 and IA-01 independently verify evidence; GM-01 issues the stage decision.
+
 ## 1. Decision summary
 
 The requested toolchain is adopted as a governed evaluation stream, not as permission to migrate the application or add production dependencies.
