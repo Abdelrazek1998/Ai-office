@@ -1,19 +1,6 @@
 /* Food Safety Consulting Office — design system v2
    Inspired by UI/UX Pro Max, shadcn/ui and Tailwind design principles.
    Self-hosted system fonts only: the app remains usable offline. */
-:root{
- --bg:#f4f6f8;--surface:#fff;--surface-2:#f8fafb;--surface-3:#eef2f4;
- --ink:#18252e;--ink-2:#344955;--muted:#6c7b85;--muted-2:#8b98a1;
- --line:#e2e8ec;--line-strong:#cbd5dc;
- --brand:#146b61;--brand-hover:#0f574f;--brand-ink:#fff;--brand-soft:#e8f3f0;
- --nav:#172d37;--nav-2:#203d47;--nav-text:#c1d0d4;
- --success:#23734e;--success-bg:#eaf5ee;--warning:#94621d;--warning-bg:#fff5e5;
- --danger:#ae3f47;--danger-bg:#fff0f0;--info:#315f82;--info-bg:#edf4fa;
- --focus:#4e9e91;--shadow-sm:0 1px 2px #172d370a;--shadow:0 5px 18px #172d370a;--shadow-lg:0 16px 40px #172d3714;
- --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;
- --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
- --font:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}
@@ -170,17 +157,6 @@ main{min-width:0}
 
 
 /* v3 — enterprise audit workspace visual refresh */
-:root{
- --bg:#f2f5f7;--surface:#ffffff;--surface-2:#f7f9fa;--surface-3:#edf2f4;
- --ink:#172b35;--ink-2:#354e59;--muted:#687d87;--muted-2:#8a9aa2;
- --line:#dfe7ea;--line-strong:#c7d4d9;
- --brand:#087f70;--brand-hover:#06695d;--brand-soft:#e4f3ef;
- --nav:#102c38;--nav-2:#173d49;--nav-text:#c4d3d8;
- --success:#18734d;--success-bg:#e8f5ed;--warning:#94601b;--warning-bg:#fff6e7;
- --danger:#ad3945;--danger-bg:#fff0f1;--info:#315f82;--info-bg:#edf5fb;
- --focus:#159985;--shadow-sm:0 1px 3px #102c3809;--shadow:0 8px 24px #102c380c;--shadow-lg:0 18px 48px #102c3814;
- --r-sm:9px;--r-md:14px;--r-lg:18px;--r-xl:24px;
-}
 body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7}
 .topbar{position:sticky;top:0;z-index:15;min-height:82px;padding:13px max(24px,calc((100% - 1540px)/2));background:#102c38;border-bottom:1px solid #ffffff16;box-shadow:0 4px 18px #102c3818}
 .brandmark{width:48px;height:48px;flex-basis:48px;border-radius:15px;background:linear-gradient(145deg,#dff4ed,#a9d9ca);color:#075e54;font-size:16px}
@@ -322,7 +298,6 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.7}
 @media(prefers-reduced-motion:reduce){.factory-art,.floating-chip,.page{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* Applied design system: product-specific, dense and readable */
-:root{--bg:#f1f4f1;--surface:#fff;--surface-2:#f7f9f7;--surface-3:#e9efeb;--ink:#172d2a;--ink-2:#38504b;--muted:#526760;--muted-2:#73847d;--line:#d9e2dc;--line-strong:#b9c9c0;--brand:#245b4c;--brand-hover:#194a3d;--brand-ink:#fff;--brand-soft:#e7f0eb;--nav:#173a34;--nav-2:#21483f;--nav-text:#d2e1da;--success:#276749;--success-bg:#e8f3ec;--warning:#8a5a18;--warning-bg:#fff4df;--danger:#a23d3d;--danger-bg:#fff0ed;--info:#315f75;--info-bg:#eaf2f6;--focus:#b47a2b;--shadow-sm:0 1px 2px #172d2a0a;--shadow:0 5px 16px #172d2a0c;--shadow-lg:0 14px 32px #172d2a16;--r-sm:6px;--r-md:9px;--r-lg:13px;--r-xl:17px;--font:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 body{font-size:15px;line-height:1.6;color:var(--ink)}
 .topbar{background:#173a34;border-bottom:1px solid #315b50}
 .brandmark{border-radius:9px;background:#e3eee7;color:#1b5948}
