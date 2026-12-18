@@ -81,3 +81,16 @@ The Board will not convert the Principal's instruction to return only after publ
 **Decision:** ACCEPT corrective test change; rerun the full browser suite. Keep browser acceptance BLOCKED until a successful run. If subsequent failures expose product defects, repair the product rather than the assertion.
 
 **Corrective implementation:** Commit `d588ef051bffd42ee0f6a310df081969573c54d5` adds an `openMobilePage` helper that opens the mobile menu, checks its state, selects the requested nav item, and verifies automatic close. New run ID: `50404226193` (queued at time of this record). Its result must be inspected before changing the status.
+
+
+## 7. Board Decision BRD-07 — Runtime initialization defect and Atlas fallback correction
+
+**Evidence:** GitHub Actions run #13, run ID `50404796749`, commit `37006e1d15bd11fbbb7f64b92c79cd1b8ad7c1fa`.
+
+**Observed sequence:** The mobile menu did not open because application initialization threw `$(...).forEach is not a function`. The source used the single-element `querySelector` helper for multiple-element iteration in navigation, page switching, requirement result controls and factory-zone controls. This prevented the remaining event listeners from being bound.
+
+**Decision:** Treat as a genuine product runtime defect, not a test defect. Replace all collection iterations with the `querySelectorAll` helper. This repair was committed in `37006e1d15bd11fbbb7f64b92c79cd1b8ad7c1fa`.
+
+**Post-fix test progress:** The next run passed initialization, mobile navigation, scope cascade, search/group/status filters, evidence gate, CAPA gate, persistence and JSON backup before failing at `#scene-list`. The Atlas visual redesign hid the entire old scene legend, including the accessible alternative-list button. This is a design integration defect.
+
+**Decision:** REVISE the Atlas scene footer so the alternative process-list control remains visible and keyboard/touch accessible. Do not remove or weaken the fallback test. Browser acceptance remains BLOCKED pending a complete passing run.
