@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1118">
+<meta name="description" content="نموذج تفاعلي أولي لاستوديو عمليات سلامة الغذاء">
+<title>استوديو عمليات سلامة الغذاء | نموذج التصميم</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">FS</span><span><b>FOOD SAFETY</b><small>OPERATIONS STUDIO</small></span></a>
+ <div class="top-context"><span class="context-dot"></span><span>مساحة عمل تجريبية</span><span class="divider-v"></span><span id="save-state">لم يتم الحفظ بعد</span></div>
+ <div class="top-actions"><button class="icon-button" id="backup-btn" title="تصدير نسخة احتياطية" aria-label="تصدير نسخة احتياطية">⇧</button><button class="user-chip" id="profile-btn"><span class="user-avatar">م</span><span>مراجع الجودة</span><span class="chevron">⌄</span></button></div>
+</header>
+<aside class="sidebar">
+ <div class="workspace-label">مساحة العمل <span>DEMO</span></div>
+ <button class="nav-item active" data-page="overview"><i>⌂</i><span>نظرة عامة</span><kbd>01</kbd></button>
+ <button class="nav-item" data-page="scope"><i>▦</i><span>إعداد المنشأة والنطاق</span><kbd>02</kbd></button>
+ <button class="nav-item" data-page="inspection"><i>☷</i><span>التفتيش والتقييم</span><kbd>03</kbd></button>
+ <button class="nav-item" data-page="capa"><i>◈</i><span>عدم المطابقة و CAPA</span><kbd>04</kbd></button>
+ <div class="sidebar-separator"></div>
+ <div class="sidebar-caption">إدارة المعرفة</div>
+ <button class="nav-item muted-nav" data-page="references"><i>⌑</i><span>المراجع والمواصفات</span></button>
+ <button class="nav-item muted-nav" data-page="documents"><i>▤</i><span>الوثائق والسجلات</span></button>
+ <div class="sidebar-bottom"><div class="privacy-mark">◉</div><div><b>بياناتك محلية</b><small>النموذج لا يرسل بيانات للخادم</small></div></div>
+</aside>
+<main class="main-content">
+ <div class="mobile-page-nav"><button id="mobile-menu">☰</button><span id="mobile-page-name">نظرة عامة</span></div>
+ <section class="page active" id="page-overview">
+  <div class="page-heading"><div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>صباح الخير، <em>لنبدأ من أرض المصنع.</em></h1><p>رؤية تشغيلية واضحة تربط نطاق المنشأة بمتطلبات سلامة الغذاء ونتائج التفتيش.</p></div><button class="button primary" data-goto="scope">＋ إعداد مراجعة جديدة <span>←</span></button></div>
+  <div class="hero-panel">
+   <div class="hero-copy"><div class="hero-kicker"><span class="live-pulse"></span> نموذج تفاعلي — بيانات توضيحية</div><h2>من العملية إلى الدليل.<br><em>ومن الدليل إلى القرار.</em></h2><p>نقطة قيادة موحدة لتحديد نطاق المنشأة، فهم خطوط الإنتاج، وتوجيه أعمال التفتيش والإجراءات التصحيحية.</p><div class="hero-actions"><button class="button light" data-goto="inspection">افتح مساحة التفتيش <span>←</span></button><span class="hero-note">تجربة محلية • لا تتصل بأي خدمة خارجية</span></div></div>
+   <div class="factory-wrap">
+    <div class="factory-label"><span class="label-line"></span> PROCESS ENVIRONMENT <small>ILLUSTRATIVE MODEL</small></div>
+    <svg class="factory-scene" viewBox="0 0 520 310" role="img" aria-label="رسم منظور توضيحي لخط تصنيع غذائي مع نقاط اختيار تفاعلية">
+     <defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#233c46"/><stop offset="1" stop-color="#14262f"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#365761"/><stop offset="1" stop-color="#1b343d"/></linearGradient><linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25414a"/><stop offset="1" stop-color="#14252e"/></linearGradient></defs>
+     <path d="M66 107 252 26 463 110 277 197Z" fill="url(#roof)" stroke="#52717a" stroke-width="1.5"/>
+     <path d="M66 107 277 197 277 278 66 187Z" fill="url(#wall)" stroke="#52717a"/>
+     <path d="M277 197 463 110 463 192 277 278Z" fill="#1a3039" stroke="#52717a"/>
+     <path d="M66 187 277 278 463 192 252 108Z" fill="url(#floor)" stroke="#52717a"/>
+     <g opacity=".8" stroke="#55737c" fill="none"><path d="M113 127v77m53-53v77m53-100v77M320 177v78m54-103v78m53-128v78"/><path d="m66 145 211 91 186-86M66 164l211 91 186-86"/></g>
+     <g class="factory-zone" data-zone="receiving" tabindex="0" role="button" aria-label="منطقة الاستلام"><path d="m91 139 54 23v48l-54-23Z" fill="#b68b54" stroke="#e0bb7d"/><path d="m91 139 42-19 54 23-42 19Z" fill="#d5ad72"/><path d="m145 162 42-19v48l-42 19Z" fill="#8d6b43"/><text x="130" y="183" font-size="9" fill="#fff" text-anchor="middle">01</text></g>
+     <g class="factory-zone" data-zone="processing" tabindex="0" role="button" aria-label="منطقة التصنيع"><path d="m203 159 66-29 63 27-67 31Z" fill="#5c9e91" stroke="#a2d5c6"/><path d="m203 159 62 29v42l-62-29Z" fill="#39796f"/><path d="m265 188 67-31v42l-67 31Z" fill="#285e59"/><path d="m217 155 49-22 45 20-49 22Z" fill="#9acfc0"/><text x="266" y="206" font-size="9" fill="#fff" text-anchor="middle">02</text></g>
+     <g class="factory-zone" data-zone="packing" tabindex="0" role="button" aria-label="منطقة التعبئة"><path d="m344 145 50-23 49 20-50 23Z" fill="#6488a5" stroke="#a7c8df"/><path d="m344 145 49 20v49l-49-20Z" fill="#3e617d"/><path d="m393 165 50-23v49l-50 23Z" fill="#2d4b64"/><text x="393" y="190" font-size="9" fill="#fff" text-anchor="middle">03</text></g>
+     <g fill="#e4bc78"><circle cx="123" cy="111" r="4"/><circle cx="267" cy="95" r="4"/><circle cx="396" cy="105" r="4"/></g>
+     <g fill="none" stroke="#e4bc78" stroke-dasharray="4 5" opacity=".7"><path d="M123 111 123 83 85 68"/><path d="M267 95 267 62 302 48"/><path d="M396 105 430 77"/></g>
+     <g fill="#f0c987" font-size="10"><text x="80" y="63">استلام</text><text x="307" y="45">تصنيع</text><text x="435" y="74">تعبئة</text></g>
+    </svg>
+    <div class="scene-legend"><span><i class="legend-dot receiving"></i> استلام</span><span><i class="legend-dot processing"></i> تصنيع</span><span><i class="legend-dot packing"></i> تعبئة</span><button id="scene-list">عرض القائمة البديلة ↙</button></div>
+    <div class="zone-detail" id="zone-detail">اختر منطقة في المشهد لعرض سياقها. هذا نموذج عام وليس مخطط منشأتك.</div>
+   </div>
+  </div>
+  <div class="metric-grid">
+   <article class="metric-card"><div class="metric-top"><span>بنود نموذجية</span><i>☷</i></div><strong id="metric-total">12</strong><small>ضمن مجموعة العرض التجريبية</small><div class="metric-bar"><span style="width:100%"></span></div></article>
+   <article class="metric-card"><div class="metric-top"><span>تم تقييمها</span><i>✓</i></div><strong id="metric-assessed">0</strong><small>تتغير عند تسجيل نتائج التفتيش</small><div class="metric-bar"><span id="assessed-bar" style="width:0%"></span></div></article>
+   <article class="metric-card"><div class="metric-top"><span>ملاحظات مفتوحة</span><i>!</i></div><strong id="metric-open">0</strong><small>مرتبطة بالأدلة والإجراءات</small><div class="metric-bar warning"><span id="open-bar" style="width:0%"></span></div></article>
+   <article class="metric-card"><div class="metric-top"><span>اكتمال التقييم</span><i>◌</i></div><strong id="metric-progress">0%</strong><small>نسبة محسوبة من بيانات النموذج</small><div class="metric-ring"><span id="progress-ring"></span></div></article>
+  </div>
+  <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WORKFLOW</div><h3>مسار العمل</h3></div><span class="subtle-tag">4 مراحل</span></div><div class="workflow-list"><button data-goto="scope"><b>01</b><span><strong>تعريف المنشأة والنطاق</strong><small>القطاع · المنتج · العملية · خطوط الإنتاج</small></span><i>←</i></button><button data-goto="inspection"><b>02</b><span><strong>تنفيذ التفتيش</strong><small>المتطلب · المرجع · الدليل · نتيجة التقييم</small></span><i>←</i></button><button data-goto="capa"><b>03</b><span><strong>معالجة عدم المطابقة</strong><small>احتواء · سبب جذري · إجراء · تحقق فعالية</small></span><i>←</i></button><button data-goto="references"><b>04</b><span><strong>مراجعة المراجع والتقارير</strong><small>المصدر · الإصدار · رقم البند · حالة التحقق</small></span><i>←</i></button></div></article>
+   <article class="panel board-panel"><div class="panel-heading"><div><div class="eyebrow">QUALITY CONTROL</div><h3>بوابات الجودة</h3></div><span class="status-pill">مفعّلة في النموذج</span></div><div class="gate-row"><span class="gate-icon">01</span><div><b>مرجعية المتطلبات</b><small>غير المتحقق لا يظهر كمرجع مؤكد</small></div><span class="gate-state">قيد المراجعة</span></div><div class="gate-row"><span class="gate-icon">02</span><div><b>سلامة الأدلة</b><small>النتيجة تحتاج ملاحظة أو دليل عند اللزوم</small></div><span class="gate-state">نشطة</span></div><div class="gate-row"><span class="gate-icon">03</span><div><b>إغلاق CAPA</b><small>لا إغلاق دون دليل وفعالية</small></div><span class="gate-state">مقيّدة</span></div></article></div>
+ </section>
+ <section class="page" id="page-scope">
+  <div class="page-heading"><div><div class="eyebrow">01 / ESTABLISHMENT & SCOPE</div><h1>عرّف المنشأة <em>قبل أن تبدأ التقييم.</em></h1><p>اختيارات مترابطة؛ تغيير النشاط يعيد بناء الخيارات التابعة ويمنع نطاقًا غير متسق.</p></div><span class="step-counter">01 <i>/</i> 04</span></div>
+  <div class="scope-layout"><div class="panel scope-form"><div class="panel-heading"><div><div class="eyebrow">ESTABLISHMENT PROFILE</div><h3>بيانات المنشأة</h3></div><span class="subtle-tag">محفوظ محليًا</span></div>
+   <label class="field-label">اسم المنشأة<input id="site-name" placeholder="مثال: منشأة تصنيع الأغذية — بيانات تجريبية" value="منشأة تجريبية لتصنيع الأغذية"></label>
+   <div class="field-grid"><label class="field-label">النشاط / القطاع<select id="industry"><option value="">اختر النشاط</option><option value="manufacturing">تصنيع الأغذية</option><option value="storage">التخزين والتوزيع</option><option value="catering">تقديم الطعام</option></select></label><label class="field-label">نوع المنشأة<select id="facility" disabled><option value="">اختر النشاط أولًا</option></select></label></div>
+   <div class="field-grid"><label class="field-label">مجموعة المنتج<select id="product" disabled><option value="">اختر نوع المنشأة أولًا</option></select></label><label class="field-label">العملية / الخط<select id="process" disabled><option value="">اختر المنتج أولًا</option></select></label></div>
+   <div class="field-grid"><label class="field-label">نوع المراجعة<select id="audit-type"><option>تقييم داخلي</option><option>تقييم فجوة</option><option>تدقيق مورد</option><option>مراجعة متابعة</option></select></label><label class="field-label">المعيار المرجعي<select id="standard"><option>ISO 22000:2018</option><option>FSSC 22000 V7</option><option>BRCGS Food Safety</option><option>Codex HACCP</option></select></label></div>
+   <label class="field-label">ملاحظات النطاق<textarea id="scope-notes" placeholder="المنتجات، الورديات، الخطوط، حدود التقييم..."></textarea></label>
+   <div class="form-actions"><button class="button secondary" id="scope-reset">إعادة ضبط</button><button class="button primary" id="scope-save">حفظ النطاق والمتابعة ←</button></div>
+  </div><aside class="panel scope-summary"><div class="eyebrow">SCOPE SNAPSHOT</div><h3>ملخص النطاق المختار</h3><div id="scope-summary-content" class="summary-empty">اختر النشاط والمنشأة والمنتج والعملية لبناء ملخص النطاق.</div><div class="scope-warning"><b>تنبيه مهني</b><p>اختيار المعيار لا يثبت الانطباق أو الجاهزية للشهادة. يجب التحقق من نطاق المنشأة والإصدار والمصادر قبل اعتماد معايير التدقيق.</p></div></aside></div>
+ </section>
+ <section class="page" id="page-inspection">
+  <div class="page-heading"><div><div class="eyebrow">02 / INSPECTION WORKSPACE</div><h1>التفتيش <em>بدليل ومرجعية.</em></h1><p>كل بند يعرض نتيجة التقييم، مصدره، حالة التحقق، ومكان توثيق الدليل.</p></div><span class="subtle-tag">مجموعة تدريبية توضيحية</span></div>
+  <div class="inspection-toolbar"><div class="search-box"><span>⌕</span><input id="inspection-search" type="search" placeholder="ابحث في نص المتطلب أو المرجع أو رقم البند..."></div><select id="inspection-status"><option value="">كل النتائج</option><option value="pending">لم يتم التقييم</option><option value="conform">مطابق</option><option value="nonconform">غير مطابق</option><option value="na">لا ينطبق</option></select><select id="inspection-group"><option value="">كل المجالات</option><option value="prp">PRPs</option><option value="haccp">HACCP</option><option value="system">نظام الإدارة</option></select></div>
+  <div class="inspection-layout"><div class="requirements-list" id="requirements-list"></div><aside class="panel detail-panel" id="requirement-detail"><div class="detail-placeholder"><span>☷</span><h3>اختر بندًا للتفتيش</h3><p>ستظهر هنا تفاصيل المتطلب والمرجع والدليل ونتيجة التقييم.</p></div></aside></div>
+ </section>
+ <section class="page" id="page-capa">
+  <div class="page-heading"><div><div class="eyebrow">03 / NONCONFORMITY & CAPA</div><h1>من الملاحظة <em>إلى الفاعلية.</em></h1><p>إدارة دورة عدم المطابقة دون تجاوز بوابات الاحتواء والتحليل والتحقق المستقل.</p></div><button class="button primary" id="new-capa">＋ تسجيل حالة جديدة</button></div>
+  <div class="capa-banner"><span class="capa-lock">⌑</span><div><b>قاعدة الإغلاق</b><p>لا يمكن إغلاق الحالة قبل توثيق الإجراء، وإرفاق دليل التنفيذ، وتسجيل تحقق الفاعلية بواسطة مراجع مستقل.</p></div></div>
+  <div id="capa-list" class="capa-list"></div>
+ </section>
+ <section class="page" id="page-references"><div class="page-heading"><div><div class="eyebrow">KNOWLEDGE / REFERENCES</div><h1>المراجع <em>وحالة التحقق.</em></h1><p>المرجع لا يصبح معيارًا مؤكدًا بمجرد ذكر اسمه؛ يلزم توثيق المصدر والإصدار والترخيص.</p></div></div><div class="panel"><div class="reference-row"><b>ISO 22000:2018</b><span>نظام إدارة سلامة الغذاء</span><em class="state-review">يتطلب تحققًا من النسخة والتعديلات</em></div><div class="reference-row"><b>FSSC 22000 Version 7</b><span>مخطط اعتماد نظم إدارة سلامة الغذاء</span><em class="state-review">يتطلب مطابقة وثائق المخطط الرسمية</em></div><div class="reference-row"><b>ISO 22002-100:2025</b><span>متطلبات البرامج الأولية المشتركة</span><em class="state-review">لا تستخدم أرقام بنود غير متحققة</em></div><div class="reference-row"><b>Codex CXC 1-1969</b><span>المبادئ العامة لنظافة الأغذية ونظام HACCP</span><em class="state-review">يتطلب التحقق من الإصدار الساري</em></div></div></section>
+ <section class="page" id="page-documents"><div class="page-heading"><div><div class="eyebrow">KNOWLEDGE / DOCUMENTS</div><h1>الوثائق <em>تحت ضبط المراجعة.</em></h1><p>هذه شاشة توضيحية قيد التطوير؛ لم يتم تفعيل محرر وثائق معتمد بعد.</p></div></div><div class="panel empty-state"><span>▤</span><h3>مكتبة الوثائق قيد البناء</h3><p>سيتم إضافة دورة الإصدار والمراجعة والاعتماد وسجل التعديلات والتصدير بعد اعتماد تصميمها واختبارها.</p></div></section>
+ <footer class="footer-note"><span>FOOD SAFETY OPERATIONS STUDIO</span><span>نموذج تصميم أولي • لا يمثل نظامًا معتمدًا أو سجل تدقيق حقيقيًا</span></footer>
+</main>
+</div>
+<script src="studio.js" defer></script>
+</body></html>
