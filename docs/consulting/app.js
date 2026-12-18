@@ -60,7 +60,7 @@ function normalizeDB(data){
   ...source,
   audits:Array.isArray(source.audits)?source.audits:[],
   ncs:Array.isArray(source.ncs)?source.ncs.map(n=>({...n,suggestions:Array.isArray(n.suggestions)?n.suggestions:[],history:Array.isArray(n.history)?n.history:[]})):[],
-  docs:(()=>{const existing=Array.isArray(source.docs)?source.docs.map(d=>({...d,code:d.code||d.id||"",revision:Number(d.revision)||1,state:d.state||"مسودة"})):[];const seeded=docsSeed.map(seed=>existing.find(d=>d.id===seed.id)||seed);return [...seeded,...existing.filter(d=>!docsSeed.some(seed=>seed.id===d.id))]})()
+  docs:(()=>{const existing=Array.isArray(source.docs)?source.docs.map(d=>({...d,code:d.code||d.id||"",revision:Number(d.revision)||1,state:d.state||"مسودة"})):[];return [...existing,...docsSeed.filter(seed=>!existing.some(d=>d.id===seed.id))]})()
  };
 }
 function load(){try{return normalizeDB(JSON.parse(localStorage.getItem(DB)))}catch{return normalizeDB(null)}}
