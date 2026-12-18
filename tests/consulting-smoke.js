@@ -176,6 +176,15 @@ const server = http.createServer((req,res)=>{
   await page.locator("#audit-filter-reset").click();
 
   await page.locator('[data-page="nc"]').click();
+  await page.locator("#nc-context").selectOption("cert");
+  await page.locator("#nc-grade").selectOption("Minor");
+  if(!(await page.locator("#fssc-deadline").innerText()).includes("Part 3, 6.2.1"))throw new Error("Minor FSSC V7 deadline is missing its verified scheme reference");
+  await page.locator("#nc-grade").selectOption("Major");
+  if(!(await page.locator("#fssc-deadline").innerText()).includes("Part 3, 6.2.2"))throw new Error("Major FSSC V7 deadline is missing its verified scheme reference");
+  await page.locator("#nc-grade").selectOption("Critical");
+  if(!(await page.locator("#fssc-deadline").innerText()).includes("Part 3, 6.2.3"))throw new Error("Critical FSSC V7 deadline is missing its verified scheme reference");
+  await page.locator("#nc-context").selectOption("internal");
+  if((await page.locator("#fssc-deadline").innerText()).includes("28 يومًا تقويميًا"))throw new Error("Certification-body deadlines were incorrectly applied to internal reviews");
   await page.locator("#nc-description").fill("فشل اختبار كاشف المعادن ومرور منتج غير مطابق");
   await page.locator("#nc-advisor-run").click();
   const metalAdvice=await page.locator("#nc-advisor").innerText();
@@ -185,6 +194,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#nc-description").fill("احتمال تلامس تبادلي لمسببات الحساسية بعد تغيير المنتج");
   await page.locator("#nc-advisor-run").click();
   if(!(await page.locator("#nc-advisor").innerText()).includes("مصفوفة الحساسية"))throw new Error("CAPA advisor did not identify allergen-specific controls");
+  if(await page.locator("#nc-advisor [data-apply-capa]").count()!==4)throw new Error("CAPA advisor did not render all four apply controls");
+  await page.locator("#nc-advisor [data-apply-capa=\"root\"]").click();
+  if(!(await page.locator("#nc-root").inputValue()).includes("مصفوفة الحساسية"))throw new Error("CAPA advisor root-cause suggestion did not transfer to its field");
   await page.locator("#nc-description").fill("فشل اختبار كاشف المعادن ومرور منتج غير مطابق");
   await page.locator("#nc-correction").fill("تم عزل الحالة التجريبية");
   await page.locator("#nc-root").fill("سبب تجريبي موثق");
