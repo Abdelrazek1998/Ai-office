@@ -224,4 +224,26 @@ This finding reinforces the management root cause: reporting a local artifact as
 - The registers consistently label site applicability and implementation evidence as pending rather than assuming a site category.
 
 ### Disposition
-10 files received a second-batch content review. The register structural defect is corrected; remaining findings are OFI/design limitations pending later build authorization. No site conformity conclusion is drawn. Across the first two batches, 19 unique FSSC project files have received an initial substantive review; 18 files remain unreviewed in this inventory, including IA-003 itself (which cannot independently review its own record) and 17 other project files. The wider office/dashboard/root repository review remains outstanding.
+10 files received a second-batch content review. The register structural defect is corrected; remaining findings are OFI/design limitations pending later build authorization. No site conformity conclusion is drawn. Across the first two batches, 19 unique FSSC project files had received an initial substantive review at that point; subsequent batches are recorded below.
+
+
+## 14. Third review batch — project controls and assurance records
+
+**Files examined:** README.md; OPEN_ITEMS.md; TASK-FSMS-001.md; TASK-FSMS-006_FSSC_ADDITIONAL_REQUIREMENTS.md; TASK-FSMS-007_INTERNAL_ASSURANCE.md; IA-01_INTERNAL_AUDIT_CHECKLIST.md; IA-002_CORRECTIVE_ACTION_PLAN.md; IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md; IVV-002_FSSC_ADDITIONAL_REQUIREMENTS_TECHNICAL_CROSSCHECK.md.
+
+### Findings and corrections
+
+**IA-003-NC-05 — Overstated completion of IA2-CA-01 and technical cross-check (corrected).** IA2-CA-01 required a complete subclause-applicability/evidence mapping. The actual CSV contains 18 main-clause rows and high-level summaries, not a separate complete subclause map. The IA-002 CAPA had labelled CA-01 implemented and the IVV-002 report described a passed cross-check more broadly than the artifact structure supported. Corrections made: IA2-CA-01 is now REWORK REQUIRED; IVV-002 conclusion is now PARTIAL TECHNICAL DESK CROSS-CHECK; IA-002 section 5.1 and the project README now accurately describe the register as a high-level summary. Read-back verified. Independent human review remains pending.
+
+**IA-003-NC-06 — Malformed README list and stale workflow reference (corrected).** The FSSC README contained literal escaped newline characters in its document list and referenced a hosted workflow that had already been removed. The list was rewritten with real line breaks, corrected scope descriptions and the manual validator/test paths. Read-back verified.
+
+**IA-003-OFI-10 — Internal audit checklist is extensive but still a prompt template.** IA-01 checklist includes audit control, response codes, evidence expectations and broad FSMS/Section 2.5 questions. It is not an approved site audit programme and cannot be used until exact criteria, site category, auditor competence/impartiality, sampling rationale and site management approval are established. The IA-01 author cannot approve their own checklist.
+
+**IA-003-OFI-11 — IA-002 is a targeted review, not a complete portfolio audit.** Its scope statement now accurately says targeted desk review. Its historical findings and corrective-action plan remain useful, but they do not replace IA-003's full inventory review. CA-01 remains REWORK REQUIRED; the other CA statuses remain subject to independent review and effectiveness.
+
+**IA-003-OFI-12 — OPEN_ITEMS and project task dependencies are consistent with the evidence gate.** Scope, category, product/process, PRP, HACCP, team competence, current controls, audit and traceability evidence remain pending. Task-FSMS-001/006/007 are blocked for site-specific execution; generic methods and templates are not implementation evidence.
+
+### Disposition
+Nine additional unique FSSC project files received first-pass review. Across batches 1–3, 28 unique files from the 37-file FSSC inventory have received first-pass substantive review. Eight files remain outside completed first-pass review: IA-003 itself (self-review prohibited), plus seven other files, including the remaining laboratory evidence/tools records. Office-level governance, dashboard and root-level engineering/integration inventory still require their own review.
+
+**Next action:** finish the remaining FSSC files without letting laboratory records displace the office-wide review; then review every root/office/dashboard/integration artifact and present a single consolidated findings matrix.
