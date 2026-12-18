@@ -12,7 +12,7 @@ The rebuild is a new interface over a deliberately audited set of reusable busin
 ## Preserve only after technical review
 
 - Audit and inspection domain logic, including scope selection and applicability filtering.
-- Requirement/question datasets and their provenance metadata, retaining verification status and caveats.
+- Requirement/question datasets and provenance metadata, retaining verification status and caveats.
 - Evidence capture and audit result persistence.
 - Nonconformity and CAPA data model, stage gates, evidence requirements and history.
 - Document authoring data and document content structures.
@@ -27,7 +27,6 @@ Any reused module must be reviewed for correctness, coupling to old DOM, securit
 - `docs/consulting/index.html` page composition and markup.
 - `docs/consulting/app.css` visual system and all legacy styling.
 - `docs/consulting/design-system/` visual tokens and design specifications.
-- Old decorative factory illustration, floating chips, ornamental avatars and non-operational visual elements.
 - Old page/navigation layout and interaction patterns.
 - Old design decision artifacts that prescribe the rejected visual direction. Historical critique and test evidence may be retained as evidence, not as a design template.
 
@@ -37,12 +36,16 @@ Design skill references are retained as training material, subject to license/so
 
 - Arabic-first, RTL, responsive and fully dark interface.
 - Premium, restrained, technical visual language appropriate for professional food-safety audits.
-- Strong hierarchy, readable Arabic typography, disciplined spacing and clear evidence/reference presentation.
-- No decorative dashboards, fake metrics, generic gradients, glassmorphism, stock imagery, unnecessary 3D, or decorative avatars.
-- Charts only when they communicate real, correctly denominated data.
+- Purposeful 3D as a core visual and interaction layer: interactive factory/production-line scenes, spatial process maps, equipment/process hotspots and risk visualization where the spatial model improves understanding or task execution.
+- Professional role avatars and contextual photography/illustrations, used to clarify the workflow and represent role ownership—not as decoration or false claims of autonomous work.
+- Smooth micro-interactions, meaningful transitions, progressive enhancement and reduced-motion alternatives.
+- D3.js is a candidate for data-driven charts; Three.js/WebGL is a candidate for interactive 3D. Neither is approved until its license, local/offline suitability, bundle cost, accessibility fallback and performance are validated.
+- "D5" remains an unresolved user term; do not select a product or library by guessing. Record clarification before integrating anything under that label.
+- Prefer locally stored, optimized and licensed assets. No remote images, fonts, CDNs, paid APIs or dependencies that violate ZERO_COST_POLICY.md.
+- Charts only when they communicate real, correctly denominated data. 3D scenes must represent actual workflow concepts, not fabricated plant layouts or fake operational data.
 - Touch-first controls and usable layouts at 320, 360, 390, 768, 1024 px and desktop.
 - Keyboard-visible focus, semantic controls, reduced-motion support and accessible validation.
-- No remote fonts, images, CDNs, paid APIs or dependencies that violate ZERO_COST_POLICY.md.
+- Graceful fallback for low-powered devices, no-WebGL environments and offline use. Core inspection and filtering must remain fully usable without 3D.
 
 ## Product workflow requirements
 
@@ -62,6 +65,7 @@ Design skill references are retained as training material, subject to license/so
 - Automated tests for filters, audit lifecycle, evidence, CAPA gates, document editing and offline persistence.
 - Real browser rendering and interaction tests at the viewport widths above.
 - Keyboard and touch testing, console/network review, contrast checks and screenshot review.
+- 3D performance budget, reduced-motion mode, non-WebGL fallback and no-blocking-core-workflow checks.
 - Independent review by implementation and validation roles; authors do not approve their own work.
 - Do not claim deployment, browser QA or feature completion without recorded evidence.
 
@@ -70,28 +74,5 @@ Design skill references are retained as training material, subject to license/so
 - Work only on the rebuild branch until review.
 - Do not force-push, rewrite Git history, delete branches or close/merge existing PRs as part of this reset.
 - Keep employee roster, knowledge/memory, operating policies, zero-cost policy, useful technical reference data and test assets.
-- Never copy private/source-only FSSC project files into the public application.
-
-
-## Updated visual experience requirement — 2026-12-19
-
-This section supersedes any earlier wording in this file that rejects 3D, imagery or avatars categorically. The approved direction is a creative, premium 3D-capable operations experience, provided that every visual element serves a clear product purpose.
-
-### Visual direction
-- Dark, immersive, Arabic-first RTL workspace with a distinctive visual identity; avoid generic admin-template styling.
-- Purposeful 3D scenes and spatial representations for factories, production lines, zones, equipment, process flows and inspection status. 3D must explain or enable an operation, not merely decorate the screen.
-- Use a progressive enhancement strategy: a lightweight 2D/static fallback must remain fully usable when WebGL is unavailable, disabled, slow or unsupported.
-- Use professional role avatars/illustrations for the virtual office team, with consistent identity, accessible labels and clear status. Avatars are interface representations only; never imply autonomous background execution.
-- Use relevant, high-quality food manufacturing, hygiene, equipment and inspection imagery where it improves comprehension. Prefer locally stored, properly licensed assets; document provenance and license. Do not rely on remote image CDNs or unlicensed stock images.
-- Motion should be purposeful and restrained: clear state transitions, feedback, spatial navigation and micro-interactions. Respect prefers-reduced-motion and provide pause/disable behavior for nonessential animation.
-- D3.js may be evaluated for data-driven 2D visualizations where it provides value. Do not assume that a product/library called “D5” is identified: confirm the exact technology and its license, browser compatibility, offline behavior and cost before adopting it. Do not add dependencies solely for trend value.
-- Evaluate WebGL/Three.js or an equivalent 3D engine only after a working prototype demonstrates measurable user value and acceptable performance.
-- Keep core audit workflows, filtering, evidence entry and CAPA usable without 3D. No 3D overlay may obscure critical controls or reference text.
-
-### Performance, accessibility and security acceptance
-- Lazy-load 3D scenes and large images; use compressed, responsive assets, texture budgets and graceful loading/error states.
-- Establish performance budgets and test on representative low/mid-range mobile hardware as well as desktop. Avoid blocking the main thread during inspection.
-- Test WebGL fallback, context loss, offline mode, slow connections, reduced motion, keyboard navigation, touch targets, contrast and RTL layout.
-- No telemetry, external asset host, paid API, card-required service or potentially billable dependency without explicit approval under the zero-cost policy.
-- Record library versions, license, bundle impact, security review and reason for adoption for every new dependency.
-- 3D/imagery/avatars pass review only when they improve task comprehension, navigation or decision quality; visual novelty alone is not an acceptance criterion.
+- Never copy private/source-only FSSC project files into the public repository.
+- Do not deploy or publish until the Principal approves the release gate.
