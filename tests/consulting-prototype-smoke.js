@@ -112,8 +112,18 @@ const server = http.createServer((req,res) => {
     if (!(await page.locator("#capa-list").innerText()).includes("مغلقة بعد التحقق")) throw new Error("Saved CAPA state did not survive reload");
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("fsos_prototype_v1")));
     if (!stored || !stored.items.some(x => x.id === "PRP-01" && x.status === "nonconform") || stored.capa.length !== 1) throw new Error("Local persistence record is incomplete");
+    const backupButton = page.locator("#backup-btn");
+    const backupButtonDiag = await backupButton.evaluate(el => {
+      const rect=el.getBoundingClientRect();
+      const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+      return {rect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},hitId:hit?.id||"",hitClass:hit?.className?.toString()||"",blobApi:typeof URL.createObjectURL,blobType:typeof Blob};
+    });
+    if(backupButtonDiag.hitId!=="backup-btn") throw new Error("Backup button is not the actual hit target: "+JSON.stringify(backupButtonDiag));
     const downloadPromise = page.waitForEvent("download");
-    await page.locator("#backup-btn").click();
+    await backupButton.click();
+    await page.waitForFunction(()=>document.querySelector("#toast")?.textContent.includes("نسخة احتياطية"));
+    const toastText=await page.locator("#toast").innerText();
+    if(toastText.includes("تعذر")) throw new Error("Backup handler ran but failed: "+toastText+" "+JSON.stringify(backupButtonDiag));
     const download = await downloadPromise;
     if (!download.suggestedFilename().endsWith(".json")) throw new Error("Backup export did not produce a JSON file");
     const backupPath = await download.path();
