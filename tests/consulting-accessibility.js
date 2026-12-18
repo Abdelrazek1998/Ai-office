@@ -28,7 +28,8 @@ const server = http.createServer((req,res)=>{
     await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
     await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
 
-    async function scan(route){
+    async function scan(route,width){
+      await page.setViewportSize({width,height:width<600?844:1000});
       const result=await page.evaluate(async()=>{
         const result=await window.axe.run(document,{
           runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa","best-practice"]}
@@ -38,13 +39,15 @@ const server = http.createServer((req,res)=>{
           helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))
         }));
       });
-      findings.push({route,violations:result});
-      console.log("AXE",JSON.stringify({route,violationCount:result.length,byImpact:result.reduce((a,v)=>(a[v.impact]=(a[v.impact]||0)+1,a),{})}));
+      findings.push({route,viewport:width,violations:result});
+      console.log("AXE",JSON.stringify({route,viewport:width,violationCount:result.length,byImpact:result.reduce((a,v)=>(a[v.impact]=(a[v.impact]||0)+1,a),{})}));
     }
 
-    await scan("home");
+    await scan("home",390);
+    await scan("home",1440);
     await page.locator('[data-page="setup"]').click();
-    await scan("setup");
+    await scan("setup",390);
+    await scan("setup",1440);
     await page.locator("#contact-name").fill("اختبار الوصول");
     await page.locator("#org-name").fill("منشأة اختبار");
     await page.locator("#org-country").fill("السعودية");
@@ -56,13 +59,17 @@ const server = http.createServer((req,res)=>{
     await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
     await page.locator('#setup-form button[type="submit"]').click();
     await page.locator("#page-audit.active").waitFor();
-    await scan("audit");
+    await scan("audit",390);
+    await scan("audit",1440);
     await page.locator('[data-page="nc"]').click();
-    await scan("nc");
+    await scan("nc",390);
+    await scan("nc",1440);
     await page.locator('[data-page="library"]').click();
-    await scan("library");
+    await scan("library",390);
+    await scan("library",1440);
     await page.locator('[data-page="reports"]').click();
-    await scan("reports");
+    await scan("reports",390);
+    await scan("reports",1440);
 
     fs.mkdirSync("artifacts",{recursive:true});
     fs.writeFileSync("artifacts/accessibility-report.json",JSON.stringify({generatedAt:new Date().toISOString(),standard:"WCAG 2.2 AA automated axe-core scan",routes:findings},null,2));
