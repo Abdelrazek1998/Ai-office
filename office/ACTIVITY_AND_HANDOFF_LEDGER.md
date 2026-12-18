@@ -260,3 +260,13 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Pending verification:** IVV technical review; independent human review of IA-01's own checklist/report; execution of committed validator against actual repository CSV; browser tests; Saudi legal applicability; real site scope/process/product data; three-deliverable workflow effectiveness. No corrective action closed; no operational approval claimed.
 
 **Next handoff:** IVV-01 to technically verify FSSC clauses/matrix/validator; RA-01 to recheck current BoS and legal source adoption; DSA-01 to run committed validator and browser checks; KM-01/PM-01 to reconcile document-control/status records; IA-01's own artefacts require independent human reviewer; GM-01 to accept/reject only on evidence.
+
+
+## Validator execution and BoS follow-up — 2026-12-18
+
+- GitHub Actions run #50227288013 completed **SUCCESS** on commit `de3b5f11aba504e78c54e868b993cd33b042fb60`. The committed validator passed the actual repository matrix (27 data rows; exact 20-column schema; unique IDs; populated required fields; valid status prefixes; source IDs present). The test script passed the actual matrix and rejected all 8 negative fixtures: extra cell, missing cell, duplicate header, missing header, duplicate ID, blank required field, invalid status, and missing source ID. Job logs and step results were fetched and reviewed.
+- To protect the zero-cost requirement and avoid recurring hosted-runner usage, `.github/workflows/lab-matrix-validation.yml` was removed after this one successful run. Validator and tests remain in the repository for manual execution; no ongoing hosted automation is active. This run may count against GitHub's included Actions quota; account billing state was not accessible/verified.
+- The official December 2026 BoS list was rechecked. Decisions #3–#5 affect CI-1/CIV-4 descriptions, FI wholesale scope and Category I active/intelligent packaging scope, all effective 1 May 2027. IVV-002 now records these impacts and explicitly avoids assigning a site category without actual site activity evidence.
+- CAPA IA2-CA-05 and IA2-CA-12 are now execution-tested; independent technical review remains pending. No CAPA is closed and no site-use approval is granted.
+
+**Next handoff:** independent human technical reviewer to inspect IVV-002, the 18-row requirements crosswalk, IA-01 Section G and the source references; RA-01 to map actual site products/processes and current category rules once authorized site evidence is available; IVV-01 to inspect the actual test evidence and matrix technical content; GM-01 to retain HOLD until all acceptance criteria are met.
