@@ -42,6 +42,8 @@ const server = http.createServer((req,res)=>{
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
    if(!(await page.locator("#global-filter").evaluate(el=>el.classList.contains("is-collapsed"))))throw new Error("Mobile workspace filters should start collapsed");
+   await page.locator("#gf-toggle").click();
+   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true")throw new Error("Mobile filter toggle did not expand the filter controls");
 
   await page.locator('[data-page="setup"]').click();
   await page.locator('#setup-form button[type="submit"]').click();
