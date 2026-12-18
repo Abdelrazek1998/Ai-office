@@ -55,4 +55,4 @@ The fifth source-only path, `TEST_WRITE_ACCESS.md`, is a temporary write-test ar
 
 **Privacy correction:** the public laboratory master plan's user-history-derived product-family examples were removed and replaced with an explicit statement that no site product family is confirmed. The public principal profile and career-advisor charter were previously sanitized. No private site evidence is authorized for this repository.
 
-**Next gate:** finish the IA-003 portfolio review, reconcile target-only additions and all 28 changed common paths, then prepare a privacy-safe migration decision. Do not claim full migration or start another dashboard/FSMS build until the review is accepted. Public deployment remains unapproved.
+**Next gate:** IA-003 first-pass desk review is complete for all review-eligible target files. Obtain independent human review of IA-003 and IA-01-authored review records; reconcile target-only additions and all 28 changed common paths; then prepare a privacy-safe migration decision. Do not claim full migration or start another dashboard/FSMS build until these gates and Principal approval are satisfied. Public deployment remains unapproved.
