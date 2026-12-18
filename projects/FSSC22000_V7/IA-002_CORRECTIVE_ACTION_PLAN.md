@@ -19,9 +19,9 @@
 
 | Action | Root cause | Required action | Owner | Evidence required | Independent verification | Current state |
 |---|---|---|---|---|---|---|
-| IA2-CA-01 | RC-IA-01 | Rebuild Additional Requirements register with all 2.5.1–2.5.18 clause IDs, subclause applicability, conditional categories, evidence and status | FS-01 / RA-01 | 18 clause rows; exact categories/subclauses; read-back | IVV-01 | IMPLEMENTED — review pending |
+| IA2-CA-01 | RC-IA-01 | Rebuild Additional Requirements register with all 2.5.1–2.5.18 clause IDs, subclause applicability, conditional categories, evidence and status | FS-01 / RA-01 | 18 clause rows, subclause requirements and conditional triggers expanded; read-back; IVV-002 technical desk cross-check report | Independent competent human reviewer / GM-01 | IMPLEMENTED — independent human review pending |
 | IA2-CA-02 | RC-IA-01 | Add December 2026 BoS Decision List and effective-date impact assessment to source control | RA-01 | Controlled PDF reference, decisions #1–#5, effective date and transition notes | IVV-01 | IMPLEMENTED — review pending |
-| IA2-CA-03 | RC-IA-01 | Expand IA checklist to clause-level checks including 2.5.14, 2.5.17 and conditional 2.5.18 | IA-01 | Updated checklist and clause crosswalk | Independent competent human reviewer required | IMPLEMENTED — independent review pending |
+| IA2-CA-03 | RC-IA-01 | Expand IA checklist to clause-level checks including 2.5.14, 2.5.17 and conditional 2.5.18 | IA-01 | Section G expanded to 18 subclause-focused audit prompts; read-back verified | Independent competent human reviewer required | IMPLEMENTED — independent review pending |
 | IA2-CA-04 | RC-IA-02 | Correct 27 matrix rows' references, separate quality vs safety vs legal vs PRP basis, and add SRC IDs | FS-01 / RA-01 | Updated 27-row matrix with source IDs and applicability wording | IVV-01 | IMPLEMENTED — technical verification pending |
 | IA2-CA-05 | RC-IA-03 | Replace weak CSV validator with exact 20-column schema validation and positive/negative test fixtures | DSA-01 | Validator, syntax check, actual matrix result, malformed fixture results | IVV-01 | IMPLEMENTED — runtime/fixture tests pending |
 | IA2-CA-06 | RC-IA-04 | Align task card, GM charter and office charter to canonical task statuses and review gates | KM-01 / PM-01 / GM-01 | Updated files and search/read-back across status definitions | IA-01 with independent safeguard | IMPLEMENTED — consistency scan pending |
@@ -32,9 +32,9 @@
 | IA2-CA-11 | RC-IA-04 | Add safe localStorage write-failure handling and test dashboard in mobile/desktop browser | DSA-01 | app.js now catches storage write failures and displays a status message; Node syntax check passed | IVV-01 | PARTIALLY IMPLEMENTED — browser behavior pending |
 | IA2-CA-12 | RC-IA-03 | Run validator on actual matrix and negative fixtures: extra cell, missing cell, duplicate header, missing header, duplicate ID, blank cell, invalid status, missing source ID | DSA-01 | Equivalent validator logic passed valid fixture and rejected all listed negative fixtures in local analysis; committed script has not yet run against the actual repository file | IVV-01 | PARTIALLY VERIFIED — committed-script execution pending |
 
-## 3. Technical source anchors
+| IA2-CA-13 | RC-IA-01 | Perform subclause-level technical cross-check of revised register and checklist against official V7 Scheme | IVV-01 | IVV-002 report; 18 clauses checked against official Part 2 Section 2.5; no material category mismatch identified; limitations recorded | Independent competent human reviewer | DESK CROSS-CHECK COMPLETE — human review pending |\n\n## 3. Technical source anchors
 
-- FSSC 22000 Scheme V7 Part 2, Section 2.5.1–2.5.18 (official): https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7.pdf
+- FSSC 22000 Scheme V7.0, Part 2, Section 2.5 (official English PDF): https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7-Main-changes.pdf
 - FSSC V7 Board of Stakeholders Decision List, December 2026 (official): https://www.fssc.com/wp-content/uploads/2026/04/BoS-list-FSSC-22000-V7_December-2026.pdf
 
 The current BoS list contains mandatory decisions #1–#5 with effective date 1 May 2027. The register must preserve effective dates and not apply future-effective text prematurely.
@@ -51,4 +51,4 @@ An action is not closed because the corresponding file was edited. Closure requi
 
 ## 5. Current disposition
 
-The document corrections IA2-CA-01 through IA2-CA-10 are implemented/read-back verified; independent verification and effectiveness remain pending. IA2-CA-11 is partially implemented (Node syntax check passed; browser behavior pending). IA2-CA-12 is partially verified through equivalent positive/negative fixtures; the committed script still needs execution against the actual repository CSV. No action is closed. No FSSC project artefact is promoted to approved site use by this plan.
+The document corrections IA2-CA-01 through IA2-CA-10 are implemented/read-back verified; independent verification and effectiveness remain pending. IA2-CA-11 is partially implemented (Node syntax check passed; browser behavior pending). IA2-CA-12 is partially verified: fetched validator/test contents passed a synthetic positive case and eight negative fixtures; the actual CSV was structurally parsed separately; hosted GitHub Actions execution and direct committed-file execution against the actual CSV remain pending. IA2-CA-13 has a virtual technical desk cross-check report; independent human review remains pending. No action is closed. No FSSC project artefact is promoted to approved site use by this plan.
