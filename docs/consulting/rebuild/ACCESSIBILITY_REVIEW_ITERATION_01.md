@@ -48,3 +48,12 @@ Run #11, ID 50408201065, completed **PASS** after the scanner was changed to emu
 This confirms that the earlier large contrast groups were transient animation artifacts rather than persistent final-state color failures. The first scan was not a valid settled-state contrast measurement.
 
 Subsequent implementation changed recent audit rows from clickable divs to semantic buttons for keyboard operation. Run #12 is required to recheck the latest markup and behavior; do not extend run #11's result beyond its tested commit.
+
+
+## 7. Latest automated retest — run #12
+
+Run #12, ID 50408545841, completed **PASS** on the commit containing the latest accessible audit-control labels, document filter label, heading hierarchy, FSSC link target and semantic recent-audit button. axe-core again reported **0 violations across 12 route/viewport combinations** (six routes at 390px and 1440px).
+
+The accessibility suite now also checks that the recent-audit action is a semantic button and activates it with Enter. This validates the new keyboard-operable navigation affordance.
+
+Final manual review remains open: keyboard-only walkthrough, focus order/return, screen-reader announcements, 200% zoom and physical Android device. Automated axe success is not a certification.
