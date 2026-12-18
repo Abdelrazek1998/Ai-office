@@ -137,3 +137,29 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Privacy boundary:** These task definitions were inspected before migration. They contain project workflow and evidence requirements; they do not authorize sharing confidential site records. No site evidence was added.
 
 **Next handoff:** DSA-01 performs individual read-back checks; FS-01 verifies technical references against controlled official V7 sources; IA-01 reviews public exposure; GM-01 withholds final migration approval until content verification and parity checks are complete.
+
+
+## Laboratory programme build — LAB-001 — 2026-12-18
+
+**Requested scope:** Full laboratory testing and analysis plan covering raw materials, packaging, in-process checks, finished products, microbiology, chemistry/physicochemical tests, environmental monitoring, water/utilities, allergens, sanitation verification, shelf life, sample control, equipment/method competence, OOS response and trending.
+
+**Role handoff:** FS-01 drafted the technical framework; DSA-01 committed and read-back checked the artifacts; IVV-01 is assigned independent review; IA-01 is assigned system audit after site data is available; GM-01 approval remains pending; KM-01 records continuity.
+
+**Created and read-back verified:**
+- `projects/FSSC22000_V7/LABORATORY_TESTING_MASTER_PLAN.md` — comprehensive programme framework.
+- `projects/FSSC22000_V7/LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv` — 27-row starter matrix with applicability and evidence fields.
+- `projects/FSSC22000_V7/LABORATORY_FORMS_AND_REGISTERS_PACK.md` — sample custody, raw data, result review, OOS, equipment, methods, competence, external laboratory, environmental, water, shelf-life, retain sample, reagent/media, KPI and change-review templates.
+- Updated `projects/FSSC22000_V7/DOCUMENT_REGISTER.csv` with FSMS-021 to FSMS-023.
+- Updated `projects/FSSC22000_V7/README.md` with laboratory document links and approval boundary.
+
+**Evidence / known limitations:** Prior context indicates the user's professional experience includes QC tests such as moisture, pH, acidity, Brix, water activity, viscosity, density, swabs/ATP, net weight and packaging checks. This is professional experience, not proof that the current site has each instrument, method or test capability. Actual current site products, process lines, laboratory equipment, methods, legal/customer criteria, historical results, and sampling frequencies remain unverified. Product families mentioned in earlier discussion remain candidate examples only, not confirmed site scope.
+
+**Approval status:** FRAMEWORK CREATED; NOT APPROVED FOR ROUTINE USE. No invented legal limits, microbiological criteria, frequencies, sample quantities or site-specific CCP/OPRP values. Product release authority remains with authorized site personnel. No laboratory results or site records were fabricated.
+
+**Next handoff:**
+1. IVV-01: verify method suitability, traceability, acceptance-criterion source control, data integrity and completeness of the matrix.
+2. FS-01: convert the matrix into a SKU/material/process-specific programme only after approved site data and hazard studies.
+3. IA-01: review document control, records, OOS/hold/release linkage and independence.
+4. PM-01: maintain an open-input register for actual products, specifications, methods, equipment, utilities, legal markets and historical results.
+5. GM-01: keep implementation on HOLD until site evidence and authorized approval exist.
+6. KM-01: brief this exact status before the next assignment.
