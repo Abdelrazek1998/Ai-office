@@ -204,3 +204,42 @@ Each department head additionally reports: department-wide progress and coverage
 - The ten-step count is based on completed, evidence-backed steps, not chat turns or task announcements.
 
 This addendum governs every ten-step meeting and supersedes any interpretation of the meeting as management-only status reporting.
+
+
+## ISEP-001 Addendum 2 — Department task decomposition, integration and approval chain
+**Principal's clarified operating model:** Product execution must cover design, programming, source information, data integrity and the relationships between information domains. Work is planned centrally, decomposed by each department head into individually assigned employee tasks, integrated and checked by that department head, then routed back through planning, operations, the Board and the Executive Manager.
+
+### Mandatory task lifecycle
+1. **Integrated Planning Team / PM-01 (Planning Manager):** converts the approved product roadmap into a cross-department work package with scope, dependencies, interface contracts, data/source assumptions, design constraints, acceptance criteria, test evidence and a named accountable department.
+2. **Department Head:** receives the approved package and decomposes it into individually assigned tasks. Every task has a unique ID, one employee owner, inputs, outputs, dependencies, acceptance criteria, evidence required and due sequence. The department head checks that the task set covers the department's complete assigned scope and does not conflict with other departments.
+3. **Individual Employees:** each employee executes only their assigned component, records implementation decisions and evidence, runs their own required checks, and returns the result to their department head. They do not declare the department work package complete.
+4. **Department Head Integration Review:** verifies every employee task against its acceptance criteria; checks completeness, interfaces, shared data contracts, design consistency, source/version accuracy, security/privacy constraints and cross-task conflicts; resolves integration defects; sends failed tasks back to their owners; and documents the integrated departmental deliverable. The manager must not mark a task complete without evidence.
+5. **Planning Manager / PM-01 Review:** receives the department's integrated package and verifies it against the original plan, cross-department dependencies, architecture/design/data/source contracts and overall product coverage. PM-01 may return it to the department head for rework and must record reasons and affected tasks. PM-01 does not replace technical/domain reviewers.
+6. **Operations Manager / OP-01 Review:** checks operational coherence and end-to-end workflow fit across departments, including practical execution, handoffs, ownership and operational risks. OP-01 may return the package to PM-01 with explicit gaps.
+7. **Board Review:** receives the integrated planning and operations recommendation plus independent inspector, IVV and IA findings. The Board checks whole-product balance, food-safety/source validity, design/engineering integration, risks, dissent and delegated boundaries. It records ACCEPT / REVISE / HOLD / REJECT with reasons.
+8. **Executive Manager / GM-01 Decision:** after the Board's recorded review, GM-01 issues the formal executive disposition and authorizes the next dependency or milestone only within delegated authority. A Board approval does not waive hard constraints or independent release gates.
+9. **KM-01 Record:** records the task hierarchy, named owners, evidence links, review comments, rework loops, Board resolution, GM-01 disposition, exact commit and next action.
+
+### Required department completion packet
+- Parent work-package ID and original planning baseline.
+- Department task breakdown and named employee owners.
+- Each task's status and evidence; failed/reworked tasks remain visible.
+- Department head's employee-by-employee verification and integration checklist.
+- Cross-department interface and dependency test results.
+- Design review, code review, domain/source review and data relationship review as applicable.
+- Open defects, dissent, risks and unresolved assumptions.
+- Department head's signed (role-attributed) completion recommendation; this is a recommendation, not final acceptance.
+
+### Cross-disciplinary controls
+- Design and engineering must review the same approved interaction/specification contracts; no isolated visual implementation or unreviewed UI redesign.
+- Food-safety content and data relationships must be validated by the relevant specialist roles and source researcher; programmers may implement approved structures but cannot invent normative content.
+- Data model, source provenance, versioning and applicability relationships must be reviewed together by DSA-01, FS specialists, RA-STD-01 and INSP-DATA-03/INSP-STD-02 as applicable.
+- Department heads must request and document interface reviews from dependent departments before declaring integration complete.
+- PM-01 owns the integrated plan and dependency map; OP-01 owns operational coherence; GM-01 owns executive disposition. These responsibilities are distinct and cannot be collapsed into one approval.
+- Independent inspectors can STOP, REORIENT or require REWORK at any stage. The employee, department head or PM cannot overrule an inspector finding alone; the Board records disposition.
+
+### Return paths and no-shortcut rule
+Employee → Department Head (task verification / integration) → PM-01 (plan compliance) → OP-01 (operational integration) → Board (governance and independent challenge) → GM-01 (executive disposition) → KM-01 (record).
+Any reviewer may return the work to the immediately accountable prior owner with a written defect list. Rework returns through the same chain; it does not skip planning or operations review. No department may report COMPLETE directly to the Board without its employee-level evidence and manager integration packet.
+
+This chain applies to design, frontend/backend engineering, data architecture, food-safety standards and relationships, QA, security, accessibility, operations, documentation and release work.
