@@ -113,3 +113,41 @@ Controlling plan updated at commit 343386e7ecac1ccb9398f36d0e7650befcfe0be7; Ope
 **GM-01 disposition:** `GM_EXECUTIVE_DISPOSITION_CYCLE_01.md` — ACCEPT WITH STRICT LIMITATIONS. Only bounded planning/read-only validation is authorized. No broad implementation, normative catalogue promotion, production persistence, paid services, account/permission/billing/secrets changes, main changes, merge, deployment or live replacement. Stage 1 implementation NOT authorized.
 
 **Next deterministic action:** PM-01 starts C01-01 whole-product capability and user-journey matrix. Department heads decompose work into individually owned task cards with acceptance criteria/evidence. HR-01 consolidates role/competence/independence register. Then department head integration → PM-01 → OP-01 → inspectors/IVV/IA → Board → GM-01 → KM-01. Keep all existing HOLD conditions.
+
+
+## C01-01 cycle 10 — all-role hearing, data-quality findings and executive gate — 2026-12-19
+
+**Mandatory KM-01 readback before continuation:** Operating Board, prior continuity brief, ISEP-001, C01-01 matrix/task cards, department packets, IIC reviews and current source/data evidence were retrieved. Branch: `rebuild/consulting-app-from-zero`. The current branch HEAD after GM disposition is `0e3928920adb8fa7a87f18f371bc335c96841c43`.
+
+**Employee and department execution:** PDD-01, DSA-01, FS-01, OP-01, IVV-01, AS-01, HR-01 and PM-01 issued bounded employee/department packets. The chain was applied in order: department head verification/integration → PM-01 plan compliance → OP-01 operational review → inspectors/IVV/IA → Board hearing → GM-01 → KM-01. No department is marked complete.
+
+**Important data-quality evidence:** Static scan of industry catalogue, process checklist, PRP, FSSC additional requirements, FSMS requirements and document register found zero duplicate primary IDs and zero missing IDs in those checked tables. It also found **47 checklist process-label occurrences across 21 distinct labels that do not exactly match the 28 canonical process options**. Industry references in checklist groups had zero orphan industry IDs. This is a confirmed cross-reference gap; semantically similar labels are not auto-merged. A versioned alias proposal and regression tests are required. Source data was not changed.
+
+**Document register:** 37 rows: 10 PLANNED — NOT CREATED and 27 with a repository artifact. The 27 include templates, frameworks, methods, drafts, plans and records; file existence does not mean approved/effective.
+
+**Import defect:** Canonical app's confirm-import path assigns normalized candidate data to in-memory `db` before `save()`. If LocalStorage write fails, active memory can diverge from persisted state. Static source finding only; no runtime test. Staged import design and failure-preservation test required.
+
+**Standards trust:** 62 PRP clause candidates remain `needs-review`; exact clause mapping remains disabled. 99 draft checklist questions remain demonstration/unverified. FSSC additional requirement IDs align structurally (18/18) but wording/applicability/currentness are not verified. No normative promotion.
+
+**All-role Board hearing:** `BOARD_HEARING_C01-01_CYCLE_10.md` recorded 41 role entries (13 core, 7 standards, 8 inspectors, 9 design, 4 engineering/QA/security), department-head statements, dissent and Board resolution. This is session-based virtual role review, not human attendance or background agents.
+
+**Independent review:** `INDEPENDENT_INSPECTOR_C01-01_INTEGRATED_REVIEW_03.md` — REORIENT / CONDITIONAL PASS FOR READ-ONLY PLANNING ONLY. IVV PARTIAL/NOT VALIDATED; IA governance partial. No current exact-HEAD browser test or security clearance claimed.
+
+**Board and GM decision:** `BOARD_HEARING_C01-01_CYCLE_10.md` and `GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE.md`. GM-01: ACCEPT WITH STRICT LIMITATIONS — bounded read-only rework only. C01-01 PARTIAL/OPEN. Stage 1 implementation NOT AUTHORIZED. No source application changes, normative promotion, paid services, settings/permissions/secrets/billing changes, main changes, merge, deployment or live replacement.
+
+**Next deterministic action:** DSA-01/FE-01 propose process alias dictionary and staged-import remediation design (no source rewrite); FS-01/HR-01/RA-STD-01 complete specialist competence/source-access packs; PM-01 completes full FR/NFR→journey→route→entity→test mapping and submits J-09–J-11 scope proposal; PDD-01 reconciles design tokens/states; AS-01 completes sink review; QAA-01/IVV-01 define exact-HEAD tests; OP-01 rechecks shift/offline/CAPA paths. Then department heads → PM-01 → OP-01 → inspectors/IVV/IA → Board → GM-01 → KM-01.
+
+**Commit evidence (branch-only):**
+- PDD design packet: `(created earlier in C01-01 sequence; see branch history)`
+- DSA engineering/data packet and exact data map: `(see branch history)`
+- FS standards domain packet, OP scenario, IVV/QAA baseline, AS security review: `(see branch history)`
+- IIC employee challenge: `(see branch history)`
+- HR consolidated register and reviewer conflict matrix: `099103f0c931a10814aa60d45cb17846eb733da1`
+- DSA data map/import analysis: `6f348cda8ede50a2bf687c5d8042f61ca6ab45cd`
+- Data quality scan: `e5435fd3b754fd1231f9a5dd3149a5f7ebba1c87`
+- PM integration handoff: `6289e56fa4b523ee5eae8a9c99e1e41c67530735`
+- PM plan review: `32d08820661a7a0cc383fc98dc2026ebb426c33f`
+- OP operational review: `2a6145a75c306134192650483d68fb1f738ddbfd`
+- IIC integrated review: `236bf18dfa6cc59ceacdaf9d8fd7656b38d227e5`
+- Board hearing: `ccef4dfa2de9b4667f9987c3060474a93d842ad3`
+- GM executive disposition: `0e3928920adb8fa7a87f18f371bc335c96841c43`
