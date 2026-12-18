@@ -114,3 +114,22 @@ LocalStorage does not provide a multi-key transaction or database-grade atomicit
 ## 8. DSA-01 disposition
 
 **PARTIAL — design proposal submitted.** No source implementation is authorized. Return to FS-01 and OP-01 for semantic review; then INSP-DATA-03 challenges the proposal. FE-01 must not implement until PM-01 confirms scope/dependencies and GM-01 issues a separate implementation authorization.
+
+
+## 9. Independent-review refinements (IIC-C01-01-DATA-04)
+
+- Exact per-occurrence source locator is now provided in `C01-01_DATA_PROCESS_ALIAS_OCCURRENCE_INVENTORY.md`: 47 rows, 21 distinct labels, each with checklist group ID and 1-based process-array position. The source schema has no stable ID for an individual process entry; array position is only a snapshot locator. A future approved schema should add stable entry IDs.
+- FS-01/OP-01 conditionally accepted only five lexical candidate labels (12 occurrences). The remaining 16 labels remain unresolved.
+- The import state machine must treat write/read-back/restore failures as separate states. A successful `setItem` followed by failed read-back creates **PERSISTENCE_UNCERTAIN**. If restoration also fails, the app must retain the prior in-memory state, block further mutations/export, display an explicit unresolved persistence warning, and require reload/reconciliation. Do not claim rollback succeeded.
+
+## 10. Schema and identity validation policy proposal
+
+- Add explicit `schemaVersion` and `exportFormatVersion` fields; reject unsupported future versions rather than guessing.
+- Legacy imports without a version must enter a documented compatibility path and be normalized into a candidate; do not silently treat them as current schema.
+- IDs must be non-empty strings and unique within each collection. Duplicate IDs are rejected for import; no silent overwrite or automatic ID regeneration without a documented user-visible repair path.
+- Cross-references such as NC → audit and NC → question must resolve to existing records or be explicitly marked orphaned for user repair; never silently drop the reference.
+- Validate nested sections/items and document content types, enum values, string limits and array limits before persistence.
+- Candidate validation errors must identify record location and field without exposing evidence contents in logs.
+- Import acceptance evidence must include positive, malformed, duplicate, orphan, legacy, unsupported-version, quota, SecurityError, read-back failure and restore-failure tests.
+
+This refinement remains design-only. It does not establish LocalStorage as transactional or secure storage.
