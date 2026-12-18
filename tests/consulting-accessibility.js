@@ -64,6 +64,12 @@ const server = http.createServer((req,res)=>{
     await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
     await page.locator('#setup-form button[type="submit"]').click();
     await page.locator("#page-audit.active").waitFor();
+    await page.locator('[data-page="home"]').click();
+    const recentAudit=page.locator("#recent-audits [data-open]").first();
+    if(await recentAudit.evaluate(el=>el.tagName)!=="BUTTON")throw new Error("Recent audit entry is not a semantic keyboard-operable button");
+    await recentAudit.focus();
+    await recentAudit.press("Enter");
+    await page.locator("#page-audit.active").waitFor();
     await page.waitForTimeout(50);
     await scan("audit",390);
     await scan("audit",1440);
