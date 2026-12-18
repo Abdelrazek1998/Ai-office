@@ -125,9 +125,11 @@ const server = http.createServer((req,res)=>{
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
   await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.9");
   await page.locator("#question-list .question").first().locator("[data-fssc-paragraph]").selectOption("b");
-  if(await page.locator("#question-list .question").first().locator("[data-clause]").inputValue()!=="2.5.9")throw new Error("FSSC clause selection was not saved to the audit question");
-  if(await page.locator("#question-list .question").first().locator("[data-subclause]").inputValue()!=="b")throw new Error("FSSC paragraph selection was not saved to the audit question");
-  if(!(await page.locator("#question-list .question").first().locator(".question-top").innerText()).includes("2.5.9(b)"))throw new Error("FSSC clause reference was not formatted with the official paragraph notation");
+  if(await page.locator("#question-list .question").first().locator("[data-fssc-clause]").inputValue()!=="2.5.9")throw new Error("FSSC clause selection was not saved to the audit question");
+  if(await page.locator("#question-list .question").first().locator("[data-clause]").inputValue()!=="4.1")throw new Error("FSSC additional requirement overwrote the primary ISO 22002 reference");
+  if(await page.locator("#question-list .question").first().locator("[data-fssc-paragraph]").inputValue()!=="b")throw new Error("FSSC paragraph selection was not saved to the audit question");
+  if(await page.locator("#question-list .question").first().locator("[data-subclause]").inputValue()!=="")throw new Error("FSSC paragraph overwrote the primary ISO 22002 subclause");
+  if(!(await page.locator("#question-list .question").first().locator(".question-top").innerText()).includes("ISO 22002-100:2025")||!(await page.locator("#question-list .question").first().locator(".question-top").innerText()).includes("FSSC 22000 V7 2.5.9(b)"))throw new Error("Primary PRP and FSSC references were not displayed independently");
   if(!(await page.locator("#question-list .question").first().locator("[data-related]").inputValue()).includes("5.2"))throw new Error("FSSC cross-reference mapping was not populated");
   const paraSelect=page.locator("#question-list .question").first().locator("[data-fssc-paragraph]");
   await page.locator("#question-list .question").first().locator("[data-fssc-clause]").selectOption("2.5.1");
