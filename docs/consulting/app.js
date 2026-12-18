@@ -316,7 +316,7 @@ $("#import-json").onchange=async e=>{
 };
 $("#confirm-import").onclick=()=>{
  if(!pendingImport)return;
- db=pendingImport;pendingImport=null;
+ db=normalizeDB(pendingImport);pendingImport=null;
  if(save()){activeAudit=null;$("#import-preview").hidden=true;renderHome();renderDocs();renderNC();renderReport();updateBackupState();toast("تم استيراد النسخة الاحتياطية.")}
 };
 $("#cancel-import").onclick=()=>{pendingImport=null;$("#import-preview").hidden=true};
