@@ -266,3 +266,14 @@ Section G of `IA-01_INTERNAL_AUDIT_CHECKLIST.md` now contains 18 subclause-focus
 - No site audit, implementation sampling, staff interview, legal opinion, certification audit or factory inspection was performed.
 
 **Follow-up disposition:** DOCUMENT CORRECTIONS IMPLEMENTED — INDEPENDENT TECHNICAL VERIFICATION AND SITE APPLICABILITY PENDING. The FSSC register and audit checklist remain unapproved for operational use until the outstanding gates are satisfied.
+
+
+### 5.5 Validator execution and hosted-workflow cost control
+
+The committed validator and adversarial test script were executed by GitHub Actions run #50227288013 and completed successfully. The real matrix passed with 27 data rows and the exact 20-column schema; all eight negative fixtures were rejected. The workflow was then removed to prevent recurring hosted-runner use and protect the zero-cost operating constraint. The scripts remain available for manual execution. The account's billing/quota state was not accessible, so no claim is made that GitHub account usage is necessarily free; the run may count against included Actions minutes.
+
+### 5.6 December 2026 BoS changes rechecked
+
+The official December 2026 BoS list was re-opened and checked. Decisions #3, #4 and #5 affect CI-1/CIV-4 category descriptions, FI wholesale activities, and Category I active/intelligent packaging scope respectively; all are effective 1 May 2027. The technical cross-check report now records these changes. A site's actual category remains unassigned until its activities, products, processes and packaging responsibilities are evidenced.
+
+**Updated disposition:** document corrections and structural validator execution evidenced; independent human technical review, site applicability, legal adoption and operational implementation remain open. No FSSC artefact is approved for routine site use.
