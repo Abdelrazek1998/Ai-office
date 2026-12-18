@@ -1,0 +1,103 @@
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve("docs/consulting");
+const mime = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".json":"application/json", ".webmanifest":"application/manifest+json" };
+const server = http.createServer((req,res)=>{
+  let pathname = decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
+  if(pathname === "/") pathname = "/index.html";
+  const file = path.resolve(root, "." + pathname);
+  if(!file.startsWith(root + path.sep) && file !== path.join(root,"index.html")){res.writeHead(403);res.end();return}
+  fs.readFile(file,(err,data)=>{
+    if(err){res.writeHead(404);res.end("Not found");return}
+    res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"});
+    res.end(data);
+  });
+});
+
+(async()=>{
+ let browser;
+ const errors=[];
+ try{
+  await new Promise(resolve=>server.listen(4173,"127.0.0.1",resolve));
+  browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:390,height:844}});
+  const page=await context.newPage();
+  page.on("pageerror",error=>errors.push(error.message));
+  page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
+  await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+  if(!(await page.title()).includes("سلامة الغذاء"))throw new Error("Application title did not load");
+
+  await page.locator('[data-page="setup"]').click();
+  await page.locator("#contact-name").fill("اختبار الجودة");
+  await page.locator("#org-name").fill("منشأة اختبار");
+  await page.locator("#org-country").fill("السعودية");
+  await page.locator("#org-city").fill("جدة");
+  await page.locator("#industry").selectOption("CIV-4");
+  await page.locator("#products-search").fill("بسكويت");
+  await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
+  await page.locator("#processes-search").fill("خبز");
+  await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
+  if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
+  await page.locator('#setup-form button[type="submit"]').click();
+  await page.locator("#page-audit.active").waitFor();
+  await page.locator("#question-list .question").first().locator("select").selectOption("yes");
+  await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
+
+  await page.locator('[data-page="nc"]').click();
+  await page.locator("#nc-description").fill("اختبار عدم مطابقة تجريبي");
+  await page.locator("#nc-correction").fill("تم عزل الحالة التجريبية");
+  await page.locator("#nc-root").fill("سبب تجريبي موثق");
+  await page.locator("#nc-action").fill("إجراء تصحيحي تجريبي");
+  await page.locator("#nc-owner").fill("مسؤول التنفيذ");
+  await page.locator("#nc-due").fill("2026-12-25");
+  await page.locator("#nc-form button[type=submit]").click();
+  await page.locator("#nc-list .nc-card").first().waitFor();
+  const status=page.locator("#nc-list .nc-card").first().locator("[data-nc-status]");
+  await status.selectOption({label:"مغلقة بعد التحقق"});
+  if(await status.inputValue()!=="مفتوحة")throw new Error("CAPA closure gate allowed closure without evidence");
+  await page.locator("#nc-list .nc-card").first().locator("[data-nc-edit]").click();
+  await page.locator("#nc-implementation").fill("دليل تنفيذ تجريبي QA-002");
+  await page.locator("#nc-effectiveness").fill("نتيجة تحقق تجريبية تؤكد عدم التكرار");
+  await page.locator("#nc-verifier").fill("مراجع مستقل");
+  await page.locator("#nc-status").selectOption({label:"مغلقة بعد التحقق"});
+  await page.locator("#nc-form button[type=submit]").click();
+  if(await page.locator("#nc-list .nc-card").first().locator("[data-nc-status]").inputValue()!=="مغلقة بعد التحقق")throw new Error("CAPA did not close after required evidence was supplied");
+
+  await page.locator('[data-page="library"]').click();
+  await page.locator("#doc-list [data-doc]").first().click();
+  await page.locator("#doc-edit-scope").fill("نطاق اختبار داخلي");
+  await page.locator("#doc-edit-procedure").fill("1. خطوة تنفيذ تجريبية.\n2. خطوة تحقق تجريبية.");
+  await page.locator("#doc-edit-approver").fill("معتمد الاختبار");
+  await page.locator("#doc-edit-approval-date").fill("2026-12-18");
+  await page.locator("#doc-edit-status").selectOption({label:"معتمد داخليًا"});
+  await page.locator("#doc-editor-form button[type=submit]").click();
+  if(!(await page.locator("#doc-preview").innerText()).includes("نطاق اختبار داخلي"))throw new Error("Document editor preview did not update");
+
+  for(const width of [320,360,390,768,1024]){
+    await page.setViewportSize({width,height:900});
+    const overflow=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:window.innerWidth,html:document.documentElement.scrollWidth}));
+    if(overflow.body>width+1||overflow.html>width+1)throw new Error("Horizontal overflow at "+width+"px: "+JSON.stringify(overflow));
+  }
+
+  const storage=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")||"null"));
+  if(!storage||storage.audits.length!==1||storage.ncs.length!==1||storage.docs.length<1)throw new Error("Expected records were not persisted locally");
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready});
+  await page.reload({waitUntil:"networkidle"});
+  if(!(await page.evaluate(()=>!!navigator.serviceWorker.controller)))throw new Error("Service worker did not control the page after reload");
+  await context.setOffline(true);
+  await page.reload({waitUntil:"domcontentloaded"});
+  if(!(await page.locator("body").isVisible()))throw new Error("Offline reload failed");
+
+  if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
+  console.log("Browser smoke tests passed: setup/pickers, audit evidence, CAPA gates/edit, document editor, 5 viewport widths, local persistence and offline reload.");
+ }catch(error){
+  console.error(error);
+  process.exitCode=1;
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+})();
