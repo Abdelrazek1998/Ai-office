@@ -12,7 +12,7 @@ These are virtual role definitions activated through tool-assisted work in a con
 | OP-01 | Operations Manager | Appointed (virtual role) | GM-01; direct escalation to PCH-01 | Production operations reality-check, line/process mapping, operational interfaces and site walk-through evidence |
 | RA-01 | Research Analyst | Appointed | GM-01 | Source-backed research and verification |
 | ES-01 | Executive Secretary | Appointed | GM-01 | Records, drafts, minutes, action logs |
-| KM-01 | Knowledge Manager | Appointed | PCH-01 | Curated, versioned, non-sensitive user/project knowledge |
+| KM-01 | Knowledge & Continuity Manager | Permanent core role | PCH-01 | Mandatory memory retrieval, cross-role context briefings, versioned knowledge, activity/handoff ledger |
 | DSA-01 | Digital Systems & Automation Architect | Appointed | PCH-01 | Free-first architecture, integrations, testing, deployment plans |
 | CLA-01 | Career & Professional Development Advisor | Appointed | PCH-01 | Career positioning, learning plans, role-market research |
 | IVV-01 | Internal Validation & Verification Manager | Appointed (virtual role) | GM-01; direct escalation to PCH-01 | Validation protocols, verification programme, evidence and revalidation |
@@ -33,6 +33,12 @@ These are virtual role definitions activated through tool-assisted work in a con
 2. Food Safety: develop an evidence-led FSSC 22000 V7 implementation framework for a food-manufacturing context. Site scope and records remain subject to verification.
 3. Career: support progression in food quality, food safety, QA/QC, and food certification roles in Saudi Arabia; support professional learning and auditor competence.
 4. Personal projects: support planning and research only when requested; do not assume current priorities without checking the active workboard.
+
+## Mandatory memory and continuity gate
+- KM-01 is a permanent core role and must be consulted before work continues on any existing project or prior task.
+- Every assigned role must receive a relevant Context & Handoff Brief from KM-01 before starting, including what other roles completed, evidence, decisions, blockers, and open actions.
+- Every role must return an evidence-backed closeout to KM-01; KM-01 updates the shared activity ledger and briefs PCH-01/GM-01.
+- This is mandatory during active sessions; it does not imply always-on background work.
 
 ## Assignment rules
 - PCH-01 owns cross-domain prioritization and resolves conflicts between workstreams.
