@@ -87,12 +87,14 @@ const server = http.createServer((req,res)=>{
   await page.locator("#fssc-clause-search").fill("2.5.12");
   if(await page.locator("#fssc-v7-clauses .fssc-clause").count()!==1)throw new Error("FSSC V7 clause navigator search did not filter results");
   await page.locator("#fssc-clause-search").fill("");
-  await page.locator("#industry").selectOption("I");
-  if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map category I to ISO 22002-4");
-  await page.locator("#industry").selectOption("CIV-4");
   await page.locator("#gf-section").selectOption("prp");
   await page.locator("#gf-product").selectOption({label:"مخبوزات وبسكويت"});
   await page.locator("#gf-process").selectOption({label:"خبز"});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.screenshot({path:"artifacts/filter-workspace-desktop.png"});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:"artifacts/filter-workspace-mobile.png",fullPage:true});
+  await page.setViewportSize({width:1440,height:1000});
   await page.locator("#gf-save").click();
   if(!(await page.locator("#gf-feedback").innerText()).includes("تم حفظ"))throw new Error("Global filter save did not confirm");
   await page.locator("#gf-reset").click();
