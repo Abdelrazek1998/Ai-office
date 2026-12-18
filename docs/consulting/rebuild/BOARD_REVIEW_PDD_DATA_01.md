@@ -263,3 +263,23 @@ Run #308 (`50407429962`) is executing the expanded canonical Playwright suite. E
 **A11Y-01:** automated axe baseline accepted; manual review still open.
 **QAD-01:** HOLD until run #318 passes.
 **GM-01:** proceed with responsive defect closure; no release authorization.
+
+
+## 14. Board checkpoint BR-UX-07 — Full responsive and interaction pass
+
+Canonical run #318 (`50408630740`) completed **PASS**:
+- All six canonical routes tested at 320, 360, 390, 768 and 1024 CSS-pixel widths.
+- No horizontal overflow after report-table wrapping correction.
+- All six 390px route screenshots captured with active audit context.
+- Global filter collapse/expand/share, setup multi-pickers and select-all, audit evidence/reference workflow, CAPA guidance/closure/edit cancel, document print/export/close, report print, header backup, import cancel/confirm, keyboard recent-audit activation and offline persistence exercised.
+- Source integrity checks: 145 HTML IDs, 126 static JS selector IDs, 408 CSS blocks, 12 contrast token pairs, offline cache fsco-shell-v59.
+- Toolchain run #12 also passed with zero axe violations across 12 route/viewport combinations.
+
+**QAD-01:** ACCEPT AUTOMATED FUNCTIONAL/RESPONSIVE BASELINE WITH CONDITIONS.
+**A11Y-01:** ACCEPT AUTOMATED AXE BASELINE; manual screen-reader/physical-device review still open.
+**DD-01:** ACCEPT V2 + Atlas identity direction; one mobile polish item remains.
+**OP-01:** ACCEPT feature-preservation check; no data model or persistence contract changed.
+**GM-01:** PROCEED to final visual polish iteration; no release authorization.
+
+### Remaining visual polish
+The collapsed global-filter summary still occupies excessive mobile height. DSE-01 implemented a compact one-row summary; run #319 must confirm no regression before design sign-off.
