@@ -68,3 +68,16 @@
 **Release:** NOT AUTHORIZED.
 
 The Board will not convert the Principal's instruction to return only after publication into permission to bypass safety or release gates. If publication cannot be completed within the permitted environment, the correct result is a documented blocker, not a false publication claim.
+
+
+## 6. Board Decision BRD-06 — Browser run 01 failure and corrective action
+
+**Evidence:** GitHub Actions run #1, run ID `50403580968`, workflow `Consulting Rebuild Prototype Quality`, commit `6f55fc91f6fa304ed54a586d358dd14533379998`.
+
+**Observed result:** Node syntax check passed; Playwright/Chromium installed successfully; browser smoke test failed at the first scope navigation click. The selector resolved, but the sidebar was intentionally translated off-canvas at the 390px mobile viewport because the test did not open the mobile menu first.
+
+**Board classification:** TEST HARNESS DEFECT — not evidence that the underlying scope workflow is broken. Do not weaken viewport or interaction assertions. Correct the test to open the actual mobile menu before each sidebar navigation and verify the menu closes after navigation.
+
+**Decision:** ACCEPT corrective test change; rerun the full browser suite. Keep browser acceptance BLOCKED until a successful run. If subsequent failures expose product defects, repair the product rather than the assertion.
+
+**Corrective implementation:** Commit `d588ef051bffd42ee0f6a310df081969573c54d5` adds an `openMobilePage` helper that opens the mobile menu, checks its state, selects the requested nav item, and verifies automatic close. New run ID: `50404226193` (queued at time of this record). Its result must be inspected before changing the status.
