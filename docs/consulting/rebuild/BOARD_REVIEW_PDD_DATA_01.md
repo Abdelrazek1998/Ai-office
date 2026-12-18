@@ -238,3 +238,16 @@ Run #308 (`50407429962`) is executing the expanded canonical Playwright suite. E
 
 ### General Manager decision
 **PROCEED to visual iteration 02 review and test closure. NO RELEASE AUTHORIZATION.**
+
+
+## 12. Accessibility Board checkpoint BR-UX-05
+
+- Initial axe scan #9 failed. Root-cause review found the scanner evaluated 200ms route-reveal opacity animations before they settled, creating transient blended colors. The scan was corrected to emulate reduced motion and wait for settled route states.
+- Run #11 (`50408201065`) passed with **zero axe-core violations across 12 combinations**: six canonical routes at 390px and 1440px.
+- The scan included WCAG 2.2 AA, WCAG 2.1 A/AA and best-practice tags. It is automated axe evidence, not full conformance certification.
+- Accessible names were added to dynamic audit controls and the document filter; document card heading level was corrected; FSSC reference link target size was increased.
+- Recent audit records were changed to semantic buttons with keyboard focus styling. Main Playwright now tests opening a recent audit with Enter and preserves the active audit during mobile route screenshots.
+- Run #12 is pending to revalidate the latest semantic-button changes. Manual keyboard-only, screen-reader and physical Android testing remain release gates.
+
+**A11Y-01 decision:** ACCEPT AUTOMATED BASELINE WITH CONDITIONS; HOLD FINAL ACCESSIBILITY SIGN-OFF until run #12 and manual reviews pass.
+**GM-01 decision:** PROCEED with latest verification; no release authorization.
