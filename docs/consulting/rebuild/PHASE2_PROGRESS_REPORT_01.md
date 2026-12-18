@@ -137,3 +137,21 @@ The next engineering increment must implement the new direction rather than mere
 - Runtime initialization defect identified and fixed: several collection loops incorrectly used the single-element query helper. This had prevented all remaining listeners from binding.
 - The browser suite then progressed through mobile navigation, cascading scope, filters, nonconformity evidence gate, CAPA gate, local persistence and JSON backup. It failed at the accessible process-list fallback because the new Atlas CSS hid the button with its containing legend.
 - Board decision BRD-07: keep the fallback control and correct the Atlas footer CSS. Browser acceptance remains blocked until the full suite passes.
+
+
+## 10. Atlas dashboard — first implementation pass
+
+PDD-01's direction is now implemented in prototype source (not yet visually accepted):
+- Rebranded the prototype header as FOOD SAFETY ATLAS with an original compass-like SVG mark.
+- Replaced the generic hero/KPI-first composition with a visible workspace context spine, Process Atlas panel, and Action Rail.
+- Preserved existing metric IDs and domain workflow entry points so tests and existing interactions remain connected.
+- Added locally authored SVG navigation icons and accessible mobile navigation state.
+- Rebalanced desktop/tablet/mobile layout and kept the alternative process list reachable.
+
+**Important limitation:** the process illustration is still an SVG schematic, not a genuine Three.js scene or verified site layout. Dashboard context is demo fixture data. No visual review on real devices has been completed. PDD-01 round 2 visual acceptance remains OPEN.
+
+## 11. Browser quality status update
+
+- Run #13 (`50404796749`) confirmed the earlier JavaScript collection-selector defect was fixed and progressed through mobile navigation, cascading scope, filters, evidence gate, CAPA gate, persistence and backup. It then failed because the new Atlas CSS hid the accessible process-list button.
+- BRD-08 directed the CSS correction; commit `53e4e1ce7472b40891166ea7a83e22436b7d7f54` preserves the control.
+- Run #14 (`50404991610`) was queued/in progress when this report was updated. Browser acceptance remains BLOCKED until a complete successful run.
