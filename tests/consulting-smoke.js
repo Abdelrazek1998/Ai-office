@@ -63,6 +63,16 @@ const server = http.createServer((req,res)=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:"artifacts/audit-desktop.png"});
+  // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
+  await page.locator("#gf-industry").selectOption("CIV-4");
+  if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
+  await page.locator("#gf-product").selectOption({label:"مخبوزات وبسكويت"});
+  await page.locator("#gf-process").selectOption({label:"خبز"});
+  await page.locator("#gf-section").selectOption("prp");
+  await page.locator("#gf-save").click();
+  if(!(await page.locator("#gf-feedback").innerText()).includes("تم حفظ"))throw new Error("Global filter save did not confirm");
+  await page.locator("#gf-reset").click();
+  if(await page.locator("#gf-industry").inputValue()!=="")throw new Error("Global filter reset did not clear linked filters");
   await page.locator("#question-list .question").first().locator("select").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
   if(!(await page.locator("#question-list .reference-catalogue").first().innerText()).includes("ISO 22002-100:2025"))throw new Error("Common PRP reference was not displayed");
