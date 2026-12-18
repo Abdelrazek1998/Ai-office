@@ -5,7 +5,6 @@ on:
     branches:
       - rebuild/consulting-app-from-zero
     paths:
-      - "docs/consulting/**"
       - "tests/consulting-accessibility.js"
       - ".github/workflows/consulting-toolchain-quality.yml"
   pull_request:
