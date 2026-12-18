@@ -376,3 +376,12 @@ main{min-width:0}
  body.print-doc .doc-preview-title h2{font-size:18pt}
  body.print-doc .doc-preview-section{break-inside:avoid}
 }
+
+.nc-stage-title{display:flex;align-items:center;gap:11px;padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.nc-stage-title>span{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border:1px solid #80623b;border-radius:6px;background:#332a1c;color:#edc57c;font-size:9px;font-weight:850}
+.nc-stage-title b,.nc-stage-title small{display:block}
+.nc-stage-title b{color:#e8f2e9;font-size:11px}
+.nc-stage-title small{margin-top:2px;color:var(--muted);font-size:9px;font-weight:450}
+.nc-history{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#0d1c18}
+.nc-history summary{color:var(--brand);font-size:10px;font-weight:750;cursor:pointer}
+.nc-history p{margin:6px 0 0;padding-top:5px;border-top:1px solid #294238;color:var(--muted);font-size:9px}
