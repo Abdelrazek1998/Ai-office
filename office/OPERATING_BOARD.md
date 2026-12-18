@@ -211,3 +211,23 @@ Verified repository artifacts:
 **Action status:** CA-01 to CA-04 implemented/read-back verified; operational effectiveness remains pending. CA-05 to CA-10 and LAB-CA-01 to LAB-CA-12 remain open pending site evidence and challenge tests. Do not mark actions closed merely because documents exist.
 
 **Management accountability:** GM-01 owns the release gate. IVV-01 verifies technical implementation; IA-01 inspects independently and cannot audit its own implementation. PCH-01 receives escalation for overdue/ineffective actions.
+
+
+## IA-002 — Repository and FSSC V7 document review — 2026-12-18
+
+**Decision:** REVISE. A desk-based review of 57 identified repository files across governance, workflows, templates, FSSC V7 records, laboratory programme, dashboard and integration references was recorded in `projects/FSSC22000_V7/IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md` (commit `ae1a5aba181debcb20e678ddb1e180548c6bdc0d`, read-back verified).
+
+**Major findings:**
+- FSSC Additional Requirements register is incomplete and lacks exact clause/category mapping; 2.5.14 and 2.5.18 are missing; 2.5.17's three-working-day CB notification duty is not explicit.
+- December 2026 BoS Decision List is not integrated into source control.
+- IA checklist lacks explicit tests for key conditional requirements.
+- Laboratory matrix contains over-broad/misapplied references, including ATP/2.5.6 and 2.5.12/cleaning-verification mapping.
+- CSV validator does not enforce the full 20-column schema or reject extra/missing cells and invalid status values.
+- Task status vocabulary conflicts across workflow, task card and GM role charter.
+- Dashboard internal links still point to source Office-ai, not canonical Ai-office.
+
+**Additional observations:** README duplicate laboratory section and overstates source register authority; public PRP framework contains unnecessary user-specific career context; project document register is incomplete as a controlled-record index; browser validation is not evidenced and localStorage write errors are not handled.
+
+**Source check:** Official FSSC Scheme V7 and December 2026 BoS Decision List were reviewed. December BoS decisions #1–#5 are mandatory and effective 1 May 2027; scope/category changes must be recorded with effective-date distinction.
+
+**Release gate:** FSSC registers, IA checklist and laboratory matrix remain draft/HOLD. No site audit, certification readiness, legal compliance or operational release claim is authorized. No corrective changes to findings have been made yet; next action is to issue owner-specific CAPA and correct the identified defects after this review baseline.
