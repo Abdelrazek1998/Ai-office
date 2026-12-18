@@ -12,23 +12,18 @@ The office roles are virtual operating roles, not independent workers. This inte
 
 ## 2. High-star upstream candidates
 
-Star counts below are approximate snapshots reported by public GitHub trend/catalog pages around 2026-12-17/18. Stars are a discovery signal, not proof of quality, security, compatibility, or correctness. Recheck live GitHub counts before any later adoption.
+Star counts below were read from the official GitHub repository API on 2026-12-18 (UTC). Counts are time-specific snapshots and can change. Stars are a discovery signal, not proof of quality, security, compatibility, or correctness. Repository metadata and SPDX license fields were checked; installation compatibility and source-code security still require a separate review.
 
-| Upstream project | Approx. stars in reviewed catalog | Best use in this office | Adoption decision |
+| Upstream project | GitHub stars (2026-12-18) | Best use in this office | Adoption decision |
 |---|---:|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | ~350k | Small composable engineering workflows; requirements clarification, domain modelling, debugging, review | Primary coding-method reference; adapt workflow ideas, do not claim installed |
-| [obra/superpowers](https://github.com/obra/superpowers) | ~339k | Spec-first development, plan approval, TDD, implementation/review sequence | Primary delivery-process reference; requires a compatible coding-agent runtime |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | ~324k | Harness-level quality, memory, security, review and verification practices | Secondary architecture reference; not part of the current runtime |
-| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | ~164k | Design-system generation, UI patterns, accessibility and responsive design reasoning | Primary UI/UX reference; upstream project describes a skill/CLI workflow |
-| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | ~141k | Design-language references and DESIGN.md examples from real products | Reference library; select patterns, do not copy a whole brand |
-| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | ~127k | Critique, polish, responsive/accessibility audit and deterministic design checks | Primary visual QA reference; installation is for supported coding agents |
-| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | ~130k | Accessible, customizable UI component patterns | Component reference for a future React rebuild; current site is vanilla HTML/CSS/JS |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 351,095 | Small composable engineering workflows; requirements clarification, domain modelling, debugging, review | Primary coding-method reference; adapt workflow ideas, do not claim installed |
+| [obra/superpowers](https://github.com/obra/superpowers) | 339,910 | Spec-first development, plan approval, TDD, implementation/review sequence | Primary delivery-process reference; requires a compatible coding-agent runtime |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 165,057 | Design-system generation, UI patterns, accessibility and responsive design reasoning | Primary UI/UX reference; upstream project describes a skill/CLI workflow |
+| [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 142,122 | Design-language references and DESIGN.md examples from real products | Reference library; select patterns, do not copy a whole brand |
+| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 130,915 | Accessible, customizable UI component patterns | Component reference for a future React rebuild; current site is vanilla HTML/CSS/JS |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | 127,843 | Critique, polish, responsive/accessibility audit and deterministic design checks | Primary visual QA reference; installation is for supported coding agents |
 
-Sources for discovery and approximate rankings:
-- https://github.locker/topics/skills (catalog snapshot dated 2026-12-17)
-- https://github.locker/topics/design-system (catalog snapshot dated 2026-12-17)
-- https://gitsmash.com/leaderboards (live-updating repository leaderboard)
-- Upstream READMEs linked in the table. The upstream READMEs were inspected for purpose and installation assumptions.
+Source of star/license snapshots: GitHub repository API metadata fetched on 2026-12-18 for each listed repository. The previously listed ECC candidate was omitted because its repository endpoint could not be verified in this check. Upstream READMEs were previously inspected for purpose and installation assumptions.
 
 ## 3. Compatibility and honesty gate
 
