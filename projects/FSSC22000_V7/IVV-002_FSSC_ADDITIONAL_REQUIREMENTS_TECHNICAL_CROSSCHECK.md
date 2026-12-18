@@ -5,11 +5,11 @@
 **Prepared artefacts:** `FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv`, `IA-01_INTERNAL_AUDIT_CHECKLIST.md` Section G  
 **Official criterion:** FSSC 22000 Scheme V7.0, May 2026, Part 2, Section 2.5, English version  
 **Source URL:** https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7-Main-changes.pdf  
-**Decision:** TECHNICAL DESK CROSS-CHECK PASSED WITH LIMITATIONS — NOT INDEPENDENTLY APPROVED
+**Decision:** PARTIAL TECHNICAL DESK CROSS-CHECK — selected category gates and clause summaries reviewed; full subclause mapping and independent approval remain pending
 
 ## 1. Scope and method
 
-Compared the 18 main-clause rows and their subclause summaries/category gates against the official FSSC V7 Part 2 Section 2.5. Checked explicit conditional triggers, exclusions, subcategory-specific requirements, evidence prompts and the corresponding IA checklist prompts. Read-back verified the updated repository files.
+Compared the 18 main-clause rows and their high-level requirement/evidence summaries against the official FSSC V7 Part 2 Section 2.5. Checked selected conditional triggers, exclusions, subcategory-specific requirements, evidence prompts and corresponding IA checklist prompts. The CSV does not provide a separate field or row for every subclause; this report is not evidence of a complete subclause-to-evidence mapping. Read-back verified the reviewed repository files.
 
 This is a technical desk cross-check by a virtual role in the same assistant session that prepared the files. It is not independent human verification, legal advice, site applicability approval, certification-body interpretation or an executed internal audit.
 
@@ -38,7 +38,7 @@ This is a technical desk cross-check by a virtual role in the same assistant ses
 
 ## 3. Findings and limits
 
-1. No material category/subcategory mismatch was identified in the revised 18-row crosswalk during this desk comparison.
+1. No material category/subcategory mismatch was identified in the selected applicability gates during this desk comparison. This does not establish completeness of the register or correctness of every subclause mapping.
 2. The crosswalk is a paraphrased working aid; the controlled English Scheme remains the audit criterion. It must not replace the official text.
 3. The BoS December 2026 decisions #1–#5 have future effective date 1 May 2027. Their impact is recorded separately; they must not be applied as already effective before that date.
 4. The applicability of conditional requirements remains unverified until the organization's category, subcategory, products, process activities, certification model, tanker/printing/packaging-design use and relevant market law are evidenced.
