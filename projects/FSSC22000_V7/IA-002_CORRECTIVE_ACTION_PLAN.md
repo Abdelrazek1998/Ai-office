@@ -28,7 +28,7 @@
 | IA2-CA-07 | RC-IA-04 | Change dashboard internal links from source repository to canonical Ai-office target | DSA-01 | Link inventory and target existence checks | IVV-01 | IMPLEMENTED — browser navigation test pending |
 | IA2-CA-08 | RC-IA-05 | Remove duplicated laboratory README section and accurately label source register as desk research | KM-01 / FS-01 | Clean README read-back | IA-01 | IMPLEMENTED — verified |
 | IA2-CA-09 | RC-IA-05 | Remove unnecessary Principal-specific career details from public PRP framework | KM-01 / FS-01 | Sanitized framework read-back | IA-01 | IMPLEMENTED — verified |
-| IA2-CA-10 | RC-IA-05 | Reconcile the FSSC project document register with controlled methods, source registers, implementation plan and review records | KM-01 / PM-01 | Updated register with IDs, owners, revision, status and approval fields | IA-01 with independent safeguard | OPEN |
+| IA2-CA-10 | RC-IA-05 | Reconcile the FSSC project document register with controlled methods, source registers, implementation plan and review records | KM-01 / PM-01 | DOCUMENT_REGISTER.csv expanded to FSMS-033 with owners, revisions, statuses, approval and review fields; 33 data rows, 11 columns each; read-back verified | IA-01 with independent safeguard | IMPLEMENTED — verification pending |
 | IA2-CA-11 | RC-IA-04 | Add safe localStorage write-failure handling and test dashboard in mobile/desktop browser | DSA-01 | Error handling plus browser test evidence | IVV-01 | OPEN |
 | IA2-CA-12 | RC-IA-03 | Run validator on actual matrix and negative fixtures: extra cell, missing cell, duplicate header, missing header, duplicate ID, blank cell, invalid status, missing source ID | DSA-01 | Captured PASS/FAIL output for each fixture | IVV-01 | OPEN |
 
@@ -51,4 +51,4 @@ An action is not closed because the corresponding file was edited. Closure requi
 
 ## 5. Current disposition
 
-The immediate document corrections IA2-CA-01 through IA2-CA-09 have been written and read back. They are **implemented at document level only**, not yet independently verified or proven effective. IA2-CA-10 through IA2-CA-12 remain open. No FSSC project artefact is promoted to approved site use by this plan.
+The immediate document corrections IA2-CA-01 through IA2-CA-10 have been written and read back. They are **implemented at document level only**, not yet independently verified or proven effective. IA2-CA-11 and IA2-CA-12 remain open. The validator logic passed synthetic positive/negative fixture tests in the analysis environment; the committed script has not yet been executed against the actual repository CSV in a local runtime. No FSSC project artefact is promoted to approved site use by this plan.
