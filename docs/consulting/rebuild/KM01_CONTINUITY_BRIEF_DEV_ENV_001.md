@@ -84,3 +84,8 @@ For the next task, retrieve this brief and the latest Operating Board, then veri
 **Execution loop:** KM-01 → PCH-01 → HR-01 → PM-01 → GM-01 → OP-01 → accountable owner and contributors → independent inspectors → IVV-01/IA-01 → GM-01 disposition → KM-01 record.
 **Coverage control:** every stage impact-checks all product domains; untouched domains must be explicitly marked NOT AFFECTED with rationale. No workstream may dominate more than two consecutive stages without independent cross-domain challenge. Inspector review at step 5; formal Board meeting/report every 10 completed evidence-backed steps.
 **Next action:** Stage 0 baseline inventory. PM-01 inventories current product, modules, data and defects; HR-01 maps all roles; INSP-DATA-03 and INSP-PROD-04 challenge completeness; GM-01 authorizes Stage 1 only after evidence readback. No implementation jump, no production changes.
+
+
+
+## Ten-step Board hearing clarification — 2026-12-19
+Principal clarified that the reason for a Board meeting every 10 steps is to ensure the Board hears every employee and every department head. This is a mandatory all-staff governance hearing, not a management-only status update. ISEP-001 was amended accordingly at commit 4ed95e7433492abe005cd411fd2fcafb41561e2b. Required: HR-01 roster and participation register; ES-01 minutes; each employee and department head submits evidence, blockers, risks, workload, neglected domains and recommendations; inspectors/IVV/IA report independently; GM-01 dispositions every material objection; dissent remains recorded. If a role is not heard, the meeting is incomplete and the next cycle cannot be authorized. This must be followed at every ten-step milestone.
