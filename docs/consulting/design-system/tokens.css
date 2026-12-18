@@ -1,16 +1,16 @@
-/* FIELDNOTES semantic palette — warm mineral / forest ink / copper */
+/* OPERATIONS STUDIO v2 — semantic interface palette */
 :root{
  color-scheme:light;
- --bg:#e8e3d8;--surface:#f3efe6;--surface-2:#d8d1c4;--surface-3:#c9c2b5;
- --ink:#202b29;--ink-2:#43514d;--muted:#68736d;--muted-2:#879089;
- --line:#c9c2b5;--line-strong:#a9a193;
- --brand:#175c51;--brand-hover:#0f493f;--brand-ink:#f6f1e8;--brand-soft:#d3e0d8;
- --nav:#202c2a;--nav-2:#2a3935;--nav-text:#d9e1d8;
- --success:#276b4d;--success-bg:#d7e6d9;--warning:#8a5a16;--warning-bg:#f0e1c5;
- --danger:#a53e2c;--danger-bg:#f1d9d1;--info:#315f78;--info-bg:#d7e4e9;
- --focus:#b54c30;--brass:#bd7147;--brass-soft:#ead8c9;
- --shadow-sm:0 2px 6px #29251c12;--shadow:0 12px 30px #29251c14;--shadow-lg:0 24px 60px #29251c20;
- --r-xs:3px;--r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;
+ --bg:#f4f6f8;--surface:#ffffff;--surface-2:#edf1f5;--surface-3:#dce4ea;
+ --ink:#172b3a;--ink-2:#405465;--muted:#596d7b;--muted-2:#667987;
+ --line:#dce4ea;--line-strong:#c5d1da;
+ --brand:#2456d7;--brand-hover:#1946bd;--brand-ink:#ffffff;--brand-soft:#e9efff;
+ --nav:#ffffff;--nav-2:#f4f7fb;--nav-text:#344b5c;
+ --success:#18794e;--success-bg:#e5f5ec;--warning:#805200;--warning-bg:#fff3d9;
+ --danger:#bd3d36;--danger-bg:#fff0ed;--info:#176b91;--info-bg:#e7f4fa;
+ --focus:#e46a3b;--brass:#9a3d1c;--brass-soft:#fff0e9;
+ --shadow-sm:0 1px 3px #172b3a0b;--shadow:0 8px 24px #172b3a0c;--shadow-lg:0 18px 48px #172b3a16;
+ --r-xs:5px;--r-sm:8px;--r-md:12px;--r-lg:18px;--r-xl:24px;
  --font-ui:Tahoma,Arial,sans-serif;--font:var(--font-ui);
- --motion-fast:140ms ease;--motion-base:220ms ease
+ --motion-fast:140ms ease;--motion-base:200ms ease
 }
