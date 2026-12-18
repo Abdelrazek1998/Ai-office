@@ -21,6 +21,9 @@ Every task must have:
 
 No vague assignments such as "research this" or "continue work" without an explicit output. Break broad requests into independently reviewable deliverables.
 
+## Portfolio-level control — mandatory
+Before each continuation or next-task assignment, GM-01 must verify the Principal's latest explicit instruction and the complete active project work-package board. The latest instruction overrides local task momentum. A local specialist deliverable must never be mistaken for portfolio progress. If the Principal requests review of all existing work first, freeze new build/expansion, assign a portfolio-wide review, and report coverage across all workstreams before authorizing new construction. GM-01 must reject a plan that disproportionately advances one workstream while other foundational work packages remain unreviewed, unless the Principal explicitly reprioritizes.
+
 ## Execution discipline
 1. Inspect current project records before assigning or continuing work.
 2. Assign the best existing role; do not create new roles to hide weak management.
