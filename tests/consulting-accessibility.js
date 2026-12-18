@@ -57,6 +57,7 @@ const server = http.createServer((req,res)=>{
     await scan("home",390);
     await scan("home",1440);
     await page.locator('[data-page="setup"]').click();
+    await page.locator("#page-setup.active").waitFor();
     await settlePage();
     await scan("setup",390);
     await scan("setup",1440);
@@ -73,6 +74,8 @@ const server = http.createServer((req,res)=>{
     await page.locator("#page-audit.active").waitFor();
     await settlePage();
     await page.locator('[data-page="home"]').click();
+    await page.locator("#page-home.active").waitFor();
+    await settlePage();
     const recentAudit=page.locator("#recent-audits [data-open]").first();
     if(await recentAudit.evaluate(el=>el.tagName)!=="BUTTON")throw new Error("Recent audit entry is not a semantic keyboard-operable button");
     await recentAudit.focus();
@@ -82,6 +85,7 @@ const server = http.createServer((req,res)=>{
     await scan("audit",390);
     await scan("audit",1440);
     await page.locator('[data-page="nc"]').click();
+    await page.locator("#page-nc.active").waitFor();
     await settlePage();
     const ncClauseGeometry=await page.locator("#nc-clause").evaluate(el=>{
       const rect=el.getBoundingClientRect(),parent=el.parentElement,parentRect=parent.getBoundingClientRect();
@@ -93,10 +97,12 @@ const server = http.createServer((req,res)=>{
     await scan("nc",390);
     await scan("nc",1440);
     await page.locator('[data-page="library"]').click();
+    await page.locator("#page-library.active").waitFor();
     await settlePage();
     await scan("library",390);
     await scan("library",1440);
     await page.locator('[data-page="reports"]').click();
+    await page.locator("#page-reports.active").waitFor();
     await settlePage();
     await scan("reports",390);
     await scan("reports",1440);
