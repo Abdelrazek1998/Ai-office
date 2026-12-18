@@ -10,9 +10,9 @@
 <body>
 <div class="app-shell">
 <header class="topbar">
- <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">FS</span><span><b>FOOD SAFETY</b><small>OPERATIONS STUDIO</small></span></a>
+ <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark atlas-brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3.5 24.8 15.2 36.5 20 24.8 24.8 20 36.5 15.2 24.8 3.5 20 15.2 15.2Z" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="m20 10 3.1 7.1L30 20l-6.9 2.9L20 30l-3.1-7.1L10 20l6.9-2.9Z" fill="currentColor"/><circle cx="20" cy="20" r="2" fill="#0b151d"/></svg></span><span><b>FOOD SAFETY ATLAS</b><small>OPERATIONAL CONTROL ROOM</small></span></a>
  <div class="top-context"><span class="context-dot"></span><span>مساحة عمل تجريبية</span><span class="divider-v"></span><span id="save-state">لم يتم الحفظ بعد</span></div>
- <div class="top-actions"><button class="icon-button" id="backup-btn" title="تصدير نسخة احتياطية" aria-label="تصدير نسخة احتياطية">⇧</button><button class="user-chip" id="profile-btn"><span class="user-avatar">م</span><span>مراجع الجودة</span><span class="chevron">⌄</span></button></div>
+ <div class="top-actions"><button class="icon-button" id="backup-btn" title="تصدير نسخة احتياطية" aria-label="تصدير نسخة احتياطية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M4 14v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="user-chip" id="profile-btn"><span class="user-avatar">م</span><span>مراجع الجودة</span><span class="chevron">⌄</span></button></div>
 </header>
 <aside class="sidebar">
  <div class="workspace-label">مساحة العمل <span>DEMO</span></div>
@@ -29,10 +29,19 @@
 <main class="main-content">
  <div class="mobile-page-nav"><button id="mobile-menu">☰</button><span id="mobile-page-name">نظرة عامة</span></div>
  <section class="page active" id="page-overview">
-  <div class="page-heading"><div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>صباح الخير، <em>لنبدأ من أرض المصنع.</em></h1><p>رؤية تشغيلية واضحة تربط نطاق المنشأة بمتطلبات سلامة الغذاء ونتائج التفتيش.</p></div><button class="button primary" data-goto="scope">＋ إعداد مراجعة جديدة <span>←</span></button></div>
-  <div class="hero-panel">
-   <div class="hero-copy"><div class="hero-kicker"><span class="live-pulse"></span> نموذج تفاعلي — بيانات توضيحية</div><h2>من العملية إلى الدليل.<br><em>ومن الدليل إلى القرار.</em></h2><p>نقطة قيادة موحدة لتحديد نطاق المنشأة، فهم خطوط الإنتاج، وتوجيه أعمال التفتيش والإجراءات التصحيحية.</p><div class="hero-actions"><button class="button light" data-goto="inspection">افتح مساحة التفتيش <span>←</span></button><span class="hero-note">تجربة محلية • لا تتصل بأي خدمة خارجية</span></div></div>
-   <div class="factory-wrap">
+  <div class="page-heading atlas-heading"><div><div class="eyebrow">FOOD SAFETY ATLAS / CONTROL ROOM</div><h1>مركز قيادة <em>سلامة الغذاء.</em></h1><p>اربط المنشأة والعملية والمتطلب والدليل في مساحة تشغيل واحدة.</p></div><button class="button primary" data-goto="scope"><span class="button-symbol">＋</span> إنشاء نطاق تدقيق <span>←</span></button></div>
+
+  <div class="atlas-context" aria-label="سياق مساحة العمل">
+   <div class="context-primary"><span class="context-emblem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.2 9.8 21.2 12 14.2 14.2 12 21.2 9.8 14.2 2.8 12 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span><span><small>مساحة العمل الحالية</small><b>منشأة توضيحية لتصنيع الأغذية</b></span></div>
+   <div class="context-detail"><small>النشاط</small><b>تصنيع الأغذية</b></div>
+   <div class="context-detail"><small>النطاق</small><b>بسكويت وويفر · الخلط والعجن</b></div>
+   <div class="context-mode"><span class="mode-dot"></span><span><b>محلي على هذا الجهاز</b><small>بيانات تجريبية</small></span></div>
+  </div>
+
+  <div class="atlas-grid">
+   <article class="atlas-panel">
+    <div class="atlas-panel-head"><div><div class="eyebrow">01 / PROCESS ATLAS</div><h2>خريطة العملية</h2><p>اختر منطقة لعرض سياقها ونقاط العمل المرتبطة بها.</p></div><span class="atlas-tag">نموذج بصري توضيحي</span></div>
+    <div class="factory-wrap">
     <div class="factory-label"><span class="label-line"></span> PROCESS ENVIRONMENT <small>ILLUSTRATIVE MODEL</small></div>
     <svg class="factory-scene" viewBox="0 0 520 310" role="img" aria-label="رسم منظور توضيحي لخط تصنيع غذائي مع نقاط اختيار تفاعلية">
      <defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#233c46"/><stop offset="1" stop-color="#14262f"/></linearGradient><linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#365761"/><stop offset="1" stop-color="#1b343d"/></linearGradient><linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25414a"/><stop offset="1" stop-color="#14252e"/></linearGradient></defs>
@@ -51,15 +60,27 @@
     <div class="scene-legend"><span><i class="legend-dot receiving"></i> استلام</span><span><i class="legend-dot processing"></i> تصنيع</span><span><i class="legend-dot packing"></i> تعبئة</span><button id="scene-list">عرض القائمة البديلة ↙</button></div>
     <div class="zone-detail" id="zone-detail">اختر منطقة في المشهد لعرض سياقها. هذا نموذج عام وليس مخطط منشأتك.</div><div class="scene-list-alt" id="scene-list-alt" hidden><button data-scene-zone="receiving">01 · الاستلام</button><button data-scene-zone="processing">02 · التصنيع</button><button data-scene-zone="packing">03 · التعبئة</button></div>
    </div>
+    <div class="atlas-foot"><span><i class="legend-dot receiving"></i> استلام</span><span><i class="legend-dot processing"></i> تصنيع</span><span><i class="legend-dot packing"></i> تعبئة</span><span class="atlas-foot-note">ليس مخططًا فعليًا للمنشأة</span></div>
+   </article>
+
+   <aside class="action-rail">
+    <div class="action-rail-head"><div><div class="eyebrow">02 / ACTION RAIL</div><h2>مساحة العمل</h2></div><span class="rail-indicator">3 مسارات</span></div>
+    <button class="action-item" data-goto="inspection"><span class="action-index">01</span><span class="action-copy"><b>التفتيش والتقييم</b><small>المتطلبات · الأدلة · النتائج</small></span><span class="action-arrow">←</span></button>
+    <button class="action-item" data-goto="capa"><span class="action-index">02</span><span class="action-copy"><b>عدم المطابقة و CAPA</b><small>الاحتواء · السبب · الفاعلية</small></span><span class="action-arrow">←</span></button>
+    <button class="action-item" data-goto="references"><span class="action-index">03</span><span class="action-copy"><b>مراجعة المراجع</b><small>الإصدار · المصدر · التحقق</small></span><span class="action-arrow">←</span></button>
+    <div class="rail-status"><span class="rail-status-icon">i</span><span><b>حالة البيانات</b><small>لا توجد بيانات منشأة حقيقية في هذا النموذج.</small></span></div>
+   </aside>
   </div>
+
+  <div class="atlas-metrics-head"><div><div class="eyebrow">03 / WORKSPACE SIGNALS</div><h3>مؤشرات مساحة العمل</h3></div><span>تُحسب من سجلات النموذج فقط</span></div>
   <div class="metric-grid">
-   <article class="metric-card"><div class="metric-top"><span>بنود نموذجية</span><i>☷</i></div><strong id="metric-total">12</strong><small>ضمن مجموعة العرض التجريبية</small><div class="metric-bar"><span style="width:100%"></span></div></article>
+   <article class="metric-card"><div class="metric-top"><span>بنود نموذجية</span><i>12</i></div><strong id="metric-total">12</strong><small>ضمن مجموعة العرض التجريبية</small><div class="metric-bar"><span style="width:100%"></span></div></article>
    <article class="metric-card"><div class="metric-top"><span>تم تقييمها</span><i>✓</i></div><strong id="metric-assessed">0</strong><small>تتغير عند تسجيل نتائج التفتيش</small><div class="metric-bar"><span id="assessed-bar" style="width:0%"></span></div></article>
    <article class="metric-card"><div class="metric-top"><span>ملاحظات مفتوحة</span><i>!</i></div><strong id="metric-open">0</strong><small>مرتبطة بالأدلة والإجراءات</small><div class="metric-bar warning"><span id="open-bar" style="width:0%"></span></div></article>
    <article class="metric-card"><div class="metric-top"><span>اكتمال التقييم</span><i>◌</i></div><strong id="metric-progress">0%</strong><small>نسبة محسوبة من بيانات النموذج</small><div class="metric-ring"><span id="progress-ring"></span></div></article>
   </div>
-  <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WORKFLOW</div><h3>مسار العمل</h3></div><span class="subtle-tag">4 مراحل</span></div><div class="workflow-list"><button data-goto="scope"><b>01</b><span><strong>تعريف المنشأة والنطاق</strong><small>القطاع · المنتج · العملية · خطوط الإنتاج</small></span><i>←</i></button><button data-goto="inspection"><b>02</b><span><strong>تنفيذ التفتيش</strong><small>المتطلب · المرجع · الدليل · نتيجة التقييم</small></span><i>←</i></button><button data-goto="capa"><b>03</b><span><strong>معالجة عدم المطابقة</strong><small>احتواء · سبب جذري · إجراء · تحقق فعالية</small></span><i>←</i></button><button data-goto="references"><b>04</b><span><strong>مراجعة المراجع والتقارير</strong><small>المصدر · الإصدار · رقم البند · حالة التحقق</small></span><i>←</i></button></div></article>
-   <article class="panel board-panel"><div class="panel-heading"><div><div class="eyebrow">QUALITY CONTROL</div><h3>بوابات الجودة</h3></div><span class="status-pill">مفعّلة في النموذج</span></div><div class="gate-row"><span class="gate-icon">01</span><div><b>مرجعية المتطلبات</b><small>غير المتحقق لا يظهر كمرجع مؤكد</small></div><span class="gate-state">قيد المراجعة</span></div><div class="gate-row"><span class="gate-icon">02</span><div><b>سلامة الأدلة</b><small>النتيجة تحتاج ملاحظة أو دليل عند اللزوم</small></div><span class="gate-state">نشطة</span></div><div class="gate-row"><span class="gate-icon">03</span><div><b>إغلاق CAPA</b><small>لا إغلاق دون دليل وفعالية</small></div><span class="gate-state">مقيّدة</span></div></article></div>
+  <div class="lower-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">04 / WORKFLOW</div><h3>مسار العمل</h3></div><span class="subtle-tag">4 مراحل</span></div><div class="workflow-list"><button data-goto="scope"><b>01</b><span><strong>تعريف المنشأة والنطاق</strong><small>القطاع · المنتج · العملية · خطوط الإنتاج</small></span><i>←</i></button><button data-goto="inspection"><b>02</b><span><strong>تنفيذ التفتيش</strong><small>المتطلب · المرجع · الدليل · نتيجة التقييم</small></span><i>←</i></button><button data-goto="capa"><b>03</b><span><strong>معالجة عدم المطابقة</strong><small>احتواء · سبب جذري · إجراء · تحقق فعالية</small></span><i>←</i></button><button data-goto="references"><b>04</b><span><strong>مراجعة المراجع والتقارير</strong><small>المصدر · الإصدار · رقم البند · حالة التحقق</small></span><i>←</i></button></div></article>
+   <article class="panel board-panel"><div class="panel-heading"><div><div class="eyebrow">QUALITY CONTROL</div><h3>بوابات الجودة</h3></div><span class="status-pill">ضوابط النموذج</span></div><div class="gate-row"><span class="gate-icon">01</span><div><b>مرجعية المتطلبات</b><small>غير المتحقق لا يظهر كمرجع مؤكد</small></div><span class="gate-state">قيد المراجعة</span></div><div class="gate-row"><span class="gate-icon">02</span><div><b>سلامة الأدلة</b><small>النتيجة تحتاج ملاحظة أو دليل عند اللزوم</small></div><span class="gate-state">نشطة</span></div><div class="gate-row"><span class="gate-icon">03</span><div><b>إغلاق CAPA</b><small>لا إغلاق دون دليل وفعالية</small></div><span class="gate-state">مقيّدة</span></div></article></div>
  </section>
  <section class="page" id="page-scope">
   <div class="page-heading"><div><div class="eyebrow">01 / ESTABLISHMENT & SCOPE</div><h1>عرّف المنشأة <em>قبل أن تبدأ التقييم.</em></h1><p>اختيارات مترابطة؛ تغيير النشاط يعيد بناء الخيارات التابعة ويمنع نطاقًا غير متسق.</p></div><span class="step-counter">01 <i>/</i> 04</span></div>
