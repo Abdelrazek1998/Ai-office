@@ -239,3 +239,5 @@ main{min-width:0;padding:30px clamp(16px,3.2vw,52px) 64px}
 .question-top{align-items:flex-start}
 @media(max-width:900px){.global-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.global-filter-grid .filter-search{grid-column:span 2}}
 @media(max-width:520px){.global-filter{padding:14px}.global-filter-head{display:block}.filter-live-count{display:inline-flex;margin-top:9px}.global-filter-grid{grid-template-columns:1fr}.global-filter-grid .filter-search{grid-column:auto}.global-filter-actions>*{flex:1 1 auto}.global-filter-actions #gf-feedback{flex-basis:100%}}
+
+/* Unified-filter regression coverage added 2026-12-18. */
