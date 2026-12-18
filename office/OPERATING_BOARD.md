@@ -377,3 +377,12 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **Safety:** all work remains on `rebuild/consulting-app-from-zero`. No merge to main, production deployment, Pages configuration change, account permission change, secret, billing setting or external service was touched. Published app remains unchanged. Toolchain closeout is not release approval.
 
 **Controlled records:** `docs/consulting/rebuild/EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`, `BOARD_RESOLUTION_BR-TOOLCHAIN-01.md`, and `KM01_CONTINUITY_BRIEF_DEV_ENV_001.md`.
+
+
+## EBM-FS-001 — Emergency food-safety knowledge-base integrity meeting — 2026-12-19
+**Severity:** CRITICAL — trust/domain-validity risk.
+**Finding:** The prototype has 12 generic demonstration questions and no verified edition-specific normative catalogue or validated cross-standard relationship map. The data architecture is a proposed schema, not populated specialist-verified content. IVV-SR-002 explicitly rejects promotion of the sample catalogue as authoritative. This does not yet establish that every legacy/canonical data artifact is empty; full inventory is required.
+**Board decision:** HOLD normative catalogue expansion and any claim of verified standards coverage. Freeze demo/unverified items out of confirmed audit criteria and compliance metrics. Preserve and inventory existing data; do not silently delete. No merge/deploy/live replacement.
+**HR staffing authorized:** FS-ISO-01, FS-FSSC-01, FS-PRP-01, FS-CODEX-01, FS-BRC-01, FS-MAP-01, RA-STD-01. These are virtual task roles, not credentialed human hires. Competence evidence and independent review are mandatory before substantive assignment.
+**Recovery:** Ten-step plan and data acceptance contract recorded in `docs/consulting/rebuild/EMERGENCY_BOARD_MEETING_EBM-FS-001.md`; role charters in `docs/consulting/rebuild/HR_SPECIALIST_ROLE_CHARTERS_FS-001.md`.
+**KM-01:** Must retrieve this meeting record before any subsequent work; keep this as controlling decision until superseded by evidence-backed Board resolution.
