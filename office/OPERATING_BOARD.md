@@ -353,3 +353,27 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **Continuity:** `docs/consulting/rebuild/KM01_CONTINUITY_BRIEF_DEV_ENV_001.md`.
 
 **Acceptance rule:** DEV-ENV-001 remains OPEN. Do not close based on the old run #10 report or any stale passing run. Require successful exact-commit toolchain and canonical regression, inspect the final artifact, obtain independent IVV-01/IA-01 review, and record GM-01 ACCEPT. No merge to main, deployment, Pages settings change, permission change, external service, billing or secrets action is authorized.
+
+
+## DEV-ENV-001 — final verification and closeout — 2026-12-19
+
+**KM-01 readback:** Prior cycle records and the latest GitHub Actions evidence were retrieved before closeout. The old pending status in earlier entries is superseded by this dated addendum.
+
+**Verified evidence:**
+- Toolchain run #21, ID `50410418206`, SUCCESS. Its axe artifact `17276277630` was downloaded and inspected: all 12 route/viewport states (home, setup, audit, NC, library, reports at 390px and 1440px) report zero violations.
+- Canonical app quality run #328, ID `50410430216`, SUCCESS on code verification commit `29dc9858ec0bdd9413ec9c7278067ad9fcce209f`. Browser smoke, source integrity, offline cache, screenshots and CSS/token checks passed.
+- Prototype quality run #23, ID `50407400057`, SUCCESS. Its log explicitly confirms backup and prototype browser smoke PASS.
+- The axe run commit `881717d501dc31fb9838eef1bb66302d52455f4a` differs from the canonical code verification commit only by the service-worker cache version bump from v59 to v60. Canonical #328 verifies the latest shell/offline behavior; app HTML/CSS/JS and axe test source were unchanged.
+
+**Independent reviews:**
+- IVV-01: ACCEPT for the defined DEV-ENV-001 acceptance scope after reading run logs and the machine-readable axe report.
+- IA-01: ACCEPT WITH LIMITATIONS. Read-only workflow permissions and ephemeral package installation confirmed. Account-specific billing state and production security posture cannot be verified from repository evidence.
+- PCH-01: accepted closure; no unresolved blocker remains inside the toolchain task's defined criteria.
+- GM-01: FINAL ACCEPT. DEV-ENV-001 CLOSED.
+- KM-01: updated the execution log, Board resolution and continuity brief.
+
+**Residual limitations remain explicit:** no real screen-reader/assistive-technology test, no SAST/DAST security clearance, no Lighthouse performance baseline, no production database/auth/sync/evidence store, and no validation of normative standards content. These are separate product/release gates and are not implied by toolchain completion.
+
+**Safety:** all work remains on `rebuild/consulting-app-from-zero`. No merge to main, production deployment, Pages configuration change, account permission change, secret, billing setting or external service was touched. Published app remains unchanged. Toolchain closeout is not release approval.
+
+**Controlled records:** `docs/consulting/rebuild/EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`, `BOARD_RESOLUTION_BR-TOOLCHAIN-01.md`, and `KM01_CONTINUITY_BRIEF_DEV_ENV_001.md`.
