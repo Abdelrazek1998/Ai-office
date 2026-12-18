@@ -53,3 +53,12 @@ Widths: 320, 360, 390, 768 and 1024 CSS px.
 - Run #318: PASS; 145 HTML IDs, 126 static JS selectors, 408 CSS blocks, 12 token contrast pairs, cache fsco-shell-v59.
 - Run #12 toolchain: PASS; axe-core zero violations across 12 route/viewport states.
 - Run #319: queued/in progress after compact collapsed-filter summary CSS. Its final result must be inspected before closing the visual iteration.
+
+
+## 6. Final verified run
+
+- Canonical run #328, ID 50410430216: **PASS** on the final source snapshot.
+- The route synchronization issue discovered in runs #321–#324 was traced to a single-element query helper used as a collection in the navigation function. It was corrected to querySelectorAll; run #326 confirmed the fix and run #328 passed after test-diagnostic cleanup and offline cache v60.
+- Final cache version: fsco-shell-v60.
+- Accessibility toolchain run #21, ID 50410418206: **PASS**, zero axe violations across 12 route/viewport states.
+- The suite is the release-candidate automated baseline; physical-device and screen-reader tests remain outside its scope.
