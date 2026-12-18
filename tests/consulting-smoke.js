@@ -109,6 +109,10 @@ const server = http.createServer((req,res)=>{
   await page.locator("#gf-from").fill(auditDate);
   await page.locator("#gf-to").fill(auditDate);
   if(!(await page.locator("#global-filter-count").innerText()).includes("1 مراجعة"))throw new Error("Global date range filter did not include matching audit");
+  const invalidStart=new Date(auditDate+"T00:00:00");invalidStart.setDate(invalidStart.getDate()+1);
+  await page.locator("#gf-from").fill(invalidStart.toISOString().slice(0,10));
+  if(!(await page.locator("#gf-feedback").innerText()).includes("لم يتم تطبيق التغيير"))throw new Error("Invalid date range did not show a blocking validation message");
+  if(await page.locator("#gf-from").inputValue()!==auditDate)throw new Error("Invalid date range changed the previously applied filter state");
   await page.locator("#gf-from").fill("");
   await page.locator("#gf-to").fill("");
 
