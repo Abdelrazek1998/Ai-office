@@ -1,6 +1,6 @@
 # TASK-FSMS-002 — Verify V7 Category and PRP Applicability Framework
 
-**Status:** ASSIGNED — NOT YET EXECUTED  
+**Status:** ASSIGNED  
 **Priority:** P0  
 **Accountable:** RA-01 Research Analyst  
 **Technical co-owner:** FS-01 Food Safety Expert  
