@@ -40,6 +40,8 @@ const server = http.createServer((req,res)=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
   if(!(await page.locator("#gf-toggle").isVisible()))throw new Error("Desktop global-filter collapse control is not visible");
+  if(await page.locator("#gf-toggle").getAttribute("aria-expanded")==="false")await page.locator("#gf-toggle").click();
+  if(!(await page.locator("#global-filter-controls").isVisible()))throw new Error("Global filters did not open before desktop collapse test");
   await page.locator("#gf-toggle").click();
   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="false"||await page.locator("#global-filter-controls").isVisible())throw new Error("Desktop global filters did not collapse");
   await page.locator("#gf-toggle").click();
