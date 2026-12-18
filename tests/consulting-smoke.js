@@ -68,7 +68,7 @@ const server = http.createServer((req,res)=>{
   await page.evaluate(()=>window.scrollTo(0,0));
   await page.screenshot({path:"artifacts/audit-desktop.png"});
   // A status in one section must not leak into another selected section.
-  await page.locator("#question-list .question").first().locator("select").selectOption("yes");
+  await page.locator("#question-list .question").first().locator("[data-status]").selectOption("yes");
   const sectionIds=await page.locator("#section-tabs [data-section]").evaluateAll(nodes=>nodes.map(node=>node.dataset.section));
   if(sectionIds.length<2)throw new Error("Audit fixture must contain at least two sections");
   await page.locator("#section-tabs [data-section]").nth(1).click();
