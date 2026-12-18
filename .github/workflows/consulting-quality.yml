@@ -53,6 +53,7 @@ jobs:
           const html = fs.readFileSync('docs/consulting/index.html', 'utf8');
           const js = fs.readFileSync('docs/consulting/app.js', 'utf8');
           const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
+          const tokens = fs.readFileSync('docs/consulting/design-system/tokens.css', 'utf8');
           const sw = fs.readFileSync('docs/consulting/sw.js', 'utf8');
           const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
           const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -68,6 +69,22 @@ jobs:
           const opens = (css.match(/{/g) || []).length;
           const closes = (css.match(/}/g) || []).length;
           if (opens !== closes) throw new Error('Unbalanced CSS blocks: ' + opens + '/' + closes);
+          const token = name => {
+            const line = tokens.split('\\n').find(row => row.trim().startsWith('--' + name + ':'));
+            if (!line) throw new Error('Missing design token: ' + name);
+            return line.split(':')[1].trim().replace(';', '');
+          };
+          const luminance = hex => {
+            const rgb = [0, 2, 4].map(i => parseInt(hex.slice(1 + i, 3 + i), 16) / 255);
+            const linear = rgb.map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+          };
+          const contrastPairs = [['ink','bg'],['ink-2','surface'],['muted','bg'],['muted-2','bg'],['brand','bg'],['brand-ink','brand'],['warning','warning-bg'],['danger','danger-bg'],['info','info-bg'],['success','success-bg'],['nav-text','nav'],['brass','bg']];
+          for (const [fg,bg] of contrastPairs) {
+            const a = luminance(token(fg)), b = luminance(token(bg));
+            const ratio = (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+            if (ratio < 4.5) throw new Error('Contrast below WCAG AA for ' + fg + ' on ' + bg + ': ' + ratio.toFixed(2));
+          }
           const required = ['doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
           for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
           for (const asset of ['./', './index.html', './app.css', './app.js', './design-system/tokens.css', './manifest.webmanifest']) {
