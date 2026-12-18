@@ -317,7 +317,6 @@ window.addEventListener("online",()=>$("#offline-state").textContent="متصل")
 const factoryNotes={receive:"الاستلام: مثال للتحقق من حالة المركبة، سلامة العبوات، درجات الحرارة عند انطباقها، ومطابقة بيانات المورد والمستندات. تُحدد الحدود وفق مواصفة المنتج وخطة المنشأة.",process:"المعالجة: مثال لمراجعة تدفق المنتج، التحكم في الزمن والحرارة، الفصل ومنع التلوث التبادلي. لا تُعد هذه القيم حدودًا حرجة معتمدة.",pack:"التعبئة: مثال للتحقق من سلامة مواد التعبئة، صحة الملصق والترميز، إدارة مسببات الحساسية، وكفاءة كشف الأجسام الغريبة عند انطباقه."};
 $$("[data-factory-zone]").forEach(btn=>btn.addEventListener("click",()=>{const tip=$("#factory-tip");const active=btn.getAttribute("aria-pressed")==="true";$$("[data-factory-zone]").forEach(x=>x.setAttribute("aria-pressed","false"));if(active){tip.hidden=true;tip.textContent="";return;}btn.setAttribute("aria-pressed","true");tip.textContent=factoryNotes[btn.dataset.factoryZone]||"ملاحظة توضيحية.";tip.hidden=false;}));
 document.addEventListener("input",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
-document.addEventListener("change",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
 window.addEventListener("beforeunload",e=>{if(unsavedChanges){e.preventDefault();e.returnValue=""}});
 updateSaveState();updateBackupState();
 renderHome();renderDocs();renderNC();deadlineHint();
