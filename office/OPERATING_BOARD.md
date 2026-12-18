@@ -334,3 +334,22 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **Evidence:** canonical browser workflow run #301 PASS for its exact commit. Prototype run #20 FAIL at backup download event. Toolchain run #1 cancelled during Chromium installation; axe scan not yet run. Local machine versions and account billing state remain unverified. No security clearance or task completion claim.
 
 **Next gate:** obtain one completed toolchain run; triage axe results; rerun canonical regression; fix prototype backup defect; independent IVV-01 and IA-01 verification; GM-01 final acceptance. No production deployment or Pages settings changes.
+
+
+## DEV-ENV-001 — controlled execution cycle 02 — 2026-12-19
+
+**Board decision:** BR-DEV-ENV-002 — ACCEPT WITH CONDITIONS. The Board approved a ten-step plan before implementation. HR-01 confirmed existing roles are sufficient and assigned FE-01, QAA-01, UX-01, DV-01, ATR-01, AS-01, IVV-01, IA-01, PM-01 and KM-01; no additional virtual role was appointed.
+
+**Current cycle ledger:**
+- Steps 1–4: continuity read-back, PCH oversight, HR staffing and GM-01/Board plan approval — COMPLETE.
+- Step 5: workflow path filters narrowed consistently for push and pull_request, then expanded only to the canonical UI files under test — COMPLETE.
+- Step 6: toolchain run #10 artifact inspected; FAIL findings retained without suppressions — COMPLETE.
+- Step 7: axe findings triaged. Repeated low contrast on route views was caused by scanning during the 200ms page reveal; separate real issues were missing accessible names, document-card heading order and undersized FSSC reference link target — COMPLETE.
+- Step 8: test now uses reduced-motion from browser-context creation and waits for active animations to settle; generated audit selects and document filter have explicit accessible names; document card title uses h3; FSSC links have a 32px minimum target and responsive layout. All source read-backs verified — COMPLETE.
+- Step 9: exact-commit toolchain and canonical regression — IN PROGRESS. Toolchain run #14 ID 50409155018 was queued; canonical quality run #320 ID 50409137568 was in progress at last observation.
+- Step 10: IVV-01 / IA-01 independent review, Board meeting and GM-01 final disposition — NOT STARTED.
+
+**Execution evidence:** `docs/consulting/rebuild/EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`.  
+**Continuity:** `docs/consulting/rebuild/KM01_CONTINUITY_BRIEF_DEV_ENV_001.md`.
+
+**Acceptance rule:** DEV-ENV-001 remains OPEN. Do not close based on the old run #10 report or any stale passing run. Require successful exact-commit toolchain and canonical regression, inspect the final artifact, obtain independent IVV-01/IA-01 review, and record GM-01 ACCEPT. No merge to main, deployment, Pages settings change, permission change, external service, billing or secrets action is authorized.
