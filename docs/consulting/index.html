@@ -123,6 +123,28 @@
  <div class="page-title"><span class="eyebrow">DOCUMENT CONTROL</span><h2>مكتبة الإجراءات والسجلات</h2><p>نماذج استرشادية قابلة للتخصيص، مع ربطها بحالات عدم المطابقة.</p></div>
  <div class="toolbar"><input id="doc-search" placeholder="ابحث عن إجراء أو سجل..."><select id="doc-filter"><option value="">كل الأنواع</option><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></div>
  <div id="doc-list" class="doc-grid"></div>
+ <section id="doc-workspace" class="panel doc-workspace" hidden aria-labelledby="doc-editor-heading">
+  <div class="doc-workspace-head"><div><span class="eyebrow">DOCUMENT AUTHORING</span><h3 id="doc-editor-heading">محرر الوثيقة</h3><p id="doc-editor-meta">حرر محتوى الوثيقة واحفظه كمسودة محلية.</p></div><button type="button" id="doc-close" class="secondary">إغلاق</button></div>
+  <form id="doc-editor-form" class="doc-editor-grid">
+   <input id="doc-edit-id" type="hidden">
+   <label>عنوان الوثيقة<input id="doc-edit-title" required></label>
+   <label>كود الوثيقة<input id="doc-edit-code" required></label>
+   <label>نوع الوثيقة<select id="doc-edit-type"><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></label>
+   <label>حالة الوثيقة<select id="doc-edit-status"><option>مسودة</option><option>قيد المراجعة</option><option>معتمد داخليًا</option></select></label>
+   <label class="doc-field-wide">الغرض<input id="doc-edit-purpose" placeholder="لماذا توجد هذه الوثيقة؟"></label>
+   <label class="doc-field-wide">النطاق<textarea id="doc-edit-scope" rows="2" placeholder="المنتجات أو المواقع أو العمليات المشمولة والاستثناءات..."></textarea></label>
+   <label class="doc-field-wide">المسؤوليات والصلاحيات<textarea id="doc-edit-responsibilities" rows="2" placeholder="المسؤول عن التنفيذ والمراجعة والاعتماد..."></textarea></label>
+   <label class="doc-field-wide">خطوات التنفيذ<textarea id="doc-edit-procedure" rows="5" placeholder="اكتب الخطوات الفعلية المعتمدة في منشأتك، مع المسؤول والتوقيت وطريقة التنفيذ..."></textarea></label>
+   <label class="doc-field-wide">المراقبة ومعايير القبول<textarea id="doc-edit-monitoring" rows="3" placeholder="ما الذي يتم مراقبته؟ ما طريقة القياس؟ وما مصدر حدود القبول؟"></textarea></label>
+   <label class="doc-field-wide">السجلات والنماذج المرتبطة<textarea id="doc-edit-records" rows="2" placeholder="أكواد السجلات، مسؤول الحفظ، ومكان ومدة الاحتفاظ وفق نظام المنشأة..."></textarea></label>
+   <label class="doc-field-wide">التحقق ومراجعة الفاعلية<textarea id="doc-edit-verification" rows="2" placeholder="كيف يتم التحقق من التنفيذ والفاعلية؟"></textarea></label>
+   <label>اسم المراجع / المعتمد<input id="doc-edit-approver" placeholder="اسم الشخص المخول"></label>
+   <label>تاريخ الاعتماد<input id="doc-edit-approval-date" type="date"></label>
+   <div class="doc-editor-actions doc-field-wide"><button type="submit" class="primary">حفظ التعديلات</button><button type="button" id="doc-print" class="secondary">طباعة / PDF</button><button type="button" id="doc-export" class="secondary">تصدير TXT</button></div>
+  </form>
+  <div id="doc-preview" class="doc-preview" aria-live="polite"></div>
+  <p class="doc-editor-note">المحتوى الذي تكتبه هنا مسودة محلية. لا تعتبر الوثيقة معتمدة لمجرد تغيير الحالة؛ يلزم تطبيق نظام الاعتماد الفعلي داخل المنشأة والتحقق من المتطلبات قبل الاستخدام.</p>
+ </section>
  <div class="panel add-doc"><h3>إضافة وثيقة للمكتبة</h3><form id="doc-form" class="form-grid"><label>كود الوثيقة<input id="doc-code" required placeholder="SOP-QA-001"></label><label>نوع الوثيقة<select id="doc-type"><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></label><label class="full">عنوان الوثيقة<input id="doc-title" required></label><label class="full">الغرض / وصف المحتوى<textarea id="doc-desc" rows="2"></textarea></label><div class="full"><button class="primary">إضافة إلى المكتبة</button></div></form></div>
 </section>
 <section class="page" id="page-reports">
