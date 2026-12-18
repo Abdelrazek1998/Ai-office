@@ -110,3 +110,11 @@ After each completed step append: date, files changed, commit SHA, what was veri
 - Latest quality run: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50243948650 — run 45, completed successfully.
 - Latest tested workflow commit: 67b195441b1f0f12e428339f98b6275ba9cb6c47.
 - Latest service worker cache: fsco-shell-v29.
+
+## Accessibility and latest CI pass — 2026-12-18
+- Inline validation now attaches an accessible error message to invalid required fields using aria-invalid and aria-describedby; the error clears when the field becomes valid.
+- Browser test verifies keyboard focus visibility, prefers-reduced-motion behavior, and required-field error recovery.
+- Latest successful workflow: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50244151614 (run 46).
+- Screenshot artifact from the same successful run: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50244151614/artifacts/17203430634.
+- CI uses checkout v7, setup-node v7, upload-artifact v7; Playwright remains CI-only.
+- Runtime app cache: fsco-shell-v29.
