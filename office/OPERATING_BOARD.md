@@ -195,3 +195,19 @@ Verified repository artifacts:
 - GM-01: withhold acceptance until all mandatory review gates pass; report defects and rework.
 
 **Execution boundary:** These are virtual role passes carried out during active sessions. No independent human reviewer, factory inspection, or background agent is claimed.
+
+
+## Corrective action system — LAB-004 — 2026-12-18
+
+**Decision:** Corrective action is mandatory after HOLD/REVISE. HOLD is containment only; it cannot close a nonconformity. Every NC requires objective evidence, correction/containment, root-cause analysis, root-cause-based action, owner, due condition, implementation evidence, independent verification and effectiveness criteria.
+
+**Implemented controls (read-back verified):**
+- TASK_WORKFLOW.md and SESSION_OPERATING_LOOP.md now require owner self-check → IVV technical verification → IA process/document inspection (where applicable) → correction/CAPA → independent effectiveness check → GM-01 management release → PCH-01 report.
+- Added templates/QUALITY_REVIEW_REPORT.md.
+- Added projects/FSSC22000_V7/tools/validate_lab_matrix.py, a zero-dependency CSV structural validator.
+- Current laboratory matrix independently parsed: 27 rows, 20 columns, 27 unique IDs, required fields populated, no structural parse errors.
+- LAB-004 corrective action plan records root causes RC-01/RC-02, actions CA-01–CA-10 and LAB-CA-01–12.
+
+**Action status:** CA-01 to CA-04 implemented/read-back verified; operational effectiveness remains pending. CA-05 to CA-10 and LAB-CA-01 to LAB-CA-12 remain open pending site evidence and challenge tests. Do not mark actions closed merely because documents exist.
+
+**Management accountability:** GM-01 owns the release gate. IVV-01 verifies technical implementation; IA-01 inspects independently and cannot audit its own implementation. PCH-01 receives escalation for overdue/ineffective actions.
