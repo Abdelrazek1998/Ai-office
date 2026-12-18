@@ -1,0 +1,87 @@
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve("docs/consulting");
+const mime = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".json":"application/json", ".webmanifest":"application/manifest+json" };
+const server = http.createServer((req,res)=>{
+  let pathname = decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);
+  if(pathname === "/") pathname = "/index.html";
+  const file = path.resolve(root, "." + pathname);
+  if(!file.startsWith(root + path.sep) && file !== path.join(root,"index.html")){res.writeHead(403);res.end();return}
+  fs.readFile(file,(err,data)=>{
+    if(err){res.writeHead(404);res.end("Not found");return}
+    res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"});
+    res.end(data);
+  });
+});
+
+(async()=>{
+  let browser;
+  const findings=[];
+  try{
+    await new Promise(resolve=>server.listen(4174,"127.0.0.1",resolve));
+    browser=await chromium.launch({headless:true});
+    const context=await browser.newContext({viewport:{width:390,height:844}});
+    const page=await context.newPage();
+    await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+
+    async function scan(route){
+      const result=await page.evaluate(async()=>{
+        const result=await window.axe.run(document,{
+          runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa","best-practice"]}
+        });
+        return result.violations.map(v=>({
+          id:v.id,impact:v.impact,description:v.description,help:v.help,
+          helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))
+        }));
+      });
+      findings.push({route,violations:result});
+      console.log("AXE",JSON.stringify({route,violationCount:result.length,byImpact:result.reduce((a,v)=>(a[v.impact]=(a[v.impact]||0)+1,a),{})}));
+    }
+
+    await scan("home");
+    await page.locator('[data-page="setup"]').click();
+    await scan("setup");
+    await page.locator("#contact-name").fill("اختبار الوصول");
+    await page.locator("#org-name").fill("منشأة اختبار");
+    await page.locator("#org-country").fill("السعودية");
+    await page.locator("#org-city").fill("جدة");
+    await page.locator("#industry").selectOption("CIV-4");
+    await page.locator("#products-search").fill("بسكويت");
+    await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
+    await page.locator("#processes-search").fill("خبز");
+    await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
+    await page.locator('#setup-form button[type="submit"]').click();
+    await page.locator("#page-audit.active").waitFor();
+    await scan("audit");
+    await page.locator('[data-page="nc"]').click();
+    await scan("nc");
+    await page.locator('[data-page="library"]').click();
+    await scan("library");
+    await page.locator('[data-page="reports"]').click();
+    await scan("reports");
+
+    fs.mkdirSync("artifacts",{recursive:true});
+    fs.writeFileSync("artifacts/accessibility-report.json",JSON.stringify({generatedAt:new Date().toISOString(),standard:"WCAG 2.2 AA automated axe-core scan",routes:findings},null,2));
+    const blocking=findings.flatMap(x=>x.violations.map(v=>({...v,route:x.route}))).filter(v=>v.impact==="critical"||v.impact==="serious");
+    const total=findings.reduce((n,x)=>n+x.violations.length,0);
+    console.log("ACCESSIBILITY SUMMARY",JSON.stringify({routes:findings.length,totalViolations:total,blockingViolations:blocking.length,report:"artifacts/accessibility-report.json"}));
+    if(blocking.length){
+      console.error("Critical/serious accessibility violations must be fixed before acceptance.");
+      process.exitCode=1;
+    }else if(total){
+      console.warn("No critical/serious violations; moderate/minor findings remain for manual triage.");
+    }else{
+      console.log("No axe-core violations detected in the six scanned route states.");
+    }
+  }catch(error){
+    console.error(error);
+    process.exitCode=1;
+  }finally{
+    if(browser) await browser.close();
+    await new Promise(resolve=>server.close(resolve));
+  }
+})();
