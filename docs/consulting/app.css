@@ -336,3 +336,9 @@ main{min-width:0}
 .selected-chip button:hover{background:#7a3e37}
 .picker-no-results{grid-column:1/-1;margin:5px;color:var(--muted);font-size:10px}
 @media(max-width:700px){.multi-picker{padding:8px}.picker-options{grid-template-columns:1fr;max-height:175px}.picker-option{min-height:42px}.picker-option span{font-size:10px}}
+
+.form-section-title{display:flex;align-items:center;gap:12px;padding:4px 0 9px;border-bottom:1px solid var(--line)}
+.form-section-title>span{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:1px solid #557c63;border-radius:7px;background:#183328;color:var(--brass);font-size:10px;font-weight:850;font-variant-numeric:tabular-nums}
+.form-section-title b,.form-section-title small{display:block}
+.form-section-title b{color:#e4f2e8;font-size:12px}
+.form-section-title small{margin-top:2px;color:var(--muted);font-size:9px;font-weight:450}
