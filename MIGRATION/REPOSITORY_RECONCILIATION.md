@@ -9,7 +9,7 @@
 - `Ai-office` is reachable and its default-branch `README.md` currently contains only the repository title.
 - `Ai-office` does not currently contain the known `employees/ROSTER.md` or `office/ZERO_COST_POLICY.md` paths.
 - `Office-ai` contains the developed AI Office baseline, including role definitions, workflows, FSSC 22000 V7 workstream, dashboard, design system, upstream skills register, and the mandatory zero-cost policy.
-- Read access to both repositories was verified in this review. Write access to `Ai-office` has not yet been verified.
+- Read and write access to both repositories was verified in this review by creating and reading back this plan file.
 
 ## Migration rules
 
@@ -23,7 +23,7 @@
 
 ## Next execution sequence
 
-- Verify target write permission with a useful first migration commit.
+- Write permission is verified; proceed with the first content migration batch.
 - Migrate governance and role files first.
 - Migrate workflows, templates, office controls, and knowledge policies next.
 - Migrate the FSSC 22000 V7 project documentation after checking for sensitive site-specific data.
