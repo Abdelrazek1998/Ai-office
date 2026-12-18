@@ -129,3 +129,11 @@ The next engineering increment must implement the new direction rather than mere
 - Board decision BRD-06 classifies this as a test-harness defect based on the observed trace; the product assertion was not weakened.
 - Corrective test commit: `d588ef051bffd42ee0f6a310df081969573c54d5`; rerun #2 (`50404226193`) was queued when this report was updated.
 - Browser acceptance remains BLOCKED until rerun #2 (and any subsequent failures) are inspected and the complete suite passes.
+
+
+## 9. Runtime and Atlas integration findings
+
+- Actual browser run `50404796749` executed on Chromium after the query helper correction.
+- Runtime initialization defect identified and fixed: several collection loops incorrectly used the single-element query helper. This had prevented all remaining listeners from binding.
+- The browser suite then progressed through mobile navigation, cascading scope, filters, nonconformity evidence gate, CAPA gate, local persistence and JSON backup. It failed at the accessible process-list fallback because the new Atlas CSS hid the button with its containing legend.
+- Board decision BRD-07: keep the fallback control and correct the Atlas footer CSS. Browser acceptance remains blocked until the full suite passes.
