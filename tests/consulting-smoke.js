@@ -23,7 +23,7 @@ const server = http.createServer((req,res)=>{
  try{
   await new Promise(resolve=>server.listen(4173,"127.0.0.1",resolve));
   browser=await chromium.launch({headless:true});
-  const context=await browser.newContext({viewport:{width:390,height:844}});
+  const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
   const page=await context.newPage();
   page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
@@ -89,6 +89,21 @@ const server = http.createServer((req,res)=>{
   if(!(await page.locator("#doc-preview").innerText()).includes("نطاق اختبار داخلي"))throw new Error("Document editor preview did not update");
   if((await page.locator("#save-state").getAttribute("class")).includes("is-dirty"))throw new Error("Save state remained dirty after document save");
 
+  await page.locator('[data-page="reports"]').click();
+  const [backupDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export-json").click()]);
+  if(!backupDownload.suggestedFilename().includes("food-safety-consulting-backup"))throw new Error("Backup export filename is incorrect");
+  if(!(await page.locator("#backup-status").innerText()).includes("آخر نسخة احتياطية"))throw new Error("Backup timestamp was not recorded");
+  const backupData=await page.evaluate(()=>localStorage.getItem("fsco_offline_v1"));
+  const backupFile={name:"qa-backup.json",mimeType:"application/json",buffer:Buffer.from(backupData)};
+  await page.locator("#import-json").setInputFiles(backupFile);
+  await page.locator("#import-preview").waitFor({state:"visible"});
+  if(!(await page.locator("#import-summary").innerText()).includes("مراجعة"))throw new Error("Restore preview did not summarize backup");
+  await page.locator("#cancel-import").click();
+  if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not cancel");
+  await page.locator("#import-json").setInputFiles(backupFile);
+  await page.locator("#confirm-import").click();
+  if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not close after confirmation");
+
   for(const width of [320,360,390,768,1024]){
     await page.setViewportSize({width,height:900});
     const overflow=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:window.innerWidth,html:document.documentElement.scrollWidth}));
@@ -105,7 +120,7 @@ const server = http.createServer((req,res)=>{
   if(!(await page.locator("body").isVisible()))throw new Error("Offline reload failed");
 
   if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
-  console.log("Browser smoke tests passed: setup/pickers, audit evidence, CAPA gates/edit, document editor, 5 viewport widths, local persistence and offline reload.");
+  console.log("Browser smoke tests passed: setup/pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence and offline reload.");
  }catch(error){
   console.error(error);
   process.exitCode=1;
