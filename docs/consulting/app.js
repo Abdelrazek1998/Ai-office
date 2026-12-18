@@ -86,6 +86,37 @@ function renderInsights(){
  }).join(""):'<p class="insight-empty">لا توجد حالات مسجلة حتى الآن. سيظهر توزيع المراحل بعد تسجيل أول حالة.</p>';
 }
 const picker=$("#module-picker");picker.innerHTML=modules.map(m=>'<label class="module-option"><input type="checkbox" value="'+m.id+'" checked><span><b>'+m.name+'</b><small>'+m.desc+'</small></span></label>').join("");
+function setupMultiPicker(id){
+ const select=$("#"+id),search=$("#"+id+"-search"),list=$("#"+id+"-picker"),count=$("#"+id+"-count"),chips=$("#"+id+"-selected"),clear=$("[data-clear-picker='"+id+"']");
+ if(!select||!search||!list||!count||!chips||!clear)return;
+ const paint=()=>{
+  const options=[...select.options],query=search.value.trim().toLocaleLowerCase("ar");
+  const visible=options.filter(o=>o.textContent.toLocaleLowerCase("ar").includes(query));
+  list.innerHTML=visible.map(o=>'<label class="picker-option"><input type="checkbox" value="'+esc(o.value)+'" '+(o.selected?"checked":"")+'><span>'+esc(o.textContent)+'</span></label>').join("")||'<p class="picker-no-results">لا توجد نتائج مطابقة.</p>';
+  const selected=options.filter(o=>o.selected);
+  count.textContent=selected.length?("تم اختيار "+selected.length+" عنصر"):"لم يتم اختيار عناصر";
+  chips.innerHTML=selected.map(o=>'<span class="selected-chip">'+esc(o.textContent)+'<button type="button" data-remove-value="'+esc(o.value)+'" aria-label="إزالة '+esc(o.textContent)+'">×</button></span>').join("");
+ };
+ list.addEventListener("change",e=>{
+  if(!e.target.matches('input[type="checkbox"]'))return;
+  const option=[...select.options].find(o=>o.value===e.target.value);
+  if(option)option.selected=e.target.checked;
+  paint();
+ });
+ search.addEventListener("input",paint);
+ clear.addEventListener("click",()=>{[...select.options].forEach(o=>o.selected=false);paint()});
+ chips.addEventListener("click",e=>{
+  const button=e.target.closest("[data-remove-value]");
+  if(!button)return;
+  const option=[...select.options].find(o=>o.value===button.dataset.removeValue);
+  if(option)option.selected=false;
+  paint();
+ });
+ paint();
+}
+setupMultiPicker("products");
+setupMultiPicker("processes");
+
 $("#toggle-all").onclick=()=>{const boxes=$$("#module-picker input");const all=boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=!all);$("#toggle-all").textContent=all?"تحديد الكل":"إلغاء تحديد الكل"};
 $("#audit-date").value=new Date().toISOString().slice(0,10);
 $("#setup-form").onsubmit=e=>{e.preventDefault();const chosen=$$("#module-picker input:checked").map(x=>modules.find(m=>m.id===x.value));if(!chosen.length){toast("اختر قسمًا واحدًا على الأقل.");return}const industry=$("#industry"),a={id:uid(),contactName:$("#contact-name").value.trim(),org:$("#org-name").value.trim(),country:$("#org-country").value.trim(),city:$("#org-city").value.trim(),site:$("#org-city").value.trim(),industry:industry.value,industryLabel:industry.options[industry.selectedIndex].text,products:[...$("#products").selectedOptions].map(x=>x.value),processes:[...$("#processes").selectedOptions].map(x=>x.value),standard:$("#standard").value,type:$("#audit-type").value,date:$("#audit-date").value,created:new Date().toISOString(),sections:chosen.map(m=>({id:m.id,name:m.name,items:(qbank[m.id]||[]).map((q,i)=>({id:m.id+"-"+i,question:q,referenceStandard:$("#standard").value,clause:"",subclause:"",relatedClauses:"",status:"pending",evidence:""}))}))};db.audits.push(a);if(save()){activeAudit=a.id;activeSection=a.sections[0].id;toast("تم إنشاء المراجعة وحفظها محليًا.");go("audit")}};
