@@ -325,6 +325,26 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.s
 window.addEventListener("online",()=>$("#offline-state").textContent="متصل");window.addEventListener("offline",()=>$("#offline-state").textContent="أوفلاين");
 const factoryNotes={receive:"الاستلام: مثال للتحقق من حالة المركبة، سلامة العبوات، درجات الحرارة عند انطباقها، ومطابقة بيانات المورد والمستندات. تُحدد الحدود وفق مواصفة المنتج وخطة المنشأة.",process:"المعالجة: مثال لمراجعة تدفق المنتج، التحكم في الزمن والحرارة، الفصل ومنع التلوث التبادلي. لا تُعد هذه القيم حدودًا حرجة معتمدة.",pack:"التعبئة: مثال للتحقق من سلامة مواد التعبئة، صحة الملصق والترميز، إدارة مسببات الحساسية، وكفاءة كشف الأجسام الغريبة عند انطباقه."};
 $$("[data-factory-zone]").forEach(btn=>btn.addEventListener("click",()=>{const tip=$("#factory-tip");const active=btn.getAttribute("aria-pressed")==="true";$$("[data-factory-zone]").forEach(x=>x.setAttribute("aria-pressed","false"));if(active){tip.hidden=true;tip.textContent="";return;}btn.setAttribute("aria-pressed","true");tip.textContent=factoryNotes[btn.dataset.factoryZone]||"ملاحظة توضيحية.";tip.hidden=false;}));
+let validationErrorId=0;
+function clearFieldError(field){
+ if(!field||!field.validity||!field.validity.valid)return;
+ field.removeAttribute("aria-invalid");
+ const described=(field.getAttribute("aria-describedby")||"").split(/\\s+/).filter(Boolean);
+ const error=field.parentElement?.querySelector(".field-error");
+ if(error){const id=error.id;error.remove();field.setAttribute("aria-describedby",described.filter(x=>x!==id).join(" "))}
+}
+document.addEventListener("invalid",e=>{
+ const field=e.target;if(!field||!field.validity)return;
+ field.setAttribute("aria-invalid","true");
+ const wrap=field.closest("label")||field.parentElement;
+ let error=wrap?.querySelector(".field-error");
+ if(!error){error=document.createElement("small");error.className="field-error";error.id="field-error-"+(++validationErrorId);wrap?.appendChild(error)}
+ error.textContent=field.validity.valueMissing?"هذا الحقل مطلوب.":field.validity.typeMismatch?"أدخل قيمة بصيغة صحيحة.":"راجع قيمة الحقل.";
+ const current=(field.getAttribute("aria-describedby")||"").split(/\\s+/).filter(Boolean);
+ if(!current.includes(error.id))field.setAttribute("aria-describedby",[...current,error.id].join(" "));
+},true);
+document.addEventListener("input",e=>{if(e.target.matches("input,textarea,select"))clearFieldError(e.target)});
+document.addEventListener("change",e=>{if(e.target.matches("input,textarea,select"))clearFieldError(e.target)});
 document.addEventListener("input",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
 window.addEventListener("beforeunload",e=>{if(unsavedChanges){e.preventDefault();e.returnValue=""}});
 updateSaveState();updateBackupState();
