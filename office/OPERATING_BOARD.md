@@ -403,3 +403,8 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 **Critical rule:** A domain not directly changed in a stage must still receive an impact check and be marked NOT AFFECTED with rationale. No workstream may consume more than two consecutive stages without a cross-domain inspector review. HR-01 tracks assignment and performance; PM-01 owns one integrated backlog. No role may approve its own work.
 **Current execution start:** Stage 0 baseline inventory only. KM-01 readback, PM-01 inventory, HR-01 role mapping, INSP-DATA-03 and INSP-PROD-04 challenge, then GM-01 gate to Stage 1. Do not jump to implementation or focus only on standards research.
 **Controlled plan:** `docs/consulting/rebuild/INTEGRATED_SEQUENTIAL_EXECUTION_PLAN_ISEP-001.md`.
+
+
+
+## Ten-step Board meeting — all-staff hearing requirement
+The Board's ten-step meeting is a mandatory all-employee/all-department governance hearing, not a management-only status meeting. Every active employee and every department head must submit evidence-backed status and be heard; HR-01 maintains the roster and participation register, ES-01 records minutes, and KM-01 presents prior decisions/open dissent. Employees may raise concerns directly; department heads may not suppress or rewrite them. Independent inspectors, IVV-01 and IA-01 present separately. GM-01 must disposition each material objection with reasons and an owner. Minority opinions remain recorded. If any active role has not been heard, the hearing is INCOMPLETE and the next cycle cannot be authorized until heard or a written statement is obtained. See ISEP-001 addendum.
