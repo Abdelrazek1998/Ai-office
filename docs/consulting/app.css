@@ -421,3 +421,6 @@ main{min-width:0}
 @keyframes chip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:700px){.factory-art{transform:none}.hero-art:hover .factory-art{transform:none}}
 @media(prefers-reduced-motion:reduce){.floating-chip{animation:none}.factory-art{transform:none}.hero-art:hover .factory-art{transform:none}}
+
+.field-error{display:block;margin-top:5px;color:#ffaaa1;font-size:9px;font-weight:650;line-height:1.6}
+input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--danger)!important;box-shadow:0 0 0 2px #ef827922}
