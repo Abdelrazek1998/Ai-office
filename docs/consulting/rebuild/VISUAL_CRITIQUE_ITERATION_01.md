@@ -70,3 +70,15 @@ This is not a full WCAG conformance audit. A11Y-01 must still conduct manual key
 **OP-01: ACCEPT FUNCTIONAL PRESERVATION / NO FEATURE REMOVAL.**
 **GM-01: PROCEED WITH FILTER COMPACTION, HOME HIERARCHY AND TEST-COVERAGE FIXES.**
 No release authorization. Keep main and published app untouched.
+
+
+## 6. Iteration 02 implementation status
+
+- V01 filter workspace: implemented compact five-column desktop grid, three-column tablet grid, one-column mobile grid, and a visible desktop/mobile collapse control. Existing fields and IDs are preserved. Browser retest is running.
+- V02 home hierarchy: specialist-role disclosures moved below the operational metrics, insights and recent-audit queue. No role content or functionality was deleted.
+- V03 brand identity: Atlas compass SVG, Arabic-first title and manifest identity are implemented. Canonical quality run #301 passed after these changes.
+- V04 mobile header: Atlas mark/title is present; screenshot review at narrow widths remains pending.
+- V05 route coverage: Playwright now loops through all six canonical routes at 320, 360, 390, 768 and 1024 CSS-pixel widths and captures six mobile route screenshots at 390px. Latest run #306 failed on an initial-state assumption in the desktop/mobile filter toggle test; the test now reloads at 390px before checking mobile's initial collapsed state. Retest pending.
+- V06 control coverage: Playwright now explicitly exercises filter sharing, module select-all/restore, CAPA edit cancel, document print/export/close, report print and header backup. Test result pending.
+
+The prototype's separate browser suite exposed that the mobile menu button overlapped the header backup button. The menu was moved to a clear hit area. A subsequent run identified that the hit target is the SVG child inside the backup button; the test now checks the closest button ancestor. Retest pending.
