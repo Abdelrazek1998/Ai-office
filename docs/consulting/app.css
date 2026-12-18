@@ -309,3 +309,7 @@ main{min-width:0}
 .stage-index{color:var(--brass);font-size:8px;font-weight:800}
 .insight-empty{margin:4px 0;color:var(--muted);font-size:10px;line-height:1.8}
 @media(max-width:700px){.insight-dashboard{margin:13px 0 19px;padding:13px 11px}.insight-heading{display:block}.insight-local{display:inline-block;margin-top:9px}.insight-grid{grid-template-columns:1fr}.insight-panel{padding:12px}.insight-status-bars{gap:10px 12px}}
+
+.nav-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.nav.active .nav-icon{stroke-width:2}
+@media(max-width:700px){.nav-icon{width:17px;height:17px;flex-basis:17px}}
