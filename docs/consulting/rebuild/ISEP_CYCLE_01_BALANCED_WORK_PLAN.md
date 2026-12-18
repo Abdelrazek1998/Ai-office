@@ -4,7 +4,7 @@
 **Planning owner:** PM-01  
 **Date:** 2026-12-19  
 **Basis:** WP-A inventory, IIC-WPA-CH-001, HR-WPA-002, current ISEP-001 and EBM-FS-001  
-**Status:** PROPOSED FOR OP-01 → INSPECTORS → BOARD → GM-01  
+**Status:** REVISED AFTER OP-01 AND IIC STEP-05 REVIEW — CONDITIONAL PLANNING APPROVAL PENDING BOARD/GM-01  
 **Execution authorization:** planning/read-only validation only until GM-01 disposition
 
 ## 1. Objective
@@ -15,15 +15,15 @@ Close Stage 0 with a defensible whole-product baseline and prepare a balanced, d
 
 | Seq | Task ID | Department / accountable owner | Assigned roles | Deliverable | Acceptance evidence / return path |
 |---:|---|---|---|---|---|
-| 1 | C01-01 | Planning / PM-01 | PDD-01, DSA-01, OP-01, FS-01, QAA-01, KM-01 | Whole-product capability and user-journey coverage matrix | Every objective mapped to route, workflow, data, owner, test, status and defect; missing areas visible. Department heads verify their rows → PM-01. |
-| 2 | C01-02 | Product Design / PDD-01 | Senior Product Designer, UX Researcher, UX Architect, UI Designer, Interaction Designer, Design System Engineer, Accessibility Specialist, QA Designer, UX-01 | Canonical screen/design-state inventory and design-to-code gap register | Screens, responsive states, empty/error/loading/offline/unsaved states, tokens and interaction contracts mapped to current source. PDD integrates → PM-01. |
-| 3 | C01-03 | Engineering & Data / DSA-01 | FE-01, DV-01, KM-01 | Canonical source/data-flow and persistence inventory | Every key entity, LocalStorage key, import/export path, source dependency and data flow mapped; no implementation change. DSA verifies employee outputs → PM-01. |
+| 1 | C01-01 | Planning / PM-01 | PDD-01, DSA-01, OP-01, FS-01, QAA-01, KM-01 | Whole-product capability and user-journey coverage matrix | Every objective mapped to capabilities and end-to-end user journeys beneath each app area, with role, route, workflow, state, data, owner, test, defect and dependency; include unrepresented journeys and empty/error/loading/offline/unsaved states. Department heads verify their rows → PM-01. |
+| 2 | C01-02 | Product Design / PDD-01 | Senior Product Designer, UX Researcher, UX Architect, UI Designer, Interaction Designer, Design System Engineer, Accessibility Specialist, QA Designer, UX-01 | Canonical screen/design-state inventory and design-to-code gap register | Screens, responsive states, keyboard/dialog focus, empty/error/loading/offline/unsaved/interrupted/shift-handover states, tokens and interaction contracts mapped to current source. PDD integrates → PM-01. |
+| 3 | C01-03 | Engineering & Data / DSA-01 | FE-01, DV-01, KM-01 | Canonical source/data-flow and persistence inventory | Every key entity, LocalStorage key, import/export path, source dependency, ownership and data flow mapped; explicitly record shared-device exposure, browser-profile scope and evidence leakage; no implementation change. DSA verifies employee outputs → PM-01. |
 | 4 | C01-04 | HR / HR-01 | ES-01, all department heads, specialist/inspector role holders | Consolidated roster, department ownership, competence and independence register | All active role IDs reconciled without duplicates; missing competence explicitly NOT EVIDENCED; inspector separation preserved. HR review → PM-01. |
 | 5 | C01-05 | Standards & Food Safety / FS-01 | FS-ISO-01, FS-FSSC-01, FS-PRP-01, FS-CODEX-01, FS-BRC-01, FS-MAP-01, RA-STD-01 | Source/access/licensing and bounded pilot readiness pack | Publisher, exact edition, amendments, official locator, access/license status, permissible use and sample eligibility. No clause promotion; unavailable sources BLOCKED. Specialist leads integrate → PM-01. |
-| 6 | C01-06 | Data Quality / DSA-01 | INSP-DATA-03 as challenger, RA-STD-01, FS-MAP-01 | Data integrity, duplicates, conflicts and relationship gap report | Structural checks and record-level sampling; IDs, source refs, applicability, relationship type, versions and orphans reported. No deletion/normalization. DSA returns report → PM-01. |
-| 7 | C01-07 | Operations / OP-01 | FS-01, FS-CODEX-01, FS-PRP-01, INSP-OPS-08 | End-to-end operational scenario and handoff map | Facility setup → process/hazard context → audit → evidence → finding → CAPA → effectiveness → reporting walked through; assumptions labelled. OP integrates → PM-01. |
-| 8 | C01-08 | Security & Privacy / AS-01 (coordination under DSA-01) | INSP-SEC-06, IA-01, DV-01 | Local-first threat, privacy, backup and dependency assessment | Data classification, browser storage risks, export/import threat cases, dependency/license concerns, zero-cost boundary and mitigations. No production credentials/services. → PM-01. |
-| 9 | C01-09 | Quality & Accessibility / IVV-01 | QAA-01, INSP-QA-07, INSP-UX-05, UX-01 | Exact-HEAD verification plan and baseline test results | Existing safe CI/test workflows inspected; exact HEAD run where permitted; route/viewport coverage, keyboard/dialog/restore test gaps and manual AT limits stated. No unsupported PASS. → PM-01. |
+| 6 | C01-06 | Data Quality / DSA-01 | INSP-DATA-03 as challenger, RA-STD-01, FS-MAP-01 | Data integrity, duplicates, conflicts and relationship gap report | Structural checks and record-level sampling; IDs, source refs, applicability, relationship type, versions, duplicates, conflicts and orphan links reported. ID equality is structural only, not content validation. No deletion/normalization. DSA returns report → PM-01. |
+| 7 | C01-07 | Operations / OP-01 | FS-01, FS-CODEX-01, FS-PRP-01, INSP-OPS-08 | End-to-end operational scenario and handoff map | Hypothetical facility setup → process/hazard context → audit → evidence → finding → containment/correction → root cause → CAPA → implementation verification → effectiveness → reporting, including shift handover and interrupted/offline re-entry; assumptions labelled and no real-site evidence implied. OP integrates → PM-01. |
+| 8 | C01-08 | Security & Privacy / AS-01 (coordination under DSA-01) | INSP-SEC-06, IA-01, DV-01 | Local-first threat, privacy, backup and dependency assessment | Data classification, shared-device/browser-profile risks, export leakage/tampering, backup corruption/restore, dependency/license concerns, zero-cost boundary and mitigations. LocalStorage is not described as a secure evidence repository. No production credentials/services. → PM-01. |
+| 9 | C01-09 | Quality & Accessibility / IVV-01 | QAA-01, INSP-QA-07, INSP-UX-05, UX-01 | Exact-HEAD verification plan and baseline test results | Existing safe CI/test workflows inspected; exact HEAD run where permitted; capability/user-journey coverage, route/viewport, keyboard/dialog, shift handover, interrupted/offline and backup round-trip/corruption test gaps and manual AT limits stated. Historical runs are not current HEAD proof. No unsupported PASS. → PM-01. |
 | 10 | C01-10 | Integrated Planning / PM-01 | All department heads, OP-01, KM-01 | Consolidated Stage 0 closeout and Stage 1 recommendation | All nine work packages integrated; employee-level evidence and manager verification; dependency/conflict log; all inspector objections dispositioned or open; Board pack prepared. PM-01 → OP-01 → Board → GM-01 → KM-01. |
 
 ## 3. Cross-domain impact check
@@ -76,3 +76,17 @@ This plan is not itself permission to implement. Until the Board/GM-01 gate:
 - keep normative catalogue HOLD;
 - do not alter main, deployment, Pages settings, account permissions, secrets, billing or external services;
 - do not claim product release readiness.
+
+
+## 8. Mandatory conditions added after five-step inspector review
+
+- The capability matrix must go below navigation areas to user journeys, roles, states, data, tests and dependencies.
+- Design must include keyboard/dialog focus and interrupted/offline/shift-handover states.
+- Data integrity reporting must distinguish structural ID equality from content correctness and must include duplicates, conflicts and orphan relationships.
+- Standards source status remains HOLD until authorized source, edition, clause and licensing checks are independently complete.
+- Operations scenario is hypothetical only; include shift handover and interrupted-work recovery.
+- Security assessment must explicitly state that browser LocalStorage is not a secure evidence repository.
+- QA evidence must be exact-current-HEAD; historical toolchain runs cannot substitute.
+- HR roster baseline is 13 role rows in the currently read roster, not 14; reconcile the existing FS-01 entry with FS-FSSC-01 before creating a new row.
+- OP-01 review: `OPERATIONAL_INTEGRATION_REVIEW_ISEP_C01_01.md`.
+- Independent challenge: `INDEPENDENT_INSPECTOR_BALANCE_REVIEW_ISEP_C01_STEP05.md`.
