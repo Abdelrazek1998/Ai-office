@@ -43,7 +43,7 @@ A method standard tells how to test; it does not automatically set a product lim
 | SRC-16 | Codex CXG 50-2004, revised 2023 | Statistical design of sampling plans. Primarily addresses acceptance sampling of isolated homogeneous lots; generic plans may not suit producers without adaptation. | Sampling guidance |
 | SRC-17 | ISO 22002-100:2025 plus applicable sector part (for food manufacturing, ISO 22002-1:2025) | PRP framework; selection follows FSSC V7 Part 1 Table 1 and confirmed category. Not a generic analytical limits table. | PRP normative source |
 | SRC-18 | GSO 1016:2015, Microbiological Criteria for Foodstuffs | Potentially applicable Gulf microbiological criteria for relevant products/ingredients, including product-specific plans. Confirm current Saudi adoption and product scope before use. | Regional regulation; legal applicability to verify |
-| SRC-19 | GSO FDS 1016/2026 draft on Saudi public consultation portal | Proposed update to GSO 1016:2015. The available draft has blank adoption/approval fields; do not treat as binding until formal adoption/publication is confirmed. | Draft, not binding unless adopted |
+| SRC-19 | GSO FDS 1016/2026 draft on Saudi public consultation portal | Proposed update to GSO 1016:2015. The available draft has blank adoption/approval fields; do not treat as binding until formal adoption/publication is confirmed. | Draft, not binding unless adopted |\n| SRC-20 | FSSC 22000 Board of Stakeholders Decision List, Version 7, December 2026 | Current mandatory decisions #1–#5; decisions include 1 May 2027 effective changes to upgrade process, references, CI-1/CIV-4 descriptions, FI wholesale scope and category I packaging scope. | Primary Scheme decision source; transition/effective dates must be controlled |
 
 ## 4. Official links
 
@@ -89,7 +89,7 @@ A method standard tells how to test; it does not automatically set a product lim
 
 ## 7. Required open actions
 
-- Verify current FSSC V7 BoS Decision List and interpretations at approval date.
+- Recheck the December 2026 FSSC V7 BoS Decision List (SRC-20) and any later revision before each formal approval; apply decisions from their stated effective dates. The 1 May 2027 changes must be distinguished from requirements already effective before that date.
 - Confirm whether GSO 1016:2015 remains the adopted Saudi microbiological regulation or whether GSO FDS 1016/2026 has been formally adopted. The draft must not be treated as law.
 - Obtain current controlled Saudi requirements for water, contaminants, food-contact packaging and each product/market.
 - Obtain controlled current method copies; free standard abstracts are not complete method instructions.
