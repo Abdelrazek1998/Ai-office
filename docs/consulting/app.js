@@ -329,7 +329,7 @@ let validationErrorId=0;
 function clearFieldError(field){
  if(!field||!field.validity||!field.validity.valid)return;
  field.removeAttribute("aria-invalid");
- const described=(field.getAttribute("aria-describedby")||"").split(/\\s+/).filter(Boolean);
+ const described=(field.getAttribute("aria-describedby")||"").split(/\s+/).filter(Boolean);
  const error=field.parentElement?.querySelector(".field-error");
  if(error){const id=error.id;error.remove();field.setAttribute("aria-describedby",described.filter(x=>x!==id).join(" "))}
 }
@@ -340,7 +340,7 @@ document.addEventListener("invalid",e=>{
  let error=wrap?.querySelector(".field-error");
  if(!error){error=document.createElement("small");error.className="field-error";error.id="field-error-"+(++validationErrorId);wrap?.appendChild(error)}
  error.textContent=field.validity.valueMissing?"هذا الحقل مطلوب.":field.validity.typeMismatch?"أدخل قيمة بصيغة صحيحة.":"راجع قيمة الحقل.";
- const current=(field.getAttribute("aria-describedby")||"").split(/\\s+/).filter(Boolean);
+ const current=(field.getAttribute("aria-describedby")||"").split(/\s+/).filter(Boolean);
  if(!current.includes(error.id))field.setAttribute("aria-describedby",[...current,error.id].join(" "));
 },true);
 document.addEventListener("input",e=>{if(e.target.matches("input,textarea,select"))clearFieldError(e.target)});
