@@ -26,6 +26,10 @@ const server = http.createServer((req,res)=>{
     const context=await browser.newContext({viewport:{width:390,height:844}});
     const page=await context.newPage();
     await page.goto("http://127.0.0.1:4174/",{waitUntil:"networkidle"});
+    // Avoid scanning transient opacity during the 200ms route-reveal animation.
+    // Reduced-motion preserves final colors and layout while making the audit deterministic.
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.waitForTimeout(50);
     await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
 
     async function scan(route,width){
@@ -46,6 +50,7 @@ const server = http.createServer((req,res)=>{
     await scan("home",390);
     await scan("home",1440);
     await page.locator('[data-page="setup"]').click();
+    await page.waitForTimeout(50);
     await scan("setup",390);
     await scan("setup",1440);
     await page.locator("#contact-name").fill("اختبار الوصول");
@@ -59,15 +64,19 @@ const server = http.createServer((req,res)=>{
     await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
     await page.locator('#setup-form button[type="submit"]').click();
     await page.locator("#page-audit.active").waitFor();
+    await page.waitForTimeout(50);
     await scan("audit",390);
     await scan("audit",1440);
     await page.locator('[data-page="nc"]').click();
+    await page.waitForTimeout(50);
     await scan("nc",390);
     await scan("nc",1440);
     await page.locator('[data-page="library"]').click();
+    await page.waitForTimeout(50);
     await scan("library",390);
     await scan("library",1440);
     await page.locator('[data-page="reports"]').click();
+    await page.waitForTimeout(50);
     await scan("reports",390);
     await scan("reports",1440);
 
