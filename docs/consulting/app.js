@@ -530,7 +530,7 @@ function renderDocs(){
  const arr=db.docs.filter(d=>(!f||d.type===f)&&(!q||(d.title+" "+d.code+" "+d.desc).toLowerCase().includes(q)));
  const globalSearch=globalFilters.search.toLocaleLowerCase("ar");
  const filteredDocs=arr.filter(d=>!globalSearch||(d.title+" "+d.code+" "+d.desc).toLocaleLowerCase("ar").includes(globalSearch));
- $("#doc-list").innerHTML=filteredDocs.map(d=>'<article class="doc-card"><span class="tag">'+esc(d.type)+' • مراجعة '+esc(d.revision||1)+'</span><h4>'+esc(d.title)+'</h4><p>'+esc(d.desc)+'</p><small class="muted">'+esc(d.code)+' • '+esc(d.state||"مسودة")+'</small><button class="secondary" data-doc="'+esc(d.id)+'">فتح محرر الوثيقة</button></article>').join("")||'<div class="empty-state">لا توجد وثائق مطابقة للبحث.</div>';
+ $("#doc-list").innerHTML=filteredDocs.map(d=>'<article class="doc-card"><span class="tag">'+esc(d.type)+' • مراجعة '+esc(d.revision||1)+'</span><h3>'+esc(d.title)+'</h3><p>'+esc(d.desc)+'</p><small class="muted">'+esc(d.code)+' • '+esc(d.state||"مسودة")+'</small><button class="secondary" data-doc="'+esc(d.id)+'">فتح محرر الوثيقة</button></article>').join("")||'<div class="empty-state">لا توجد وثائق مطابقة للبحث.</div>';
  $$("[data-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.doc));
 }
 $("#doc-search").oninput=renderDocs;$("#doc-filter").onchange=renderDocs;
