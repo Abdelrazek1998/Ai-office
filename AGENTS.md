@@ -1,0 +1,31 @@
+# AI Office — Coding Agent Instructions
+
+This repository is a public, zero-cost virtual office project. Read this file and `office/ZERO_COST_POLICY.md` before changing code. Zero spending is mandatory: do not introduce paid plans, paid APIs, card-required trials, metered billing, or possible overages.
+
+## Source of truth
+- `OFFICE_CHARTER.md`: authority, approval and privacy boundaries.
+- `employees/ROSTER.md`: canonical role IDs and reporting lines.
+- `office/OPERATING_BOARD.md`: current project decisions and verified status.
+- `workflows/TASK_WORKFLOW.md`: task lifecycle and review rules.
+- `docs/DESIGN_SYSTEM.md`: dashboard visual language.
+- `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md`: upstream skill/design references and adoption constraints.
+
+## Required engineering loop
+1. Clarify the requested outcome, constraints, non-goals and acceptance criteria before implementation.
+2. Inspect the current code and linked project files; do not invent paths or duplicate existing roles.
+3. Propose a small implementation plan and identify security, privacy, cost and rollback risks.
+4. Prefer the existing vanilla HTML/CSS/JS stack. Do not add a framework or dependency without a demonstrated need.
+5. Implement the smallest coherent change.
+6. Test syntax, links, RTL rendering, responsive behavior, keyboard focus, empty/error states and all changed interactions.
+7. Review the diff for regressions, accessibility and unnecessary complexity.
+8. Report exact files changed, tests actually run, failures and unverified items. Never claim a test passed if it was not run.
+
+## Hard boundaries
+- Never put credentials, tokens, passwords, personal identifiers or confidential factory data in this public repository.
+- Never publish GitHub Pages, change repository permissions, connect accounts, send external messages, spend money or perform destructive actions without explicit user approval.
+- Never claim that role prompts are autonomous agents or that browser-local tasks sync to GitHub.
+- Keep FSSC content separate from generic software/UI expertise. Coding skills do not establish food-safety conformity.
+- Do not copy third-party code or design assets unless exact license, attribution and compatibility are checked.
+
+## Upstream methodology
+Use the ideas of spec-first clarification, small composable engineering practices, test-first verification, and independent critique as inspiration from the projects recorded in `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md`. Those upstream projects are not installed by this file; local skills are project-specific adaptations.
