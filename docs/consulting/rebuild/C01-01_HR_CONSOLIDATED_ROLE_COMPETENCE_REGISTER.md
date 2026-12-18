@@ -96,3 +96,21 @@ Performance dimensions: evidence quality, acceptance rate after independent revi
 The consolidated register contains 13 core roster roles, 7 standards specialists, 8 independent inspectors, 9 design leadership/specialist roles and 4 engineering/QA/security roles (PDD-01 is counted within the design group; UX-01 is the role holder of QA-DES-01, not a duplicate). Some role IDs overlap in operational reporting but each task must have one owner.
 
 **Current readiness:** bounded inventory/planning only. Competence packs are NOT EVIDENCED for standards specialists, design specialists, engineering/QA/security roles beyond their source/task outputs in this session. Independent inspector roles are review mandates, not credential claims.
+
+
+## H. Reviewer conflict and responsibility matrix (C01-01)
+
+| Work product | Delivery owner | Department verifier | Independent reviewer | Executive path | Conflict prohibited |
+|---|---|---|---|---|---|
+| Standards source/requirement records | Relevant FS specialist / RA-STD-01 | FS-01 | INSP-FS-01 + INSP-STD-02 | PM-01 → OP-01 → Board → GM-01 | Specialist cannot verify their own clause mapping |
+| Cross-standard relationships | FS-MAP-01 | FS-01 + DSA-01 | INSP-STD-02 + INSP-DATA-03 | PM-01 → OP-01 → Board → GM-01 | Mapper cannot independently approve relationship |
+| UX research/IA/design | UX role owner | PDD-01 | INSP-UX-05 | PM-01 → OP-01 → Board → GM-01 | PDD-01 cannot independently pass own design |
+| Frontend/data architecture | FE-01 / DSA-01 | DSA-01 | INSP-DATA-03 + INSP-SEC-06 | PM-01 → OP-01 → Board → GM-01 | DSA-01 cannot independently approve implementation |
+| DevOps/workflow | DV-01 | DSA-01 | INSP-SEC-06 + INSP-QA-07 | PM-01 → OP-01 → Board → GM-01 | Workflow author cannot sign own permission/billing review |
+| Security review | AS-01 | DSA-01 | INSP-SEC-06 + IA-01 | PM-01 → OP-01 → Board → GM-01 | AS-01 cannot clear own mitigations |
+| Test automation | QAA-01 | IVV-01 | INSP-QA-07 + IA-01 | PM-01 → OP-01 → Board → GM-01 | QAA-01 cannot independently accept test results |
+| Operational workflow | OP-01 workstream employee owner | OP-01 | INSP-OPS-08 | PM-01 → Board → GM-01 | OP-01 cannot close own operational challenge |
+| Portfolio integration | PM-01 | OP-01 | INSP-PROD-04 + IVV-01 | Board → GM-01 | PM-01 cannot self-approve integrated plan |
+| Executive disposition | GM-01 | PCH-01 challenges | IA-01 records assurance | Board recommendation → GM-01 | GM-01 cannot waive hard constraints or suppress dissent |
+
+The matrix is role-based and must be enforced in task assignment. If no independent reviewer with appropriate scope is available, status is BLOCKED, not self-approved.
