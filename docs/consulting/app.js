@@ -2,7 +2,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DB="fsco_offline_v1";
 const SAVE_KEY="fsco_saved_at_v1";
-let unsavedChanges=false;
+const BACKUP_KEY="fsco_backup_at_v1";
+let unsavedChanges=false,pendingImport=null;
 const modules=[
 {id:"lead",name:"السياق والقيادة والتخطيط",desc:"النطاق، السياسة، الأهداف، المسؤوليات والمخاطر"},
 {id:"support",name:"الدعم والموارد والكفاءة",desc:"الموارد، التدريب، الوعي، الاتصال والوثائق"},
@@ -282,9 +283,35 @@ function reportHTML(){const a=current();if(!a)return "<p>لا توجد مراج�
 function renderReport(){$("#report-preview").innerHTML=reportHTML()}
 $("#print-report").onclick=()=>{renderReport();window.print()};
 function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function backup(){download("food-safety-consulting-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(db,null,2),"application/json")}
+function updateBackupState(){
+ const el=$("#backup-status");if(!el)return;
+ try{const value=localStorage.getItem(BACKUP_KEY);el.textContent=value?"آخر نسخة احتياطية محلية: "+new Date(value).toLocaleString("ar-SA"):"لم يتم إنشاء نسخة احتياطية بعد."}catch{el.textContent="حالة النسخ الاحتياطي غير متاحة."}
+}
+function backup(){
+ const now=new Date();
+ download("food-safety-consulting-backup-"+now.toISOString().slice(0,10)+".json",JSON.stringify(db,null,2),"application/json");
+ try{localStorage.setItem(BACKUP_KEY,now.toISOString())}catch{}
+ updateBackupState();toast("تم تجهيز ملف النسخة الاحتياطية للتنزيل.");
+}
 $("#backup-btn").onclick=backup;$("#export-json").onclick=backup;
-$("#import-json").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs))throw Error("invalid");if(!confirm("سيتم استبدال بيانات التطبيق الحالية بالنسخة المختارة. هل تريد المتابعة؟"))return;db=x;save();activeAudit=null;renderHome();toast("تم استيراد النسخة الاحتياطية.")}catch{toast("ملف النسخة الاحتياطية غير صالح.")}e.target.value=""};
+$("#import-json").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const x=JSON.parse(await file.text());
+  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs))throw Error("invalid");
+  pendingImport=x;
+  $("#import-summary").textContent="تحتوي النسخة على "+x.audits.length+" مراجعة، و"+x.ncs.length+" حالة عدم مطابقة، و"+x.docs.length+" وثيقة. راجع الملف قبل استبدال بيانات هذا الجهاز.";
+  $("#import-preview").hidden=false;
+ }catch{pendingImport=null;$("#import-preview").hidden=true;toast("ملف النسخة الاحتياطية غير صالح.")}
+ e.target.value="";
+};
+$("#confirm-import").onclick=()=>{
+ if(!pendingImport)return;
+ db=pendingImport;pendingImport=null;
+ if(save()){activeAudit=null;$("#import-preview").hidden=true;renderHome();renderDocs();renderNC();renderReport();updateBackupState();toast("تم استيراد النسخة الاحتياطية.")}
+};
+$("#cancel-import").onclick=()=>{pendingImport=null;$("#import-preview").hidden=true};
+
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.addEventListener("online",()=>$("#offline-state").textContent="متصل");window.addEventListener("offline",()=>$("#offline-state").textContent="أوفلاين");
 const factoryNotes={receive:"الاستلام: مثال للتحقق من حالة المركبة، سلامة العبوات، درجات الحرارة عند انطباقها، ومطابقة بيانات المورد والمستندات. تُحدد الحدود وفق مواصفة المنتج وخطة المنشأة.",process:"المعالجة: مثال لمراجعة تدفق المنتج، التحكم في الزمن والحرارة، الفصل ومنع التلوث التبادلي. لا تُعد هذه القيم حدودًا حرجة معتمدة.",pack:"التعبئة: مثال للتحقق من سلامة مواد التعبئة، صحة الملصق والترميز، إدارة مسببات الحساسية، وكفاءة كشف الأجسام الغريبة عند انطباقه."};
@@ -292,6 +319,6 @@ $$("[data-factory-zone]").forEach(btn=>btn.addEventListener("click",()=>{const t
 document.addEventListener("input",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
 document.addEventListener("change",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
 window.addEventListener("beforeunload",e=>{if(unsavedChanges){e.preventDefault();e.returnValue=""}});
-updateSaveState();
+updateSaveState();updateBackupState();
 renderHome();renderDocs();renderNC();deadlineHint();
 })();
