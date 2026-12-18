@@ -92,3 +92,29 @@ The Board does not mark Phase 2 step 11 or the prototype as complete. The next p
 - No production database, server API, auth, cloud synchronization, secure evidence upload or multi-user permission layer exists.
 
 **Current status:** CONTINUE WITH CORRECTIONS. PDD-01 design acceptance, browser verification, React/Vite migration, IndexedDB implementation, Three.js proof, verified standards catalogue, production workflows, security review and release approval remain OPEN. No deployment is claimed.
+
+
+## 6. PDD-01 critique and Board review update
+
+- PDD-01 completed source-level design critique `PDD_DESIGN_CRITIQUE_01.md`: **REVISE** current visual direction; it is a useful interaction sketch but not yet iconic or complete.
+- New product direction: **FOOD SAFETY ATLAS — The Operational Control Room**, composed of Context Spine, Process Atlas and Action Rail. This is approved for exploration only, not screen acceptance.
+- Specific directives issued for dashboard, button/control system, scope builder, inspection cockpit, CAPA workspace, local icon system and 2D/3D process map.
+- Board review recorded in `BOARD_REVIEW_PDD_DATA_01.md`: design direction accepted for exploration; local-first IndexedDB direction accepted; current prototype not accepted; browser acceptance blocked; release not authorized.
+- New browser tests and isolated-branch workflow are committed, but no actual workflow run has been observed. Browser PASS remains unclaimed.
+
+## 7. Current project state after Board review
+
+| Area | Status | Evidence / blocker |
+|---|---|---|
+| Product design leadership | ESTABLISHED | PDD-01 mandate and Board review |
+| Iconic design direction | APPROVED FOR EXPLORATION | PDD-CR-001; rendered critique round 2 pending |
+| Design implementation | NOT STARTED | Existing prototype remains unchanged; redesign work orders open |
+| Data architecture | DIRECTION APPROVED | Local-first IndexedDB ADR; implementation pending |
+| Production database | NOT IMPLEMENTED | Current prototype uses LocalStorage |
+| React / TypeScript / Vite | NOT STARTED | No root package.json or lockfile at inspected branch reference |
+| Browser test suite | CREATED / NOT EXECUTED | Playwright script and workflow committed; no run observed |
+| Three.js | NOT IMPLEMENTED | Current process visual remains SVG |
+| Standards verification | OPEN | Current sample references are not verified |
+| Release | NOT AUTHORIZED | All production and independent acceptance gates remain open |
+
+The next engineering increment must implement the new direction rather than merely add more features to the existing visual sketch. Do not publish until all Board release gates pass.
