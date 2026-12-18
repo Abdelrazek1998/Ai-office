@@ -70,7 +70,7 @@ jobs:
           const closes = (css.match(/}/g) || []).length;
           if (opens !== closes) throw new Error('Unbalanced CSS blocks: ' + opens + '/' + closes);
           const token = name => {
-            const line = tokens.split('\\n').find(row => row.trim().startsWith('--' + name + ':'));
+            const line = tokens.split('\n').find(row => row.trim().startsWith('--' + name + ':'));
             if (!line) throw new Error('Missing design token: ' + name);
             return line.split(':')[1].trim().replace(';', '');
           };
