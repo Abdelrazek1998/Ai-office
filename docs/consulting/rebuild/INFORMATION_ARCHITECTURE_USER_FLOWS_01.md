@@ -1,166 +1,179 @@
-# Information Architecture & User Flows — 01
+# Information Architecture & User Flows — 02 (Canonical App)
 
-Status: PROPOSED BASELINE — pending human validation
+Status: PROPOSED BASELINE — aligned to the canonical six-route application; pending human validation
 Owner: UX Architect; reviewers: UX Researcher, Senior Product Designer, Operations Manager
 Date: 2026-12-19
 
-## 1. IA principles
+## 1. Source of truth
 
-- Organize around the user's work, not internal technical modules.
-- Preserve the audit context (organization, facility, product, process/line, audit scope, standard edition) across inspection and findings.
-- Make provenance and verification status visible at the point of use.
-- Keep the primary work queue and the records that explain it one navigation step apart.
-- Do not expose future capabilities as active controls.
-- Use Arabic-first labels with stable domain terminology; retain common technical acronyms (HACCP, CAPA, FSSC, ISO) where they are the established user vocabulary.
-- Mobile navigation must be dismissible, keyboard-operable and must not obscure primary actions.
+The canonical app is `docs/consulting/index.html` with routes `home`, `setup`, `audit`, `nc`, `library`, and `reports`. The separate prototype routes are not the canonical navigation and must not be substituted for these routes.
 
-## 2. Proposed global structure
+## 2. IA principles
+
+- Organize around the end-to-end audit and food-safety management work.
+- Preserve the current local data model and route/DOM hooks.
+- Keep audit context, selected standards, product/process scope and evidence linked across the workflow.
+- Separate source provenance, requirement mapping, assessment, finding, corrective action and verification.
+- Expose the actual local/offline state; do not imply accounts, cloud sync or secure shared evidence.
+- Keep the Operations Studio v2 light UI as canonical visual foundation; Atlas identity may be layered only where it clarifies work.
+- Arabic-first RTL labels; keep technical abbreviations and standard IDs in stable forms.
+
+## 3. Canonical global structure
 
 ```text
-FOOD SAFETY ATLAS
-├── Workspace Context
-│   ├── Organization / Client (future)
-│   ├── Facility / Site
-│   ├── Product
-│   ├── Process / Line
-│   ├── Audit / Scope
-│   └── Standard Edition
-├── Overview — Control Room
-│   ├── Context Spine
-│   ├── Process Atlas
-│   ├── Action Rail
-│   ├── Evidence-backed Signals
-│   └── Workflow Progress
-├── Scope Setup
-│   ├── Industry
-│   ├── Facility Type
-│   ├── Product
-│   ├── Process / Line
-│   ├── Audit Type / Standard
-│   └── Scope Notes
-├── Inspection
-│   ├── Requirement Queue
-│   ├── Search / Status / Group Filters
-│   ├── Requirement Detail
-│   ├── Source / Edition / Clause / Applicability
-│   ├── Assessment Result
-│   └── Evidence Capture
-├── Findings & CAPA
-│   ├── Findings Queue
-│   ├── Finding Detail
-│   ├── Containment
-│   ├── Root Cause
-│   ├── Corrective Action
-│   ├── Implementation Evidence
-│   └── Independent Effectiveness Check
-├── Standards & References
-│   ├── Standard Register
-│   ├── Edition / Source Provenance
-│   ├── Requirement Mapping
-│   └── Verification State
-├── Document Control (future)
-│   ├── Document Library
-│   ├── Revision / Review
-│   ├── Approval
-│   └── Effective / Superseded
-└── Workspace Data (local prototype)
-    ├── Export Backup
-    ├── Import / Restore (not currently implemented)
-    └── Storage Status
+FOOD SAFETY ATLAS / Operations Studio
+├── Shared workspace controls
+│   ├── Local save / unsaved state
+│   ├── Online/offline state
+│   ├── Global filters (search, industry, section, product, process, status, date)
+│   └── Backup action
+├── Home — Operational overview
+│   ├── Facility/process illustration (illustrative only)
+│   ├── Operational metrics from local database
+│   ├── Coverage / status insights
+│   └── Recent audits and linked actions
+├── Setup — New audit
+│   ├── Contact / organization / country / city
+│   ├── Industry / category
+│   ├── Product selection (searchable multi-picker)
+│   ├── Process selection (searchable multi-picker)
+│   ├── Standard and PRP profile
+│   ├── Audit type and date
+│   └── Audit modules
+├── Audit — Execute selected audit
+│   ├── Audit context and progress
+│   ├── Section navigation
+│   ├── Question list and status filters
+│   ├── Evidence and assessment state
+│   ├── Primary clause/reference fields
+│   ├── FSSC V7 clause navigator / paragraph mapping
+│   └── Cross-reference and verification status
+├── NC & CAPA — Corrective action management
+│   ├── Linked audit / question
+│   ├── Clause and description
+│   ├── Grade and context
+│   ├── Correction / containment
+│   ├── Root cause / corrective action
+│   ├── Owner / due date
+│   ├── Implementation / effectiveness evidence
+│   ├── Verifier / status / history
+│   └── Advisory suggestions
+├── Library — Document control workspace
+│   ├── Search and type filter
+│   ├── Document list and status/revision
+│   ├── Editor and document metadata
+│   ├── Purpose / scope / responsibilities / procedure
+│   ├── Monitoring / records / verification
+│   ├── Approver / approval date
+│   └── Preview / print / TXT export
+└── Reports & Data
+    ├── Report preview
+    ├── Print report
+    ├── JSON export / backup
+    ├── JSON import
+    ├── Restore preview and record counts
+    └── Explicit cancel or confirm replace
 ```
 
-## 3. Current prototype navigation mapping
+## 4. Canonical route inventory
 
-| Current page ID | User-facing label | Primary task | Current capability |
+| Route ID | Arabic label | Primary task | Existing behavior to preserve |
 |---|---|---|---|
-| overview | مركز القيادة | Understand context and next work | Prototype dashboard with sample data |
-| scope | نطاق المنشأة | Select industry/facility/product/process | Local state and cascade selectors |
-| inspection | التفتيش | Filter requirements, inspect and record | Prototype requirement set and evidence text |
-| capa | عدم المطابقة و CAPA | Manage corrective action workflow | Prototype local CAPA records and gates |
-| references | المراجع | Inspect standards/source status | Informational list; not authoritative clause library |
-| documents | الوثائق | Controlled document lifecycle | Empty-state placeholder; not implemented |
+| home | الرئيسية / مركز التشغيل | Understand audit workload and progress | Data-derived metrics, insights, recent audit open |
+| setup | مراجعة جديدة | Configure a new audit | Required-field validation, multi-pickers, PRP mapping, modules |
+| audit | التدقيق الحالي | Assess requirements and record evidence | Sections, statuses, evidence, filters, clause/reference mapping |
+| nc | عدم المطابقة و CAPA | Manage findings and corrective action | Grading, evidence fields, owner/date, history, gate validation |
+| library | مكتبة الوثائق | Edit and control document drafts | Search/filter, editor, revision, preview, print/export |
+| reports | التقارير والبيانات | Review, print and move local data safely | Print, backup/export, import preview, cancel/confirm restore |
 
-## 4. Primary flow — Define scope
-
-```mermaid
-flowchart TD
- A[Open workspace] --> B[Open Scope]
- B --> C[Choose Industry]
- C --> D[Choose Facility Type]
- D --> E[Choose Product]
- E --> F[Choose Process or Line]
- F --> G[Choose Audit Type and Standard]
- G --> H{Required scope fields valid?}
- H -- No --> C
- H -- Yes --> I[Save Scope]
- I --> J[Open Inspection]
-```
-
-Rules: changing a parent selection clears invalid descendants; preserve previously saved data unless the user confirms reset; show the active scope context on downstream pages.
-
-## 5. Primary flow — Inspect requirement
+## 5. User flow — Create an audit
 
 ```mermaid
 flowchart TD
- A[Open Inspection] --> B[Search / Filter queue]
- B --> C[Select requirement]
- C --> D[Show source, edition, clause and applicability]
- D --> E{Reference verified and applicable?}
- E -- No --> F[Mark unverified / out of scope; do not present as confirmed criterion]
- E -- Yes --> G[Assess requirement]
- G --> H{Result}
- H -- Conformity --> I[Record evidence or rationale]
- H -- Observation --> J[Record observation and evidence]
- H -- Nonconformity --> K[Require finding and objective evidence]
- I --> L[Save assessment]
- J --> L
- K --> M[Create linked finding / CAPA]
- M --> L
- F --> N[Return to queue]
- L --> N
+ A[Home] --> B[New audit]
+ B --> C[Enter contact and organization]
+ C --> D[Choose country, city and industry]
+ D --> E[Select products]
+ E --> F[Select processes]
+ F --> G[Choose standard and PRP profile]
+ G --> H[Choose audit type, date and modules]
+ H --> I{Required fields valid?}
+ I -- No --> C
+ I -- Yes --> J[Create audit record]
+ J --> K[Open audit]
 ```
 
-Rules: do not invent normative clause numbers; do not mark an unverified source as verified; a nonconformity cannot be saved without required evidence; preserve links to scope and reference.
+Guardrails: retain searchable multi-select behavior; avoid replacing the data model; do not infer certification category from industry alone; preserve explicit PRP profile applicability and provisional reference labels.
 
-## 6. Primary flow — CAPA
+## 6. User flow — Execute an audit
 
 ```mermaid
 flowchart TD
- A[Open finding] --> B[Immediate correction / containment]
- B --> C[Root cause analysis]
- C --> D[Corrective action and owner]
- D --> E[Implementation evidence]
- E --> F[Independent effectiveness review]
- F --> G{Predefined criteria met?}
- G -- No --> H[Return / reopen with reason]
- H --> C
- G -- Yes --> I[Close CAPA with audit trail]
+ A[Open selected audit] --> B[Review scope and standard]
+ B --> C[Choose section]
+ C --> D[Filter / search questions]
+ D --> E[Open question]
+ E --> F[Review criterion and reference]
+ F --> G[Record status]
+ G --> H[Record objective evidence]
+ H --> I[Record primary clause and related references]
+ I --> J{Reference verified?}
+ J -- No --> K[Keep provisional / needs review]
+ J -- Yes --> L[Show verified provenance]
+ K --> M[Save item]
+ L --> M
+ M --> N[Update coverage and progress]
+ N --> D
 ```
 
-Rules: the independent reviewer must be distinct from the implementer; text entry alone does not prove identity; closure requires evidence and effectiveness criteria; retain reopening reason and previous state.
+Rules: status and evidence must remain tied to the selected audit/question; keep not-applicable and not-assessed out of the conformity score denominator as already defined; do not mark provisional references verified.
 
-## 7. Secondary flows
+## 7. User flow — NC/CAPA
 
-### Reference verification
-Open reference → identify authoritative publisher/source → confirm edition/date/errata → verify exact clause and applicability → record provenance/license/status → expose as confirmed only after verification.
+```mermaid
+flowchart TD
+ A[Create or open finding] --> B[Link audit and question]
+ B --> C[Set grade and describe evidence]
+ C --> D[Record correction / containment]
+ D --> E[Analyze root cause]
+ E --> F[Define action, owner and due date]
+ F --> G[Attach implementation evidence]
+ G --> H[Record effectiveness evidence]
+ H --> I[Independent verifier and status]
+ I --> J{Closure gate passes?}
+ J -- No --> K[Keep open / request missing evidence]
+ K --> D
+ J -- Yes --> L[Close after verification]
+ L --> M[Retain history]
+```
 
-### Documents (future)
-Open library → search/filter → open document → create revision → review → approve by authorized role → set effective date → supersede prior revision → preserve version history. Current page is an explicit placeholder; do not imply these actions exist.
+A typed verifier name is not identity authentication. Never claim true segregation of duties without a real identity/permission model.
 
-### Local backup
-Open export action → serialize supported local records → download JSON → show completion/error. Import/restore is not currently implemented and must not be advertised as available.
+## 8. User flow — Document lifecycle
 
-## 8. Navigation and interaction requirements
+Open library → search/filter → open editor → edit controlled fields → review preview → save revision → draft/internal approval state → print or TXT export. The app currently supports a local editor/revision/preview/print/export experience. It does not implement authenticated signatures or a tamper-proof approval record; labels must remain honest.
 
-- Every page has a stable page title and active navigation state.
-- Breadcrumb/context shows facility and process when a scope exists.
-- Filter state is visible, clearable and does not silently change the saved scope.
-- Back navigation preserves unsaved form values or warns before loss.
-- Empty, loading, success, error and blocked states are defined.
-- Destructive reset requires a clear confirmation and an undo/recovery explanation where feasible.
-- Mobile drawer opens from an accessible button, traps no focus, closes via same button, Escape and backdrop; focus returns to trigger.
-- All controls are keyboard operable with visible focus; touch targets should be at least 44×44 CSS px where practical.
+## 9. User flow — Backup and restore
 
-## 9. Validation needed
+Export: Reports → JSON export → download file → record backup timestamp.
+Restore: Reports → choose JSON → validate size/schema → preview counts → cancel or explicitly confirm replacement → normalize imported data → save locally.
+Never replace existing records before explicit confirmation. Preserve backward compatibility for legacy document records.
 
-The IA is source-based and proposed. Validate labels, grouping and hierarchy through real-user interviews, open card sorting and tree testing before calling the architecture user-validated. Test the main flows with representative QA managers, auditors and consultants.
+## 10. Shared filter model
+
+Global filters are separate from the audit data and include search, industry, section, product, process, status and date range. They can be saved/reset locally and shared as filter criteria only, not as site records. Filter changes must update counts and the visible result set consistently across routes.
+
+## 11. Responsive and accessibility behavior
+
+- Desktop: persistent navigation and broad work canvas.
+- Tablet: collapse navigation and reflow data panels.
+- Mobile: single-column content, filters collapse behind an explicit control, inputs remain usable and actions stay visible.
+- All routes preserve the same semantic order and essential capability.
+- All interactive elements support keyboard, visible focus and accessible names.
+- Dialogs/restore preview have cancel path, correct focus handling and clear consequences.
+- Reduced-motion preference is respected.
+- No horizontal overflow at 320px, 360px, 390px, 768px and 1024px.
+
+## 12. Validation needed
+
+The IA is based on source and existing automated tests. It is not yet validated with real users. Validate route labels and task hierarchy using interviews, card sorting/tree testing and moderated task-based sessions with QA managers, auditors and consultants.
