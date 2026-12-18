@@ -298,7 +298,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#confirm-import").click();
   await page.locator('[data-page="home"]').click();
   if(await page.locator(".audit-row").count()!==2)throw new Error("Malformed audit records were not filtered safely during import");
-  await page.locator(".audit-row").first().click();
+  await page.locator(".audit-row").filter({hasText:"مراجعة اختبار أمني"}).first().click();
   await page.locator("#question-list .question").first().waitFor();
   if(!(await page.locator("#question-list .question").first().locator(".reference-catalogue").innerText()).includes("الإحالة الرقمية تحتاج تحققًا"))throw new Error("Imported backup re-enabled an unverified ISO 22002 clause mapping");
   await page.locator('[data-page="nc"]').click();
