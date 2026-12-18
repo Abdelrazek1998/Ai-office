@@ -6,10 +6,11 @@
  const read=()=>{
   try{
    const raw=localStorage.getItem(key);
-   if(raw===null){storageReadFailed=false;return []}
+   if(raw===null){storageReadFailed=false;if(storageError)storageError.hidden=true;return []}
    const items=JSON.parse(raw);
    if(!Array.isArray(items)||!items.every(x=>x&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.owner==="string"&&typeof x.done==="boolean"))throw new Error("Invalid task data");
    storageReadFailed=false;
+   if(storageError)storageError.hidden=true;
    return items;
   }catch{
    storageReadFailed=true;
