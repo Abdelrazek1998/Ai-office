@@ -7,7 +7,7 @@
 **Review owner:** IA-01 (virtual role; cannot independently approve its own work)  
 **Technical reviewers:** IVV-01 for technical artefacts; RA-01 for normative/legal sources; DSA-01 for software; KM-01 for document control  
 **Coordination:** PM-01  
-**Status:** OPEN — review inventory established; substantive review not yet complete  
+**Status:** FIRST-PASS DESK REVIEW COMPLETE — independent human review and final reconciliation remain OPEN  
 **Release decision:** FREEZE NEW FEATURE/WORKSTREAM EXPANSION. Existing artefacts remain preserved as drafts/frameworks.
 
 ## 1. Management nonconformity
@@ -41,11 +41,11 @@ The Principal's instruction was to have the review function inspect everything a
 ## 3. Corrective actions
 | ID | Root cause | Corrective action | Owner | Objective evidence / acceptance criteria | Status |
 |---|---|---|---|---|---|
-| AO-CA-01 | RC-AO-01 | At every continuation, restate the latest explicit Principal objective and compare it with the proposed next task; latest instruction overrides stale local momentum. | KM-01 / PCH-01 | Handoff brief records latest objective, workstream boundary and reason for next action. | OPEN |
-| AO-CA-02 | RC-AO-02 | Complete portfolio inventory and review matrix before any new FSSC build work. | IA-01 / KM-01 | Every in-scope repository artefact has review status, reviewer, evidence, findings and disposition; no silent omissions. | OPEN |
-| AO-CA-03 | RC-AO-03 | GM-01 performs a portfolio-level scope/sequence check before accepting specialist outputs or assigning next work. | GM-01 | Management decision log demonstrates review coverage and priority alignment. | OPEN |
-| AO-CA-04 | RC-AO-02 | Separate review from build: first review architecture, requirements, PRPs, HACCP, additional requirements, operations, document control, assurance, dashboard and office governance; only then authorize targeted corrections/build. | PM-01 | Review-first sequence approved and followed; new work requires a finding or Principal instruction. | OPEN |
-| AO-CA-05 | RC-AO-03 | No workstream may dominate merely because it has the latest open item. Track effort and open blockers by work package and report imbalances. | GM-01 / PM-01 | Workboard shows all work packages, dependencies, blockers and next deliverable. | OPEN |
+| AO-CA-01 | RC-AO-01 | At every continuation, restate the latest explicit Principal objective and compare it with the proposed next task; latest instruction overrides stale local momentum. | KM-01 / PCH-01 | Handoff brief records latest objective, workstream boundary and reason for next action. | IMPLEMENTED — effectiveness pending |
+| AO-CA-02 | RC-AO-02 | Complete portfolio inventory and review matrix before any new FSSC build work. | IA-01 / KM-01 | 36/36 eligible FSSC files and 39/39 office files first-pass reviewed; IA-003 self-review excluded and requires independent human review. | IMPLEMENTED — first-pass desk review only; independent review pending |
+| AO-CA-03 | RC-AO-03 | GM-01 performs a portfolio-level scope/sequence check before accepting specialist outputs or assigning next work. | GM-01 | Operating Board rebuilt with IA-003 as single P0 task; site FSMS and DSA architecture remain blocked. | IMPLEMENTED — effectiveness pending |
+| AO-CA-04 | RC-AO-02 | Separate review from build: first review architecture, requirements, PRPs, HACCP, additional requirements, operations, document control, assurance, dashboard and office governance; only then authorize targeted corrections/build. | PM-01 | First-pass review completed across all eligible FSSC and office files; no new subsystem expansion undertaken. | IMPLEMENTED — final reconciliation and Principal decision pending |
+| AO-CA-05 | RC-AO-03 | No workstream may dominate merely because it has the latest open item. Track effort and open blockers by work package and report imbalances. | GM-01 / PM-01 | Operating Board now shows all active workstreams, dependencies, blockers and review-first priority. | IMPLEMENTED — effectiveness pending |
 | AO-CA-06 | All | Verify effectiveness over the next three continuation cycles. | Independent competent human reviewer / Principal oversight | No unapproved scope drift; each cycle follows latest priority and portfolio review gate. | NOT STARTED |
 
 ## 4. Portfolio review inventory
