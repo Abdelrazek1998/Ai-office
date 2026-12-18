@@ -176,12 +176,14 @@ main{min-width:0;padding:30px clamp(16px,3.2vw,52px) 64px}
 .backup-status{margin:12px 0;padding:12px;border-radius:9px;background:var(--success-bg);color:var(--success);font-size:11px}
 .import-preview{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .report-preview{padding:22px;background:#fff;border:1px solid var(--line);border-radius:12px}
-.toast{position:fixed;z-index:100;bottom:20px;left:20px;max-width:min(420px,calc(100vw - 40px));padding:12px 16px;border-radius:10px;background:#172b3a;color:#fff;box-shadow:var(--shadow-lg);font-size:12px}
+.toast{position:fixed;z-index:100;bottom:20px;left:20px;max-width:min(420px,calc(100vw - 40px));padding:12px 16px;border-radius:10px;background:#172b3a;color:#fff;box-shadow:var(--shadow-lg);font-size:12px;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px);transition:opacity var(--motion-fast),transform var(--motion-fast),visibility var(--motion-fast)}
+.toast.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
 [aria-invalid=true]{border-color:var(--danger)!important;box-shadow:0 0 0 3px #bd3d3618}
 .field-error{display:block;margin-top:4px;color:var(--danger);font-size:10px;font-weight:700}
 @media(max-width:1100px){
  .shell{grid-template-columns:220px minmax(0,1fr)}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:760px){.form-grid{row-gap:28px}.form-grid>label{padding-block:4px}}
 @media(max-width:760px){
  .topbar{min-height:70px;padding:10px 14px}.brandmark{width:39px;height:39px;flex-basis:39px}.brand h1{font-size:16px}.brand p{font-size:9px}.brand .eyebrow{font-size:7px}
  .top-actions{gap:5px}.save-state,.pill{padding:5px 7px;font-size:9px}.icon-btn{width:36px;height:36px}
@@ -273,8 +275,8 @@ main{padding-top:24px}
 .stat strong{color:#14665f}
 .insight-panel{border-radius:15px}
 .section-head{margin-top:26px}
-.audit-row{border:1px solid #dce7e2;border-radius:12px;background:#fff;padding:14px 16px;transition:border-color .14s ease,box-shadow .14s ease}
-.audit-row:hover{border-color:#8fb7a8;box-shadow:0 6px 18px #173b3010}
+.audit-row{display:block;width:100%;text-align:right;font:inherit;border:1px solid #dce7e2;border-radius:12px;background:#fff;padding:14px 16px;cursor:pointer;transition:border-color .14s ease,box-shadow .14s ease}
+.audit-row:hover,.audit-row:focus-visible{border-color:#8fb7a8;box-shadow:0 6px 18px #173b3010}.audit-row:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .question{border:1px solid #dce7e2;border-right:4px solid #14665f;border-radius:13px;background:#fff;box-shadow:0 5px 16px #173b3009;padding:17px;margin:12px 0}
 .question h4{line-height:1.8}
 .reference-catalogue{background:#f2f8f5;border-color:#dcebe4}
@@ -292,7 +294,7 @@ main{padding-top:24px}
 .fssc-index-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
 .fssc-index-head h3{margin:4px 0;font-size:18px;color:#173d36}
 .fssc-index-head p{margin:4px 0 12px;color:#536a62;font-size:12px;line-height:1.8}
-.fssc-index-head a{white-space:nowrap;color:#14665f;font-size:12px;font-weight:800;text-decoration:underline}
+.fssc-index-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.fssc-index-head a{display:inline-flex;align-items:center;min-height:32px;padding:7px 10px;line-height:1.5;white-space:nowrap;color:#14665f;font-size:12px;font-weight:800;text-decoration:underline}
 .fssc-bos-alert{margin:8px 0 14px;padding:11px 13px;border:1px solid #e6d6a9;border-inline-start:4px solid #bd8b27;border-radius:10px;background:#fffaf0;color:#654d20;font-size:12px;line-height:1.9}
 .industry-scope-note{margin:8px 0 14px;padding:10px 12px;border:1px solid #d8e4df;border-inline-start:3px solid #4e8176;border-radius:9px;background:#f6faf8;color:#35564e;font-size:12px;line-height:1.9}
 .fssc-index-search{display:grid;gap:6px;margin:8px 0 14px;color:#36534b;font-size:12px;font-weight:700}
@@ -305,7 +307,7 @@ main{padding-top:24px}
 .fssc-clause h4{margin:7px 0;color:#172d2a;font-size:13px}
 .fssc-clause p{margin:0;color:#425a51;font-size:11px;line-height:1.85}
 .fssc-crossrefs{margin-top:8px;padding-top:7px;border-top:1px solid #e5eee9;color:#536a62;font-size:10px;line-height:1.7}
-@media(max-width:700px){.fssc-index-head{display:block}.fssc-index-head a{display:inline-block;margin:4px 0 10px}.fssc-clause-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.fssc-index-head{display:block}.fssc-index-links{margin-top:8px;align-items:stretch}.fssc-index-head a{white-space:normal}.fssc-clause-grid{grid-template-columns:1fr}}
 
 .fssc-paragraphs{margin-top:8px;padding-top:7px;border-top:1px dashed #dce7e2;color:#36534b;font-size:10px;line-height:1.7}
 .fssc-question-reference{display:grid;grid-template-columns:2fr 1fr;gap:9px;margin:10px 0;padding:11px;border:1px solid #cfe0d8;border-radius:10px;background:#f7fbf9}
@@ -345,3 +347,49 @@ main{padding-top:24px}
 .capa-advice-item p{margin:5px 0 0;font-size:11px;line-height:1.85;color:var(--ink-2);white-space:pre-wrap}
 .capa-advisor-warning{margin:0;padding:9px 11px;border-right:3px solid #b57b31;background:#fff8eb;color:#6d4b1c;font-size:10px;line-height:1.7}
 @media(max-width:650px){.capa-advisor-head{align-items:stretch}.capa-advisor-head button{width:100%}.capa-advice-item{grid-template-columns:1fr}.capa-advice-item button{justify-self:start}}
+
+
+/* FOOD SAFETY ATLAS brand mark */
+.brandmark svg{display:block;width:30px;height:30px}
+.brandmark{color:#fff}
+
+
+/* UX iteration 02 — compact, user-controlled global filter workspace */
+.global-filter-head{margin-bottom:10px}
+.global-filter-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.global-filter-grid .filter-search{grid-column:span 2}
+.filter-toggle{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.global-filter.is-collapsed .global-filter-controls{display:none}
+.global-filter.is-collapsed{padding-bottom:13px}
+.filter-toggle:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:900px){
+ .global-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .global-filter-grid .filter-search{grid-column:span 2}
+}
+@media(max-width:700px){
+ .filter-head-actions{flex-direction:column;align-items:flex-end}
+ .filter-toggle{display:inline-flex}
+}
+@media(max-width:520px){
+ .global-filter-grid{grid-template-columns:1fr}
+ .global-filter-grid .filter-search{grid-column:auto}
+}
+
+
+/* Responsive report tables: long clauses and evidence must wrap inside the report canvas. */
+.report-preview{min-width:0;max-width:100%;overflow:hidden;overflow-wrap:anywhere}
+.report-preview table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.report-preview th,.report-preview td{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+@media(max-width:560px){
+ .report-preview{padding:12px}
+ .report-preview th,.report-preview td{padding:6px 4px;font-size:10px}
+}
+
+
+/* Collapsed global-filter summary should not retain the expanded explanatory block. */
+.global-filter.is-collapsed .global-filter-head{margin-bottom:0;align-items:center}
+.global-filter.is-collapsed .global-filter-head p{display:none}
+.global-filter.is-collapsed .filter-head-actions{flex-direction:row;align-items:center;gap:8px}
+@media(max-width:700px){
+ .global-filter.is-collapsed .filter-head-actions{flex-direction:row;align-items:center}
+}
