@@ -346,3 +346,12 @@ The following must be supplied or verified before this framework becomes a site-
 Review at least when products, ingredients, suppliers, equipment, processes, packaging, intended use, law, scheme requirements, laboratory methods or adverse trends change, and at the site's planned review interval. Record reason, risk assessment, approval, effective date and training.
 
 **Approval status: NOT APPROVED FOR ROUTINE FACTORY USE.** Authorized site management must approve the completed site-specific sampling matrix and acceptance criteria.
+
+
+## 16. Mandatory source-traceability control — technical review 2026-12-18
+
+The original starter matrix did not attach source IDs or exact source-to-limit traceability. It is therefore a **candidate-test inventory only**, not an approved sampling plan. Before use, every row must identify: controlled source and exact clause/table/item; requirement type (law, scheme, ISO, customer, HACCP, quality specification or guidance); country/market and product/matrix; test purpose; exact method/edition/amendment; method suitability/competence evidence; acceptance criterion and source; sample plan; frequency and sample-size rationale; owner and approval.
+
+Apply the companion `LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md`. Key FSSC V7 provisions are not interchangeable: 2.5.1(a) covers competence/validated methods for lab analysis of food-safety-critical parameters; 2.5.1(d) covers specification review and scientifically based food-safety criteria where legislation is absent; 2.5.6 covers allergen controls and risk-based verification; 2.5.7 environmental monitoring applies only to BIII, C, I and K; 2.5.9 requires quality parameters tied to finished-product specifications and release for all in-scope products; 2.5.12 applies PRP inspections to its listed categories; 2.5.13(e) addresses shelf-life trials/ongoing verification for its listed categories. Do not generalize category-limited requirements.
+
+ISO 18593:2018 provides surface sampling techniques but does not prescribe sampling frequency or point count and does not validate cleaning/disinfection. ATP is not a pathogen test. A test-method standard is not itself a product acceptance limit. Do not use the GSO FDS 1016/2026 consultation draft as a binding legal criterion until formal adoption is verified. No row may be approved without source-backed limits and frequency rationale.
