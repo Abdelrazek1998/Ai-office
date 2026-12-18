@@ -221,3 +221,21 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Next handoff:** IVV-01 to verify workflow controls and validator design; IA-01 to perform an independent challenge of task gate and evidence records (not audit its own work); DSA-01/PM-01 to run the validator on repository copy and malformed test fixtures; OP-01/FS-01/RA-01 to collect verified site inputs and current legal/product criteria; GM-01 to reject closure until effectiveness evidence is available; KM-01 to brief all roles next session.
 
 **Limitation:** This is repository/document workflow implementation and static matrix parsing. It does not prove a real CI gate, background automation, factory inspection, site CAPA implementation or overall effectiveness.
+
+
+## IA-002 — Repository and FSSC V7 document review — 2026-12-18
+
+**Role:** IA-01 virtual desk-review pass; GM-01 management release decision; KM-01 continuity record.  
+**Report:** `projects/FSSC22000_V7/IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md` created and read-back verified (commit `ae1a5aba181debcb20e678ddb1e180548c6bdc0d`).
+
+**Scope:** 57 identified repository files across office governance, role charters, workflows, templates, FSSC V7 registers/procedures, laboratory documents, dashboard, design system, local skills, upstream register and migration records. Desk review only; repository-tree enumeration was not available; no factory inspection or independent human audit occurred.
+
+**Major findings:** IA-002-NC-01 incomplete FSSC additional requirements mapping (missing 2.5.14/2.5.18 and incomplete 2.5.17); NC-02 December 2026 BoS list absent from controlled source register; NC-03 IA checklist not clause-complete; NC-04 matrix references misapplied/too broad (including ATP/2.5.6 and 2.5.12/cleaning verification); NC-05 CSV validator does not enforce full 20-column schema; NC-06 inconsistent status vocabularies; NC-07 dashboard links point to source Office-ai instead of canonical Ai-office.
+
+**Additional observations:** README duplicate content/overstates source register authority; PRP framework includes unnecessary user-specific career context in public repository; document register does not index all controlled project records; dashboard browser tests/storage failure handling not evidenced.
+
+**Official-source check:** FSSC V7 Scheme and December 2026 BoS Decision List fetched via official FSSC URLs. Decisions #1–#5 are mandatory with effective date 1 May 2027. The CIV-4/CI-1 category descriptions, FI wholesale wording and category I active/intelligent packaging scope require impact review.
+
+**Management disposition:** REVISE. All FSSC registers/checklists and laboratory matrix remain draft/HOLD. No finding has been corrected or closed by this review. Next handoff: FS-01/RA-01 correct clause register and source control; IVV-01 verifies technical references; DSA-01 repairs validator and dashboard links; KM-01/PM-01 align statuses and document register; IA-01 follows up only with independent human review for IA-01's own artifacts; GM-01 decides acceptance after evidence.
+
+**Integrity limitation:** IA-01 was simulated by the assistant in an active session; not an independent human auditor. No background role execution is claimed.
