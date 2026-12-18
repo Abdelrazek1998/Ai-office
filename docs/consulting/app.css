@@ -407,3 +407,17 @@ main{min-width:0}
 .import-preview small{display:block;color:#c4ac7d;font-size:9px}
 .import-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:700px){.import-preview{display:block;padding:13px}.import-actions{margin:12px 0;flex-direction:column}.import-actions button{width:100%}}
+
+/* Purposeful micro-motion: communicates active roles and the factory model */
+.hero-art{perspective:1100px}
+.factory-art{transform:perspective(1100px) rotateY(-5deg) rotateX(2deg);transform-style:preserve-3d;transition:transform var(--motion-slow),filter var(--motion-slow)}
+.hero-art:hover .factory-art{transform:perspective(1100px) rotateY(-1deg) rotateX(0) translateZ(9px);filter:drop-shadow(0 24px 27px #0005)}
+.floating-chip{animation:chip-float 5.5s ease-in-out infinite}
+.chip-b{animation-delay:-2.7s}
+.expert-card summary:hover .avatar{transform:translateY(-2px) rotate(-3deg);box-shadow:0 0 0 3px #65c49a18,0 8px 16px #0003}
+.expert-card[open] .avatar{border-color:#9edcba;box-shadow:0 0 0 3px #65c49a1c}
+.expert-card[open] .avatar:before{box-shadow:0 0 0 3px #7fd5a51c}
+.avatar{transition:transform var(--motion-base),box-shadow var(--motion-base),border-color var(--motion-base)}
+@keyframes chip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:700px){.factory-art{transform:none}.hero-art:hover .factory-art{transform:none}}
+@media(prefers-reduced-motion:reduce){.floating-chip{animation:none}.factory-art{transform:none}.hero-art:hover .factory-art{transform:none}}
