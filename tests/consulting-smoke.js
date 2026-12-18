@@ -28,6 +28,13 @@ const server = http.createServer((req,res)=>{
   page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
   await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+  await page.keyboard.press("Tab");
+  const focusStyle=await page.evaluate(()=>{const s=getComputedStyle(document.activeElement);return {style:s.outlineStyle,width:s.outlineWidth}});
+  if(focusStyle.style==="none"||parseFloat(focusStyle.width)<1)throw new Error("Keyboard focus indicator is not visible");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  const reducedMotion=await page.locator(".floating-chip").first().evaluate(el=>getComputedStyle(el).animationDuration);
+  if(parseFloat(reducedMotion)>0.1)throw new Error("Reduced-motion preference was not respected");
+  await page.emulateMedia({reducedMotion:"no-preference"});
   fs.mkdirSync("artifacts",{recursive:true});
   if(!(await page.title()).includes("سلامة الغذاء"))throw new Error("Application title did not load");
   await page.setViewportSize({width:1440,height:1000});
@@ -140,7 +147,7 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#doc-edit-code").inputValue()!=="LEGACY-001")throw new Error("Legacy backup document code was not normalized");
 
   if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
-  console.log("Browser smoke tests passed: setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
+  console.log("Browser smoke tests passed: keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
  }catch(error){
   console.error(error);
   process.exitCode=1;
