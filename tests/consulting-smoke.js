@@ -306,7 +306,7 @@ const server = http.createServer((req,res)=>{
   if(hostileMarkup.xss!==0||hostileMarkup.images!==0)throw new Error("Imported backup identifiers were not safely escaped: "+JSON.stringify(hostileMarkup));
 
   if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
-  console.log("Browser smoke tests passed: keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
+  console.log("Browser smoke tests passed: keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, hostile backup sanitization, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
  }catch(error){
   console.error(error);
   process.exitCode=1;
