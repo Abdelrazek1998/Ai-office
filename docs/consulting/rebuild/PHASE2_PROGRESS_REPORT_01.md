@@ -197,3 +197,34 @@ Run #14 (`50404991610`) progressed through the process-list fallback and failed 
 - Accessibility: BLOCKED / not yet independently passed.
 - Production database, multi-user access, secure evidence storage, document control and cloud sync: NOT IMPLEMENTED.
 - Release / publication: NOT AUTHORIZED.
+
+
+## 14. Full application audit and canonical v2 sync
+
+- Recursive tree audit: 203 tracked entries; not truncated.
+- Canonical app identified as six routes: home, setup, audit, nc, library, reports. It includes the full audit setup, requirement assessment, FSSC clause navigator, CAPA, document editor/revision/preview, reports, JSON backup/restore and offline service worker.
+- Prototype is a separate experimental surface with different route IDs and missing canonical features; it must not replace the canonical app.
+- Canonical local data contract: fsco_offline_v1, fsco_saved_at_v1, fsco_backup_at_v1, fsco_global_filters_v1; data arrays include audits, ncs and docs. Existing normalizer, backup/restore, filters and offline shell must be preserved.
+- Canonical app JS, HTML, service worker, main smoke test and main quality workflow on the rebuild branch were already byte-identical to main. The CSS and design tokens were stale.
+- Synchronized the exact main-branch Operations Studio v2 light stylesheet and semantic tokens onto the isolated rebuild branch:
+  - app.css source blob: 2fb0e1971da9975e254ff0da1eb3be2e24c9a909
+  - tokens.css source blob: a5f071330e06b6e813509a944db40e5c6d330162
+- Main branch canonical quality run #293 (ID 50260734969) passed Playwright, screenshots, source integrity and offline-shell checks.
+- Rebuild branch canonical quality run #297 (ID 50406273399) was running after sync; inspect before acceptance.
+- Prototype browser run #20 (ID 50406336165) is separately retesting the backup anchor-lifetime correction. Its result does not replace canonical app acceptance.
+
+### UX artifacts corrected
+- IA v02 now maps canonical home/setup/audit/nc/library/reports routes and workflows.
+- Wireframes v02 now cover all six canonical screens, global filters, responsive shell and restore preview.
+- UX journeys v02 now use canonical tasks.
+- Design system v02 reconciles Atlas identity with the canonical light Operations Studio v2 visual language.
+- CTRL-UX-aligned method now explicitly integrates the repository's installed design skills and clarifies that CTRL UX's public site does not publish a formal named proprietary step-by-step method.
+
+### Current gate
+- Full repository source audit: COMPLETE for current app and relevant project design assets.
+- IA / user journeys / wireframes: SUBMITTED for board review; human research validation remains outstanding.
+- Design system: direction approved; component implementation and visual review iterations remain.
+- Canonical browser test on rebuild branch: PENDING run #297.
+- Prototype browser test: PENDING run #20.
+- Accessibility: no complete independent manual screen-reader/contrast review yet.
+- No merge, deployment or release authorization.
