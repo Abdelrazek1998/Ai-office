@@ -273,3 +273,8 @@ These references are skill sources, not an instruction to install every project.
 - Never claim a meeting, test, approval, deployment or review occurred unless a tool/result or explicit user confirmation verifies it.
 - No paid APIs, subscriptions, hosted databases, analytics, mandatory accounts or user-account permissions without explicit consent.
 - Prioritize food-safety correctness, data integrity and task completion over number of features or visual polish.
+
+
+## Role-specific skill and open-source tool library
+
+The detailed role-by-role capability, GitHub reference, practical tool, deliverable and verification catalog is maintained in [`ROLE_SKILLS_CATALOG.md`](./ROLE_SKILLS_CATALOG.md). Each role has its own mission, required competencies, GitHub learning/tool references, practical operating tools, outputs and quality gates. The catalog distinguishes learning references from optional developer tools and separately installed applications; it does not imply that repositories have been installed or that a role's competence has been practically verified. A capability remains **documented, not practically verified** until a task and evidence are recorded.
