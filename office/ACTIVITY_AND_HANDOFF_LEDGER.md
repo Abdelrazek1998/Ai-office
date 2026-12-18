@@ -332,3 +332,37 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Disposition:** These six differences are intentional target-side governance, privacy, or usability improvements; source versions should not overwrite them. The remaining 24 changed paths still need semantic review. The recursive comparison and six-file review do not constitute a full security/secret scan, browser test, or independent human review.
 
 **Next actions:** continue semantic comparison of remaining changed paths in controlled batches; prioritize FSSC registers/checklists and workflow/task files; keep four source-only employer/site-context files excluded pending sanitized rewrites; then reconcile all statuses and record evidence. Public deployment remains unapproved.
+
+
+## Consulting UI redesign and design-skill integration — AO-UI-002 — 2026-12-18
+
+**Execution model:** Tool-assisted active session. No autonomous employee execution is claimed.  
+**Status:** SOURCE AND CODE CHANGES COMMITTED; browser/device verification and public deployment remain NOT TESTED / NOT APPROVED.
+
+**User authorization:** The Principal explicitly requested implementation of the consulting application's visual redesign, use of the referenced design skills, and installation of those skill references in the repository. This scope is limited to `docs/consulting/`; the main AI Office dashboard was not redesigned.
+
+**Design references copied into the repository with provenance and license files:**
+- Anthropic Frontend Design — Apache-2.0, source skill SHA `a5333457c414d20d625f307df945842c0952ecc3`.
+- UI/UX Pro Max — MIT, source skill SHA `5345c6f08256e0d7ac5a107d4261cc69219f3d6d`; its quick-reference and professional UI rules were copied as well.
+- Design Taste and Typography — MIT, source skill SHAs `798ac9f4d18632543970b2f6ec0a483a3c2c3b1a` and `be40fac0d842194e2bf804323a24645b64c6d2de`.
+- Dashboard, Motion and Anti-slop references — MIT, source SHAs `4265976c16ab8c9f1861893f7f47ef35628e519a`, `5b2e9f8defe331fa739407bae734622cc571e575`, `902e0927699d7cd79a7f79fb6e5860614f152e1a`.
+
+**Implementation files committed:**
+- `docs/consulting/design-system/MASTER.md`
+- `docs/consulting/design-system/tokens.css`
+- `docs/consulting/design-system/quality-gates.md`
+- `docs/consulting/design-skills/**` — upstream reference texts, provenance index and license files.
+- `docs/consulting/index.html` — links local design tokens and adds keyboard-operable factory-zone annotations.
+- `docs/consulting/app.css` — product-specific RTL visual system, responsive layout, readable typography, restrained motion and reduced-motion support.
+- `docs/consulting/app.js` — interactive explanatory notes for illustrative receiving, processing and packaging zones.
+- `docs/consulting/sw.js` — v5 cache and pre-cache of local design tokens.
+
+**Latest commit:** `5d55c46371b2988751452fbce201591514fdc089`.
+
+**Verification actually performed:** GitHub read-back of changed source files; checked presence of token stylesheet link, three explicit `aria-pressed` states, factory interaction handler, reduced-motion CSS and service-worker cache entry for the local token stylesheet.
+
+**Not verified:** Browser rendering, JavaScript parser execution, Android viewport/device behavior, keyboard/screen-reader test, browser console/network, Lighthouse, and GitHub Pages deployment. No Pages publish or settings change was attempted.
+
+**Owl-Listener:** Not installed. The candidate public repository copies did not expose a verifiable `SKILL.md` or readable skill instructions during this session. No claim of installation is made.
+
+**Next owner / handoff:** IVV-01 (virtual role) should independently review the actual browser behavior when a browser test environment is available; DSA-01 should run syntax and responsive checks; GM-01 should accept or return findings. Keep Pages deployment approval-gated.
