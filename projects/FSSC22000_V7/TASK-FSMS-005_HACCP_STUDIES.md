@@ -5,7 +5,7 @@
 **Research:** RA-01  
 **Coordination:** PM-01  
 **Priority:** P0 after site baseline  
-**Status:** BLOCKED BY VERIFIED PRODUCT/PROCESS INPUTS
+**Status:** BLOCKED
 
 ## Objective
 Develop and obtain competent site-team approval of product/process-specific hazard analyses and control measure plans.
