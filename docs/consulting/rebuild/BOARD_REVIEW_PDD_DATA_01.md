@@ -211,3 +211,30 @@ The Board supersedes the prototype-only interpretation in the earlier UX review.
 - Rebuild branch canonical quality run #297 (ID `50406273399`) was in progress at the time of this record.
 - Prototype run #20 (ID `50406336165`) was in progress after backup download anchor lifetime correction.
 - Neither run is declared successful until the completed job result is inspected.
+
+
+## 11. Iteration 02 Board checkpoint BR-UX-04
+
+### Implemented
+- Atlas compass mark and Arabic-first brand identity; canonical quality run #301 passed after brand/manifest/cache updates.
+- Global filters compacted to five columns on desktop, three on tablet and one on mobile; collapse control is visible at desktop and mobile widths.
+- Specialist helper-role disclosures moved below metrics, insights and recent audits to reduce first-screen cognitive load.
+- Playwright coverage expanded to direct tests for filter share, select-all modules, NC edit cancel, document print/export/close, report print, header backup, and all six routes at five viewport widths.
+
+### Prototype quality
+Prototype run #23 (`50407400057`) completed **PASS** after correcting the mobile menu/backup-button overlap. This verifies only the isolated prototype's current controls and does not replace canonical app verification.
+
+### Canonical quality
+Run #308 (`50407429962`) is executing the expanded canonical Playwright suite. Earlier run #301 passed the previous suite and 12 token contrast pairs; run #308 must be inspected before the new interaction/responsive coverage is accepted.
+
+### Design Director decision
+**ACCEPT IMPLEMENTATION DIRECTION / HOLD FINAL VISUAL APPROVAL.** The brand identity and light v2 palette are coherent. The filter and home hierarchy changes are appropriate. The next screenshot review must inspect all six mobile routes and the compact filter state.
+
+### Operations Manager decision
+**ACCEPT WITH PRESERVATION CHECK.** All current routes, data keys, backup/restore, document editor, report print and offline shell remain in place. No new paid services or runtime dependencies were added.
+
+### Accessibility Specialist / QA Designer
+**HOLD pending run #308 and manual review.** Automated checks do not replace screen-reader, keyboard-only and physical Android testing.
+
+### General Manager decision
+**PROCEED to visual iteration 02 review and test closure. NO RELEASE AUTHORIZATION.**
