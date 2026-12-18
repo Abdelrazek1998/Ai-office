@@ -1,0 +1,22 @@
+# Decision Log — Consulting App Rebuild
+
+| ID | Date | Decision | Authority | Rationale / evidence | Status |
+|---|---|---|---|---|---|
+| DEC-001 | 2026-12-19 | Rebuild the consulting UI from a clean visual baseline; preserve only audited reusable capabilities | Principal | Explicit instruction to remove the old design completely; retain only useful functionality | Approved |
+| DEC-002 | 2026-12-19 | Work on `rebuild/consulting-app-from-zero`; do not modify main, merge PRs, delete branches or rewrite history during rebuild | Project governance | Protect published application and existing work | Active |
+| DEC-003 | 2026-12-19 | Adopt a fully dark, Arabic-first, responsive interface | Principal | Explicit design preference in project context | Approved |
+| DEC-004 | 2026-12-19 | Purposeful 3D, contextual imagery and professional role avatars are core design requirements; 3D must never block core inspection/filtering | Principal | Latest design direction; quality/performance safeguards | Approved |
+| DEC-005 | 2026-12-19 | D3.js and Three.js are candidates only; no library is integrated until license, offline behavior, bundle size, accessibility and performance are validated | DSA-01 proposal | D3.js serves data visualization; Three.js serves WebGL 3D; avoid premature dependency choice | Pending technical validation |
+| DEC-006 | 2026-12-19 | The term “D5” is unresolved; do not infer a product/library or integrate it until clarified | GM-01 | Ambiguous technical label | Open |
+| DEC-007 | 2026-12-19 | Maintain a strict 0 SAR / 0 USD budget and avoid billing-capable usage services | Principal | Mandatory zero-cost policy | Approved |
+| DEC-008 | 2026-12-19 | No deployment/public release without a separate explicit Principal approval | Principal | Protect public repository and user control | Approved |
+
+## Decision record template
+- ID / date:
+- Request or issue:
+- Options considered:
+- Evidence and assumptions:
+- Cost/privacy/security implications:
+- Decision and authority:
+- Consequences:
+- Review trigger:
