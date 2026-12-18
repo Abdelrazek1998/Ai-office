@@ -1,6 +1,8 @@
 (()=>{"use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DB="fsco_offline_v1";
+const SAVE_KEY="fsco_saved_at_v1";
+let unsavedChanges=false;
 const modules=[
 {id:"lead",name:"السياق والقيادة والتخطيط",desc:"النطاق، السياسة، الأهداف، المسؤوليات والمخاطر"},
 {id:"support",name:"الدعم والموارد والكفاءة",desc:"الموارد، التدريب، الوعي، الاتصال والوثائق"},
@@ -48,7 +50,16 @@ const docsSeed=[
 ].map(x=>({id:x[0],type:x[1],title:x[2],desc:x[3],version:"0.1",state:"مسودة"}));
 let db=load(),activeAudit=null,activeSection=null,activeDocId=null;
 function load(){try{return JSON.parse(localStorage.getItem(DB))||{audits:[],ncs:[],docs:docsSeed}}catch{return{audits:[],ncs:[],docs:docsSeed}}}
-function save(){try{localStorage.setItem(DB,JSON.stringify(db));return true}catch{toast("تعذر الحفظ؛ مساحة التخزين قد تكون ممتلئة.");return false}}
+function updateSaveState(){
+ const el=$("#save-state");if(!el)return;
+ if(unsavedChanges){el.textContent="تغييرات غير محفوظة";el.classList.add("is-dirty");return}
+ el.classList.remove("is-dirty");
+ try{const value=localStorage.getItem(SAVE_KEY);el.textContent=value?"آخر حفظ محلي "+new Date(value).toLocaleTimeString("ar-SA",{hour:"2-digit",minute:"2-digit"}):"لم يتم الحفظ بعد"}catch{el.textContent="حفظ محلي"}
+}
+function save(){
+ try{localStorage.setItem(DB,JSON.stringify(db));try{localStorage.setItem(SAVE_KEY,new Date().toISOString())}catch{}unsavedChanges=false;updateSaveState();return true}
+ catch{toast("تعذر الحفظ؛ مساحة التخزين قد تكون ممتلئة.");return false}
+}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -278,5 +289,9 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.s
 window.addEventListener("online",()=>$("#offline-state").textContent="متصل");window.addEventListener("offline",()=>$("#offline-state").textContent="أوفلاين");
 const factoryNotes={receive:"الاستلام: مثال للتحقق من حالة المركبة، سلامة العبوات، درجات الحرارة عند انطباقها، ومطابقة بيانات المورد والمستندات. تُحدد الحدود وفق مواصفة المنتج وخطة المنشأة.",process:"المعالجة: مثال لمراجعة تدفق المنتج، التحكم في الزمن والحرارة، الفصل ومنع التلوث التبادلي. لا تُعد هذه القيم حدودًا حرجة معتمدة.",pack:"التعبئة: مثال للتحقق من سلامة مواد التعبئة، صحة الملصق والترميز، إدارة مسببات الحساسية، وكفاءة كشف الأجسام الغريبة عند انطباقه."};
 $$("[data-factory-zone]").forEach(btn=>btn.addEventListener("click",()=>{const tip=$("#factory-tip");const active=btn.getAttribute("aria-pressed")==="true";$$("[data-factory-zone]").forEach(x=>x.setAttribute("aria-pressed","false"));if(active){tip.hidden=true;tip.textContent="";return;}btn.setAttribute("aria-pressed","true");tip.textContent=factoryNotes[btn.dataset.factoryZone]||"ملاحظة توضيحية.";tip.hidden=false;}));
+document.addEventListener("input",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
+document.addEventListener("change",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
+window.addEventListener("beforeunload",e=>{if(unsavedChanges){e.preventDefault();e.returnValue=""}});
+updateSaveState();
 renderHome();renderDocs();renderNC();deadlineHint();
 })();
