@@ -1,6 +1,6 @@
-/* Food Safety Consulting Office — design system v2
-   Inspired by UI/UX Pro Max, shadcn/ui and Tailwind design principles.
-   Self-hosted system fonts only: the app remains usable offline. */
+/* Food Safety Consulting Office — application components.
+   Shared color, typography, spacing and motion tokens live in design-system/tokens.css.
+   Arabic RTL; offline-first; no external assets or runtime dependencies. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 var(--font);-webkit-font-smoothing:antialiased}
