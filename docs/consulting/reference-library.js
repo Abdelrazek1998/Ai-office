@@ -28,16 +28,17 @@ window.FSCO_REFERENCE_LIBRARY = {
     tradingNoPhysicalHandling:[]
   },
   fsscV7: {
-    schemeDocumentUrl:"https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7-Main-changes.pdf",
+    schemeDocumentUrl:"https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7.pdf",
+    boardOfStakeholdersDecisionList:{edition:"December 2026",lastUpdated:"2026-12-11",sourceUrl:"https://www.fssc.com/wp-content/uploads/2026/04/BoS-list-FSSC-22000-V7_December-2026.pdf",effectiveDate:"2027-05-01",decisions:[{id:"#1",reference:"Requirements for Version 7 Upgrade Process",nature:"mandatory",effectiveDate:"2027-05-01",summary:"تطبيق متطلبات عملية الترقية إلى الإصدار السابع خلال فترة الانتقال المحددة."},{id:"#2",reference:"Scheme document and Annexes",nature:"mandatory",effectiveDate:"2027-05-01",summary:"استبدال مراجع IAF المحددة بمراجع Global ACI في وثائق المخطط والملاحق."},{id:"#3",reference:"Part 1, Table 1.1",nature:"mandatory",effectiveDate:"2027-05-01",summary:"تحديث وصف CI-1 ليشمل المنتجات المشتقة من الحشرات، وتحديث CIV-4 ليشمل السناكس."},{id:"#4",reference:"Part 1, 3.5",nature:"mandatory",effectiveDate:"2027-05-01",summary:"إضافة FI لبعض أنشطة الجملة التي تتم من الموقع الرئيسي مع التصنيع أو خدمات الطعام، مع مراعاة شروط الاستثناء."},{id:"#5",reference:"Part 1, 3.7(a)",nature:"mandatory",effectiveDate:"2027-05-01",summary:"توضيح نطاق مواد التعبئة ذات التلامس المباشر ليشمل الملصقات ومواد التعبئة النشطة والذكية."}]},
     categoryProfiles:{
-      BIII:"foodManufacturing",C0:"foodManufacturing",CI:"foodManufacturing",CII:"foodManufacturing",CIII:"foodManufacturing",
+      BIII:"foodManufacturing",C0:"foodManufacturing","C0-1":"foodManufacturing","C0-2":"foodManufacturing",CI:"foodManufacturing","CI-1":"foodManufacturing","CI-2":"foodManufacturing","CI-3":"foodManufacturing","CI-4":"foodManufacturing",CII:"foodManufacturing",CIII:"foodManufacturing",
       "CIV-1":"foodManufacturing","CIV-2":"foodManufacturing","CIV-3":"foodManufacturing","CIV-4":"foodManufacturing","CIV-5":"foodManufacturing","CIV-6":"foodManufacturing",
-      D:"animalFeed",E:"catering",FI:"wholesaleRetail",FII:"tradingNoPhysicalHandling",G:"transportStorage",I:"packagingManufacturing",K:"foodManufacturing"
+      D:"animalFeed",E:"catering",FI:"wholesaleRetail",FII:"tradingNoPhysicalHandling",G:"transportStorage",I:"packagingManufacturing","I-1":"packagingManufacturing","I-2":"packagingManufacturing","I-3":"packagingManufacturing","I-4":"packagingManufacturing","I-5":"packagingManufacturing",K:"foodManufacturing","K-1":"foodManufacturing","K-2":"foodManufacturing"
     },
     categoryPRPs:{
-      BIII:["prp100","prp1"],C0:["prp100","prp1"],CI:["prp100","prp1"],CII:["prp100","prp1"],CIII:["prp100","prp1"],
+      BIII:["prp100","prp1"],C0:["prp100","prp1"],"C0-1":["prp100","prp1"],"C0-2":["prp100","prp1"],CI:["prp100","prp1"],"CI-1":["prp100","prp1"],"CI-2":["prp100","prp1"],"CI-3":["prp100","prp1"],"CI-4":["prp100","prp1"],CII:["prp100","prp1"],CIII:["prp100","prp1"],
       "CIV-1":["prp100","prp1"],"CIV-2":["prp100","prp1"],"CIV-3":["prp100","prp1"],"CIV-4":["prp100","prp1"],"CIV-5":["prp100","prp1"],"CIV-6":["prp100","prp1"],
-      D:["prp100","prp6"],E:["prp100","prp2"],FI:["prp100","prp7"],FII:[],G:["prp100","prp5"],I:["prp100","prp4"],K:["prp100","prp1"]
+      D:["prp100","prp6"],E:["prp100","prp2"],FI:["prp100","prp7"],FII:[],G:["prp100","prp5"],I:["prp100","prp4"],"I-1":["prp100","prp4"],"I-2":["prp100","prp4"],"I-3":["prp100","prp4"],"I-4":["prp100","prp4"],"I-5":["prp100","prp4"],K:["prp100","prp1"],"K-1":["prp100","prp1"],"K-2":["prp100","prp1"]
     },
     additionalRequirements:[
       {id:"2.5.1",title:"إدارة الخدمات والمواد المشتراة",appliesTo:["ALL"],paragraphs:["a","b","c","d","e"],crossReferences:["ISO 22000:2018 7.1.6","ISO/IEC 17025","ISO 22002-1:2025 10"],scopeNote:"(a) كفاءة المختبرات وطرق التحليل للمعلمات الحرجة لسلامة الغذاء؛ (b) الشراء الطارئ لفئات محددة؛ (c) سياسة شراء الحيوانات والأسماك والمأكولات البحرية للفئات المحددة؛ (d) مراجعة مواصفات المواد الخام والمنتج النهائي؛ (e) معايير استخدام العبوات المعاد تدويرها لفئة I.",paragraphApplicability:{"a":["ALL"],"b":["BIII","C","D","I","FII","G","K"],"c":["C0","CI","CIII","CIV"],"d":["BIII","C","D","I","FII","G","K"],"e":["I"]},paragraphCrossReferences:{"a":["ISO 22000:2018 7.1.6","ISO/IEC 17025"],"b":["ISO 22000:2018 7.1.6"],"c":["ISO 22002-1:2025 10"],"e":["ISO 22000:2018 7.1.6"]},page:18},
