@@ -157,7 +157,9 @@
 </section>
 <section class="page" id="page-reports">
  <div class="page-title"><span class="eyebrow">REPORTS & DATA</span><h2>التقارير وإدارة البيانات</h2><p>اطبع ملخص المراجعة أو صدّر نسخة بياناتك لاستعادتها على جهاز آخر.</p></div>
- <div class="report-actions panel"><button class="primary" id="print-report">طباعة تقرير المراجعة الحالية</button><button class="secondary" id="export-json">تصدير نسخة احتياطية JSON</button><label class="secondary file-label">استيراد نسخة احتياطية<input type="file" id="import-json" accept="application/json"></label></div>
+ <div class="report-actions panel"><button class="primary" id="print-report">طباعة تقرير المراجعة الحالية</button><button class="secondary" id="export-json">تصدير نسخة احتياطية JSON</button><label class="secondary file-label">اختيار نسخة للاستعادة<input type="file" id="import-json" accept="application/json"></label></div>
+ <p id="backup-status" class="backup-status" aria-live="polite">لم يتم إنشاء نسخة احتياطية بعد.</p>
+ <section id="import-preview" class="panel import-preview" hidden aria-labelledby="import-preview-title"><div><span class="eyebrow">RESTORE REVIEW</span><h3 id="import-preview-title">مراجعة النسخة قبل الاستعادة</h3><p id="import-summary"></p></div><div class="import-actions"><button id="confirm-import" class="primary" type="button">استبدال البيانات الحالية</button><button id="cancel-import" class="secondary" type="button">إلغاء</button></div><small>لن يتم استبدال بيانات هذا الجهاز إلا بعد ضغط زر التأكيد.</small></section>
  <div id="report-preview" class="panel report-preview"></div>
  <div class="notice">لا يوجد تزامن سحابي. حذف بيانات المتصفح أو تغيير الجهاز قد يؤدي لفقد البيانات ما لم تحتفظ بنسخة احتياطية. لا ترفع بيانات سرية إلى مستودع عام.</div>
 </section>
