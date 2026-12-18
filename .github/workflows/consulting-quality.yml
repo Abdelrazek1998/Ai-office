@@ -68,7 +68,7 @@ jobs:
           const opens = (css.match(/{/g) || []).length;
           const closes = (css.match(/}/g) || []).length;
           if (opens !== closes) throw new Error('Unbalanced CSS blocks: ' + opens + '/' + closes);
-          const required = ['doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness'];
+          const required = ['doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
           for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
           for (const asset of ['./', './index.html', './app.css', './app.js', './design-system/tokens.css', './manifest.webmanifest']) {
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
