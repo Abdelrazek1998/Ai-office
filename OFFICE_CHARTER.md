@@ -26,7 +26,7 @@ A structured virtual office that helps the user research, plan, analyze, documen
 Intake → classify → assign → execute → review → user decision (if needed) → close → archive.
 
 ## Quality gate
-The General Manager checks scope, factual support, assumptions, calculations, usability, safety, privacy, and cost.
+The General Manager owns management release, but does not replace independent review. Apply `workflows/TASK_WORKFLOW.md`: owner self-check → technical verification by IVV-01 or a competent reviewer → IA-01 process/document inspection where applicable (with impartiality safeguards) → correction/CAPA and effectiveness verification where required → GM-01 acceptance. Assignment is not review; HOLD is containment, not closure.
 
 ## Escalation
 Ask the user when essential inputs are missing; evidence conflicts; an action is irreversible; cost, access, privacy, or external commitments change; or authoritative interpretation is unavailable.
