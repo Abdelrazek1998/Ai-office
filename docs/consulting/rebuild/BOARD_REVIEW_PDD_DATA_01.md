@@ -330,3 +330,13 @@ The design implementation and automated quality gate are accepted. Human partici
 - The main-branch post-merge Consulting App Quality Gate run #50411623733 was still reported as in progress at the time of this record; the same merge commit had already passed both PR checks and the Pages deployment build/deploy.
 
 **PCH-01 / GM-01 final decision:** RELEASE PUBLISHED through the existing authorized Pages path. Preserve the current deployment settings. Any remaining post-merge CI run should be inspected, but it does not invalidate the passing PR checks and successful Pages deployment.
+
+
+### Publication artifact verification
+Pages deployment artifact `github-pages` (artifact ID 17277367140) was downloaded and inspected. It contains:
+- `consulting/index.html` with title `FOOD SAFETY ATLAS | أطلس سلامة الغذاء`.
+- `consulting/app.js`, `app.css`, `manifest.webmanifest`.
+- `consulting/sw.js` with cache `fsco-shell-v60`.
+- The Arabic accessible name on the document filter.
+
+This verifies the actual Pages build artifact contains the released Atlas files, beyond relying only on the deploy job status.
