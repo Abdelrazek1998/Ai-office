@@ -25,7 +25,7 @@ const server = http.createServer((req,res)=>{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
   const page=await context.newPage();
-  page.on("pageerror",error=>{errors.push(error.message);console.error("PAGE_ERROR",error.message)});
+  page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
   await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
   await page.keyboard.press("Tab");
@@ -53,14 +53,9 @@ const server = http.createServer((req,res)=>{
    await page.locator("#gf-toggle").click();
    if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true")throw new Error("Mobile filter toggle did not expand the filter controls");
 
-  const setupNav=page.locator('[data-page="setup"]');
-  const navBefore=await setupNav.evaluate(el=>({tag:el.tagName,onclick:typeof el.onclick,className:el.className,rect:(()=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}})()}));
-  console.log("SETUP_NAV_BEFORE",JSON.stringify(navBefore));
-  await setupNav.click();
-  await page.waitForTimeout(80);
-  const navAfter=await page.evaluate(()=>({navClass:document.querySelector('[data-page="setup"]')?.className,sectionClass:document.querySelector("#page-setup")?.className,pageErrors:window.__smokeErrors||[]}));
-  console.log("SETUP_NAV_AFTER",JSON.stringify(navAfter));
-  await page.locator("#page-setup.active").waitFor({state:"attached"});
+  await page.locator('[data-page="setup"]').click();
+  await page.locator("#page-setup.active").waitFor();
+  await page.waitForTimeout(240);
   await page.waitForFunction(()=>{
     const section=document.querySelector("#page-setup");
     const button=document.querySelector('#setup-form button[type="submit"]');
