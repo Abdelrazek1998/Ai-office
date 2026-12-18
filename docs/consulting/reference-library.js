@@ -59,10 +59,10 @@ window.FSCO_REFERENCE_LIBRARY = {
       {id:"2.5.17",title:"متطلبات الاتصال",appliesTo:["ALL"],crossReferences:["ISO 22000:2018 8.4.2"],scopeNote:"إبلاغ جهة منح الشهادة خلال ثلاثة أيام عمل عن الأحداث الجسيمة المحددة واتخاذ تدابير الاستعداد والاستجابة.",page:24},
       {id:"2.5.18",title:"متطلبات المنظمات متعددة المواقع",appliesTo:["BIII","E","F","G"],crossReferences:["ISO 22000:2018 9.2"],scopeNote:"متطلبات الوظيفة المركزية والتدقيق الداخلي للمنظمات متعددة المواقع، بما في ذلك استقلال المدققين وكفاءتهم والمراجعة الفنية.",page:24,subclauses:["2.5.18.1","2.5.18.2"]}
     ],
-    normativeBasis:["iso22000","prp100","prp1","fssc7"],
-    additionalRequirementTopics:["Food Defense","Food Fraud Mitigation","Equipment Management","Allergen Management","Environmental Monitoring","Hazard Control and Prevention of Cross Contamination","Food Safety and Quality Culture","Product Design and Development for sustainable packaging"],
+    normativeBasis:["iso22000","fssc7"],
+    normativePRPsByCategory:"categoryPRPs",
     sourcePolicy:"Clause numbers and concise scope notes are indexed from the official FSSC Version 7.0 May 2026 Scheme. Confirm live BoS decisions and interpretation articles before using the index for certification decisions."
   },
-  sourcePolicy:"Scope and publication metadata are sourced from official ISO and FSSC pages. This catalogue does not reproduce licensed standards. No clause or subclause number is presented as verified unless it is checked against the applicable controlled edition.",
+  sourcePolicy:"Scope and edition metadata are sourced from official ISO and FSSC pages. FSSC V7 Part 2 clause identifiers and short scope summaries are checked against the official May 2026 Scheme PDF. ISO/22002 clause-level mappings for generic checklist questions remain disabled until checked against the applicable controlled edition.",
   note:"وجود المرجع في المكتبة لا يعني أن رقم البند أو نصه قد تم التحقق منه. ISO 22002-100:2025 مرجع PRP مشترك ويُستخدم مع الجزء القطاعي المناسب؛ لا يُستبدل به الجزء القطاعي. لا تنشأ إحالة دقيقة إلا بعد المراجعة مقابل النسخة المرخصة والقرار/التفسير الساري للمخطط."
 };
