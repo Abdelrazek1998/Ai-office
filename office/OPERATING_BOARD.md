@@ -287,3 +287,20 @@ Verified repository artifacts:
 **Non-waivable constraints:** 0 SAR / 0 USD; no paid services/trials or metered billing; protect privacy and secrets; no account/permission/security changes; no destructive main/history operations; no release before verification. Defined roles are virtual and tool-assisted, not always-on independent agents.
 
 **Active execution record:** `docs/consulting/rebuild/PHASE2_EXECUTION_DIRECTIVE_01.md`.
+
+
+## Consulting rebuild — design leadership and data architecture update — 2026-12-19
+
+**PDD-01 — Product Design Director: ESTABLISHED (virtual role definition).** Owns the iconic product direction, dashboard and information architecture, button/control behavior, interaction/motion system, responsive visual design and iterative design critique. Must direct implementation, inspect rendered screens, require revisions and document two critique/revision rounds for primary screens. Cannot approve own work; IVV-01, OP-01/PM-01, IA-01 and GM-01 retain their independent review boundaries.
+
+**Data architecture direction:** Local-first IndexedDB behind typed repository interfaces is the approved direction for the first production-capable static increment, pending implementation and independent verification. The current prototype still uses LocalStorage; no production database, API, auth, multi-user synchronization or cloud evidence store exists. Hosted database/auth/object storage remains deferred until no-billing-risk and privacy/security review.
+
+**New controlled records:**
+- `docs/consulting/rebuild/PRODUCT_DESIGN_DIRECTOR_MANDATE_01.md`
+- `docs/consulting/rebuild/DATA_ARCHITECTURE_DIRECTION_01.md`
+- `tests/consulting-prototype-smoke.js`
+- `.github/workflows/consulting-prototype-quality.yml`
+
+The new browser workflow is designed for the isolated rebuild branch, standard public GitHub-hosted runner, and no uploaded artifacts. At the time of this record, no workflow run had yet been returned for the workflow/test commits. Browser execution remains UNVERIFIED until an actual run result is inspected.
+
+**Release remains blocked:** no production acceptance, merge, Pages configuration change or deployment is recorded. The currently published application remains protected.
