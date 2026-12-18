@@ -209,8 +209,8 @@ const server = http.createServer((req,res)=>{
   const docDebug=await page.evaluate(()=>({meta:document.querySelector("#doc-editor-meta").textContent,saveClass:document.querySelector("#save-state").className,savedAt:localStorage.getItem("fsco_saved_at_v1"),valid:document.querySelector("#doc-editor-form").checkValidity(),title:document.querySelector("#doc-edit-title").value,code:document.querySelector("#doc-edit-code").value}));
   console.log("Document save diagnostic:",JSON.stringify(docDebug));
   if(!docDebug.meta.includes("مراجعة 2"))throw new Error("Document submit handler did not save revision 2");
-  const docSeedCheck=await page.evaluate(()=>({count:window.FSCO_DOC_SEED.length,allergen:window.FSCO_DOC_SEED.find(d=>d.code==="SOP-PRP-003")?.content?.procedure,prpRecord:window.FSCO_DOC_SEED.find(d=>d.code==="REC-PRP-001")?.content?.procedure}));
-  if(docSeedCheck.count<38||!docSeedCheck.allergen?.includes("مصفوفة")||!docSeedCheck.prpRecord?.includes("رقم البند"))throw new Error("Complete PRP SOP and record templates were not seeded");
+  const docSeedCheck=await page.evaluate(()=>({count:window.FSCO_DOC_SEED.length,unique:new Set(window.FSCO_DOC_SEED.map(d=>d.id)).size,allergen:window.FSCO_DOC_SEED.find(d=>d.code==="SOP-PRP-003")?.content?.procedure,prpRecord:window.FSCO_DOC_SEED.find(d=>d.code==="REC-PRP-001")?.content?.procedure}));
+  if(docSeedCheck.count<38||docSeedCheck.unique!==docSeedCheck.count||!docSeedCheck.allergen?.includes("مصفوفة")||!docSeedCheck.prpRecord?.includes("رقم البند"))throw new Error("Complete PRP SOP and record templates were not seeded");
   await page.locator('#doc-list [data-doc="SOP-PRP-003"]').click();
   if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("مصفوفة مسببات الحساسية"))throw new Error("Allergen SOP did not open with its detailed procedure");
   await page.locator('#doc-list [data-doc="REC-PRP-001"]').click();
