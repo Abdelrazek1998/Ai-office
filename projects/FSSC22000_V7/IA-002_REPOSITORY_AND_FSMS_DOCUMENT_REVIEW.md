@@ -5,7 +5,7 @@
 **Review lead:** IA-01 (virtual role, active-session desk review)  
 **Management owner:** GM-01  
 **Technical interfaces:** FS-01, RA-01, IVV-01, DSA-01, PM-01, KM-01  
-**Scope:** 56 identified repository files across office governance, role charters, workflows, templates, FSSC V7 project records, laboratory plan/matrix/forms, dashboard, design/integration references and migration records.  
+**Scope:** Targeted desk review of selected office governance, role charters, workflows, templates, FSSC V7 project records, laboratory plan/matrix/forms, dashboard, design/integration references and migration records; not an exhaustive repository audit.  
 **Review type:** Document and repository desk inspection; source verification against current official FSSC V7 Scheme and December 2026 BoS Decision List.  
 **Overall disposition:** **REVISE — DO NOT RELEASE THE FSSC V7 REQUIREMENTS REGISTER, AUDIT CHECKLIST, OR LABORATORY MATRIX FOR OPERATIONAL USE.**
 
@@ -13,7 +13,7 @@
 
 This review was executed as a virtual IA-01 review pass by the assistant during an active session. It is not an independent human internal audit, certification audit, factory inspection, browser usability test, or review of confidential site records. IA-01 cannot independently approve the IA-01 checklist or its own work; those elements require a competent human reviewer independent of their preparation before formal site use.
 
-The review fetched and inspected 57 identified files from the target repository, including the relevant FSSC V7 and office-governance records. Long documents were reviewed through their full fetched content, section/heading inspection and targeted clause/field checks. This is not a claim that every repository path has been exhaustively enumerated: the connector did not provide a complete repository-tree listing in this review. Dashboard browser behavior remains NOT TESTED.
+The review fetched and inspected a targeted set of repository files, including relevant FSSC V7 and office-governance records. Long documents were reviewed through full fetched content, section/heading inspection and targeted clause/field checks. This is not a claim that every repository path was exhaustively enumerated. Dashboard browser behavior remains NOT TESTED.
 
 No site category, product list, line, process flow, legal applicability, laboratory competence, actual implementation or factory conformity is concluded from these documents.
 
@@ -238,3 +238,31 @@ No finding may be closed by changing its status alone. Closure requires implemen
 - FSSC Scheme Documents page: https://www.fssc.com/fssc-22000/scheme-documents/
 
 **Final reviewer limitation:** This report is a virtual active-session desk review. It does not substitute for independent human internal audit, competent site review, legal review, laboratory technical assessment or certification-body interpretation.
+
+
+## 5. Follow-up verification after corrective-action implementation — 2026-12-18
+
+This section records follow-up document inspection after the initial IA-002 findings. It does not replace independent verification.
+
+### 5.1 Additional Requirements register — revised, subclause detail expanded
+
+The register now contains 18 main-clause rows, with the subclause requirements explicitly enumerated in each row. The revised content now identifies, among other items, the complete label-print controls under 2.5.2(d)(i)-(vi), FII supplier controls under 2.5.3(c) and 2.5.4(c), allergen-plan subclauses and the limited 2.5.6(h) NA condition, environmental monitoring review triggers under 2.5.7(d)(i)-(v), tanker conditions under 2.5.10(c), foreign-body controls under 2.5.11(d)(i)-(iii), product-design conditions under 2.5.13(e)-(g), and multi-site auditor competence/technical review/calibration under 2.5.18.2(c)-(e).
+
+**Evidence:** `FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv`, commit `44c37db4369ee4643ae3389dacc88db0190595bd`; 18 rows, 9 columns, read-back matched. This is a detailed paraphrased crosswalk, not the controlled Scheme itself.
+
+### 5.2 Official Scheme comparison
+
+The current official FSSC Scheme V7, Part 2, Section 2.5 was inspected against the detailed register. The key applicability gates and subclauses were cross-checked, including 2.5.1(a)-(e), 2.5.2(a)-(d), 2.5.3(c), 2.5.4(c), 2.5.6(h), 2.5.7(d), 2.5.9(a)-(c), 2.5.10(b)-(c), 2.5.11(a)-(d), 2.5.12, 2.5.13(e)-(g), 2.5.14, 2.5.15, 2.5.16, 2.5.17 and 2.5.18.2(c)-(e). The official English Scheme is the binding version. Current source page: https://www.fssc.com/fssc-22000/scheme-documents/.
+
+### 5.3 Audit checklist updated
+
+Section G of `IA-01_INTERNAL_AUDIT_CHECKLIST.md` now contains 18 subclause-focused audit prompts aligned to the register and explicitly calls for NV/PENDING rather than unsupported NA or C. Read-back verification completed. **Independence limitation remains:** IA-01's own revised checklist cannot be independently approved by this virtual IA-01 pass; a competent human reviewer independent of its preparation is required.
+
+### 5.4 Remaining verification gaps
+
+- The register is paraphrased; a line-by-line human review against the controlled official Scheme remains required before formal issue.
+- Applicability cannot be finalized until actual site category, products, process activities, certification model, tanker/printing/packaging-design triggers and sale-country law are evidenced.
+- BoS decision impact must be maintained separately with effective-date controls; the December 2026 list is not a substitute for checking for a later revision.
+- No site audit, implementation sampling, staff interview, legal opinion, certification audit or factory inspection was performed.
+
+**Follow-up disposition:** DOCUMENT CORRECTIONS IMPLEMENTED — INDEPENDENT TECHNICAL VERIFICATION AND SITE APPLICABILITY PENDING. The FSSC register and audit checklist remain unapproved for operational use until the outstanding gates are satisfied.
