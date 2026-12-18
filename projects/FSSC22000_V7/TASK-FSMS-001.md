@@ -14,7 +14,7 @@
 - Acceptance criteria: Requirements traced to official sources; applicability justified; evidence reviewed; gaps assigned; no unsupported compliance claims.
 - Evidence/sources required: Official FSSC Version 7 documents, applicable ISO/PRP/legal requirements, and site objective evidence.
 - Approval required before external action: YES
-- Status: IN PROGRESS
+- Status: BLOCKED
 
 ## Work log
 | Date | Action | Owner | Evidence/reference |
@@ -29,7 +29,8 @@
 - Reviewer: GM-01
 - Review result: INITIAL FRAMEWORK ACCEPTED; technical conformity assessment not started.
 
-## Closure
-- Final deliverable location: projects/FSSC22000_V7/
-- User decision: Pending site data submission.
-- Follow-up: Complete SITE_DATA_REQUEST.md and provide available non-confidential site documents.
+## Current disposition
+- The initial generic project framework is prepared; the site-specific deliverable is not complete.
+- Overall task status is BLOCKED because required site identity, scope, products/processes and controlled site evidence are not yet available.
+- Do not report this overall FSMS build as IN PROGRESS merely because framework files exist.
+- Next action: complete the portfolio-wide review IA-003 first; then collect the minimum authorized site baseline and resume the blocked site-specific work.
