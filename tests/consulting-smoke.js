@@ -58,6 +58,10 @@ const server = http.createServer((req,res)=>{
   await page.locator("#processes-search").fill("خبز");
   await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
+  if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing"||!(await page.locator("#prp-profile").isDisabled()))throw new Error("FSSC V7 did not lock the correct PRP profile for CIV-4");
+  await page.locator("#industry").selectOption("I");
+  if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map category I to ISO 22002-4");
+  await page.locator("#industry").selectOption("CIV-4");
   await page.locator('#setup-form button[type="submit"]').click();
   await page.locator("#page-audit.active").waitFor();
   await page.setViewportSize({width:1440,height:1000});
@@ -76,8 +80,6 @@ const server = http.createServer((req,res)=>{
   // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
   await page.locator("#gf-industry").selectOption("CIV-4");
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
-  if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing")throw new Error("FSSC V7 did not auto-map CIV-4 to food manufacturing PRPs");
-  if(!(await page.locator("#prp-profile").isDisabled()))throw new Error("FSSC V7 PRP mapping was not locked to the selected category");
   const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
   if(v7Refs["CIV-4"].join(",")!=="prp100,prp1"||v7Refs.FII.length!==0||v7Refs.I.join(",")!=="prp100,prp4")throw new Error("FSSC V7 category-to-PRP matrix is incorrect");
   const fsscClauseIds=await page.locator("#fssc-v7-clauses .fssc-clause-top strong").allTextContents();
