@@ -27,3 +27,5 @@
 - Review trigger:
 
 | DEC-013 | 2026-12-19 | Principal ratified Board Resolution BR-001; proceed with Phase 2 design exploration and isolated prototypes under its conditions. Production build and public release remain separately gated | Principal | Explicit approval in project conversation | Ratified |
+
+| DEC-014 | 2026-12-19 | Delegate project operating, technical, design, sequencing, implementation and internal acceptance authority to the Board; Board controls release decision only after all gates, with 0-cost/privacy/security constraints retained | Principal | Explicit delegation in project conversation | Active |
