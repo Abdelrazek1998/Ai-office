@@ -57,7 +57,7 @@
   <div class="full"><div class="section-head"><div><h3>اختر أقسام المراجعة</h3><small>يمكنك اختيار قسم واحد أو عدة أقسام، ولا يلزم تنفيذها بالترتيب.</small></div><button type="button" class="text-btn" id="toggle-all">تحديد الكل</button></div><div id="module-picker" class="module-grid"></div></div>
   <div class="full form-actions"><button class="primary" type="submit">إنشاء المراجعة وفتحها</button></div>
  </form>
- <p class="source-note">تصنيف الصناعات أعلاه مستند إلى فئات سلسلة الغذاء الواردة في FSSC 22000 V7 Part 1، Table 1 وTable 1.1. اختيار الفئة النهائي يتطلب مطابقة النشاط الفعلي ونطاق الشهادة.</p>
+ <p class="source-note">تُربط نتائج التدقيق بالبند الأكثر تحديدًا من المرجع وإصداره، مع تسجيل البنود التابعة والمراجع المتداخلة عند انطباقها. لا يُعتمد رقم بند غير متحقق منه في النسخة المرجعية.</p>
 </section>
 <section class="page" id="page-audit">
  <div class="page-title"><span class="eyebrow">AUDIT EXECUTION</span><h2>تنفيذ المراجعة</h2><p id="audit-meta">لا توجد مراجعة محددة. أنشئ مراجعة أولًا.</p></div>
@@ -72,7 +72,9 @@
  <div class="page-title"><span class="eyebrow">NONCONFORMITY & CAPA</span><h2>حالات عدم المطابقة والإجراءات التصحيحية</h2><p>سجل الدليل، قيّم الحالة، ثم أنشئ خطة معالجة وربطًا بالوثائق المناسبة.</p></div>
  <form id="nc-form" class="panel form-grid">
   <label>المنشأة / المراجعة<select id="nc-audit"></select></label>
-  <label>البند / المرجع<input id="nc-clause" placeholder="مثال: ISO 22000:2018 – 8.7"></label>
+  <label>البند / المرجع الأساسي<input id="nc-clause" placeholder="مثال: ISO 22000:2018 – 8.7.2"></label>
+  <label>السؤال / المتطلب المرتبط<select id="nc-question"><option value="">اختر بندًا من المراجعة (اختياري)</option></select></label>
+  <label class="full">المتطلبات التابعة أو المراجع المتداخلة<input id="nc-related" placeholder="أرقام البنود التابعة أو مرجع PRP/FSSC ذي الصلة"></label>
   <label class="full">وصف عدم المطابقة والدليل الموضوعي<textarea id="nc-description" required rows="3" placeholder="صف ما تمت ملاحظته، المكان، العينة، التاريخ، والسجل أو الدليل..."></textarea></label>
   <label>تصنيف FSSC V7<select id="nc-grade"><option value="Minor">Minor – بسيطة</option><option value="Major">Major – جسيمة</option><option value="Critical">Critical – حرجة</option></select></label>
   <label>تقييم نوع المراجعة<select id="nc-context"><option value="internal">مراجعة داخلية / استشارية</option><option value="cert">تدقيق تصديق FSSC</option></select></label>
