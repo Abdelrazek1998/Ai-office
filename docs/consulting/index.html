@@ -52,10 +52,12 @@
 <section class="page" id="page-setup">
  <div class="page-title"><span class="eyebrow">NEW ASSESSMENT</span><h2>إعداد مراجعة جديدة</h2><p>أدخل بيانات التعريف الأربعة فقط، ثم اختر الصناعة والمنتجات والعمليات والمراجع من القوائم.</p></div>
  <form id="setup-form" class="panel form-grid">
+  <div class="form-section-title full"><span>01</span><div><b>بيانات المنشأة</b><small>تعريف الجهة وموقع النشاط قبل تحديد نطاق التقييم.</small></div></div>
   <label>اسمك<input id="contact-name" required placeholder="الاسم الكامل"></label>
   <label>اسم الشركة<input id="org-name" required placeholder="اسم الشركة / المنشأة"></label>
   <label>الدولة<input id="org-country" required placeholder="اختر/اكتب الدولة"></label>
   <label>المدينة<input id="org-city" required placeholder="المدينة"></label>
+  <div class="form-section-title full"><span>02</span><div><b>تحديد النطاق التشغيلي</b><small>اختر النشاط والمنتجات والعمليات الموجودة فعليًا فقط.</small></div></div>
   <label>الصناعة / نشاط سلسلة الغذاء<select id="industry" required>
    <option value="">اختر من مكتبة الصناعات</option>
    <option value="BIII">التداول الأولي للمنتجات النباتية (BIII)</option><option value="C0">الذبح والتحويل الأولي للحيوانات (C0)</option><option value="CI">تصنيع اللحوم والأسماك والألبان والبيض سريعة التلف (CI)</option><option value="CII">تصنيع المنتجات النباتية سريعة التلف والعصائر الطازجة (CII)</option><option value="CIII">تصنيع الوجبات والمنتجات المختلطة سريعة التلف (CIII)</option><option value="CIV-1">أغذية معالجة حراريًا أو بالضغط (CIV-1)</option><option value="CIV-2">أغذية ومكونات مجففة ودقيق وتوابل (CIV-2)</option><option value="CIV-3">أغذية محفوظة وصلصات ومخللات (CIV-3)</option><option value="CIV-4">بسكويت ومخبوزات وويفر وحلويات وسناكس مبثوقة (CIV-4)</option><option value="CIV-5">زيوت ودهون (CIV-5)</option><option value="CIV-6">مشروبات (CIV-6)</option><option value="D">الأعلاف وأغذية الحيوانات (D)</option><option value="E">المطاعم والتموين وخدمات الطعام (E)</option><option value="FI">التجزئة والجملة والتجارة الإلكترونية مع تداول فعلي (FI)</option><option value="FII">الوساطة والتجارة دون تداول فعلي (FII)</option><option value="G">النقل والتخزين والخدمات اللوجستية (G)</option><option value="I">تصنيع مواد التعبئة والتغليف (I)</option><option value="K">الإضافات والمواد الكيميائية والحيوية الغذائية (K)</option><option value="SCOPE_REVIEW">نشاط يحتاج مراجعة نطاق / خارج التصنيف أعلاه</option>
@@ -78,9 +80,11 @@
   <select id="processes" multiple hidden aria-hidden="true" tabindex="-1">
    <option>استلام وفحص الخامات</option><option>تخزين خامات</option><option>وزن وصرف</option><option>فرز وغسيل</option><option>طحن وغربلة</option><option>خلط وعجن</option><option>تخمير</option><option>طبخ وتسخين</option><option>بسترة وتعقيم</option><option>تبريد وتجميد</option><option>تجفيف</option><option>قلي</option><option>بثق</option><option>خبز</option><option>تشكيل وقولبة</option><option>طلاء بالشوكولاتة</option><option>حشو وكريمة</option><option>تقطيع</option><option>إعادة تشغيل Rework</option><option>كشف المعادن والأشعة السينية</option><option>تعبئة أولية وثانوية</option><option>ترميز وطباعة</option><option>تخزين منتج نهائي</option><option>تحميل وتوزيع</option><option>تنظيف وتغيير منتج/خط</option>
   </select><small>اختر العمليات الموجودة فعليًا في المنشأة فقط.</small></div>
+  <div class="form-section-title full"><span>03</span><div><b>مرجعية المراجعة</b><small>حدد المرجع ونوع المراجعة وتاريخها.</small></div></div>
   <label>المواصفة / المرجع<select id="standard"><option>FSSC 22000 V7</option><option>ISO 22000:2018</option><option>HACCP</option><option>BRCGS</option><option>ISO 9001:2015</option><option>GMP / PRPs</option><option>متطلبات عميل / تشريعات</option><option>مراجعة مدمجة متعددة المراجع</option></select></label>
   <label>نوع المراجعة<select id="audit-type"><option value="internal">مراجعة داخلية / فجوات</option><option value="cert">محاكاة تدقيق تصديق</option><option value="supplier">تقييم مورد</option><option value="diagnostic">تشخيص استشاري</option></select></label>
   <label>تاريخ المراجعة<input type="date" id="audit-date" required></label>
+  <div class="form-section-title full"><span>04</span><div><b>خطة التغطية</b><small>حدد الموضوعات التي ستدخل ضمن المراجعة الحالية.</small></div></div>
   <div class="full"><div class="section-head"><div><h3>اختر أقسام المراجعة</h3><small>يمكنك اختيار قسم واحد أو عدة أقسام، ولا يلزم تنفيذها بالترتيب.</small></div><button type="button" class="text-btn" id="toggle-all">تحديد الكل</button></div><div id="module-picker" class="module-grid"></div></div>
   <div class="full form-actions"><button class="primary" type="submit">إنشاء المراجعة وفتحها</button></div>
  </form>
