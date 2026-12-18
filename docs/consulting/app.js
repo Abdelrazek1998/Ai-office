@@ -567,8 +567,9 @@ $("#backup-btn").onclick=backup;$("#export-json").onclick=backup;
 $("#import-json").onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
+  if(file.size>10*1024*1024)throw Error("too-large");
   const x=JSON.parse(await file.text());
-  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs))throw Error("invalid");
+  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs)||x.audits.length>500||x.ncs.length>5000||x.docs.length>2000)throw Error("invalid");
   pendingImport=x;
   $("#import-summary").textContent="تحتوي النسخة على "+x.audits.length+" مراجعة، و"+x.ncs.length+" حالة عدم مطابقة، و"+x.docs.length+" وثيقة. راجع الملف قبل استبدال بيانات هذا الجهاز.";
   $("#import-preview").hidden=false;
