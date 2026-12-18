@@ -49,5 +49,21 @@ Premium Industrial Editorial Console: graphite / midnight teal, process-green ac
 - Existing localStorage migration must be avoided unless needed; no migration currently planned.
 - FSSC / ISO clause mapping remains manual pending licensed source verification.
 
+
+## Implementation log — 2026-12-18
+- Files changed: DESIGN_REBUILD_BRIEF.md, PRODUCT_MEMORY_LEDGER.md, design-system/tokens.css, app.css, index.html, app.js, sw.js.
+- Design brief commit: d9b5e910a33a4b584f8b80081430a62d75bfc508.
+- Initial memory ledger commit: f841f4d87549386d77548cd3738394c4d50ce842.
+- Tokens commit: 46750a5d63b5347fc2d69c137919af7b96b1250c.
+- Main visual system commit: 740902dd05b742c65dc4f3c56446d851555f4509.
+- Service worker v9 commit: e4dec1f672b568af2ef79d837ccad1600bc7dbe1.
+- Live insight markup commit: b98efc04ed7740237018696bc5afde34e8070fca.
+- Data-driven insight logic commit: 6defa5dd75df9ec660cd396e2615b90905b7d2d2.
+- Insight component styling commit: b673dca53ff47394b00f73a5b8b5440c5666cf2b.
+- Service worker v10 commit: 5a935f49000023f314580572213ec344f8a527b0.
+- Verified: source files re-read; CSS brace counts balanced before insight styling; no duplicate HTML IDs; new insight IDs are present in markup; visual metrics are calculated from local db records and do not use invented sample counts.
+- Not verified: browser execution, responsive visual rendering, keyboard walkthrough, real offline reload, Pages deployment. Latest Actions lookup returned no runs for the earlier service-worker commit.
+- Next: inspect all page templates and behaviors, address accessibility and workflow gaps, then run the strongest available static and deployment checks.
+
 ## Update protocol
 After each completed step append: date, files changed, commit SHA, what was verified, what remains unverified, and the next gate. Never rewrite a pending item as complete without evidence.
