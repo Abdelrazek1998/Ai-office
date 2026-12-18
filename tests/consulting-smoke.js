@@ -62,6 +62,11 @@ const server = http.createServer((req,res)=>{
   await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
   if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing"||!(await page.locator("#prp-profile").isDisabled()))throw new Error("FSSC V7 did not lock the correct PRP profile for CIV-4");
+  await page.locator("#industry").selectOption("CI-1");
+  if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing")throw new Error("FSSC V7 did not map CI-1 to the food-manufacturing PRP profile");
+  await page.locator("#industry").selectOption("I-1");
+  if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map I-1 to the packaging PRP profile");
+  await page.locator("#industry").selectOption("CIV-4");
   await page.locator("#industry").selectOption("I");
   if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map category I to ISO 22002-4");
   await page.locator("#industry").selectOption("CIV-4");
@@ -87,10 +92,14 @@ const server = http.createServer((req,res)=>{
   // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
   await page.locator("#gf-industry").selectOption("CIV-4");
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
+  const officialSources=await page.evaluate(()=>({scheme:window.FSCO_REFERENCE_LIBRARY.fsscV7.schemeDocumentUrl,bos:window.FSCO_REFERENCE_LIBRARY.fsscV7.boardOfStakeholdersDecisionList}));
+  if(!officialSources.scheme.endsWith("FSSC-22000-Scheme-Version-7.pdf")||officialSources.bos.edition!=="December 2026"||officialSources.bos.decisions.length!==5)throw new Error("FSSC V7 official scheme or current BoS decision list metadata is incomplete");
   const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
   if(v7Refs["CIV-4"].join(",")!=="prp100,prp1"||v7Refs.FII.length!==0||v7Refs.I.join(",")!=="prp100,prp4")throw new Error("FSSC V7 category-to-PRP matrix is incorrect");
   const sectorPrp=await page.evaluate(()=>{const b=window.FSCO_QBANK.prp,p=window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs;return {E:p.E.includes("prp2")&&b.some(q=>q.referenceId==="prp2"),I:p.I.includes("prp4")&&b.some(q=>q.referenceId==="prp4"),G:p.G.includes("prp5")&&b.some(q=>q.referenceId==="prp5"),D:p.D.includes("prp6")&&b.some(q=>q.referenceId==="prp6"),FI:p.FI.includes("prp7")&&b.some(q=>q.referenceId==="prp7"),FII:p.FII.length===0&&!b.some(q=>q.referenceId==="prpFII")}});
   if(!Object.values(sectorPrp).every(Boolean))throw new Error("Sector-specific PRP question banks are missing or incorrectly mapped: "+JSON.stringify(sectorPrp));
+  const provisionalRefs=await page.evaluate(()=>window.FSCO_QBANK.prp.every(q=>q.referenceVerification==="needs-review"));
+  if(!provisionalRefs)throw new Error("A provisional ISO 22002 clause suggestion is incorrectly marked as verified");
   const fsscClauseIds=await page.locator("#fssc-v7-clauses .fssc-clause-top strong").allTextContents();
   if(!fsscClauseIds.includes("2.5.1")||!fsscClauseIds.includes("2.5.12")||fsscClauseIds.includes("2.5.14"))throw new Error("FSSC V7 clause navigator does not respect category applicability");
   await page.locator("#fssc-clause-search").fill("2.5.12");
