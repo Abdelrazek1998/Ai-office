@@ -110,3 +110,7 @@ This is not a visual screenshot critique. Browser rendering and GitHub Pages dep
 - Twelve semantic token color pairs passed the 4.5:1 contrast threshold. This is not a full WCAG audit.
 - Screenshots reviewed for desktop home, mobile home, audit execution, CAPA and document editor.
 - Remaining gaps are listed in VISUAL_QA_REPORT.md. GitHub Pages deployment, print/PDF output and manual assistive-technology review remain unverified.
+
+## Additional remediation
+- Added inline field-level error messages with aria-invalid and aria-describedby; correction clears the error.
+- Browser smoke test now verifies required-field error display and recovery.
