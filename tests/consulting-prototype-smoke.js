@@ -116,6 +116,10 @@ const server = http.createServer((req,res) => {
     await page.locator("#backup-btn").click();
     const download = await downloadPromise;
     if (!download.suggestedFilename().endsWith(".json")) throw new Error("Backup export did not produce a JSON file");
+    const backupPath = await download.path();
+    if (!backupPath) throw new Error("Backup download did not produce a readable file");
+    const backup = JSON.parse(fs.readFileSync(backupPath,"utf8"));
+    if (backup.schema !== "fsos-prototype-v1" || !backup.data || !Array.isArray(backup.data.items) || backup.data.capa.length !== 1) throw new Error("Backup JSON payload is incomplete or has an unexpected schema");
 
     // 2D/list fallback and mobile navigation.
     await openMobilePage("overview");
