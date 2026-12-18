@@ -251,3 +251,15 @@ Run #308 (`50407429962`) is executing the expanded canonical Playwright suite. E
 
 **A11Y-01 decision:** ACCEPT AUTOMATED BASELINE WITH CONDITIONS; HOLD FINAL ACCESSIBILITY SIGN-OFF until run #12 and manual reviews pass.
 **GM-01 decision:** PROCEED with latest verification; no release authorization.
+
+
+## 13. Accessibility retest and responsive blocker BR-UX-06
+
+- Toolchain run #12 (`50408545841`) passed with zero axe-core violations across all six routes at 390px and 1440px. The semantic recent-audit button is included and tested with Enter.
+- A full six-route responsive loop then exposed a real overflow in Reports at 320px: document body width 352px. This is a product defect, not a test defect.
+- DSE-01 applied fixed-layout report tables and aggressive text wrapping within the report preview.
+- Run #318 (`50408630740`) is queued to validate the fix across all six routes and five viewport widths.
+
+**A11Y-01:** automated axe baseline accepted; manual review still open.
+**QAD-01:** HOLD until run #318 passes.
+**GM-01:** proceed with responsive defect closure; no release authorization.
