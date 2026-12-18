@@ -54,9 +54,14 @@ const server = http.createServer((req,res)=>{
    if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true")throw new Error("Mobile filter toggle did not expand the filter controls");
 
   await page.locator('[data-page="setup"]').click();
-  await page.locator("#page-setup.active").waitFor();
-  await page.waitForTimeout(240);
+  await page.locator("#page-setup.active").waitFor({state:"attached"});
+  await page.waitForFunction(()=>{
+    const section=document.querySelector("#page-setup");
+    const button=document.querySelector('#setup-form button[type="submit"]');
+    return !!section&&!!button&&section.classList.contains("active")&&getComputedStyle(section).display!=="none"&&getComputedStyle(button).display!=="none"&&button.getBoundingClientRect().height>0;
+  },null,{timeout:10000});
   await page.locator('#setup-form button[type="submit"]').scrollIntoViewIfNeeded();
+  await page.screenshot({path:"artifacts/setup-mobile-before-validation.png",fullPage:true});
   await page.locator('#setup-form button[type="submit"]').click();
   if(await page.locator("#contact-name").getAttribute("aria-invalid")!=="true")throw new Error("Required-field validation did not mark the field invalid");
   if(!(await page.locator("#contact-name").locator("xpath=..").locator(".field-error").isVisible()))throw new Error("Inline validation message was not rendered");
