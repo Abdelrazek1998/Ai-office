@@ -76,6 +76,18 @@ const server = http.createServer((req,res)=>{
   // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
   await page.locator("#gf-industry").selectOption("CIV-4");
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
+  if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing")throw new Error("FSSC V7 did not auto-map CIV-4 to food manufacturing PRPs");
+  if(!(await page.locator("#prp-profile").isDisabled()))throw new Error("FSSC V7 PRP mapping was not locked to the selected category");
+  const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
+  if(v7Refs["CIV-4"].join(",")!=="prp100,prp1"||v7Refs.FII.length!==0||v7Refs.I.join(",")!=="prp100,prp4")throw new Error("FSSC V7 category-to-PRP matrix is incorrect");
+  const fsscClauseIds=await page.locator("#fssc-v7-clauses .fssc-clause-top strong").allTextContents();
+  if(!fsscClauseIds.includes("2.5.1")||!fsscClauseIds.includes("2.5.12")||fsscClauseIds.includes("2.5.14"))throw new Error("FSSC V7 clause navigator does not respect category applicability");
+  await page.locator("#fssc-clause-search").fill("2.5.12");
+  if(await page.locator("#fssc-v7-clauses .fssc-clause").count()!==1)throw new Error("FSSC V7 clause navigator search did not filter results");
+  await page.locator("#fssc-clause-search").fill("");
+  await page.locator("#industry").selectOption("I");
+  if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map category I to ISO 22002-4");
+  await page.locator("#industry").selectOption("CIV-4");
   await page.locator("#gf-section").selectOption("prp");
   await page.locator("#gf-product").selectOption({label:"مخبوزات وبسكويت"});
   await page.locator("#gf-process").selectOption({label:"خبز"});
