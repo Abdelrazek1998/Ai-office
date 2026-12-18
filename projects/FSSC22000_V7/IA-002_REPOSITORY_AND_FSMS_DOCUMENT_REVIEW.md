@@ -246,9 +246,9 @@ This section records follow-up document inspection after the initial IA-002 find
 
 ### 5.1 Additional Requirements register — revised, subclause detail expanded
 
-The register now contains 18 main-clause rows, with the subclause requirements explicitly enumerated in each row. The revised content now identifies, among other items, the complete label-print controls under 2.5.2(d)(i)-(vi), FII supplier controls under 2.5.3(c) and 2.5.4(c), allergen-plan subclauses and the limited 2.5.6(h) NA condition, environmental monitoring review triggers under 2.5.7(d)(i)-(v), tanker conditions under 2.5.10(c), foreign-body controls under 2.5.11(d)(i)-(iii), product-design conditions under 2.5.13(e)-(g), and multi-site auditor competence/technical review/calibration under 2.5.18.2(c)-(e).
+The register contains 18 main-clause rows with high-level requirement and evidence summaries. It does NOT enumerate every subclause in separate fields or provide a complete subclause-to-evidence crosswalk. The revised IA-01 Section G checklist contains more detailed subclause-focused audit prompts, but the register itself remains a high-level working summary. Specific conditional items include label-print controls under 2.5.2(d), FII supplier requirements under 2.5.3(c) and 2.5.4(c), the limited 2.5.6(h) NA condition, environmental monitoring review triggers under 2.5.7(d), tanker conditions under 2.5.10(c), foreign-body controls under 2.5.11(d), product-design conditions under 2.5.13(e)-(g), and multi-site audit competence/review/calibration under 2.5.18.2(c)-(e); these are summarized in prose and require a dedicated traceable crosswalk before operational use.
 
-**Evidence:** `FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv`, commit `44c37db4369ee4643ae3389dacc88db0190595bd`; 18 rows, 9 columns, read-back matched. This is a detailed paraphrased crosswalk, not the controlled Scheme itself.
+**Evidence:** `FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv`; 18 rows, 9 columns. This is a high-level paraphrased register, not a complete subclause crosswalk or the controlled Scheme itself.
 
 ### 5.2 Official Scheme comparison
 
