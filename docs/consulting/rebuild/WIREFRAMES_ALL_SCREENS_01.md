@@ -1,205 +1,198 @@
-# Low-Fidelity Wireframes — All Current Screens — 01
+# Low-Fidelity Wireframes — Canonical Application — 02
 
 Status: PROPOSED / DESIGN REVIEW REQUIRED
 Owner: Senior Product Designer + UX Architect
-Scope: six current prototype pages plus shared shell and interaction states
+Canonical source: docs/consulting/index.html (six routes)
 Date: 2026-12-19
 
-These are structural wireframes, not final visual comps. They preserve the current page inventory and specify content hierarchy and responsive behavior. No feature described as future is presented as implemented.
+These structural wireframes cover the real application, not the smaller experimental prototype. They preserve existing IDs/data hooks and core workflows. They do not authorize removing or renaming current controls.
 
-## 0. Shared application shell
+## 0. Shared shell
 
-### Desktop (>= 851px)
-
-```text
+### Desktop
+~~~text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ ATLAS BRAND     Workspace / Facility Context       Backup   User / Status   │
+│ Brand / FOOD SAFETY ATLAS         Local Save • Offline State • Backup        │
 ├────────────────┬─────────────────────────────────────────────────────────────┤
-│ MAIN NAV       │ Breadcrumb / Page Title                   Primary Action   │
-│ Overview       │                                                             │
-│ Scope          │ Page content                                                │
-│ Inspection     │                                                             │
-│ CAPA           │                                                             │
-│ References     │                                                             │
-│ Documents      │                                                             │
-│                │                                                             │
-│ Local-only     │                                                             │
+│ Navigation     │ Global Filters: Search | Industry | Section | Product       │
+│ Home           │                 Process | Status | Date range | Save/Reset   │
+│ New Audit      ├─────────────────────────────────────────────────────────────┤
+│ Current Audit  │ Page Title / Current Context / One Primary Action            │
+│ NC & CAPA      │                                                             │
+│ Document Lib.  │ Page content                                                │
+│ Reports & Data │                                                             │
 └────────────────┴─────────────────────────────────────────────────────────────┘
-```
+~~~
 
-### Mobile (<= 850px)
-
-```text
+### Mobile
+~~~text
 ┌───────────────────────────────────┐
-│ Brand                     Backup  │
-│ [Menu] Page Context               │
+│ Brand                       Save  │
+│ [Navigation toggle] Offline state │
 ├───────────────────────────────────┤
-│ Page Title                        │
-│ Primary Action                    │
-│                                   │
-│ Content cards / forms             │
-│ Stack to one column               │
-│                                   │
-│ Sticky/visible action where needed│
+│ [Show / Hide global filters]      │
+│ Search                            │
+│ Page title                        │
+│ Context / primary action          │
+│ Single-column task content        │
 └───────────────────────────────────┘
-Drawer: right-side navigation, dismissible toggle + Escape + backdrop,
-with focus return to trigger. Drawer must never cover its own close control.
-```
+~~~
 
-## 1. Overview — Control Room
+Shared states: local saved / dirty / save error; online/offline; filter panel expanded/collapsed; empty results; toast; validation; import preview; print mode. No cloud sync or account avatar should be implied.
 
-### Desktop
+## 1. Home — Operational overview
 
-```text
+~~~text
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ FOOD SAFETY ATLAS / CONTROL ROOM       [Create audit scope]                 │
-│ Page title + concise purpose                                                 │
+│ Headline: من أرض المصنع إلى قرار موثّق.                 [New audit]         │
+│ Short explanation of local food-safety audit workspace                      │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ CONTEXT SPINE: Workspace | Facility | Product / Process | Local data state  │
-├───────────────────────────────────────────────┬─────────────────────────────┤
-│ PROCESS ATLAS                                 │ ACTION RAIL                 │
-│ [Interactive process map / 2D fallback]       │ 01 Inspection queue         │
-│ [Zone details + accessible list alternative] │ 02 Findings / CAPA           │
-│ [Legend + selection state]                   │ 03 References                │
-│                                               │ Data trust / prototype note │
-├───────────────────────────────────────────────┴─────────────────────────────┤
-│ WORKSPACE SIGNALS (source, denominator, scope, window)                      │
-│ [Assessed] [Open findings] [Progress] [Pending evidence]                    │
-├───────────────────────────────────────┬─────────────────────────────────────┤
-│ WORKFLOW                               │ QUALITY GATES                       │
-│ Scope → Inspect → CAPA → Report        │ Reference / Evidence / Closure      │
-└───────────────────────────────────────┴─────────────────────────────────────┘
-```
-
-Rules: never show invented activity, users, completion or compliance metrics. If sample data is active, label it as sample. Each metric links to its source records and shows scope/denominator/time window.
-
-## 2. Scope Setup
-
-### Desktop
-
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Define facility and audit scope                          [Save scope]       │
-├───────────────────────────────────────┬─────────────────────────────────────┤
-│ SCOPE FORM                            │ LIVE SCOPE SUMMARY                  │
-│ 1 Industry        [Select]            │ Facility: not selected              │
-│ 2 Facility type   [Select]            │ Product: not selected               │
-│ 3 Product         [Select]            │ Process: not selected               │
-│ 4 Process / Line  [Select]            │ Audit type / standard edition       │
-│ Site name         [Text]              │ Validation state                    │
-│ Audit type        [Select]            │                                     │
-│ Standard edition [Select]            │ [Reset scope]                       │
-│ Notes             [Textarea]          │                                     │
-│ [Save and continue]                   │                                     │
-└───────────────────────────────────────┴─────────────────────────────────────┘
-```
-
-Mobile: one column; scope summary becomes a collapsible summary below the form; save action remains visible after the final field. Child selectors remain disabled until parent values exist. Parent changes clearly explain which descendant choices will be cleared.
-
-## 3. Inspection
-
-### Desktop
-
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Inspection / Requirement assessment                     [Scope context]     │
+│ PROCESS ILLUSTRATION (clearly labelled illustrative)                        │
+│ [Receive] [Process] [Pack] → contextual note on selected zone               │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ Search [________________] Status [All v] Group [All v] [Clear filters]      │
-├──────────────────────────────────────┬──────────────────────────────────────┤
-│ REQUIREMENT QUEUE                    │ REQUIREMENT DETAIL                   │
-│ ID / title / group / status          │ Requirement title                    │
-│ [row]                                │ Source / Edition / Clause             │
-│ [row selected]                       │ Applicability + verification state   │
-│ [row]                                │ Assessment result                    │
-│                                      │ [Conformity] [Observation] [NC]       │
-│                                      │ Evidence type / note / attachment*   │
-│                                      │ [Save assessment]                     │
-└──────────────────────────────────────┴──────────────────────────────────────┘
-*Attachment upload is not currently implemented; do not display as functional.
-```
-
-Mobile: queue first, detail opens as a full-width panel below/next screen; filters wrap and remain visible; result controls are full-width; evidence text is not hidden behind sticky actions.
-
-## 4. Findings & CAPA
-
-### Desktop
-
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Findings & CAPA                                           [New finding]      │
-├──────────────────────────────────────┬──────────────────────────────────────┤
-│ FINDINGS / CAPA QUEUE                │ SELECTED CAPA                        │
-│ Search / Status / Risk               │ Linked requirement + evidence        │
-│ [Finding row / state / due date]     │ 01 Containment                       │
-│ [Finding row / state / due date]     │ 02 Root cause                        │
-│ [Finding row / state / due date]     │ 03 Corrective action + owner         │
-│                                      │ 04 Implementation evidence            │
-│                                      │ 05 Independent effectiveness check   │
-│                                      │ [Save] [Request review] [Close*]     │
-└──────────────────────────────────────┴──────────────────────────────────────┘
-*Close remains disabled until evidence and independent effectiveness gates pass.
-```
-
-Mobile: queue cards stack; CAPA detail uses a stepper with current stage and completion state; preserve entered values when moving between stages; show why a stage is blocked.
-
-## 5. Standards & References
-
-```text
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Standards & References                                    [Add source]*     │
+│ REAL DATABASE SIGNALS                                                       │
+│ Audits | Assessed items | Open NCs | Documents                               │
+│ Coverage | Assessment states | NC stages                                    │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ Search [____________] Family [All v] Edition [All v] Verification [All v]   │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ Reference / Publisher | Edition | Date | License | Verification             │
-│ ISO / FSSC / Codex ...                                                      │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ SELECTED REFERENCE                                                          │
-│ Publisher + official source link                                            │
-│ Edition, amendment, publication date, access/license                        │
-│ Clause mapping + verification status + reviewer evidence                   │
-│ [Mark verified]* (restricted; requires evidence and independent review)    │
+│ Recent audits (organization, sector, standard, date, progress, NC count)    │
 └─────────────────────────────────────────────────────────────────────────────┘
-*Current prototype is informational only; no source-ingestion or verification workflow is implemented.
-```
+~~~
 
-Mobile: reference rows become cards with edition and verification state prominent; provenance detail opens below the selected card.
+Rules: figures derive from local database and current filters; no fake activity, no implied plant-specific layout. The process illustration is a teaching aid, not a site map.
 
-## 6. Documents
+## 2. Setup — Create a new audit
 
-### Current-state safe design
-
-```text
+~~~text
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ Document Control                                          [Not available]   │
+│ إعداد مراجعة جديدة                                      [Create audit]      │
+├──────────────────────────────────────┬──────────────────────────────────────┤
+│ CONTACT & ORGANIZATION               │ SCOPE SUMMARY                        │
+│ Contact name [____________]          │ Selected industry                    │
+│ Organization [____________]          │ Selected products (count + list)     │
+│ Country [v] City [____________]      │ Selected processes (count + list)   │
+│                                      │ Standard / PRP profile               │
+│ SCOPE                                │ Audit type / date                    │
+│ Industry [v]                         │ Selected modules                     │
+│ Products [Search] [Grouped picker]   │                                      │
+│ Selected product chips / clear       │                                      │
+│ Processes [Search] [Grouped picker]  │                                      │
+│ Selected process chips / clear       │                                      │
+│ Standard [v] PRP profile [locked/sel]│                                      │
+│ Audit type [v] Date [date]           │                                      │
+│ Modules [grouped checklist]          │                                      │
+│ [Create / Start audit]               │                                      │
+└──────────────────────────────────────┴──────────────────────────────────────┘
+~~~
+
+Mobile: progressive grouped form; searchable multi-pickers open as accessible sheet/list; selected counts and clear actions remain visible. Keep native underlying data synchronization and all current setup IDs.
+
+## 3. Audit — Execute review
+
+~~~text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Audit context: Organization • Location • Standard • Date • Scope            │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│ DOCUMENT CONTROL IS UNDER DEVELOPMENT                                       │
-│ No document upload, approval, revision control or secure storage is active. │
-│ Future scope: Library | Search | Revision | Review | Approval | History     │
-│ [Return to Overview]                                                        │
+│ Coverage: assessed / total | Yes | NC | N/A | Pending                       │
+│ Progress bar + explanation of denominator                                   │
+├───────────────────┬─────────────────────────────────────────────────────────┤
+│ SECTION NAV       │ QUESTIONS / REQUIREMENTS                                │
+│ Leadership        │ Search / status / reference filters                     │
+│ Support           │ ┌─────────────────────────────────────────────────────┐ │
+│ PRPs              │ │ Question text / status / evidence / clause fields   │ │
+│ HACCP             │ │ Primary ISO/standard reference                       │ │
+│ Operations        │ │ Related references / FSSC clause navigator            │ │
+│ Traceability      │ │ Evidence field and status controls                   │ │
+│ Lab / NC / etc.   │ └─────────────────────────────────────────────────────┘ │
+└───────────────────┴─────────────────────────────────────────────────────────┘
+~~~
+
+Mobile: section picker precedes question list; one question card at a time or a compact queue with clear detail expansion. Evidence and reference inputs remain reachable without horizontal scrolling. Keep all existing audit selectors and clause mapping hooks.
+
+## 4. NC & CAPA — Findings and corrective actions
+
+~~~text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ حالات عدم المطابقة والإجراءات التصحيحية                                     │
+├──────────────────────────────────────┬──────────────────────────────────────┤
+│ FINDING QUEUE                        │ FINDING / CAPA EDITOR                 │
+│ Audit / grade / status / due          │ Linked audit + clause/question       │
+│ Search / status filter                │ Description + grade + context        │
+│ [NC card: issue / owner / due]        │ Correction / containment              │
+│ [NC card]                             │ Root cause                            │
+│ [NC card]                             │ Corrective action + owner + due date  │
+│                                       │ Implementation evidence               │
+│                                       │ Effectiveness evidence                │
+│                                       │ Verifier + status + history            │
+│                                       │ [Save / cancel / apply advice]         │
+└──────────────────────────────────────┴──────────────────────────────────────┘
+~~~
+
+Mobile: list and editor become separate stacked sections; stage fields grouped in order; validation and closure gate remain explicit; do not imply verifier identity is authenticated.
+
+## 5. Library — Document workspace
+
+~~~text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ مكتبة الإجراءات والسجلات                                                   │
+├──────────────────────────────┬──────────────────────────────────────────────┤
+│ SEARCH / TYPE FILTER         │ DOCUMENT EDITOR                              │
+│ [Search] [Type v]            │ Title / Code / Type / Status                 │
+│ [Document card]              │ Purpose / Scope / Responsibilities           │
+│ [Document card]              │ Procedure / Monitoring / Records             │
+│ [Document card]              │ Verification / Approver / Approval date      │
+│                              │ [Save revision] [Print] [TXT export]         │
+│                              ├──────────────────────────────────────────────┤
+│                              │ LIVE DOCUMENT PREVIEW                        │
+└──────────────────────────────┴──────────────────────────────────────────────┘
+~~~
+
+Mobile: document list opens first; selecting an item moves to the editor; preview follows editor or opens a clearly labelled view. Avoid modal-first editing. State clearly that local draft/typed approval fields do not create authenticated signatures or an immutable approval audit trail.
+
+## 6. Reports & Data — Reporting, backup and restore
+
+~~~text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ التقارير وإدارة البيانات                                                   │
+├──────────────────────────────────────┬──────────────────────────────────────┤
+│ REPORT PREVIEW                       │ DATA ACTIONS                          │
+│ Organization / audit scope           │ [Print report]                        │
+│ Assessment coverage and results      │ [Export JSON backup]                  │
+│ Findings / grades / action status    │ [Choose JSON file to import]           │
+│ Document list / revisions            │ Last backup timestamp                 │
+├──────────────────────────────────────┴──────────────────────────────────────┤
+│ RESTORE PREVIEW (only after valid file selected)                            │
+│ Summary: audits / NCs / docs                                                 │
+│ [Cancel]                                   [Confirm replace current data]   │
 └─────────────────────────────────────────────────────────────────────────────┘
-```
+~~~
 
-Do not render nonfunctional upload, approval, edit or publish buttons. The current empty state is intentional until data model and permissions are implemented.
+Mobile: report content first, action buttons full width; restore preview must state replacement consequence and require explicit confirmation. Cancel preserves current records.
 
-## 7. Shared dialogs and system states
+## 7. Global filters
 
-- New CAPA modal: linked finding (read-only), title, owner (not identity-verified), due date, create/cancel.
-- Reset confirmation: explain what local state is reset; cancel is the safe default.
-- Save success: identify what was saved and whether it is local-only.
-- Validation error: field-level message plus summary; retain valid input.
-- Empty list: explain how to create/populate data without fabricating records.
-- Storage unavailable/quota: explain risk and prevent claiming persistence.
-- Unverified reference: visible warning and prevent use as confirmed audit criterion.
-- Offline/local state: show explicit local-only status, not cloud-sync iconography.
+Desktop: persistent horizontal filter region above route content; group search, industry, section, product, process, status and date range. Save/reset/share criteria are distinct actions.
+Mobile: collapsed by default with an explicit aria-expanded toggle; counts and current filter state remain visible. Sharing filters must not export site records.
 
-## 8. Design review checklist
+## 8. Shared states and dialogs
 
-- All six existing routes have a wireframe.
-- No existing feature is silently removed.
-- Future features are explicitly labeled and have no misleading active affordance.
-- Critical task has one clear primary action per stage.
-- Context survives route changes.
-- Responsive layout preserves task order and controls.
-- Keyboard focus order follows visual order.
-- Empty/error/blocked/success states are designed, not improvised.
-- PDD-01 and OP-01 review; Accessibility Specialist and QA Designer independently inspect before visual implementation.
+- Required-field error: field-level message, aria-invalid and aria-describedby.
+- Dirty form: visible unsaved state and beforeunload warning.
+- Save success/error: local-only wording.
+- Empty state: actionable and honest.
+- No matching results: preserve filters and offer clear/reset.
+- Reference needs review: warning and provenance visible.
+- CAPA gate blocked: explain missing fields/evidence.
+- Document draft/internal approval: label as local draft, not secure signature.
+- Restore preview: counts, validation, explicit cancel/confirm.
+- Offline: show local mode and storage limitations.
+- Reduced motion: transitions reduced without losing state feedback.
+
+## 9. Review checklist
+
+- All six canonical routes represented.
+- Every current functional field/control represented or mapped.
+- No IDs, data attributes, localStorage keys or workflows removed.
+- Prototype-only routes are not treated as replacements.
+- Mobile flow remains complete at 320px and text scaling.
+- Primary and secondary states defined.
+- Future capabilities clearly distinguished from current behavior.
