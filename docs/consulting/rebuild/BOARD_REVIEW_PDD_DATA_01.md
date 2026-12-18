@@ -126,3 +126,29 @@ The Board will not convert the Principal's instruction to return only after publ
 **Qualifications:** This is an implementation specification only. No IndexedDB database or normalized repository has yet been implemented. Local browser storage does not provide verified identity, multi-user authorization, tamper-proof audit logs or centralized backups. Cloud services remain deferred under the zero-cost constraint.
 
 **Next work:** DSA-01 implements the database adapter and repository layer on the isolated branch. IVV-01 creates executable tests for transactions, migration, backup/restore and hostile imports. IA-01 reviews storage-loss and privacy controls. No production data claim until these pass.
+
+
+## 8. Board review BR-UX-01 — Integrated Design Team and CTRL-UX-aligned workstream
+
+**Submission:** `CTRL_UX_METHOD_ADAPTATION_01.md`, `UX_RESEARCH_PERSONAS_JOURNEYS_01.md`, `INFORMATION_ARCHITECTURE_USER_FLOWS_01.md`, `WIREFRAMES_ALL_SCREENS_01.md`, `DESIGN_SYSTEM_ATLAS_01.md`, `DESIGN_TEAM_ACTIVATION_01.md`.
+
+### Specialist review
+- UXR-01: ACCEPT WITH LIMITATIONS — evidence is source-based; user archetypes are explicitly inferred and no customer interviews or analytics are claimed.
+- UXA-01: ACCEPT WITH REVISION — six existing routes mapped; IA and flows are proposed pending card sorting/tree testing and real-user validation.
+- SPD-01: ACCEPT FOR STRUCTURAL WIREFRAME BASELINE — all six current screens represented; high-fidelity implementation remains pending.
+- IXD-01: REVISE — mobile drawer dismissal and all interaction states must pass browser tests; current mobile close behavior was a blocker.
+- DSE-01: ACCEPT SYSTEM DIRECTION / IMPLEMENTATION INCOMPLETE — tokens and component contracts documented; full CSS/component adoption remains outstanding.
+- A11Y-01: HOLD — no complete keyboard/screen-reader/contrast audit evidence yet.
+- QAD-01: HOLD — browser suite has not passed end-to-end.
+
+### Design Director decision
+**ACCEPT DIRECTION / REVISE BEFORE VISUAL SIGN-OFF.** FOOD SAFETY ATLAS is the accepted identity direction. The submitted research/IA/wireframes/design-system documents are a usable design baseline, not evidence of final implementation or user validation. Two visual review iterations remain mandatory for primary screens.
+
+### Operations Manager decision
+**ACCEPT WITH CONDITIONS.** Preserve the current scope, inspection, CAPA, reference and local-backup behaviors. Keep documents as a clearly marked placeholder. Keep the local-only data warning. No feature may be visually presented as cloud, multi-user, secure evidence storage or controlled document approval until implemented and tested.
+
+### General Manager decision
+**PROCEED TO NEXT DESIGN/IMPLEMENTATION ITERATION; NO RELEASE AUTHORIZATION.** Continue sequentially. Fix the reproducible Playwright failures; implement the approved IA and wireframes across all six routes; complete design tokens and responsive interaction states; obtain independent accessibility and design QA acceptance. Main branch and current published app remain protected.
+
+### CTRL UX interpretation
+The Board accepts a CTRL-UX-aligned adaptation based on the public CTRL UX practice's stated evidence-over-assumptions, current-product audit, user-centered IA, accessibility and wireframing principles. The public source does not provide a formal, named proprietary step-by-step "CTRL-UX" method; no claim of certification or exact proprietary method is made.
