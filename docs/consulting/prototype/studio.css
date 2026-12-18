@@ -98,3 +98,8 @@
 .mobile-page-nav button{width:36px;height:34px;display:grid;place-items:center}
 .mobile-page-nav button svg{width:18px;height:18px}
 .mobile-page-nav button[aria-expanded="true"]{border-color:#4b766c;background:#18342f;color:#a9e0d0}
+
+/* Keep the accessible process-list fallback reachable in the Atlas panel. */
+.atlas-panel .scene-legend{display:flex;justify-content:flex-end;padding-top:4px}
+.atlas-panel .scene-legend span{display:none}
+.atlas-panel .scene-legend button{margin-right:0}
