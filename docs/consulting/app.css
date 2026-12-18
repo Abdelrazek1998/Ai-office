@@ -245,13 +245,13 @@ main{min-width:0;padding:30px clamp(16px,3.2vw,52px) 64px}
 /* Visual refinement: calm, high-clarity food-safety operations workspace */
 :root{
  --bg:#f2f6f4;--paper:#ffffff;--surface:#f8fbfa;--surface-2:#eaf1ee;
- --ink:#172d2a;--ink-2:#3c5650;--muted:#637a73;--muted-2:#50675f;
+ --ink:#172d2a;--ink-2:#3c5650;--muted:#536a62;--muted-2:#425a51;
  --line:#d9e5e0;--line-strong:#bdcec6;
  --brand:#14665f;--brand-hover:#10544e;--brand-ink:#ffffff;--brand-soft:#e6f3ef;
  --nav:#ffffff;--nav-2:#f2f7f4;--nav-text:#36534b;
  --success:#176b48;--success-bg:#e5f4eb;--warning:#87590a;--warning-bg:#fff4dc;
  --danger:#b33b36;--danger-bg:#fff0ee;--info:#176b80;--info-bg:#e8f4f7;
- --focus:#c36a32;--brass:#b77935;--brass-soft:#fbf1e6;
+ --focus:#c36a32;--brass:#85531b;--brass-soft:#fbf1e6;
  --shadow-sm:0 1px 3px #173b3010;--shadow:0 8px 24px #173b3010;--shadow-lg:0 18px 48px #173b3018;
 }
 .topbar{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom-color:#d5e2dc}
