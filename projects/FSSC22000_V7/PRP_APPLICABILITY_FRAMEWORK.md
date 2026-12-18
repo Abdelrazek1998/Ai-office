@@ -26,9 +26,13 @@ FSSC's official V7 FAQ explains that ISO 22002-100:2025 contains common PRPs and
 7. Review the applicability whenever products, processes, locations, or the Scheme/BoS decisions change.
 
 ## 3. Working hypothesis — not a site conclusion
-The user's professional background includes experience with biscuits, wafers, confectionery, gum, snacks, cakes, and related food manufacturing. These are useful examples for preparing interview prompts and process-hazard workshops only. They do not establish that any specific plant manufactures these products or that they are within its certification scope.
+Industry examples are for scenario design only. They do not establish that a specific plant manufactures those products or that they are within its certification scope. Use only approved site product/process records to determine category.
 
 If the site is confirmed as food manufacturing, the official FSSC V7 guidance identifies ISO 22002-100:2025 and ISO 22002-1:2025 as the applicable PRP pair. The precise category/subcategory must still be confirmed from the actual scope and technology.
+
+### Current BoS change control
+
+The December 2026 BoS Decision List records mandatory decisions #1–#5 with an effective date of 1 May 2027. Decision #3 updates the CI-1 description to include insect-derived products and the CIV-4 description to include snack products; decision #4 updates FI wholesale scope wording; decision #5 updates category I packaging scope to include active/intelligent packaging materials. Record the current category decision and separately assess the future-effective changes for transition readiness. Official list: https://www.fssc.com/wp-content/uploads/2026/04/BoS-list-FSSC-22000-V7_December-2026.pdf
 
 ## 4. PRP programme domains to assess
 The following are assessment workstreams, not a substitute for the licensed standards' complete text:
