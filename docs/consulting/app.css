@@ -383,3 +383,12 @@ main{padding-top:24px}
  .report-preview{padding:12px}
  .report-preview th,.report-preview td{padding:6px 4px;font-size:10px}
 }
+
+
+/* Collapsed global-filter summary should not retain the expanded explanatory block. */
+.global-filter.is-collapsed .global-filter-head{margin-bottom:0;align-items:center}
+.global-filter.is-collapsed .global-filter-head p{display:none}
+.global-filter.is-collapsed .filter-head-actions{flex-direction:row;align-items:center;gap:8px}
+@media(max-width:700px){
+ .global-filter.is-collapsed .filter-head-actions{flex-direction:row;align-items:center}
+}
