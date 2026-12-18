@@ -37,8 +37,17 @@ const server = http.createServer((req,res) => {
     if (parseFloat(animation) > 0.1) throw new Error("Reduced motion was not respected for the factory scene");
     await page.emulateMedia({reducedMotion:"no-preference"});
 
+    // Mobile sidebar is intentionally off-canvas until its menu is opened.
+    // Open it before selecting a page; the app closes it after navigation.
+    const openMobilePage = async name => {
+      await page.locator("#mobile-menu").click();
+      if (!(await page.locator(".app-shell").evaluate(el => el.classList.contains("menu-open")))) throw new Error("Mobile menu did not open before navigation");
+      await page.locator(`[data-page="${name}"]`).click();
+      if (await page.locator(".app-shell").evaluate(el => el.classList.contains("menu-open"))) throw new Error("Mobile menu did not close after navigation");
+    };
+
     // Scope cascade: parent changes must clear invalid descendants.
-    await page.locator('[data-page="scope"]').click();
+    await openMobilePage("scope");
     await page.locator("#industry").selectOption("storage");
     if (await page.locator("#facility").isDisabled()) throw new Error("Facility selector did not unlock after industry selection");
     if (await page.locator("#facility").inputValue() !== "") throw new Error("Changing industry did not clear facility");
@@ -76,7 +85,7 @@ const server = http.createServer((req,res) => {
     if (await page.locator("#metric-open").innerText() !== "1") throw new Error("Nonconformity did not create a linked CAPA record");
 
     // CAPA cannot close without effectiveness evidence.
-    await page.locator('[data-page="capa"]').click();
+    await openMobilePage("capa");
     await page.locator('[data-edit-capa]').first().click();
     await page.locator("#c-contain").fill("تم عزل الحالة");
     await page.locator("#c-cause").fill("لم يتم استكمال التحقق عند الاستلام");
@@ -93,7 +102,7 @@ const server = http.createServer((req,res) => {
 
     // Persistence and backup.
     await page.reload({waitUntil:"networkidle"});
-    await page.locator('[data-page="capa"]').click();
+    await openMobilePage("capa");
     if (!(await page.locator("#capa-list").innerText()).includes("مغلقة بعد التحقق")) throw new Error("Saved CAPA state did not survive reload");
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("fsos_prototype_v1")));
     if (!stored || !stored.items.some(x => x.id === "PRP-01" && x.status === "nonconform") || stored.capa.length !== 1) throw new Error("Local persistence record is incomplete");
@@ -103,7 +112,7 @@ const server = http.createServer((req,res) => {
     if (!download.suggestedFilename().endsWith(".json")) throw new Error("Backup export did not produce a JSON file");
 
     // 2D/list fallback and mobile navigation.
-    await page.locator('[data-page="overview"]').click();
+    await openMobilePage("overview");
     await page.locator("#scene-list").click();
     if (!(await page.locator("#scene-list-alt").isVisible())) throw new Error("Accessible alternative process list did not open");
     await page.locator("#mobile-menu").click();
