@@ -66,3 +66,12 @@ For the next task, retrieve this brief and the latest Operating Board, then veri
 **Authorized specialist role IDs:** FS-ISO-01, FS-FSSC-01, FS-PRP-01, FS-CODEX-01, FS-BRC-01, FS-MAP-01, RA-STD-01. These are virtual task roles, not human hires or credential claims. Competence evidence gate required.
 **Controlled records:** `docs/consulting/rebuild/EMERGENCY_BOARD_MEETING_EBM-FS-001.md`; `docs/consulting/rebuild/HR_SPECIALIST_ROLE_CHARTERS_FS-001.md`; Operating Board updated.
 **Next mandatory step:** HR-01 submits competence/evidence packs; PM-01/RA-STD-01 inventory all standard-related assets; then specialists verify source/edition availability before any content is entered. Zero-cost and copyright constraints remain absolute.
+
+
+## IIC-001 inspector reorientation — IIC-RVW-001 — 2026-12-19
+**KM-01 continuity update:** Independent inspector protocol was established and immediately applied to the EBM-FS-001 recovery plan. The document review found that the original recovery plan over-focused on standards catalogue recovery and omitted balanced work packages for data architecture implementation, operational workflows, CAPA/evidence integrity, persistence/migrations, security, UX validation, user/field validation and integrated product coverage.
+**Inspector decision:** REORIENT. This supersedes the sequencing emphasis of the initial EBM-FS-001 ten-step plan, but does not cancel containment decisions (HOLD on unverified normative content, preserve/inventory data, no merge/deploy).
+**Revised work packages:** A current-state inventory; B specialist/source competence; C bounded verified standards pilot; D domain model/data architecture; E operational workflow; F CAPA/evidence integrity; G local-first persistence/security; H UX/accessibility; I integrated product coverage/field simulation; J independent verification and Board gate.
+**GM-01 disposition:** HOLD broad implementation pending WP-A inventory and integrated backlog; bounded inventory, competence/source assessment and planning may proceed. No production release or live app replacement.
+**Controlled review:** `docs/consulting/rebuild/INDEPENDENT_INSPECTOR_COUNCIL_IIC-001.md`; `docs/consulting/rebuild/INDEPENDENT_INSPECTOR_REVIEW_IIC-RVW-001.md`.
+**Mandatory next action:** PM-01 and OP-01 produce the WP-A inventory and balanced backlog; inspectors challenge at steps 5 and 10 and whenever scope drifts. KM-01 must retrieve this addendum before any continuation.
