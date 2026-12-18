@@ -249,3 +249,11 @@ Verified repository artifacts:
 - Added dashboard storage-write error handling; Node syntax check passed (commit `e02e3a9cc156cb2bda1595db9181b75a7b2ff929`).
 
 **Verification still pending:** IVV technical review of clause mapping and matrix; independent human review of IA-01's own checklist; committed validator execution on the actual matrix; browser/mobile tests; site-specific legal/product/process evidence; workflow effectiveness challenge. No IA-002 corrective action is closed and no operational FSSC artefact is approved.
+
+
+## Validator execution and BoS follow-up — 2026-12-18
+
+- GitHub Actions run #50227288013 completed **SUCCESS** on commit `de3b5f11aba504e78c54e868b993cd33b042fb60`. The committed validator passed the actual repository matrix (27 data rows; exact 20-column schema; unique IDs; populated required fields; valid status prefixes; source IDs present). The test script passed the actual matrix and rejected all 8 negative fixtures: extra cell, missing cell, duplicate header, missing header, duplicate ID, blank required field, invalid status, and missing source ID. Job logs and step results were fetched and reviewed.
+- To protect the zero-cost requirement and avoid recurring hosted-runner usage, `.github/workflows/lab-matrix-validation.yml` was removed after this one successful run. Validator and tests remain in the repository for manual execution; no ongoing hosted automation is active. This run may count against GitHub's included Actions quota; account billing state was not accessible/verified.
+- The official December 2026 BoS list was rechecked. Decisions #3–#5 affect CI-1/CIV-4 descriptions, FI wholesale scope and Category I active/intelligent packaging scope, all effective 1 May 2027. IVV-002 now records these impacts and explicitly avoids assigning a site category without actual site activity evidence.
+- CAPA IA2-CA-05 and IA2-CA-12 are now execution-tested; independent technical review remains pending. No CAPA is closed and no site-use approval is granted.
