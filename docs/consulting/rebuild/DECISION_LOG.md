@@ -11,6 +11,11 @@
 | DEC-007 | 2026-12-19 | Maintain a strict 0 SAR / 0 USD budget and avoid billing-capable usage services | Principal | Mandatory zero-cost policy | Approved |
 | DEC-008 | 2026-12-19 | No deployment/public release without a separate explicit Principal approval | Principal | Protect public repository and user control | Approved |
 
+| DEC-009 | 2026-12-19 | Principal-facing communication is product-focused and non-technical; specialists debate implementation and present one integrated recommendation | GM-01 | Principal is the product owner/end user, not the technical implementer | Approved |
+| DEC-010 | 2026-12-19 | Phase 2 begins with bounded design exploration and technical prototypes; production build waits for architecture/3D review | GM-01 | Gate 1 review meeting M1-01 to M1-07 | Approved |
+| DEC-011 | 2026-12-19 | Do not execute GitHub Actions/CI until zero-cost billing safety is verified | GM-01 | Mandatory zero-cost policy | Approved |
+| DEC-012 | 2026-12-19 | No merge, deployment, publication or live-app change during the rebuild review phase | GM-01 | Protect live application and preserve user control | Approved |
+
 ## Decision record template
 - ID / date:
 - Request or issue:
