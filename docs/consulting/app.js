@@ -258,10 +258,10 @@ function formatClauseReference(clause,subclause){
 }
 function fsscScopeMatches(scopes,code){
  const group=code.startsWith("C")?"C":code.startsWith("F")?"F":code;
- const parent=code.startsWith("CIV-")?"CIV":code;
+ const parent=code.includes("-")?code.split("-")[0]:code;
  if(scopes.includes("ALL"))return true;
- if(scopes.includes("ALL_EXCEPT_FII"))return code!=="FII";
- if(scopes.includes("ALL_EXCEPT_I"))return code!=="I";
+ if(scopes.includes("ALL_EXCEPT_FII"))return parent!=="FII";
+ if(scopes.includes("ALL_EXCEPT_I"))return parent!=="I";
  return scopes.includes(code)||scopes.includes(parent)||(scopes.includes("C")&&group==="C")||(scopes.includes("F")&&group==="F");
 }
 function fsscClauseData(a){
