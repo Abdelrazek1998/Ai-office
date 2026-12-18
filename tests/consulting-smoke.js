@@ -62,6 +62,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
   if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing"||!(await page.locator("#prp-profile").isDisabled()))throw new Error("FSSC V7 did not lock the correct PRP profile for CIV-4");
+  const dLabel=await page.locator("#industry option[value=\"D\"]").innerText();
+  const animalScopeNote=await page.locator(".industry-scope-note").innerText();
+  if(!dLabel.includes("غير المنزلية")||!animalScopeNote.includes("لا تختَر D")||!animalScopeNote.includes("CIV"))throw new Error("FSSC V7 animal-food category scope is ambiguous");
   const ci1Label=await page.locator("#industry option[value=\"CI-1\"]").innerText();
   const civ4Label=await page.locator("#industry option[value=\"CIV-4\"]").innerText();
   if(ci1Label.includes("الحشرات")||!civ4Label.includes("اعتبارًا من 1 مايو 2027"))throw new Error("Future-effective BoS scope changes are presented as already effective");
