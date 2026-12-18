@@ -107,7 +107,7 @@
 /* Keep the mobile navigation toggle above the dimming layer and outside the right-side drawer. */
 @media(max-width:850px){
  /* The menu control must remain above the drawer backdrop so the drawer can always be dismissed. */
- .mobile-page-nav{position:fixed;top:13px;left:68px;z-index:30;direction:ltr;justify-content:flex-start;margin:0}
+ .mobile-page-nav{position:fixed;top:13px;left:12px;z-index:30;direction:ltr;justify-content:flex-start;margin:0}
  .mobile-page-nav span{display:none}
  .mobile-page-nav button{width:36px;height:36px;box-shadow:0 4px 16px #0006}
 }
