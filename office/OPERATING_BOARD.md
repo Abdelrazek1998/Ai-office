@@ -346,7 +346,7 @@ The new browser workflow is designed for the isolated rebuild branch, standard p
 - Step 6: toolchain run #10 artifact inspected; FAIL findings retained without suppressions — COMPLETE.
 - Step 7: axe findings triaged. Repeated low contrast on route views was caused by scanning during the 200ms page reveal; separate real issues were missing accessible names, document-card heading order and undersized FSSC reference link target — COMPLETE.
 - Step 8: test now uses reduced-motion from browser-context creation and waits for active animations to settle; generated audit selects and document filter have explicit accessible names; document card title uses h3; FSSC links have a 32px minimum target and responsive layout. All source read-backs verified — COMPLETE.
-- Step 9: exact-commit toolchain and canonical regression — IN PROGRESS. Toolchain run #14 ID 50409155018 was queued; canonical quality run #320 ID 50409137568 was in progress at last observation.
+- Step 9: exact-commit toolchain and canonical regression — IN PROGRESS. Toolchain run #14 completed FAIL with one mobile `#nc-clause` target-size defect; the other 11 route/viewport states were clean. Canonical quality run #320 passed on its exact earlier commit. FE-01 fixed route scroll retention in `go(p)`; toolchain run #15 ID 50409384984 and canonical run #321 ID 50409385058 were queued on commit `0cd42658a4eeeb83650bec383b8d759f36f6fb1e`.
 - Step 10: IVV-01 / IA-01 independent review, Board meeting and GM-01 final disposition — NOT STARTED.
 
 **Execution evidence:** `docs/consulting/rebuild/EXECUTION_LOG_DEV_ENV_001_CYCLE_02.md`.  
