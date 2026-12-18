@@ -176,3 +176,28 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Created and read-back verified:** `projects/FSSC22000_V7/LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md` (source IDs SRC-01 to SRC-19 and LAB-001–027 mapping). Updated `LABORATORY_TESTING_MASTER_PLAN.md` with mandatory source-traceability control. README and document register updated.
 
 **Next actions:** IVV-01 independently review source mapping; RA-01 verify current BoS list and Saudi legal adoption; FS-01 complete product/material-specific rows only after actual site data, specifications, HACCP and method capability are supplied. GM-01 keeps the schedule on HOLD pending authorized site approval.
+
+
+## Management review and inspection — LAB-003 — 2026-12-18
+
+**Management decision:** REVISE / HOLD. The prior laboratory plan delivery bypassed required technical and internal inspection; IVV-01/IA-01 were listed as future reviewers without completed review records. GM-01's quality gate failed to distinguish assignment from completed review. This is recorded as an office management corrective action.
+
+**Roles engaged in this active-session review:**
+- GM-01: management gate review; decision REVISE/HOLD.
+- FS-01: technical content assessment; framework may continue as draft only.
+- RA-01: source/legal verification gaps recorded; current FSSC BoS and Saudi legal adoption remain open.
+- IVV-01: technical verification findings recorded; methods, criteria, sampling and frequencies are not approved without site evidence.
+- IA-01: desk-based document/workflow inspection; found missing review records and malformed CSV rows. Not a factory audit.
+- OP-01: operational applicability held pending actual site records.
+- PM-01: dependency list and open actions recorded.
+- KM-01: ledger updated for next-session continuity.
+
+**Objective correction:** `LAB-F-01_MASTER_SAMPLING_TESTING_MATRIX.csv` repaired and read-back verified. It now contains 27 data rows and 20 consistently parsed CSV fields. Five malformed rows (LAB-010, LAB-011, LAB-012, LAB-016, LAB-018) were repaired. Two fields added: `Reference_IDs_and_Exact_Clauses` and `Review_Status`. All rows remain explicitly HOLD pending site-specific completion and approval.
+
+**Review artifact:** `projects/FSSC22000_V7/LAB-003_MANAGEMENT_QUALITY_AND_INTERNAL_INSPECTION_REPORT.md`, created and read-back verified (commit `f2dc9d2fb6ae71ca6d0e350d36c351a65aa38f53`). Matrix correction commit `92818616e284b5950d8c8ff8c11b2e0ba32b7834`.
+
+**Open major actions:** legal source/current edition verification; confirmed FSSC category and products; exact product-specific criteria and sampling plans; controlled methods/versions and lab competence; risk-based frequency and sample quantities; verified line/process/utility/environment maps; approved specifications and HACCP records; authorized management approval.
+
+**Integrity limitation:** Role-based review passes were executed sequentially by the assistant during this active session. This is not an independent human review, accredited lab assessment, certification audit or physical factory inspection. No background agents are running.
+
+**Next-session mandatory gate:** KM-01 briefs all roles on LAB-003; GM-01 issues task-specific acceptance criteria before assigning; FS-01/RA-01 produce sourced row-level technical data; IVV-01 reviews it; IA-01 inspects the records and controls without auditing its own work; OP-01 confirms operational facts; GM-01 accepts/rejects and only then reports to PCH-01/Principal.
