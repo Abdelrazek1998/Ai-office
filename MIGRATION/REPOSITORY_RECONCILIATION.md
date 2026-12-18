@@ -6,8 +6,9 @@
 
 ## Verified state
 
-- `Ai-office` is reachable and its default-branch `README.md` currently contains only the repository title.
-- `Ai-office` does not currently contain the known `employees/ROSTER.md` or `office/ZERO_COST_POLICY.md` paths.
+- `Ai-office` is reachable and write access is verified.
+- The target contains a partial set of governance and role files, including OFFICE_CHARTER.md, AGENTS.md, ROSTER.md, selected role charters, and ZERO_COST_POLICY.md.
+- The target now also contains KM-01 continuity controls and the activity/handoff ledger.
 - `Office-ai` contains the developed AI Office baseline, including role definitions, workflows, FSSC 22000 V7 workstream, dashboard, design system, upstream skills register, and the mandatory zero-cost policy.
 - Read and write access to both repositories was verified in this review by creating and reading back this plan file.
 
@@ -23,7 +24,7 @@
 
 ## Next execution sequence
 
-- Write permission is verified; proceed with the first content migration batch.
+- Continue the first governance/role batch by comparing all target files with the source and filling only confirmed gaps.
 - Migrate governance and role files first.
 - Migrate workflows, templates, office controls, and knowledge policies next.
 - Migrate the FSSC 22000 V7 project documentation after checking for sensitive site-specific data.
@@ -32,4 +33,4 @@
 
 ## Current status
 
-**Planning only.** No files have yet been copied from `Office-ai` to `Ai-office` as part of this reconciliation.
+**PARTIAL MIGRATION — IN PROGRESS.** A subset of governance and role files is present in the target, and the memory/continuity controls have been added and read-back verified. The full source baseline has not been migrated. Existing files must be compared by content and SHA; do not infer that matching role files mean the complete office is present.
