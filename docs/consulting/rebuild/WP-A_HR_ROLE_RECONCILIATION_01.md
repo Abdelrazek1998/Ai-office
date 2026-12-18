@@ -7,7 +7,7 @@
 **Oversight:** PCH-01  
 **Planning interface:** PM-01  
 **Date:** 2026-12-19  
-**Status:** ROLE MAP PROPOSED — competence evidence and Board approval pending  
+**Status:** CONSOLIDATED ROSTER IMPLEMENTED — competence evidence and GM-01 acceptance pending  
 **Evidence baseline:** branch `rebuild/consulting-app-from-zero`; roster and role charters read from repository.
 
 ## 1. HR finding
@@ -98,7 +98,12 @@ HR-01 will track per role/task:
 
 No numeric performance score is fabricated before completed task evidence exists. A title, prior model-generated analysis or self-description is not competence evidence. Technical competence is established only by a reproducible work sample and independent review; external credentials are never inferred.
 
-## 6. Open HR actions
+## 6. Completed HR actions
+
+- HR-WP-A-01: consolidated master roster committed to `employees/ROSTER.md` at `804e04a49aaf29368439415aba7cb57e8e78fdd0`; includes core office, specialist, inspector, design and engineering roles, reporting lines, aliases and competence caveats.
+- HR-WP-A-03: proposed alias consolidation recorded in the roster: DD-01 merged into PDD-01; UX-01 retained as execution-capability alias, not separate approval authority.
+
+## 7. Open HR actions
 
 | Task ID | Owner | Deliverable | Acceptance |
 |---|---|---|---|
@@ -108,7 +113,7 @@ No numeric performance score is fabricated before completed task evidence exists
 | HR-WP-A-04 | HR-01 + PM-01 | Department assignment/RACI for Stage 1 planning | Every Stage 1 task has one accountable owner and independent reviewer |
 | HR-WP-A-05 | HR-01 | Performance and workload register | Actual evidence only; workload checked across all product domains |
 
-## 7. HR recommendation to GM-01
+## 8. HR recommendation to GM-01
 
 1. Accept the role map as a working structure, not a competence certification.
 2. Approve PDD-01 as the single design authority and merge DD-01 as a legacy alias.
