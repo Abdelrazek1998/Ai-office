@@ -220,3 +220,22 @@ main{min-width:0;padding:30px clamp(16px,3.2vw,52px) 64px}
 .reference-catalogue{display:grid;gap:8px;margin:12px 0;padding:12px;border:1px solid var(--line,#d9e0e8);border-radius:12px;background:var(--surface-soft,#f7f9fc)}
 .reference-catalogue small{color:var(--muted,#667085);line-height:1.6}
 .reference-chip{display:inline-flex;margin:3px;padding:5px 9px;border-radius:999px;background:#eef3fb;color:#284c7c;font-size:.78rem}
+
+/* Unified workspace filters — functional, compact and responsive */
+.global-filter{margin:0 0 22px;padding:18px 20px;background:#fff;border:1px solid #dce4ea;border-radius:16px;box-shadow:0 8px 24px #172b3a0a}
+.global-filter-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.global-filter-head h2{margin:3px 0;font-size:17px;color:#172b3a}
+.global-filter-head p{margin:0;color:#687b89;font-size:12px}
+.filter-live-count{white-space:nowrap;padding:7px 11px;border-radius:9px;background:#e9efff;color:#2456d7;font-size:12px;font-weight:800}
+.global-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.global-filter-grid label{display:grid;gap:5px;color:#405465;font-size:11px;font-weight:700}
+.global-filter-grid input,.global-filter-grid select{width:100%;min-width:0;height:40px;padding:7px 10px;border:1px solid #dce4ea;border-radius:8px;background:#fbfcfd;color:#172b3a;font-size:12px}
+.global-filter-grid .filter-search{grid-column:span 2}
+.global-filter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+#gf-feedback{color:#18794e;font-size:11px;overflow-wrap:anywhere}
+.hero-art{display:none!important}
+.hero{padding:30px 34px}
+.question{border:1px solid #dce4ea;border-right:4px solid #2456d7;border-radius:12px;background:#fff;box-shadow:0 4px 16px #172b3a08;padding:16px;margin:12px 0}
+.question-top{align-items:flex-start}
+@media(max-width:900px){.global-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.global-filter-grid .filter-search{grid-column:span 2}}
+@media(max-width:520px){.global-filter{padding:14px}.global-filter-head{display:block}.filter-live-count{display:inline-flex;margin-top:9px}.global-filter-grid{grid-template-columns:1fr}.global-filter-grid .filter-search{grid-column:auto}.global-filter-actions>*{flex:1 1 auto}.global-filter-actions #gf-feedback{flex-basis:100%}}
