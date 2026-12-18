@@ -29,3 +29,7 @@
 | DEC-013 | 2026-12-19 | Principal ratified Board Resolution BR-001; proceed with Phase 2 design exploration and isolated prototypes under its conditions. Production build and public release remain separately gated | Principal | Explicit approval in project conversation | Ratified |
 
 | DEC-014 | 2026-12-19 | Delegate project operating, technical, design, sequencing, implementation and internal acceptance authority to the Board; Board controls release decision only after all gates, with 0-cost/privacy/security constraints retained | Principal | Explicit delegation in project conversation | Active |
+
+
+| DEC-015 | 2026-12-19 | Establish PDD-01 as dedicated Product Design Director with authority over product identity, dashboard, interaction system and iterative design critique; design must be data-model-aware and independently verified | Principal delegation / GM-01 execution | User explicitly directed a specialist to own database-aware product design, imagine iconic controls/dashboard, guide designers, inspect work and iterate | Active |
+| DEC-016 | 2026-12-19 | Adopt local-first IndexedDB behind typed repository interfaces as the proposed first production persistence layer; defer hosted database/API/auth/object storage until current no-billing-risk review and required approval | GM-01 / DSA-01 recommendation | Current rebuild is static-only; GitHub Pages is not a secure API/database host; mandatory zero-cost constraint | Approved direction; implementation pending |
