@@ -231,3 +231,21 @@ Verified repository artifacts:
 **Source check:** Official FSSC Scheme V7 and December 2026 BoS Decision List were reviewed. December BoS decisions #1–#5 are mandatory and effective 1 May 2027; scope/category changes must be recorded with effective-date distinction.
 
 **Release gate:** FSSC registers, IA checklist and laboratory matrix remain draft/HOLD. No site audit, certification readiness, legal compliance or operational release claim is authorized. No corrective changes to findings have been made yet; next action is to issue owner-specific CAPA and correct the identified defects after this review baseline.
+
+
+## IA-002 corrective-action execution update — 2026-12-18
+
+**CAPA register:** `projects/FSSC22000_V7/IA-002_CORRECTIVE_ACTION_PLAN.md` created/read-back verified (latest commit `793e612f6899e6853c05df917665a104190b2bc8`).
+
+**Document-level corrections completed/read-back:**
+- Rebuilt `FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv` with 18 clause rows and subclause/category applicability (commit `d1baefb481daf0e931c69a1d7ca63bf8ccca5339`).
+- Added December 2026 BoS Decisions #1–#5 and effective-date impact to source control (commit `07643fae3ca7dbf873de00e60b94f798b09f9147`).
+- Expanded IA checklist with clause-level prompts including 2.5.14, 2.5.17 and conditional 2.5.18 (commit `763b709935a0f22e7ae63525ac8a9825f51e2183`).
+- Corrected matrix references and added source-register IDs to all 27 rows (commit `f139299fc0b3a9ee9af6f92f16e1fa97f531e44f`).
+- Replaced validator with strict exact 20-column schema logic (commit `972175c48d58f867235052562fda572601211f6c`).
+- Aligned task card, GM charter and office charter quality gate; corrected dashboard internal links to canonical Ai-office (commits `0685bae06321a0c2d58e4332c42312e2744f715c`, `e98a976768520559b9afe3efaf4baf28439d0071`, `91314e3298dd5f7b65aa8881be14448f3501010b`, `7532ad4bf09cee27f4dc3288674d390986c23672`).
+- Removed personal-context line from PRP framework and cleaned project README; added BoS source to laboratory source register and ATP/2.5.12 limitations to lab plan.
+- Extended document register to FSMS-033 (33 rows, 11 columns) (commit `936486fb0e96af9fb81618425772a46bb9f63f49`).
+- Added dashboard storage-write error handling; Node syntax check passed (commit `e02e3a9cc156cb2bda1595db9181b75a7b2ff929`).
+
+**Verification still pending:** IVV technical review of clause mapping and matrix; independent human review of IA-01's own checklist; committed validator execution on the actual matrix; browser/mobile tests; site-specific legal/product/process evidence; workflow effectiveness challenge. No IA-002 corrective action is closed and no operational FSSC artefact is approved.
