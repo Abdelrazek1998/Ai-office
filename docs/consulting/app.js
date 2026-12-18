@@ -138,6 +138,27 @@ function ncGateMessage(n,next){
  }
  return missing.length?"لا يمكن نقل الحالة إلى «"+next+"» قبل استكمال: "+missing.join("، ")+".":"";
 }
+function openNC(id){
+ const n=db.ncs.find(x=>x.id===id);if(!n)return;
+ $("#nc-edit-id").value=n.id;$("#nc-audit").value=n.auditId||"";$("#nc-audit").onchange();
+ $("#nc-clause").value=n.clause||"";$("#nc-related").value=n.relatedClauses||"";
+ $("#nc-question").value=n.questionId||"";$("#nc-description").value=n.description||"";
+ $("#nc-grade").value=n.grade||"Minor";$("#nc-context").value=n.context||"internal";
+ $("#nc-correction").value=n.correction||"";$("#nc-root").value=n.root||"";
+ $("#nc-action").value=n.action||"";$("#nc-owner").value=n.owner||"";$("#nc-due").value=n.due||"";
+ $("#nc-implementation").value=n.implementationEvidence||"";$("#nc-effectiveness").value=n.effectiveness||"";
+ $("#nc-verifier").value=n.verifier||"";$("#nc-status").value=n.status||"مفتوحة";
+ $("#nc-form-title").textContent="تعديل حالة عدم المطابقة";
+ $("#nc-submit-btn").textContent="حفظ تحديث الحالة";
+ $("#nc-cancel-edit").hidden=false;
+ $("#nc-form").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function resetNCEditor(){
+ $("#nc-form").reset();$("#nc-edit-id").value="";
+ $("#nc-form-title").textContent="تسجيل حالة عدم مطابقة جديدة";
+ $("#nc-submit-btn").textContent="حفظ حالة عدم المطابقة";
+ $("#nc-cancel-edit").hidden=true;deadlineHint();
+}
 function renderNC(){
  const sel=$("#nc-audit");
  sel.innerHTML=db.audits.map(a=>'<option value="'+a.id+'">'+esc(a.org)+' – '+esc(a.standard)+'</option>').join("")||'<option value="">لا توجد مراجعة</option>';
@@ -153,7 +174,7 @@ function renderNC(){
   '<p><b>الوثائق المقترحة:</b> '+esc((n.suggestions||[]).join("، ")||"راجع مكتبة الوثائق")+'</p>'+
   '<label class="muted">حالة المتابعة <select data-nc-status="'+n.id+'"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label>'+
   (history.length?'<details class="nc-history"><summary>سجل التغييرات ('+history.length+')</summary>'+history.map(h=>'<p>'+esc(h.status||"تحديث")+' • '+esc(h.at?new Date(h.at).toLocaleString("ar-SA"):"وقت غير مسجل")+'</p>').join("")+'</details>':'<p class="muted">سجل انتقالات الحالة غير متاح لهذه الحالة القديمة.</p>')+
-  '<button class="secondary" data-nc-delete="'+n.id+'">حذف الحالة</button></article>'
+  '<div class="nc-card-actions"><button class="secondary" data-nc-edit="'+n.id+'">تعديل الأدلة والخطة</button><button class="secondary" data-nc-delete="'+n.id+'">حذف الحالة</button></div></article>'
  }).join(""):'<div class="empty-state">لا توجد حالات عدم مطابقة مسجلة.</div>';
  $$("[data-nc-status]").forEach(el=>{
   const n=db.ncs.find(x=>x.id===el.dataset.ncStatus);if(!n)return;
@@ -166,6 +187,7 @@ function renderNC(){
    if(save()){renderNC();renderHome();toast("تم تحديث مرحلة الحالة وتسجيل الانتقال.")}
   };
  });
+ $$("[data-nc-edit]").forEach(b=>b.onclick=()=>openNC(b.dataset.ncEdit));
  $$("[data-nc-delete]").forEach(b=>b.onclick=()=>{
   if(confirm("حذف الحالة نهائيًا من هذا الجهاز؟")){db.ncs=db.ncs.filter(n=>n.id!==b.dataset.ncDelete);save();renderNC();renderHome()}
  });
@@ -177,15 +199,29 @@ $("#nc-audit").onchange=()=>{const a=db.audits.find(x=>x.id===$("#nc-audit").val
 $("#nc-question").onchange=()=>{const a=db.audits.find(x=>x.id===$("#nc-audit").value),q=a?.sections.flatMap(s=>s.items).find(x=>x.id===$("#nc-question").value);if(q){$("#nc-clause").value=[q.referenceStandard||a.standard,q.clause,q.subclause].filter(Boolean).join(" – ");$("#nc-related").value=q.relatedClauses||""}};
 $("#nc-form").onsubmit=e=>{
  e.preventDefault();
- const a=db.audits.find(x=>x.id===$("#nc-audit").value),desc=$("#nc-description").value.trim();
+ const a=db.audits.find(x=>x.id===$("#nc-audit").value),desc=$("#nc-description").value.trim(),editId=$("#nc-edit-id").value;
  if(!desc){toast("أدخل وصف الحالة والدليل.");$("#nc-description").focus();return}
  const suggestions=db.docs.filter(d=>/CAPA|عدم المطابقة|مراقبة|تنظيف|تتبع|استلام|معدن|وثائق/i.test(d.title+" "+d.desc)).slice(0,5).map(d=>d.code+" – "+d.title);
- const n={id:uid(),auditId:a?.id||"",clause:$("#nc-clause").value.trim(),relatedClauses:$("#nc-related").value.trim(),questionId:$("#nc-question").value,description:desc,grade:$("#nc-grade").value,context:$("#nc-context").value,correction:$("#nc-correction").value.trim(),root:$("#nc-root").value.trim(),action:$("#nc-action").value.trim(),owner:$("#nc-owner").value.trim(),due:$("#nc-due").value,implementationEvidence:$("#nc-implementation").value.trim(),effectiveness:$("#nc-effectiveness").value.trim(),verifier:$("#nc-verifier").value.trim(),status:$("#nc-status").value,suggestions,created:new Date().toISOString(),history:[{status:$("#nc-status").value,at:new Date().toISOString()}]};
- const reason=ncGateMessage(n,n.status);
- if(reason){toast(reason);return}
- db.ncs.push(n);
- if(save()){e.target.reset();deadlineHint();renderNC();renderHome();toast("تم حفظ حالة عدم المطابقة مع سجلها الأولي.")}
+ const now=new Date().toISOString(),status=$("#nc-status").value;
+ const fields={auditId:a?.id||"",clause:$("#nc-clause").value.trim(),relatedClauses:$("#nc-related").value.trim(),questionId:$("#nc-question").value,description:desc,grade:$("#nc-grade").value,context:$("#nc-context").value,correction:$("#nc-correction").value.trim(),root:$("#nc-root").value.trim(),action:$("#nc-action").value.trim(),owner:$("#nc-owner").value.trim(),due:$("#nc-due").value,implementationEvidence:$("#nc-implementation").value.trim(),effectiveness:$("#nc-effectiveness").value.trim(),verifier:$("#nc-verifier").value.trim(),status,suggestions};
+ if(editId){
+  const existing=db.ncs.find(x=>x.id===editId);if(!existing){toast("الحالة المطلوبة غير موجودة.");return}
+  const updated={...existing,...fields},reason=ncGateMessage(updated,status);
+  if(reason){toast(reason);return}
+  const previous=existing.status||"مفتوحة";
+  Object.assign(existing,fields);
+  existing.history=Array.isArray(existing.history)?existing.history:[];
+  if(previous!==status)existing.history.push({status,at:now});
+  existing.updatedAt=now;
+  if(save()){resetNCEditor();renderNC();renderHome();toast("تم حفظ تحديث الأدلة والخطة.")}
+ }else{
+  const n={id:uid(),...fields,created:now,history:[{status,at:now}]};
+  const reason=ncGateMessage(n,status);if(reason){toast(reason);return}
+  db.ncs.push(n);
+  if(save()){resetNCEditor();renderNC();renderHome();toast("تم حفظ حالة عدم المطابقة مع سجلها الأولي.")}
+ }
 };
+$("#nc-cancel-edit").onclick=resetNCEditor;
 function docContent(d){return d.content||{}}
 function docPreviewHTML(d){
  const c=docContent(d),sections=[["الغرض",c.purpose||d.desc],["النطاق",c.scope],["المسؤوليات والصلاحيات",c.responsibilities],["خطوات التنفيذ",c.procedure],["المراقبة ومعايير القبول",c.monitoring],["السجلات والنماذج المرتبطة",c.records],["التحقق ومراجعة الفاعلية",c.verification]];
