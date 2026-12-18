@@ -1,106 +1,119 @@
-# UX Research, User Hypotheses & Journeys — 01
+# UX Research, User Hypotheses & Journeys — 02 (Canonical App)
 
-Status: DESK-RESEARCH BASELINE / NOT HUMAN-VALIDATED
+Status: SOURCE-BASED RESEARCH BASELINE / NOT HUMAN-VALIDATED
 Owner: UX Researcher; reviewers: Senior Product Designer, Operations Manager, Food Safety Specialist
-Product: Solutions Online — Food Safety Atlas
+Product: FOOD SAFETY ATLAS — Operations Studio
 Date: 2026-12-19
 
 ## 1. Evidence boundary
 
-This synthesis is grounded in the repository's current prototype, its six rendered page sections, its current controls and data structures, and the product's stated food-safety inspection/CAPA/document workflows. It is not based on customer interviews, production analytics, recordings or a field study. The roles below are **target-user hypotheses**, not verified customer demographics or direct quotations.
+This synthesis is grounded in the canonical six-route app in docs/consulting/index.html, its app.js data model and workflows, its audit-library files, existing design-rebuild critique and automated test suite. It is not based on customer interviews, production analytics, session recordings or a field study. Roles below are target-user hypotheses, not verified customer demographics or direct quotations.
 
-Observed current prototype:
-- Six navigable page sections: Overview, Scope, Inspection, CAPA, References, Documents.
-- Scope cascading selectors: industry → facility → product → process.
-- Inspection search, status and group filters; requirement detail/result/evidence entry.
-- CAPA list and modal/action workflow with closure gate.
-- Reference status labels explicitly warn that edition/clause verification is incomplete.
-- Documents view is an explicit under-construction empty state.
-- Local browser storage and JSON backup; no real sign-in, shared workspace, hosted database, cloud sync, or secure evidence repository is implemented.
-- No production analytics or real organizational data is present.
+Observed canonical routes and behavior:
+- Home: local database metrics, audit insights, recent audits, illustrative process-zone interaction.
+- Setup: contact and organization, country/city, industry, searchable multi-select products/processes, standard, FSSC PRP profile, audit type/date and modules.
+- Audit: audit context, sections, question statuses, evidence, reference fields, FSSC V7 clause navigator and related references.
+- NC/CAPA: linked audit/question, grade, context, correction, root cause, action, owner, due date, implementation/effectiveness evidence, verifier, status and history.
+- Library: document search/filter, editor, metadata, revision, preview, print and text export.
+- Reports: print preview, JSON backup/export, JSON import validation, restore preview and explicit confirmation.
+- Shared: global filters, local save state, online/offline indicator, localStorage and service-worker offline shell.
+
+Not implemented: hosted database, server API, secure file evidence storage, cloud sync, real authentication, multi-user/tenant authorization, identity-backed approvals or tamper-proof audit logs.
 
 ## 2. Product job-to-be-done
 
-Help food-safety professionals define an auditable facility/process scope, inspect applicable requirements, capture traceable evidence, manage findings and corrective actions, and produce controlled records—without confusing unverified standards content or prototype data with verified compliance evidence.
+Help food-safety professionals define a valid audit scope, assess requirements, record objective evidence, manage findings and corrective actions, maintain useful document drafts, and report/export their work—while preserving traceability and not confusing provisional references or local records with verified compliance evidence.
 
 ## 3. Target-user hypotheses
 
-| Role hypothesis | Primary job | Key decisions | Likely friction / risk | Evidence status |
+| Role hypothesis | Primary job | Key decisions | Likely friction / risk | Evidence |
 |---|---|---|---|---|
-| Food Safety / QA Manager | Maintain site-level food safety system and coordinate audits | Scope, applicability, risk priority, CAPA closure | Fragmented records; unclear ownership; misleading dashboard metrics | Inferred |
-| Internal Auditor / Inspector | Assess requirements and record objective evidence | Conformity, observation, NC, evidence sufficiency | Dense standards; lost context; weak traceability; mobile data entry | Inferred |
-| Food Safety Consultant | Configure client/site scope and conduct assessments across facilities | Which standards/editions apply; what is verified; client deliverables | Cross-client separation, repeatable templates, source provenance | Inferred |
-| CAPA Owner / Department Lead | Contain issue, analyze cause, implement action, provide evidence | Action adequacy, due date, effectiveness | Ambiguous handoffs, closure without proof, duplicated entry | Inferred |
-| Executive / Site Leadership | Understand exposure, overdue actions and audit readiness | Escalation, resources, risk acceptance | Vanity metrics, no drill-down, stale or unscoped figures | Inferred |
-| Document Controller / System Administrator | Maintain approved procedures and controlled revisions | Review, approval, effective date, access | Uncontrolled versions, unclear approval trail | Inferred |
+| Food Safety / QA Manager | Maintain site-level FSMS and coordinate audits | Scope, applicability, risk priority, CAPA progress | Fragmented records; weak visibility; unclear evidence sufficiency | Inferred |
+| Internal Auditor / Inspector | Assess requirements and record objective evidence | Conformity, observation, NC, evidence quality | Dense standards; lost context; manual clause mapping | Inferred |
+| Food Safety Consultant | Configure and assess multiple client sites | Standard/edition applicability; source provenance; client reporting | Repeatable setup, multiple facilities, local data separation | Inferred |
+| CAPA Owner / Department Lead | Contain issue, analyze cause and implement action | Action adequacy, owner, due date, effectiveness | Ambiguous handoffs; closure without proof | Inferred |
+| Executive / Site Leadership | Understand audit progress and outstanding risk | Escalation and resource allocation | Vanity metrics, stale or unscoped figures | Inferred |
+| Document Controller / System Administrator | Maintain procedures and records | Revision, review, approval state | Uncontrolled versions and unclear approval evidence | Inferred |
 
-Roles can be combined in smaller organizations. Permissions and segregation of duties must not be inferred from job titles alone; a real role/permission model is not implemented in this prototype.
+Small organizations may combine roles. A typed role/name does not establish identity or segregation of duties.
 
-## 4. Critical task matrix
+## 4. Critical task matrix (canonical routes)
 
-1. Start workspace → define organization/site → select industry/facility → select product/process → save scope.
-2. Choose applicable standard/edition → review requirement and applicability → inspect → record result and objective evidence.
-3. Raise finding → immediate containment → cause analysis → corrective action → attach implementation evidence → independent effectiveness check → close or reopen.
-4. Review reference provenance → confirm edition, clause, source and applicability → exclude unverified content from confirmed audit criteria.
-5. Find documents → inspect revision/status → create or revise controlled document → review/approve → publish/export (future workflow; not currently implemented).
-6. Review dashboard → identify open work → navigate to underlying records → export a backup (local prototype only).
+1. Home → setup → create an audit with organization, scope, products, processes, standard, PRP profile, type/date and modules.
+2. Open audit → select section → search/filter questions → assess status → record evidence → record primary/related references and FSSC V7 mapping → save.
+3. Create finding from an audit question → grade and describe → correction/containment → root cause → action/owner/due date → implementation evidence → effectiveness evidence → verifier/status/history.
+4. Open document library → search/filter → create or edit document → complete purpose/scope/responsibilities/procedure/monitoring/records/verification → review preview → save revision → print or export.
+5. Open reports → inspect report preview → print; or export JSON backup.
+6. Select JSON import → validate and preview audit/NC/document counts → cancel or explicitly confirm replacement.
+7. Apply global filters → view matching audits, findings and documents → save/reset/share filter criteria without exporting the underlying records.
 
-## 5. Journey A — Auditor conducts an inspection
+## 5. Journey A — Auditor creates and performs an audit
 
-| Stage | User goal | Required system support | Failure mode to prevent |
+| Stage | User goal | System support | Failure mode |
 |---|---|---|---|
-| Prepare | Know site, product, process and audit scope | Persistent scope context; edition and applicability | Inspecting wrong line or product |
-| Select criterion | Understand what is being assessed | Verified source, edition, clause, requirement and guidance | Invented or unverified clause reference |
-| Observe | Collect objective evidence | Evidence type, timestamp, location/process context, notes | Vague opinion mistaken for evidence |
-| Decide | Record conformity / NC / observation | Clear result definitions and evidence rules | Result saved without required evidence |
-| Follow up | Create action and owner | Linked finding/CAPA and due-date state | Disconnected corrective action |
-| Report | Explain result and trace to source | Exportable record with immutable references (future) | Report loses provenance |
+| Configure | Define organization/site and audit context | Required-field validation and clear scope controls | Incomplete or wrong scope |
+| Select | Choose sector, products, processes and modules | Searchable grouped multi-pickers with selected counts | Accidental omission or wrong category |
+| Start | Create audit | Clear confirmation and saved record | Duplicate or unsaved audit |
+| Assess | Review questions by section | Status filters, progress and context | Losing section/scope context |
+| Evidence | Record objective evidence | Evidence field and linked requirement | Opinion mistaken for evidence |
+| Reference | Map clause and related requirements | Source/edition, provisional/verified status | Unsupported clause treated as verified |
+| Report | Review progress and findings | Denominator explanation and drill-down | Misleading score |
 
-Success criteria (proposed): user can complete a scoped inspection item without losing scope context; every nonconformity has a linked finding and evidence requirement; every displayed requirement has explicit verification state.
+Success criteria: user can create a valid audit without losing selected product/process data; assessment status and evidence persist; score denominator remains transparent; unverified references remain clearly marked.
 
 ## 6. Journey B — QA manager controls CAPA
 
-1. Open the finding queue and filter by status/risk/area.
-2. Open finding with original criterion, evidence and scope preserved.
-3. Record immediate correction/containment and verify it.
-4. Record root-cause method and evidence supporting the cause.
-5. Assign corrective action, owner and due date.
+1. Open NC register and select linked audit/question.
+2. Review grade, evidence and context.
+3. Record correction/containment.
+4. Record root-cause analysis.
+5. Define corrective action, owner and due date.
 6. Attach implementation evidence.
-7. An independent reviewer records effectiveness against predefined criteria.
-8. Close only if gates pass; otherwise return/reopen with reason.
-9. View history and report.
+7. Define and record effectiveness evidence.
+8. Record verifier and status; retain history.
+9. Close only when the actual gate permits; otherwise keep open and explain missing evidence.
 
-Critical guardrail: the person who implemented the action must not self-approve the independent effectiveness check. The current prototype's text-name field is not identity verification and must not be represented as such.
+Risk: a verifier text field is not authenticated identity. Do not claim independent approval is technically enforced unless a real identity/permission model exists.
 
-## 7. Journey C — Consultant configures a new site
+## 7. Journey C — Consultant prepares document evidence
 
-1. Create/select client workspace (future multi-tenant capability).
-2. Create organization and facility.
-3. Select sector, product categories, processes and lines.
-4. Define audit scope and applicable standard editions.
-5. Validate source/edition/clauses and applicability.
-6. Begin inspection using the scoped requirements.
-7. Produce client-specific findings and report.
+1. Open library and filter by type/search.
+2. Open a document and review code, type, status and revision.
+3. Edit purpose, scope, responsibilities, procedure, monitoring, records and verification.
+4. Set approver/date fields only where appropriate; do not imply authenticated signature.
+5. Preview content and save a new revision.
+6. Print or export text for further controlled review.
 
-Current limitation: client workspaces, multi-user accounts, tenant isolation and cloud persistence do not exist in the prototype. Do not simulate them as working features.
+Current limitation: local editor/revision/preview/print/export exists, but there is no secure multi-user document approval workflow.
 
-## 8. Research plan before production release
+## 8. Journey D — Preserve and move local data
 
-- Recruit representative QA managers, internal auditors, consultants and CAPA owners; do not invent participant counts or findings.
-- Observe users performing the six critical tasks on their current tools and the prototype.
-- Ask participants to demonstrate current workarounds and evidence-handling practices.
-- Run open card sorting / tree testing for navigation labels and standards/reference hierarchy.
-- Conduct moderated task-based usability sessions on desktop and mobile.
-- Capture completion, errors, recovery, time-on-task and confidence only with consent and documented method.
-- Update this file with date, anonymized participant role, method, observed evidence, limitations and decisions.
+1. Export JSON backup.
+2. Confirm backup timestamp and download file.
+3. On restore, choose a file; reject malformed/oversized content.
+4. Review record counts before replacing current data.
+5. Cancel safely or confirm replacement explicitly.
+6. Normalize legacy document records and preserve backward compatibility.
 
-## 9. Open questions (must be resolved with users or product governance)
+Success criteria: cancel never mutates existing data; malformed import does not overwrite; valid legacy data remains usable.
 
-- Is the primary user usually a consultant working across clients, or an internal site team?
-- Which audit/report outputs are mandatory for each target role?
-- How do users distinguish requirement, guidance, evidence, finding and observation in their current workflow?
-- What evidence formats and retention rules are needed?
-- What is the real approval/independence model for CAPA and document control?
-- Which language and bilingual requirements are necessary per role and facility?
+## 9. Research plan before production release
 
-No invented answer is recorded for these questions.
+- Recruit QA managers, internal auditors, consultants and CAPA owners.
+- Observe current audit setup, assessment, CAPA, document and restore workflows.
+- Ask participants to demonstrate workarounds rather than speculate about preferences.
+- Run card sorting/tree testing for nav labels, audit sections and document categories.
+- Conduct task-based moderated usability sessions on desktop and mobile.
+- Measure task completion, error recovery, time-on-task and confidence only with consent and a documented method.
+- Record anonymized role, method, evidence, limitations and resulting design decisions.
+
+## 10. Open questions
+
+- Is the primary buyer/operator an independent consultant or an internal QA team?
+- Which standard references and evidence outputs are mandatory for each target role?
+- How do users distinguish an observation, NC, correction and corrective action?
+- What approval authority and independence rules are actually required?
+- Which document formats, retention periods and audit-trail requirements apply?
+- What languages and localization needs exist beyond Arabic-first RTL?
+
+No invented answers are recorded.
