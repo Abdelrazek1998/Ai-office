@@ -55,6 +55,14 @@ const server = http.createServer((req,res)=>{
   await page.locator("#org-name").fill("منشأة اختبار");
   await page.locator("#org-country").fill("السعودية");
   await page.locator("#org-city").fill("جدة");
+  const moduleBoxes=page.locator("#module-picker input[type="checkbox"]");
+  const moduleTotal=await moduleBoxes.count();
+  const moduleCheckedBefore=await page.locator("#module-picker input[type="checkbox"]:checked").count();
+  await page.locator("#toggle-all").click();
+  const moduleCheckedAfter=await page.locator("#module-picker input[type="checkbox"]:checked").count();
+  if(moduleCheckedAfter!==(moduleCheckedBefore===moduleTotal?0:moduleTotal))throw new Error("Select-all modules control did not toggle all modules");
+  await page.locator("#toggle-all").click();
+  if(await page.locator("#module-picker input[type="checkbox"]:checked").count()!==moduleCheckedBefore)throw new Error("Select-all modules control did not restore the original selection");
   await page.locator("#industry").selectOption("CIV-4");
   await page.locator("#products-search").fill("بسكويت");
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
@@ -124,6 +132,12 @@ const server = http.createServer((req,res)=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.locator("#gf-save").click();
   if(!(await page.locator("#gf-feedback").innerText()).includes("تم حفظ"))throw new Error("Global filter save did not confirm");
+  await page.locator("#gf-search").fill("منشأة اختبار");
+  await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__sharedFilterPayload=text}}}));
+  await page.locator("#gf-share").click();
+  await page.waitForFunction(()=>typeof window.__sharedFilterPayload==="string");
+  const sharedFilters=JSON.parse(await page.evaluate(()=>window.__sharedFilterPayload));
+  if(sharedFilters.search!=="منشأة اختبار"||Object.keys(sharedFilters).some(key=>["audits","ncs","docs"].includes(key)))throw new Error("Filter sharing included site records or omitted the active search");
   await page.locator("#gf-reset").click();
   if(await page.locator("#gf-industry").inputValue()!=="")throw new Error("Global filter reset did not clear linked filters");
   await page.locator("#gf-search").fill("منشأة اختبار");
@@ -219,6 +233,10 @@ const server = http.createServer((req,res)=>{
   await page.locator("#nc-status").selectOption({label:"مغلقة بعد التحقق"});
   await page.locator("#nc-form button[type=submit]").click();
   if(await page.locator("#nc-list .nc-card").first().locator("[data-nc-status]").inputValue()!=="مغلقة بعد التحقق")throw new Error("CAPA did not close after required evidence was supplied");
+  await page.locator("#nc-list .nc-card").first().locator("[data-nc-edit]").click();
+  if(!(await page.locator("#nc-cancel-edit").isVisible()))throw new Error("NC edit mode did not expose its cancel control");
+  await page.locator("#nc-cancel-edit").click();
+  if(await page.locator("#nc-cancel-edit").isVisible()||await page.locator("#nc-edit-id").inputValue()!=="")throw new Error("NC edit cancel did not reset the editor safely");
 
   await page.locator('[data-page="library"]').click();
   await page.locator("#doc-list [data-doc]").first().click();
@@ -237,6 +255,12 @@ const server = http.createServer((req,res)=>{
   const docDebug=await page.evaluate(()=>({meta:document.querySelector("#doc-editor-meta").textContent,saveClass:document.querySelector("#save-state").className,savedAt:localStorage.getItem("fsco_saved_at_v1"),valid:document.querySelector("#doc-editor-form").checkValidity(),title:document.querySelector("#doc-edit-title").value,code:document.querySelector("#doc-edit-code").value}));
   console.log("Document save diagnostic:",JSON.stringify(docDebug));
   if(!docDebug.meta.includes("مراجعة 2"))throw new Error("Document submit handler did not save revision 2");
+  await page.evaluate(()=>{window.__printCount=0;window.print=()=>{window.__printCount++}});
+  await page.locator("#doc-print").click();
+  if(await page.evaluate(()=>window.__printCount)!==1)throw new Error("Document print action did not invoke the print surface");
+  await page.evaluate(()=>window.onafterprint?.());
+  const [docDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#doc-export").click()]);
+  if(!docDownload.suggestedFilename().endsWith(".txt"))throw new Error("Document text export did not produce a TXT file");
   const docSeedCheck=await page.evaluate(()=>({count:window.FSCO_DOC_SEED.length,unique:new Set(window.FSCO_DOC_SEED.map(d=>d.id)).size,allergen:window.FSCO_DOC_SEED.find(d=>d.code==="SOP-PRP-003")?.content?.procedure,prpRecord:window.FSCO_DOC_SEED.find(d=>d.code==="REC-PRP-001")?.content?.procedure}));
   if(docSeedCheck.count<38||docSeedCheck.unique!==docSeedCheck.count||!docSeedCheck.allergen?.includes("مصفوفة")||!docSeedCheck.prpRecord?.includes("رقم البند"))throw new Error("Complete PRP SOP and record templates were not seeded");
   await page.locator('#doc-list [data-doc="SOP-PRP-003"]').click();
@@ -244,8 +268,15 @@ const server = http.createServer((req,res)=>{
   await page.locator('#doc-list [data-doc="REC-PRP-001"]').click();
   if(!(await page.locator("#doc-edit-procedure").inputValue()).includes("رقم البند والمواصفة"))throw new Error("PRP inspection record did not open with its audit fields");
   await page.waitForFunction(()=>!document.querySelector("#save-state").classList.contains("is-dirty"));
+  await page.locator("#doc-close").click();
+  if(await page.locator("#doc-workspace").isVisible())throw new Error("Document close control did not close the editor");
 
   await page.locator('[data-page="reports"]').click();
+  await page.evaluate(()=>{window.__printCount=0;window.print=()=>{window.__printCount++}});
+  await page.locator("#print-report").click();
+  if(await page.evaluate(()=>window.__printCount)!==1)throw new Error("Report print action did not invoke the print surface");
+  const [headerBackupDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#backup-btn").click()]);
+  if(!headerBackupDownload.suggestedFilename().includes("food-safety-consulting-backup"))throw new Error("Header backup button did not export the JSON backup");
   const [backupDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export-json").click()]);
   if(!backupDownload.suggestedFilename().includes("food-safety-consulting-backup"))throw new Error("Backup export filename is incorrect");
   if(!(await page.locator("#backup-status").innerText()).includes("آخر نسخة احتياطية"))throw new Error("Backup timestamp was not recorded");
@@ -262,8 +293,13 @@ const server = http.createServer((req,res)=>{
 
   for(const width of [320,360,390,768,1024]){
     await page.setViewportSize({width,height:900});
-    const overflow=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:window.innerWidth,html:document.documentElement.scrollWidth}));
-    if(overflow.body>width+1||overflow.html>width+1)throw new Error("Horizontal overflow at "+width+"px: "+JSON.stringify(overflow));
+    for(const route of ["home","setup","audit","nc","library","reports"]){
+      await page.locator('[data-page="'+route+'"]').click();
+      await page.locator("#page-"+route+".active").waitFor();
+      const overflow=await page.evaluate(()=>({body:document.body.scrollWidth,viewport:window.innerWidth,html:document.documentElement.scrollWidth}));
+      if(overflow.body>width+1||overflow.html>width+1)throw new Error("Horizontal overflow on "+route+" at "+width+"px: "+JSON.stringify(overflow));
+      if(width===390)await page.screenshot({path:"artifacts/"+route+"-mobile.png",fullPage:true});
+    }
   }
 
   const storage=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")||"null"));
