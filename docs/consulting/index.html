@@ -60,12 +60,24 @@
    <option value="">اختر من مكتبة الصناعات</option>
    <option value="BIII">التداول الأولي للمنتجات النباتية (BIII)</option><option value="C0">الذبح والتحويل الأولي للحيوانات (C0)</option><option value="CI">تصنيع اللحوم والأسماك والألبان والبيض سريعة التلف (CI)</option><option value="CII">تصنيع المنتجات النباتية سريعة التلف والعصائر الطازجة (CII)</option><option value="CIII">تصنيع الوجبات والمنتجات المختلطة سريعة التلف (CIII)</option><option value="CIV-1">أغذية معالجة حراريًا أو بالضغط (CIV-1)</option><option value="CIV-2">أغذية ومكونات مجففة ودقيق وتوابل (CIV-2)</option><option value="CIV-3">أغذية محفوظة وصلصات ومخللات (CIV-3)</option><option value="CIV-4">بسكويت ومخبوزات وويفر وحلويات وسناكس مبثوقة (CIV-4)</option><option value="CIV-5">زيوت ودهون (CIV-5)</option><option value="CIV-6">مشروبات (CIV-6)</option><option value="D">الأعلاف وأغذية الحيوانات (D)</option><option value="E">المطاعم والتموين وخدمات الطعام (E)</option><option value="FI">التجزئة والجملة والتجارة الإلكترونية مع تداول فعلي (FI)</option><option value="FII">الوساطة والتجارة دون تداول فعلي (FII)</option><option value="G">النقل والتخزين والخدمات اللوجستية (G)</option><option value="I">تصنيع مواد التعبئة والتغليف (I)</option><option value="K">الإضافات والمواد الكيميائية والحيوية الغذائية (K)</option><option value="SCOPE_REVIEW">نشاط يحتاج مراجعة نطاق / خارج التصنيف أعلاه</option>
   </select></label>
-  <label>المنتجات<select id="products" multiple size="4" aria-label="اختيار المنتجات">
+  <div class="form-field"><span class="field-label">المنتجات</span><div class="multi-picker">
+   <label class="picker-search-label" for="products-search">ابحث في قائمة المنتجات<input id="products-search" type="search" placeholder="اكتب اسم المنتج..."></label>
+   <div id="products-picker" class="picker-options" aria-label="اختيار المنتجات"></div>
+   <div class="picker-footer"><span id="products-count">لم يتم اختيار منتجات</span><button type="button" class="text-btn" data-clear-picker="products">مسح الاختيار</button></div>
+   <div id="products-selected" class="selected-chips" aria-live="polite"></div>
+  </div>
+  <select id="products" multiple hidden aria-hidden="true" tabindex="-1">
    <option>لحوم ودواجن</option><option>أسماك ومأكولات بحرية</option><option>ألبان ومنتجات ألبان</option><option>بيض ومنتجاته</option><option>فاكهة وخضروات</option><option>عصائر ومشروبات</option><option>حبوب ودقيق ونشويات</option><option>توابل ومكونات جافة</option><option>زيوت ودهون</option><option>مخبوزات وبسكويت</option><option>ويفر وكيك</option><option>شوكولاتة وحلويات</option><option>علكة</option><option>سناكس ومقرمشات</option><option>صلصات ومخللات</option><option>أغذية معلبة ومحفوظة</option><option>وجبات جاهزة</option><option>أغذية مجمدة</option><option>أعلاف وأغذية حيوانات</option><option>مواد تعبئة وتغليف</option><option>إضافات ومكونات غذائية</option>
-  </select><small>يمكن تحديد أكثر من منتج بالضغط المطول على الهاتف.</small></label>
-  <label>العمليات / خطوط الإنتاج<select id="processes" multiple size="4" aria-label="اختيار العمليات">
+  </select><small>اختَر منتجًا أو أكثر؛ ستظهر اختياراتك أسفل القائمة.</small></div>
+  <div class="form-field"><span class="field-label">العمليات / خطوط الإنتاج</span><div class="multi-picker">
+   <label class="picker-search-label" for="processes-search">ابحث في العمليات<input id="processes-search" type="search" placeholder="مثال: خبز، قلي، تعبئة..."></label>
+   <div id="processes-picker" class="picker-options" aria-label="اختيار العمليات"></div>
+   <div class="picker-footer"><span id="processes-count">لم يتم اختيار عمليات</span><button type="button" class="text-btn" data-clear-picker="processes">مسح الاختيار</button></div>
+   <div id="processes-selected" class="selected-chips" aria-live="polite"></div>
+  </div>
+  <select id="processes" multiple hidden aria-hidden="true" tabindex="-1">
    <option>استلام وفحص الخامات</option><option>تخزين خامات</option><option>وزن وصرف</option><option>فرز وغسيل</option><option>طحن وغربلة</option><option>خلط وعجن</option><option>تخمير</option><option>طبخ وتسخين</option><option>بسترة وتعقيم</option><option>تبريد وتجميد</option><option>تجفيف</option><option>قلي</option><option>بثق</option><option>خبز</option><option>تشكيل وقولبة</option><option>طلاء بالشوكولاتة</option><option>حشو وكريمة</option><option>تقطيع</option><option>إعادة تشغيل Rework</option><option>كشف المعادن والأشعة السينية</option><option>تعبئة أولية وثانوية</option><option>ترميز وطباعة</option><option>تخزين منتج نهائي</option><option>تحميل وتوزيع</option><option>تنظيف وتغيير منتج/خط</option>
-  </select><small>اختر العمليات الموجودة فعليًا في المنشأة فقط.</small></label>
+  </select><small>اختر العمليات الموجودة فعليًا في المنشأة فقط.</small></div>
   <label>المواصفة / المرجع<select id="standard"><option>FSSC 22000 V7</option><option>ISO 22000:2018</option><option>HACCP</option><option>BRCGS</option><option>ISO 9001:2015</option><option>GMP / PRPs</option><option>متطلبات عميل / تشريعات</option><option>مراجعة مدمجة متعددة المراجع</option></select></label>
   <label>نوع المراجعة<select id="audit-type"><option value="internal">مراجعة داخلية / فجوات</option><option value="cert">محاكاة تدقيق تصديق</option><option value="supplier">تقييم مورد</option><option value="diagnostic">تشخيص استشاري</option></select></label>
   <label>تاريخ المراجعة<input type="date" id="audit-date" required></label>
