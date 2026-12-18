@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit requirement traceability record",
+  "type": "object",
+  "required": [
+    "requirement_id",
+    "audit_criterion",
+    "primary_reference",
+    "clause_path",
+    "applicability",
+    "result"
+  ],
+  "properties": {
+    "requirement_id": {
+      "type": "string"
+    },
+    "audit_criterion": {
+      "type": "string"
+    },
+    "primary_reference": {
+      "type": "object",
+      "required": [
+        "document",
+        "edition"
+      ],
+      "properties": {
+        "document": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "publication_date": {
+          "type": "string"
+        },
+        "clause_path": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clause_title": {
+          "type": "string"
+        }
+      }
+    },
+    "clause_path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hierarchical clause identifiers from main clause to most specific subclause."
+    },
+    "related_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "document",
+          "edition",
+          "clause",
+          "relationship"
+        ],
+        "properties": {
+          "document": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "clause": {
+            "type": "string"
+          },
+          "clause_title": {
+            "type": "string"
+          },
+          "relationship": {
+            "enum": [
+              "مكمل",
+              "متطلب قطاعي",
+              "متطلب FSSC إضافي",
+              "تشريعي",
+              "متطلب عميل",
+              "مرجع HACCP",
+              "آخر"
+            ]
+          }
+        }
+      }
+    },
+    "applicability": {
+      "enum": [
+        "منطبق",
+        "غير منطبق مع مبرر",
+        "يحتاج تحقق"
+      ]
+    },
+    "applicability_justification": {
+      "type": "string"
+    },
+    "evidence_expected": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audit_trail": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "result": {
+      "enum": [
+        "مطابق",
+        "غير مطابق",
+        "غير منطبق مسموح",
+        "لم يتم الفحص"
+      ]
+    },
+    "objective_evidence": {
+      "type": "string"
+    },
+    "auditor_conclusion": {
+      "type": "string"
+    },
+    "nc_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mapping_status": {
+      "enum": [
+        "تم التحقق من النسخة المعتمدة",
+        "تم التحقق من مرجع FSSC الرسمي",
+        "بانتظار نسخة مرخصة",
+        "بحاجة إلى مراجعة فنية"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
