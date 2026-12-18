@@ -157,3 +157,29 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 | 37 | projects/FSSC22000_V7/tools/validate_lab_matrix.py | NOT REVIEWED |
 
 **Count:** 37 files in this inventory. This exact list excludes office-level and dashboard files, which remain separate inventory domains in Section 4. The inventory must be refreshed if the repository tree changes.
+
+## 10. First substantive cross-domain review batch — 2026-12-18
+
+**Coverage:** 10 FSSC project artefacts were examined beyond simple file listing: SITE_DATA_REQUEST.md; PRP_MASTER_PROGRAMME.csv; PRP_APPLICABILITY_FRAMEWORK.md; GAP_ASSESSMENT_METHOD.md; HACCP_STUDY_METHOD.md; SUPPLIER_APPROVAL_AND_MONITORING_PROCEDURE.md; TRACEABILITY_WITHDRAWAL_RECALL_PROCEDURE.md; NONCONFORMING_PRODUCT_AND_PRODUCT_HOLD_PROCEDURE.md; INTERNAL_ASSURANCE_FRAMEWORK.md; IVV-01_VALIDATION_VERIFICATION_CHECKLIST.md. This is a first-pass design review, not approval or complete clause-by-clause validation.
+
+### Findings
+
+**IA-003-NC-01 — Major management status mismatch (corrected).** The office workboard represented FS-001 as IN PROGRESS although TASK-FSMS-001's actual deliverable is a site-specific FSMS and the task itself records that only an initial generic framework exists; site scope and baseline evidence are absent. This could mislead management about delivery progress. Correction: workboard FS-001 and TASK-FSMS-001 now state BLOCKED for site-specific execution. TASK-FSMS-004, 006 and 007 were also aligned to BLOCKED where their site-specific assessment/programme depends on missing scope/evidence. Frameworks remain preserved as preparation work. Read-back verified.
+
+**IA-003-OFI-01 — PRP programme is a topic index, not a complete normative PRP checklist.** PRP_MASTER_PROGRAMME.csv has 20 broad programme domains. It does not claim to reproduce the complete ISO 22002-100:2025 or sector-specific requirements, which is an appropriate limitation in its notes. Before site assessment, each applicable clause from the controlled PRP standards must be mapped to site programme, owner, procedure, evidence and verification. Do not use the 20 rows as proof of complete PRP coverage.
+
+**IA-003-OFI-02 — Emergency procurement control needs an explicit procedure path.** The supplier template mentions emergency arrangements and an authorized exception process, but it does not yet define a dedicated documented emergency-procurement workflow, minimum conformity checks, supplier evaluation/approval, traceability, temporary authorization and post-event review. Cross-reference the exact applicable FSSC V7 2.5.1(b) requirement during the later requirements-to-procedure mapping. No site nonconformity is declared because the document is an unapproved template and site applicability/implementation are not established.
+
+**IA-003-OFI-03 — Intake should be staged, not treated as one mandatory bulk questionnaire.** SITE_DATA_REQUEST.md is comprehensive and correctly says unknowns remain UNKNOWN. PM-01 should collect the minimum scope/product/process baseline first, then request detailed operational, control and record evidence only when the corresponding work package needs it. This reduces user burden without weakening evidence requirements.
+
+**IA-003-OFI-04 — Assurance framework has appropriate conceptual separation but is not an implemented programme.** INTERNAL_ASSURANCE_FRAMEWORK.md and IVV-01 checklist distinguish validation, verification, monitoring and internal audit and include independence gates. They remain templates; no auditor competence, site programme, completed audit, validation protocol or implementation evidence is present. IA-01 must not approve its own work; virtual role separation is not equivalent to independent human assurance.
+
+**No design-level critical defect identified in this first-pass batch** in the HACCP method, traceability/recall template or nonconforming-product/hold template. Each explicitly defers product/process decisions, legal contacts, acceptance criteria and authority to verified site facts and authorized personnel. This is a limited document-design observation, not evidence that the site meets requirements.
+
+### Review disposition
+- 10 files: first-pass substantive review completed; detailed normative mapping and cross-document consistency checks remain pending.
+- 27 other FSSC project files in the 37-file inventory: not yet substantively reviewed.
+- Office governance, dashboard, root-level engineering and integration files: not yet fully inventoried/reviewed under IA-003.
+- New build remains frozen except targeted correction of confirmed defects and required review records.
+
+**Next batch:** reconcile the FSSC master requirements register, PRP matrix, FSSC additional requirements register, source-control register, document register and seven task records as one connected architecture; then review laboratory records as one workstream among the rest, not as the whole project.
