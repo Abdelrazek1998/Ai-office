@@ -1,6 +1,5 @@
 /* OPERATIONS STUDIO v2 — rebuilt visual system
    Arabic-first, task-led, mobile-first. No external assets or runtime dependencies. */
-@import none;
 *{box-sizing:border-box}
 :root{
  color-scheme:light;
