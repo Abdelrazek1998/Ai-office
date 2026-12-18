@@ -200,3 +200,28 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 **Required future action (not started):** after portfolio review, either add a properly structured subclause-level crosswalk with exact clause IDs, applicability gates, requirement paraphrase, evidence, owner, source and status, or explicitly retain the current CSV as a high-level summary and link a separate controlled subclause register. Do not claim completeness until every row is tested against the controlled Scheme and current BoS list.
 
 This finding reinforces the management root cause: reporting a local artifact as more complete than its actual structure. It remains open pending independent review and effectiveness.
+
+
+## 13. Second cross-workstream review batch — requirements architecture and task sequencing
+
+**Files examined:** FSMS_REQUIREMENTS_MASTER_REGISTER.csv; PRP_MASTER_PROGRAMME.csv; FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv; V7_SOURCE_CONTROL_REGISTER.md; DOCUMENT_REGISTER.csv; MASTER_IMPLEMENTATION_PLAN.md; TASK-FSMS-002.md; TASK-FSMS-003_SCOPE_AND_SITE_BASELINE.md; TASK-FSMS-004_REQUIREMENTS_AND_PRP_MAPPING.md; TASK-FSMS-005_HACCP_STUDIES.md. Review includes content inspection and structural checks where applicable.
+
+### Findings
+
+**IA-003-OFI-06 — Requirements master register is a family-level index, not a clause-by-clause requirements register.** It contains 20 broad requirement families. This is suitable as an executive index, but it cannot be used as the completed ISO 22000/FSSC clause assessment. It must later be expanded or linked to a clause-level controlled register with exact edition/clause, applicability, evidence, owner, verification and status.
+
+**IA-003-OFI-07 — PRP register is a 20-domain planning taxonomy, not a normative PRP mapping.** It is correctly marked pending information and points users to ISO 22002-100 and the sector part. It still needs clause-by-clause mapping to the controlled standards once category is known. No universal PRP completeness claim is permitted.
+
+**IA-003-OFI-08 — Source register needs a more controlled source ledger.** V7_SOURCE_CONTROL_REGISTER.md identifies the main official sources and current December 2026 BoS list, but it does not yet provide a complete item-level log for every normative document and legal source (exact edition, publication/revision date, access/check date, applicable clause, controlled-copy location, change impact, and verification owner). This is a source-control improvement, not a claim that the listed official sources are invalid.
+
+**IA-003-NC-04 — Document ID duplication/missing sequence (corrected in Section 11).** The register now has 37 unique IDs, FSMS-001 through FSMS-037, 11 columns and no duplicate/missing IDs. Structural verification is complete; cross-check of every row against actual file path, revision, owner and approval status remains pending.
+
+**IA-003-OFI-09 — Category task paused under review-first priority.** TASK-FSMS-002 was ASSIGNED but not executed. It is now BLOCKED by the Principal's portfolio review-first instruction. TASK-FSMS-003, 004 and 005 are also blocked by their site evidence dependencies. This prevents research/build momentum from bypassing the requested portfolio review.
+
+### Design strengths confirmed in this batch
+- MASTER_IMPLEMENTATION_PLAN.md has a sensible staged lifecycle: scope, context, PRPs, HACCP, FSSC additional requirements, deployment, performance evaluation and readiness; it explicitly separates site evidence and virtual-office preparation.
+- TASK-FSMS-004 and 005 correctly prohibit conformity claims, generic CCP/OPRP assignments and invented limits.
+- The registers consistently label site applicability and implementation evidence as pending rather than assuming a site category.
+
+### Disposition
+10 files received a second-batch content review. The register structural defect is corrected; remaining findings are OFI/design limitations pending later build authorization. No site conformity conclusion is drawn. Across the first two batches, 20 FSSC project files have received an initial substantive review; 17 FSSC project files remain not yet substantively reviewed, and the wider office/dashboard/root repository review remains outstanding.
