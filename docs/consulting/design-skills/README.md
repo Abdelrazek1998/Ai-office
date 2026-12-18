@@ -25,6 +25,17 @@ These are development-time reference skills stored in the repository. They are n
    - Source: https://github.com/imranbru99/design-taste-skills
    - License: MIT (included beside the skill).
 
+5. **Dashboard** — `design-skills/dashboard/SKILL.md`
+   - Operator dashboard density, queues, meaningful metrics, tables and filtering.
+
+6. **Motion** — `design-skills/motion/SKILL.md`
+   - State-based animation, timing, easing and reduced-motion behavior.
+
+7. **Anti-slop** — `design-skills/anti-slop/SKILL.md`
+   - Final pass to remove generic AI-generated interface patterns.
+
+The UI/UX Pro Max quick reference and professional UI review rules are also included beside its skill file.
+
 ## Owl-Listener status
 
 The earlier reference named an Owl-Listener designer-skills repository, but the available public repository copies did not expose a verifiable `SKILL.md` or readable skill instructions during this installation. It is therefore **not marked as installed** and no rules are attributed to it. This avoids pretending an unverified package was installed.
