@@ -86,7 +86,7 @@ It:
 - serves the canonical application locally from `docs/consulting/`;
 - launches Chromium through Playwright;
 - injects axe-core from the pinned local npm package;
-- scans the six canonical route states: home, setup, audit, NC/CAPA, library and reports;
+- scans all six canonical routes at both 390px mobile and 1440px desktop widths (12 route/viewport states);
 - evaluates WCAG 2.0 A/AA, WCAG 2.1 A/AA, WCAG 2.2 AA and axe best-practice tags;
 - writes `artifacts/accessibility-report.json`;
 - fails the job on critical or serious violations and reports moderate/minor findings for triage.
