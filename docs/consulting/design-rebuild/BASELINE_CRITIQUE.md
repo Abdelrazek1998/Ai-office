@@ -90,3 +90,15 @@ Required fix: run actual browser checks at 320, 360, 390, 768, 1024 and desktop;
 
 ## Explicit limitations
 This is not a visual screenshot critique. Browser rendering and GitHub Pages deployment have not been verified. The app remains an internal assessment aid, not a certification decision system.
+
+## Remediation status after first implementation pass
+- F1 Document library action: **partially remediated**. Cards now open a local document authoring workspace with editable sections, revision counter, preview, print/PDF and TXT export. Formal approval authority and role permissions are not implemented; status text is a local declaration only.
+- F2 Product/process selection: **remediated at source level**. Replaced long-press native multi-select with searchable checkbox pickers, selected chips, clear-all and synchronization to the existing select fields used by the audit data model.
+- F3 Clause traceability: **open**. Manual clause entry remains intentionally explicit; verified, versioned clause mapping still requires licensed source validation.
+- F4 CAPA lifecycle: **partially remediated**. Added containment, root-cause, action, implementation evidence, effectiveness evidence, verifier, edit mode, stage gates and status history. There is no authenticated role separation; a typed verifier name is not identity proof.
+- F5 Setup cognitive load: **partially remediated**. Added four clear scope sections and searchable pickers; it is not yet a multi-step wizard.
+- F6 Metric interpretation: **partially remediated**. Added data-driven coverage and status distribution; final score labels and denominators still need full review.
+- F7 Local data resilience: **open**. Backup remains manual; last-save status, unsaved-change warning and restore preview are still needed.
+- F8 Field-level validation: **open**. Existing browser/toast validation remains; full inline error handling is pending.
+- F9 Data freshness and partial states: **partially remediated**. The new insight modules show local data counts and explicit empty states; last-save time is not yet displayed.
+- F10 Browser QA: **open**. Static source checks pass, but no browser rendering or device test has been performed.
