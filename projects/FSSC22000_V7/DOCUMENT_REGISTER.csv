@@ -1,0 +1,21 @@
+Document ID,Document Title,Process Owner,Revision,Status,Source or Requirement,Approval Authority,Effective Date,Review Date,Record Retention,Notes
+FSMS-001,Food Safety Policy,TBD,0.1,DRAFT,To be mapped,TBD,TBD,TBD,TBD,Create after policy approval
+FSMS-002,FSMS Scope,TBD,0.1,DRAFT,Official scheme and site scope,TBD,TBD,TBD,TBD,Do not finalize before site scope confirmation
+FSMS-003,Context and Interested Parties,TBD,0.1,DRAFT,Applicable verified requirements,TBD,TBD,TBD,TBD,Site-specific analysis required
+FSMS-004,Food Safety Team and Responsibilities,TBD,0.1,DRAFT,Applicable verified requirements,TBD,TBD,TBD,TBD,Confirm team members and competence
+FSMS-005,Prerequisite Program Register,TBD,0.1,DRAFT,Applicable PRP standard and legal requirements,TBD,TBD,TBD,TBD,Applicability pending site review
+FSMS-006,HACCP Study Register,TBD,0.1,DRAFT,ISO 22000 and applicable scheme requirements,TBD,TBD,TBD,TBD,Product/process specific
+FSMS-007,Traceability and Recall Procedure,TBD,0.1,DRAFT,Applicable verified requirements,TBD,TBD,TBD,TBD,Test against actual system
+FSMS-008,Nonconformity and Corrective Action,TBD,0.1,DRAFT,Applicable verified requirements,TBD,TBD,TBD,TBD,Include root-cause and effectiveness checks
+FSMS-009,Internal Audit Program,TBD,0.1,DRAFT,Applicable verified requirements,TBD,TBD,TBD,TBD,Auditor competence and independence to be confirmed
+FSMS-010,Management Review,TBD,0.1,DRAFT,Applicable verified requirements,TBD,TBD,TBD,TBD,Inputs and outputs to be verified
+FSMS-011,FSMS Requirements Master Register,FS-01,0.1,TEMPLATE,ISO 22000:2018 and FSSC V7; verify exact mapping,GM-01,TBD,TBD,TBD,High-level family register only; not a completed clause-by-clause assessment
+FSMS-012,PRP Master Programme Register,FS-01,0.1,TEMPLATE,ISO 22002-100:2025 and applicable sector part,GM-01,TBD,TBD,TBD,Applicability and evidence require site assessment
+FSMS-013,FSSC Additional Requirements Register,FS-01,0.1,TEMPLATE,FSSC V7 Part 2 section 2.5 and current BoS decisions,GM-01,TBD,TBD,TBD,Topic prompts only; exact requirement text/clause references to be verified
+FSMS-014,HACCP Study Method,FS-01,0.1,METHOD,ISO 22000:2018 clause 8.5 and controlled applicable sources,Authorized site food safety team,TBD,TBD,TBD,Method only; no site-specific hazard analysis approved
+FSMS-015,Internal Assurance Framework,IVV-01 / IA-01,0.1,FRAMEWORK,ISO 22000:2018 clauses 8.8 and 9.2 and FSSC V7,Authorized site management,TBD,TBD,TBD,Site programme and authority approval pending
+FSMS-016,IA-01 Internal Audit Checklist,IA-01,0.1,TEMPLATE,Current controlled FSSC V7 and applicable ISO/PRP/legal/customer criteria,Authorized site management,TBD,TBD,TBD,Checklist template only; audit programme/personnel/scope/frequency and exact criteria require site approval
+FSMS-017,IVV-01 Validation and Verification Checklist,IVV-01,0.1,TEMPLATE,ISO 22000 validation/verification principles and current controlled FSSC V7 requirements,Authorized site management,TBD,TBD,TBD,Template only; no site validation/verification performed; protocols and acceptance criteria require competent approval
+FSMS-018,Supplier Approval and Monitoring Procedure,Site Purchasing/Supplier Quality,0.1,DRAFT TEMPLATE,Applicable controlled FSSC V7/ISO/PRP/legal/customer criteria,Authorized site management,TBD,TBD,TBD,No suppliers assessed or approved; site-specific risk criteria pending
+FSMS-019,Traceability Withdrawal and Recall Procedure,Site FSMS/Supply Chain,0.1,DRAFT TEMPLATE,Applicable controlled FSSC V7/ISO/legal/customer criteria,Authorized site management,TBD,TBD,TBD,Template only; coding architecture and recall contacts pending; no mock recall performed
+FSMS-020,Control of Nonconforming and Potentially Unsafe Product,Site Quality/FSMS,0.1,DRAFT TEMPLATE,Applicable controlled FSSC V7/ISO/legal/customer criteria,Authorized site management,TBD,TBD,TBD,Template only; real hold/release authority and site process pending
