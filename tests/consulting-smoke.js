@@ -198,6 +198,8 @@ const server = http.createServer((req,res)=>{
   await page.locator("#doc-list [data-doc]").first().click();
   await page.setViewportSize({width:1440,height:1000});
   await page.locator("#doc-workspace").scrollIntoViewIfNeeded();
+  const docFieldLayout=await page.locator("#doc-edit-procedure").evaluate(el=>({field:el.getBoundingClientRect().width,label:el.closest("label").getBoundingClientRect().width}));
+  if(docFieldLayout.field<docFieldLayout.label*.85)throw new Error("Document editor textarea does not fill its label width: "+JSON.stringify(docFieldLayout));
   await page.screenshot({path:"artifacts/document-editor-desktop.png"});
   await page.locator("#doc-edit-scope").fill("نطاق اختبار داخلي");
   await page.locator("#doc-edit-procedure").fill("1. خطوة تنفيذ تجريبية.\n2. خطوة تحقق تجريبية.");
