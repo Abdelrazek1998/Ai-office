@@ -113,9 +113,9 @@ No duplicate or conflict status is asserted solely from filenames. A content-lev
 ## 7. HR / role coverage observations for HR-01
 
 - `employees/ROSTER.md` lists 14 employee-role files/entries, including the core management, FS, research, architecture, QA assurance, HR, PM and KM roles.
-- The seven specialist roles authorized by EBM-FS-001 and eight independent inspector roles are defined in separate charters/protocols but are not yet represented as individual entries in the main employee roster.
+- The seven specialist roles authorized by EBM-FS-001 and eight independent inspector roles were initially defined in separate charters/protocols; HR-01 has now consolidated them with design and engineering roles in `employees/ROSTER.md` at commit `804e04a49aaf29368439415aba7cb57e8e78fdd0`.
 - The design-team subroles (UX Researcher, UX Architect, UI Designer, Interaction Designer, Design System Engineer, Accessibility Specialist, QA Designer) and development roles (FE-01, DV-01, QAA-01, AS-01) are not all reflected as individually named entries in the roster.
-- HR-01 must reconcile one authoritative roster, map each role to a department head, competence evidence, task eligibility and independent-review conflict. Do not claim credentials based on role labels.
+- HR-01 must complete role-by-role competence evidence, task eligibility and independent-review conflict checks; the consolidated roster and department mapping are now recorded. Do not claim credentials based on role labels.
 
 ## 8. Open risks and next task ownership
 
