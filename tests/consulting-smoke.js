@@ -41,6 +41,7 @@ const server = http.createServer((req,res)=>{
   await page.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
+   if(!(await page.locator("#global-filter").evaluate(el=>el.classList.contains("is-collapsed"))))throw new Error("Mobile workspace filters should start collapsed");
 
   await page.locator('[data-page="setup"]').click();
   await page.locator('#setup-form button[type="submit"]').click();
@@ -78,6 +79,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#gf-reset").click();
 
   // Unified filters: linked industry/product/process/section, live counts, reset and persistence.
+   await page.locator("#gf-toggle").click();
   await page.locator("#gf-industry").selectOption("CIV-4");
   if(await page.locator("#global-filter-count").innerText().then(x=>!x.includes("1 مراجعة")))throw new Error("Global industry filter did not update live counts");
   const v7Refs=await page.evaluate(()=>window.FSCO_REFERENCE_LIBRARY.fsscV7.categoryPRPs);
