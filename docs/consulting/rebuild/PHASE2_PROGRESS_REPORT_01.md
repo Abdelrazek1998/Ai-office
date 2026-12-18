@@ -160,3 +160,40 @@ PDD-01's direction is now implemented in prototype source (not yet visually acce
 ## 12. Mobile drawer close defect
 
 Run #14 (`50404991610`) progressed through the process-list fallback and failed when closing the mobile drawer: the dimming overlay and right-side drawer intercepted clicks on the toggle. Board decision BRD-09 classifies this as a genuine responsive interaction defect. The toggle is being repositioned to the left side of the mobile header and layered above the overlay; test assertions remain unchanged. Browser acceptance remains blocked pending rerun.
+
+
+## 13. Integrated Design Team workstream — 2026-12-19
+
+### Work completed on isolated rebuild branch
+- Added `CTRL_UX_METHOD_ADAPTATION_01.md`: a transparent adaptation of publicly documented CTRL UX principles. It explicitly states that the public site does not publish a formal named step-by-step proprietary "CTRL-UX" method.
+- Added `UX_RESEARCH_PERSONAS_JOURNEYS_01.md`: six target-role hypotheses and three critical journeys. No human interviews, analytics or customer findings are fabricated; these remain hypotheses.
+- Added `INFORMATION_ARCHITECTURE_USER_FLOWS_01.md`: six-page navigation model and scope, inspection, CAPA, reference and document flows.
+- Added `WIREFRAMES_ALL_SCREENS_01.md`: desktop/mobile structural wireframes for all six current routes and shared states.
+- Added `DESIGN_SYSTEM_ATLAS_01.md`: identity, color/spacing/motion/type tokens, components, states, iconography and accessibility requirements.
+- Added `DESIGN_TEAM_ACTIVATION_01.md`: the nine virtual design roles, ownership, sequential review gates and decisions.
+- Updated CSS with semantic spacing/focus/motion tokens and mobile drawer toggle placement above the backdrop.
+- Improved backup export by retaining the Blob URL long enough for the browser to start the download; strengthened Playwright to parse and validate the downloaded JSON payload.
+
+### Sequential reviewer decisions
+- UXR-01: ACCEPT WITH LIMITATIONS — evidence boundary and research gaps are explicit.
+- UXA-01: ACCEPT WITH REVISION — IA/flows complete as a proposed baseline; real-user validation still required.
+- SPD-01: ACCEPT STRUCTURAL WIREFRAMES — all six current screens are represented.
+- DD-01: ACCEPT DESIGN DIRECTION / NO FINAL VISUAL SIGN-OFF — Atlas direction is approved for implementation iterations.
+- OP-01: ACCEPT WITH CONDITIONS — preserve current workflows and accurately label local-only / under-construction capabilities.
+- IXD-01: REVISE — mobile drawer and download interactions required fixes; browser retest pending.
+- DSE-01: PARTIAL PASS — design tokens added; component adoption is incomplete.
+- A11Y-01: HOLD — no complete manual keyboard, screen-reader or contrast verification.
+- QAD-01: HOLD — browser suite not yet passing.
+
+### Latest actual browser result
+- Run #16, ID `50405513469`: JavaScript syntax check passed; Playwright browser suite failed at backup export because the expected download event did not occur within 30 seconds.
+- Diagnosis: backup exporter revoked the Blob object URL immediately after clicking the temporary anchor. Corrected by attaching the anchor, triggering download, removing the anchor, and deferring URL revocation. The browser test now parses the downloaded JSON and checks schema/data shape.
+- Follow-up CI run for the backup correction has not yet been observed in the GitHub Actions results available at report time. Do not mark this test fixed or passed until a new run completes successfully.
+
+### Current status
+- Design discovery / IA / wireframe documentation: SUBMITTED FOR BOARD REVIEW.
+- Visual system: DIRECTION APPROVED; implementation PARTIAL.
+- Playwright: FAIL (latest observed run); retest pending.
+- Accessibility: BLOCKED / not yet independently passed.
+- Production database, multi-user access, secure evidence storage, document control and cloud sync: NOT IMPLEMENTED.
+- Release / publication: NOT AUTHORIZED.
