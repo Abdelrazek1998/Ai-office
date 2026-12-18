@@ -50,7 +50,8 @@ const server = http.createServer((req,res)=>{
   await page.locator('#setup-form button[type="submit"]').click();
   await page.locator("#page-audit.active").waitFor();
   await page.setViewportSize({width:1440,height:1000});
-  await page.screenshot({path:"artifacts/audit-desktop.png",fullPage:true});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.screenshot({path:"artifacts/audit-desktop.png"});
   await page.locator("#question-list .question").first().locator("select").selectOption("yes");
   await page.locator("#question-list .question").first().locator("[data-evidence]").fill("سجل تحقق تجريبي رقم QA-001");
 
@@ -64,7 +65,8 @@ const server = http.createServer((req,res)=>{
   await page.locator("#nc-form button[type=submit]").click();
   await page.locator("#nc-list .nc-card").first().waitFor();
   await page.setViewportSize({width:1440,height:1000});
-  await page.screenshot({path:"artifacts/capa-desktop.png",fullPage:true});
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.screenshot({path:"artifacts/capa-desktop.png"});
   const status=page.locator("#nc-list .nc-card").first().locator("[data-nc-status]");
   await status.selectOption({label:"مغلقة بعد التحقق"});
   if(await status.inputValue()!=="مفتوحة")throw new Error("CAPA closure gate allowed closure without evidence");
@@ -79,7 +81,7 @@ const server = http.createServer((req,res)=>{
   await page.locator('[data-page="library"]').click();
   await page.locator("#doc-list [data-doc]").first().click();
   await page.setViewportSize({width:1440,height:1000});
-  await page.screenshot({path:"artifacts/document-editor-desktop.png",fullPage:true});
+  await page.screenshot({path:"artifacts/document-editor-desktop.png"});
   await page.locator("#doc-edit-scope").fill("نطاق اختبار داخلي");
   await page.locator("#doc-edit-procedure").fill("1. خطوة تنفيذ تجريبية.\n2. خطوة تحقق تجريبية.");
   await page.locator("#doc-edit-approver").fill("معتمد الاختبار");
@@ -87,7 +89,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#doc-edit-status").selectOption({label:"معتمد داخليًا"});
   await page.locator("#doc-editor-form button[type=submit]").click();
   if(!(await page.locator("#doc-preview").innerText()).includes("نطاق اختبار داخلي"))throw new Error("Document editor preview did not update");
-  if((await page.locator("#save-state").getAttribute("class")).includes("is-dirty"))throw new Error("Save state remained dirty after document save");
+  await page.waitForFunction(()=>!document.querySelector("#save-state").classList.contains("is-dirty"));
 
   await page.locator('[data-page="reports"]').click();
   const [backupDownload]=await Promise.all([page.waitForEvent("download"),page.locator("#export-json").click()]);
