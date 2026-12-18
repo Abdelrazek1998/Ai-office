@@ -274,8 +274,8 @@ main{padding-top:24px}
 .stat strong{color:#14665f}
 .insight-panel{border-radius:15px}
 .section-head{margin-top:26px}
-.audit-row{border:1px solid #dce7e2;border-radius:12px;background:#fff;padding:14px 16px;transition:border-color .14s ease,box-shadow .14s ease}
-.audit-row:hover{border-color:#8fb7a8;box-shadow:0 6px 18px #173b3010}
+.audit-row{display:block;width:100%;text-align:right;font:inherit;border:1px solid #dce7e2;border-radius:12px;background:#fff;padding:14px 16px;cursor:pointer;transition:border-color .14s ease,box-shadow .14s ease}
+.audit-row:hover,.audit-row:focus-visible{border-color:#8fb7a8;box-shadow:0 6px 18px #173b3010}.audit-row:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .question{border:1px solid #dce7e2;border-right:4px solid #14665f;border-radius:13px;background:#fff;box-shadow:0 5px 16px #173b3009;padding:17px;margin:12px 0}
 .question h4{line-height:1.8}
 .reference-catalogue{background:#f2f8f5;border-color:#dcebe4}
