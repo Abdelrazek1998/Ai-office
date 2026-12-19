@@ -751,3 +751,8 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - Run 392 (`50440924478`) failed at JavaScript syntax validation due to malformed line separators in the newly added duplicate-ID test; no subsequent smoke, D19 or browser tests ran.
 - Test source corrected in commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
 - Run 393 (`50441020396`) remained in progress at last readback; do not accept Step 02 QA until successful exact-HEAD verification.
+
+
+### Cycle 180 Step 02 verification progress
+- Run 393 / `50441020396`: syntax, requirement data-contract smoke tests (including registry engine/schema), and D19 repository scan have passed.
+- Browser regression remains IN PROGRESS; static HTML/CSS/offline and filter-collapse checks are still pending. Do not accept the whole quality gate yet.
