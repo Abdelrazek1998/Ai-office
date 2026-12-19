@@ -652,3 +652,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Validation run:** CI `50458960771`, source commit `1f6a2e5`, is currently running. At the latest check, deterministic tests had passed and desktop/mobile smoke checks were still in progress; no new performance measurements are available yet.
 - This instrumentation is diagnostic only; it does not change rendering behavior. Do not infer a measured render rate until the run completes and its output is inspected.
 - **No merge/deployment.**
+
+
+## 30. P07 direct-render measurement and demand-rendering A/B experiment
+
+- **Completed CI run 50459246069:** all deterministic tests, desktop/mobile smoke tests, reduced-motion checks, WebGL-disabled fallback checks, context-loss fallback checks, and the performance-profile step passed. The exact run is available at https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459246069.
+- **Direct renderer measurement (Chromium + SwiftShader, 1440×900):** normal P07 issued 69 Three.js render calls over 5,000.3 ms, or **13.8 render calls/second**. Page-level rAF median was 50.0 ms, p95 83.3 ms, max 83.4 ms over 108 samples. P07 with reduced motion issued zero render calls during its 3,012.1 ms measured interval; its page-level rAF median remained 16.7 ms. P02–P06 also measured near 16.7 ms medians in this run.
+- **Interpretation:** the 30fps threshold is only a ceiling; it does not mean the renderer achieves 30fps. The software-rendered P07 scene itself is costly enough that actual render-call throughput is about 13.8/sec in this run. The reduced-motion control strongly suggests continuous scene rendering is the main source of the observed page scheduling degradation in this environment. This is not a hardware GPU timing and cannot be generalized to physical devices.
+- **A/B experiment committed:** commit `8c3940a` removes the continuous idle animation loop from P07. Scene rendering is now invalidation-driven: initial setup, scroll/GSAP updates, material selection, resize, and re-entry into view render the scene; idle time should not continuously render. This trades ambient sculpture/dust rotation for lower idle workload while preserving scroll-directed motion and material interaction. It is an experiment, not yet accepted as the final design.
+- **Next gate:** run the full CI workflow for commit `8c3940a`; compare direct render calls and rAF intervals against run 50459246069, and verify scroll updates/material selection still render correctly. If performance improves but the loss of ambient motion materially weakens the visual experience, test a low-frequency idle alternative as a separate A/B rather than silently restoring an unbounded loop.
+- **No merge/deployment.**
