@@ -15,7 +15,7 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 |---|---|---|---|---|---|
 | C01-01-PM-01 | RA-01 | Product requirements, IA, WBS, app routes | Requirement/route/journey index | WP-A inventory | All FR/NFR mapped or explicitly missing; source links. Reviewer PCH-01 |
 | C01-01-PM-02 | ES-01 | Current product and workflow docs | Gap/action register with unique IDs | PM-01 index | Every gap has owner, evidence, priority and return path. Reviewer KM-01 |
-| C01-01-PM-03 | PM-01 | All department packets | Integrated coverage matrix and dependency map | All department tasks | No orphan requirement or hidden scope; review OP-01 |
+| C01-01-PM-03 | GM-01 | PM-01 | All department packets | Integrated coverage matrix and dependency map | All department tasks | No orphan requirement or hidden scope; independent review OP-01 |
 
 ## Product design & UX — Manager: PDD-01
 
@@ -36,7 +36,7 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 |---|---|---|---|---|---|
 | C01-01-ENG-01 | FE-01 | index.html, app.js, app.css, sw.js | Route/component/source map | PM-01 index | Each route/control mapped to source and known behavior; INSP-DATA-03 |
 | C01-01-ENG-02 | DV-01 | workflows, manifest, service worker, dependency refs | Build/dependency/offline map | ENG-01 | Local/free dependency inventory and no billing assumptions; AS-01 |
-| C01-01-ENG-03 | DSA-01 | Data model spec, app source, audit library | Entity/data-flow and persistence gap report | ENG-01 | Current vs proposed model distinguished; source provenance and migration gaps; INSP-DATA-03 |
+| C01-01-ENG-03 | PCH-01 | DSA-01 | Data model spec, app source, audit library | Entity/data-flow and persistence gap report | ENG-01 | Current vs proposed model distinguished; source provenance and migration gaps; INSP-DATA-03 |
 
 ## Food safety & standards — Coordinator: FS-01
 
@@ -55,23 +55,23 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 | Task ID | Employee owner | Inputs | Output | Dependency | Acceptance / reviewer |
 |---|---|---|---|---|---|
 | C01-01-OPS-01 | FS-01 (operational domain contributor) | Canonical journeys, FSSC methods | Hypothetical end-to-end food manufacturing scenario | PM-01 index | Every assumption labelled; no actual site evidence; INSP-OPS-08 |
-| C01-01-OPS-02 | OP-01 | OPS-01, NC/CAPA and document workflows | Shift handover/interruption/recovery/handoff map | OPS-01 | Responsibilities and return paths explicit; PM-01 |
+| C01-01-OPS-02 | GM-01 | OP-01 | OPS-01, NC/CAPA and document workflows | Shift handover/interruption/recovery/handoff map | OPS-01 | Responsibilities and return paths explicit; INSP-OPS-08 |
 
 ## QA, verification, security and assurance
 
 | Task ID | Department manager | Employee owner | Output | Acceptance / reviewer |
 |---|---|---|---|---|
 | C01-01-QA-01 | IVV-01 | QAA-01 | Requirement-to-test map and exact-HEAD test gap list | Test IDs, preconditions, actual evidence vs missing; INSP-QA-07 |
-| C01-01-QA-02 | IVV-01 | IVV-01 | Independent verification strategy | Reviewer independence and scope boundaries; PCH-01 |
+| C01-01-QA-02 | PCH-01 | IVV-01 | Independent verification strategy | Reviewer independence and scope boundaries; INSP-QA-07 |
 | C01-01-SEC-01 | DSA-01 | AS-01 | Threat/privacy/dependency impact map per journey | LocalStorage, exports, XSS/import, offline and zero-cost threats; INSP-SEC-06 |
-| C01-01-IA-01 | IA-01 | IA-01 | Governance/role separation review | No self-approval, no unsupported credential/access claims; PCH-01 |
+| C01-01-IA-01 | PCH-01 | IA-01 | Governance/role separation review | No self-approval, no unsupported credential/access claims; Board review |
 
 ## HR and continuity
 
 | Task ID | Manager | Employee owner | Output | Acceptance / reviewer |
 |---|---|---|---|---|
-| C01-01-HR-01 | HR-01 | HR-01 | Consolidated roster and role/competence/independence register | 13 core roles plus authorized specialists, inspectors and design/engineering subroles; no duplicate IDs; PCH-01 |
-| C01-01-KM-01 | KM-01 | KM-01 | Continuity and evidence index | Exact commit, decisions, task states, blockers, dissent and next owner; PCH-01 |
+| C01-01-HR-01 | PCH-01 | HR-01 | Consolidated roster and role/competence/independence register | 13 core roles plus authorized specialists, inspectors and design/engineering subroles; no duplicate IDs; IA-01 |
+| C01-01-KM-01 | PCH-01 | KM-01 | Continuity and evidence index | Exact commit, decisions, task states, blockers, dissent and next owner; ES-01 / IA-01 |
 
 ## Department return and integration
 
@@ -82,3 +82,8 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 5. OP-01 checks operational coherence; returns workflow gaps.
 6. Independent inspectors challenge each domain; IVV-01 and IA-01 report separately.
 7. Board and GM-01 decide; KM-01 records.
+
+
+## Corrective ownership control — HR-02
+
+The manager column is separate from the employee owner column. The seven conflicts identified in `C01-01_HR_TASK_OWNERSHIP_CONFLICT_AUDIT.md` have been corrected: PM-01, DSA-01, OP-01, IVV-01, IA-01, HR-01 and KM-01 remain accountable employee owners, but another manager now reviews their output. A task is blocked if manager and employee owner resolve to the same role unless an explicit independent substitute manager is documented and approved. Independent reviewer remains distinct from both delivery owner and manager.
