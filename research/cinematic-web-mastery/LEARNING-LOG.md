@@ -634,3 +634,12 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Validation:** the preceding run for `d84389c` had not completed its smoke-test step when this scope issue was found. That run is not accepted as validation. A new CI run for `e824cde` must pass smoke tests and profile before the shared loop is considered verified.
 - **Measurement quality note:** the existing profiler's frame interval series measures the page's general `requestAnimationFrame` cadence, not an instrumented count of actual Three.js `renderer.render()` calls. Treat it as a main-thread scheduling/load proxy, not proof that the renderer itself is capped at 30fps. A direct render-call counter is a worthwhile next instrumentation improvement.
 - **No merge/deployment.**
+
+
+## 28. P07 loop-scope fix: CI result and performance interpretation
+
+- **CI:** run `50458404798` completed successfully for source commit `e824cde`. Deterministic tests, desktop/mobile smoke checks, reduced-motion behavior, WebGL-disabled fallback, context-loss fallback, and the performance-profile step all passed. This validates runtime stability for the shared idle-loop and dust-scope fixes.
+- **P07 lab profile (Chromium + SwiftShader, 1440×900):** animated page-level rAF interval median `66.7 ms`, p95 `83.4 ms`, max `83.5 ms`, 76 samples; reduced-motion control median `16.7 ms`, p95 `16.8 ms`, max `16.8 ms`, 180 samples. Other P02–P06 prototypes measured around `16.7 ms` median in the same run.
+- **Interpretation:** despite the capped idle callback, P07's page-level rAF cadence remains poor under this software-rendered environment. This is not a direct measurement of Three.js render-call frequency and cannot isolate CPU versus software-WebGL bottlenecks. Do not claim the 30fps cap has met the performance target.
+- **Next measurement:** instrument actual P07 calls to `renderer.render()` and report render calls per elapsed second alongside rAF intervals. Use that to distinguish renderer cadence from general main-thread scheduling. Consider demand rendering only after measuring scroll/material/resize invalidation and checking that the intended visual experience is preserved.
+- **No merge/deployment.**
