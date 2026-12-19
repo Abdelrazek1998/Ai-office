@@ -10,7 +10,8 @@ const registry=registryEngine.normalizeRegistry({
  organizations:[{id:'ORG-1',name:'Example Organization'}],
  facilities:[{id:'FAC-1',organizationId:'ORG-1',name:'Main Facility'},{id:'FAC-2',organizationId:'ORG-1',name:'Other Facility'}],
  scopes:[{id:'SCP-1',facilityId:'FAC-1',name:'Manufacturing Scope'}],
- products:[{id:'PRD-1',facilityId:'FAC-1',name:'Biscuits'},{id:'PRD-2',facilityId:'FAC-2',name:'Juice'}],
+ productFamilies:[{id:'PF-1',facilityId:'FAC-1',name:'Bakery Products'}],
+ products:[{id:'PRD-1',facilityId:'FAC-1',familyId:'PF-1',name:'Biscuits'},{id:'PRD-2',facilityId:'FAC-2',name:'Juice'}],
  processes:[{id:'PROC-1',facilityId:'FAC-1',name:'Baking'}],
  lines:[{id:'LINE-1',facilityId:'FAC-1',name:'Line 1',processIds:['PROC-1']}]
 });
