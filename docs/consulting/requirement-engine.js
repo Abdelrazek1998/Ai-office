@@ -50,6 +50,7 @@
  function validateDraft(record){
   const r=normalizeRecord(record);if(!r)return{valid:false,error:"سجل غير صالح."};
   if(!r.requirementId||!r.source.publisher||!r.source.documentId||!r.source.title||!r.source.edition||!r.source.officialUrl||!r.locator.clauseIdentifier||!r.interpretation.originalExplanation)return{valid:false,error:"أكمل هوية المصدر والإصدار والرابط الرسمي ورقم البند والتفسير الأصلي."};
+  if(r.source.sourceType==="demonstration"||/^UNSET|^غير محدد/i.test(r.locator.clauseIdentifier))return{valid:false,error:"لا يمكن حفظ سجل توضيحي أو رقم بند غير محدد كمتطلب."};
   if(!/^https:\/\//i.test(r.source.officialUrl))return{valid:false,error:"يجب أن يكون رابط المصدر الرسمي HTTPS."};
   if(r.interpretation.originalExplanation.length<20)return{valid:false,error:"التفسير الأصلي قصير جدًا؛ أضف شرحًا مهنيًا واضحًا."};
   return{valid:true,record:r};
