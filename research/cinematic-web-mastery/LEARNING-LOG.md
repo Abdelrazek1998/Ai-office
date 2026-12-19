@@ -589,3 +589,11 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Current validation status:** typography source and test changes were committed to the learning branch; their new CI run must pass before the correction is considered validated.
 - **Next performance investigation:** profile P07 render stages rather than blindly reducing visual quality again. Candidate areas to isolate are continuous animation-loop cost, physical-material shader/light complexity, particle overdraw, and scroll-trigger updates. Any A/B experiment must use identical browser, viewport, warm-up, and sampling windows; keep visual and interaction regressions in the same CI run.
 - **No merge/deployment.
+
+## 23. P07 Arabic heading CI validation + performance variability
+
+- **Validation run 50456540000:** completed successfully. Deterministic simulation tests, P01–P07 desktop/mobile smoke tests, reduced-motion checks, WebGL-disabled fallbacks, context-loss checks, accessibility scan gate, and desktop performance profile all completed successfully. The six-heading Arabic tracking assertion passed at both tested viewport sizes.
+- **Important measurement caveat:** this run's SwiftShader profile showed P07 median 100.0 ms (p95 116.6 ms; 49 samples), while P01 also degraded to 50.1 ms; P02/P03/P05/P06 remained near 16.7 ms. This differs sharply from the immediately preceding profile and demonstrates substantial shared-runner/SwiftShader variance. Do not treat the isolated 50 ms vs 100 ms readings as stable regressions or as proof of real-device performance.
+- **New diagnostic A/B profile:** added a second P07 profile with Playwright `reducedMotion:'reduce'`, alongside the normal animated P07 profile. This isolates whether the continuous render/animation loop is a major contributor: if reduced-motion pacing returns near the browser baseline while animated P07 remains slow, the animation/render loop is implicated; if both remain slow, investigate static scene/shader initialization and runner noise. This comparison is still awaiting CI results.
+- **Arabic typography correction status:** source fix and six-heading assertions passed in run 50456540000; no critical/serious axe failures or page errors blocked the run.
+- **No merge/deployment.**
