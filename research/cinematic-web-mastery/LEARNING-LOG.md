@@ -329,8 +329,45 @@ Nothing in this section is marked complete until an independently runnable proto
 5. Begin P03: shader-based image transition with a DOM/keyboard-safe equivalent and explicit GPU resource lifecycle.
 
 
+### 2026-12-19 — Practical exercise P03 authored: GLSL image transition
+
+**Prototype**
+- Path: `research/cinematic-web-mastery/prototypes/p03-glsl-image-transition/index.html`
+- Purpose: independently authored full-screen shader transition between two procedurally generated CanvasTextures. No external image assets or paid services are required.
+- Shader method: UV-space noise perturbs the transition field; `smoothstep` creates a controllable threshold; a narrow highlight emphasizes the moving boundary; two texture samples are blended.
+- Interaction: native HTML range input controls normalized shader progress. The slider exposes keyboard operation and an output readout; canvas is hidden from assistive technology because the control and explanatory DOM provide the interaction and meaning.
+- Rendering/lifecycle: one explicit render per input/resize update (no perpetual animation loop); ResizeObserver tracks the preview frame; pagehide disconnects the observer, removes the input listener, disposes geometry/materials/textures, and disposes the renderer.
+- Reduced motion: no autonomous motion is used; the transition changes only on direct user input. This is inherently compatible with reduced-motion preference, with an explanatory note added when that preference is active.
+- Failure behavior: initialization errors and WebGL context loss expose a visible fallback while the DOM explanation/control remain available.
+
+**Code-review findings and limitations**
+- **[CODE REVIEW]** A first draft attached an anonymous input callback but attempted to remove a different function during teardown. Corrected by storing and removing the same `onInput` callback.
+- **[CODE REVIEW]** The shader declares a resolution uniform that is currently unused. Remove it or use it for aspect-correct shader math after visual validation; it is not evidence of a runtime defect.
+- **[HYPOTHESIS]** The transition field and distortion may produce different visual pacing at portrait aspect ratios; inspect on a narrow viewport.
+- **[HYPOTHESIS]** The procedural CanvasTexture composition is a teaching asset, not finished art direction. Replace it only with original/licensed assets after the shader behavior is understood.
+- **[HYPOTHESIS]** Context loss displays a fallback; context restoration/rebuilding GPU resources is not implemented.
+- **[HYPOTHESIS]** The exact CDN ESM import path and shader compilation need browser/network verification.
+
+**Verification status**
+- Source committed on the dedicated learning branch.
+- Source review and a listener-cleanup correction completed.
+- No browser runtime, screenshot, shader compilation, console, keyboard, screen-reader, mobile, context-loss injection, or performance test was run.
+- P03 status: **AUTHORED — NOT RUN / NOT VERIFIED**. It is not counted as mastered.
+
+**Learning**
+- A shader transition is a field/threshold problem: define a scalar field over UV coordinates, compare it to progress, soften the boundary, and add distortion only where it improves the reveal.
+- Keep the control in semantic HTML. The canvas is a visual output, not the only interaction surface.
+- Prefer demand rendering for a static transition controlled by discrete input; a perpetual frame loop would waste GPU work here.
+
+**Next actions**
+1. Obtain a real browser execution path and verify all three prototypes' module loading and runtime behavior.
+2. Inspect P03 at landscape and portrait sizes; test slider endpoints, intermediate values, keyboard operation, and context loss.
+3. Remove or use the unused resolution uniform after deciding the desired aspect behavior.
+4. Build a repeatable automated smoke test that runs only against the learning prototypes and does not alter production workflows.
+
+
 ---
 
 ## 7. Change log
 
-- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero and P02 scroll-directed 3D prototypes. Source review corrected P01 observer/pointer cleanup; both prototypes remain unrun and unverified.
+- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero, P02 scroll-directed 3D, and P03 GLSL image-transition prototypes. Source review corrected P01 observer/pointer cleanup and P03 input-listener cleanup; all three remain unrun and unverified.
