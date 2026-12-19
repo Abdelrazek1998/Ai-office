@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Practice 01 — Cinematic 3D Hero</title>
+  <style>
+    :root { color-scheme: dark; --ink:#f3f0e9; --muted:#aaa69d; --line:rgba(255,255,255,.16); }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; background:#090b0f; color:var(--ink); font-family:Inter, ui-sans-serif, system-ui, sans-serif; }
+    body { min-height:100vh; overflow-x:hidden; }
+    .stage { position:relative; min-height:100svh; display:grid; align-items:center; isolation:isolate; overflow:hidden; }
+    #scene { position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block; }
+    .wash { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 72% 48%,transparent 0 15%,rgba(9,11,15,.25) 50%,#090b0f 100%),linear-gradient(90deg,#090b0f 0%,rgba(9,11,15,.9) 34%,rgba(9,11,15,.1) 75%,rgba(9,11,15,.3)); }
+    .content { width:min(1120px,calc(100% - 48px)); margin:0 auto; padding:100px 0; position:relative; pointer-events:none; }
+    .eyebrow { display:flex; align-items:center; gap:12px; color:#c5bba7; font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
+    .eyebrow:before { content:""; width:28px; height:1px; background:#c5bba7; }
+    h1 { max-width:650px; margin:28px 0 20px; font-size:clamp(48px,8vw,108px); line-height:.92; letter-spacing:-.075em; font-weight:500; }
+    h1 span { color:#b9a98b; }
+    .intro { max-width:410px; color:var(--muted); font-size:15px; line-height:1.8; }
+    .meta { margin-top:54px; display:flex; gap:28px; flex-wrap:wrap; color:#827f78; font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
+    .meta span { border-top:1px solid var(--line); padding-top:12px; }
+    .fallback { display:none; position:absolute; inset:0; place-items:center; padding:24px; text-align:center; color:var(--muted); background:radial-gradient(circle at 70% 50%,#26303a,#090b0f 65%); }
+    .fallback.visible { display:grid; }
+    .fallback strong { display:block; color:var(--ink); margin-bottom:8px; }
+    .status { position:absolute; right:24px; bottom:22px; color:#777d80; font:10px/1.5 ui-monospace,monospace; letter-spacing:.08em; }
+    @media (max-width:700px) {
+      .content { width:calc(100% - 40px); padding:88px 0 120px; }
+      h1 { max-width:440px; font-size:clamp(48px,15vw,76px); }
+      .intro { max-width:330px; font-size:14px; }
+      .wash { background:linear-gradient(90deg,rgba(9,11,15,.8),rgba(9,11,15,.25)),linear-gradient(0deg,#090b0f 0%,transparent 75%); }
+      .meta { margin-top:36px; gap:16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wash" aria-hidden="true"></div>
+    <section class="content" aria-labelledby="title">
+      <div class="eyebrow">Independent visual study · 001</div>
+      <h1 id="title">Form follows <span>feeling.</span></h1>
+      <p class="intro">A restrained 3D study in light, material and motion. The scene supports the message; it never replaces it.</p>
+      <div class="meta"><span>Three-dimensional study</span><span>Adaptive motion</span><span>WebGL enhancement</span></div>
+    </section>
+    <div class="fallback" id="fallback" role="status">
+      <div><strong>Visual scene unavailable</strong>The page content remains available without WebGL. This is the intentional fallback state.</div>
+    </div>
+    <div class="status" id="status" aria-live="polite">INITIALIZING SCENE</div>
+  </main>
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
+    const canvas = document.querySelector('#scene');
+    const stage = document.querySelector('#stage');
+    const fallback = document.querySelector('#fallback');
+    const status = document.querySelector('#status');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let renderer, scene, camera, object, observer, frameActive = false;
+    let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
+    const clock = new THREE.Clock();
+
+    function showFallback(message) {
+      fallback.classList.add('visible');
+      status.textContent = message;
+      if (renderer) renderer.setAnimationLoop(null);
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true, powerPreference:'low-power' });
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+      renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, .1, 100);
+      camera.position.set(0, 0, 7.2);
+
+      scene.add(new THREE.HemisphereLight(0xcbd9e8, 0x211a14, 1.25));
+      const key = new THREE.DirectionalLight(0xffe2b5, 3.2);
+      key.position.set(-3, 4, 5); scene.add(key);
+      const rim = new THREE.PointLight(0x6d9ebc, 18, 12);
+      rim.position.set(3, -1, 2); scene.add(rim);
+
+      const geometry = new THREE.IcosahedronGeometry(1.45, 5);
+      const material = new THREE.MeshPhysicalMaterial({
+        color:0x9b8c73, metalness:.72, roughness:.22,
+        clearcoat:.9, clearcoatRoughness:.16
+      });
+      object = new THREE.Mesh(geometry, material);
+      object.position.set(1.65, 0, 0);
+      scene.add(object);
+
+      const ringGeometry = new THREE.TorusGeometry(2.05, .006, 8, 180);
+      const ringMaterial = new THREE.MeshBasicMaterial({ color:0xc6b28e, transparent:true, opacity:.42 });
+      const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+      ring.position.copy(object.position);
+      ring.rotation.set(1.05, .2, -.25);
+      scene.add(ring);
+
+      const resize = () => {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        camera.aspect = w / h; camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+        renderer.setSize(w, h, false);
+      };
+      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(stage);
+
+      const onPointer = event => {
+        targetX = (event.clientX / innerWidth - .5) * 1.1;
+        targetY = (event.clientY / innerHeight - .5) * .65;
+      };
+      if (!reduceMotion) window.addEventListener('pointermove', onPointer, { passive:true });
+
+      const render = () => {
+        const t = clock.getElapsedTime();
+        if (!reduceMotion) {
+          pointerX += (targetX - pointerX) * .035;
+          pointerY += (targetY - pointerY) * .035;
+          object.rotation.y = t * .12 + pointerX;
+          object.rotation.x = Math.sin(t * .18) * .12 + pointerY;
+          ring.rotation.z = -.25 + Math.sin(t * .12) * .035;
+          object.position.y = Math.sin(t * .32) * .08;
+        }
+        camera.position.x += ((pointerX * .18) - camera.position.x) * .025;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      };
+
+      observer = new IntersectionObserver(entries => {
+        const visible = entries[0].isIntersecting;
+        if (visible && !frameActive) {
+          renderer.setAnimationLoop(render); frameActive = true;
+          status.textContent = reduceMotion ? 'STATIC SCENE · REDUCED MOTION' : 'SCENE ACTIVE';
+        } else if (!visible && frameActive) {
+          renderer.setAnimationLoop(null); frameActive = false;
+          status.textContent = 'SCENE PAUSED · OFFSCREEN';
+        }
+      }, { threshold:0.01 });
+      observer.observe(stage);
+
+      canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault(); frameActive = false; showFallback('WEBGL CONTEXT LOST');
+      });
+      canvas.addEventListener('webglcontextrestored', () => {
+        // A real restoration path must rebuild GPU resources. This minimal study
+        // intentionally shows fallback instead of pretending old resources are valid.
+        showFallback('RELOAD TO RESTORE THE 3D STUDY');
+      });
+
+      status.textContent = 'SCENE READY';
+    } catch (error) {
+      console.error(error);
+      showFallback('WEBGL UNAVAILABLE');
+    }
+
+    window.addEventListener('pagehide', () => {
+      observer?.disconnect();
+      renderer?.setAnimationLoop(null);
+      renderer?.dispose();
+      scene?.traverse(node => {
+        if (node.geometry) node.geometry.dispose();
+        if (node.material) {
+          const materials = Array.isArray(node.material) ? node.material : [node.material];
+          materials.forEach(material => material.dispose());
+        }
+      });
+    }, { once:true });
+  </script>
+</body>
+</html>
