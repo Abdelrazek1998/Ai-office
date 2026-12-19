@@ -958,3 +958,85 @@ The Principal explicitly instructed the team to continue and build, confirmed li
 
 ## 5. Next action
 Proceed to Cycle 160 Step 02 HR evidence reconciliation and Step 03 source/edition/right-status verification, then complete the feasible D19 content scan and implement the requirement/interpretation model on the isolated branch. Keep release HOLD.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 160 / Step 10 (2026-12-19)
+
+## 1. Exact current state
+- Active branch: `rebuild/consulting-app-from-zero`.
+- Verified current HEAD after Cycle160 Step10: `b9151da6df830a65a63cf99ada42d51111fd74f3`.
+- Tested application/schema/test/workflow baseline: `cb235a8f779b0e71ba2591bd9d6cd85dd0c269eb`.
+- Current app.js, index.html, app.css, requirement-engine.js, sw.js, v2 schema, requirement smoke tests, browser smoke test and quality workflow blobs were read from both refs and had identical blob SHAs.
+- No merge, deployment, Pages setting or live replacement occurred.
+
+## 2. Cycle160 completed work
+- Step01: opening baseline and build authorization reconciliation.
+- Step02: HR structural assignment separation pass; human competence and independent review not established.
+- Step03: official source/edition/rights metadata register.
+- D19 addendum: bounded scan of 116 relevant path candidates; stale historical Codex URL found in Cycle120/Cycle130 records and earlier continuity; stale locator 19.11.3 found in Cycle140 QA gate record. Corrective warning/audit-history occurrences distinguished from active source links. D19 remains OPEN.
+- Step04: Requirement Record v2 schema and Library requirement explorer implemented.
+- Step05: bounded trust-boundary/security review; conditional pass for local drafts only.
+- Step06: PM reconciliation.
+- Step07: OP operational workflow review; audit linkage and site applicability remain missing.
+- Step08: IVV/IA exact-head verification.
+- Step09: inspector council conditional pass with security/operations dissent.
+- Step10: Board hearing and GM disposition closed Cycle160 with limitations and authorized Cycle170 controlled build.
+
+## 3. Requirement Explorer implementation
+Files:
+- `docs/consulting/audit-library/requirement-record.schema.v2.json`
+- `docs/consulting/requirement-engine.js`
+- `docs/consulting/index.html`
+- `docs/consulting/app.css`
+- `docs/consulting/app.js`
+- `docs/consulting/sw.js` (cache v63)
+- `tests/fixtures/requirement-record-v2.demo.json`
+- `tests/requirement-record-v2-smoke.js`
+- `tests/requirement-engine-smoke.js`
+- `tests/consulting-smoke.js`
+- `.github/workflows/consulting-quality.yml`
+
+Behavior:
+- Library has search/filter and local draft authoring for publisher/document/edition/locator/original interpretation/practical intent/mandatory boundary/audit questions/evidence examples.
+- Requirements array is additive and survives LocalStorage, JSON backup/restore and legacy backups without the array.
+- Imported unknown fields are discarded; imported locator verification, rights clearance, AI permission, human reviewer and approval claims are downgraded.
+- Current local mode always blocks formal product approval. No approved normative record is seeded.
+- No verbatim standard text or protected PDF was embedded.
+
+## 4. QA evidence
+- GitHub Actions run356: SUCCESS at `cb235a8f779b0e71ba2591bd9d6cd85dd0c269eb`.
+- Syntax, requirement engine, schema fixture, browser regression, offline shell and static hook/CSS checks passed.
+- Browser checks covered five widths (320, 360, 390, 768, 1024), requirement draft/filter/persistence/backup behavior and existing audit/NC/CAPA/docs workflows.
+- Toolchain run31: SUCCESS at `33be76d606ac2ad868b53d4c05686b22865c56cb`.
+- axe-core WCAG 2.2 AA report: zero automated violations on home/setup/audit/NC/Library/reports at 390px and 1440px. Manual accessibility and assistive technology review remain outstanding.
+
+## 5. D19 supersession control
+Historical Cycle120/Cycle130 documents and the earlier historical continuity section retain the obsolete workspace PDF URL as evidence of the former error. They are not canonical sources. Use only the FAO Open Knowledge Rome 2023 source:
+- `https://openknowledge.fao.org/3/cc6125en/cc6125en.pdf`
+- DOI `10.4060/cc6125en`
+The C140 locator map is the current canonical locator record. Do not use 19.11.3 as a Rome 2023 locator. The living continuity record now marks earlier occurrences as historical/superseded; do not silently rewrite prior decisions. Full 510-text-blob scan, deployed runtime and cache/session inspection remain outstanding.
+
+## 6. Open readiness and defects
+- C100-D01..D10 OPEN.
+- C120-D11..D15 OPEN.
+- C140-D19 OPEN.
+- C130-D16..D18 retain narrow prior CLOSED scope only.
+- Security NOT CLEARED; localStorage is editable; no auth/server authorization/immutable audit trail.
+- Normative catalogue NOT VERIFIED; rights clearance and qualified human review NOT ESTABLISHED.
+- Site applicability and operational readiness NOT ESTABLISHED.
+- Production release NOT APPROVED.
+
+## 7. GM decision and next action
+GM-C01-01-160-10: ACCEPT WITH LIMITATIONS; CLOSE CYCLE160; AUTHORIZE CONTROLLED CYCLE170 BUILD; RELEASE HOLD.
+
+Cycle170 work:
+1. Requirement revision/version history and local change-event lineage (never call immutable).
+2. Facility/process applicability decisions with evidence and rationale.
+3. Draft-only audit linkage with visible non-authoritative state and no scoring contribution.
+4. Source edition supersession and impact view.
+5. Backup/restore and migration compatibility tests.
+6. Full D19 repository content scan and current-head security review.
+
+All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement and no-secret/account-change constraints remain active.
