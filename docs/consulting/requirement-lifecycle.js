@@ -83,9 +83,12 @@
    auditId=text(x.auditId,160);if(!auditId||context.auditId!==auditId||!arr(audits,500).some(a=>a?.id===auditId))throw Error("سياق المنشأة لا يطابق المراجعة المحددة");
    facilityId=text(x.facilityId,120);if(!facilityId||context.facilityId!==facilityId)throw Error("المنشأة لا تطابق سياق المراجعة");
    const facility=arr(registry.facilities).find(e=>e.id===facilityId&&e.status==="active");if(!facility)throw Error("المنشأة غير موجودة أو غير نشطة");
+   const organization=arr(registry.organizations).find(e=>e.id===facility.organizationId&&e.status==="active");if(!organization)throw Error("المؤسسة المالكة للمنشأة غير موجودة أو غير نشطة");
    scopeId=text(x.scopeId,120);productId=text(x.productId,120);processId=text(x.processId,120);lineId=text(x.lineId,120);
    const check=(collection,value,label)=>{if(!value)return null;const e=arr(registry[collection]).find(z=>z.id===value&&z.facilityId===facilityId&&z.status==="active");if(!e)throw Error("مرجع "+label+" غير صالح أو لا يتبع المنشأة المحددة");return e;};
    const scope=scopeId?check("scopes",scopeId,"النطاق"):null,product=productId?check("products",productId,"المنتج"):null,process=processId?check("processes",processId,"العملية"):null,line=lineId?check("lines",lineId,"خط الإنتاج"):null;
+   if(product?.familyId&&!arr(registry.productFamilies).some(f=>f.id===product.familyId&&f.status==="active"))throw Error("عائلة المنتجات المرتبطة بالمنتج غير موجودة أو غير نشطة");
+   if(line?.processIds?.some(pid=>!arr(registry.processes).some(p=>p.id===pid&&p.status==="active")))throw Error("خط الإنتاج مرتبط بعملية غير نشطة");
    if(scopeId!==text(context.scopeId,120))throw Error("النطاق لا يطابق النطاق المثبت في سياق المراجعة");
    if(productId&&!context.productIds.includes(productId))throw Error("المنتج غير موجود في لقطة نطاق المراجعة");
    if(processId&&!context.processIds.includes(processId))throw Error("العملية غير موجودة في لقطة نطاق المراجعة");
