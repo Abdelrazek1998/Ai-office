@@ -141,3 +141,12 @@ jobs:
           for (const id of ['req-lifecycle-requirement','req-lifecycle-revision','req-revision-reason','req-revision-explanation','req-app-status','req-app-rationale','req-app-evidence','req-link-audit','req-create-revision','req-save-applicability','req-create-audit-link','req-source-old','req-source-new','req-source-reason','req-supersede-source','req-lifecycle-history','audit-draft-references']) if (!ids.includes(id)) throw new Error('Missing lifecycle UI hook: ' + id);
           console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, wcagPairs: contrastPairs.length, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
           NODE
+      - name: Verify desktop and mobile workspace-filter collapse contract
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
+          if (!/\.filter-toggle\\{display:inline-flex/.test(css)) throw new Error('Workspace filter toggle must be visible on desktop and mobile');
+          if (!/\.global-filter\\.is-collapsed \.global-filter-controls\\{display:none\\}/.test(css)) throw new Error('Collapsed workspace filter state must hide controls at every viewport width');
+          console.log('PASS: desktop/mobile workspace-filter collapse contract.');
+          NODE
