@@ -299,3 +299,59 @@ Controlling plan updated at commit 343386e7ecac1ccb9398f36d0e7650befcfe0be7; Ope
 8. Inspectors → IVV/IA → Board → GM-01 → KM-01.
 
 **Hard holds:** no source/data change, implementation, normative promotion, paid service, settings/secrets/permissions/billing change, main change, merge, deployment or live replacement.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 60 (2026-12-19)
+
+## Branch and change verification
+- Branch: rebuild/consulting-app-from-zero
+- Verified HEAD after GM Cycle 60: d6e6815371b0d6332db3a3be0b12f96359d5747a
+- Compared base GM Cycle 40 HEAD de16f968cd8d209854265f610ef06e3859eda7d5 to Cycle 60 HEAD: 43 commits, 39 changed files, zero HTML/JS/CSS source files changed.
+- No application source, CSS, HTML or catalogue data was changed. Main, merge, deployment and live app remain untouched.
+
+## Board/GM decisions
+- Board: BOARD_HEARING_C01-01_CYCLE_60.md — all 41 role positions heard; REORIENT; timing deviation recorded; dissent retained.
+- GM-01: GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_60.md — ACCEPT WITH LIMITATIONS for documentary design only; implementation NOT AUTHORIZED.
+- PM-01 remains Planning Department Manager. GM-01 is executive authority.
+
+## New evidence and corrections
+- FR-019..021 mapped to proposed entities/routes/owners/dependencies/tests in canonical coverage matrix.
+- DSA entity constraints and LocalStorage import failure matrix: 9ed2f0230b97112af477ea7a462984b6575c4cab.
+- PDD token usage audit: 74e931523ca9cfadc08a5534e204e42f3f0b4850.
+- PDD cascade correction notice: 22eca192bb2ef9a4a9e78f9bd13e72f0d7cce3c9; full reconciliation update: 3544f842852c0b03048773f815b53fd0fcc37855.
+- INSP-UX-05 cascade review: 6e04be9b45bc9ee73565129e58fc51f3798ed554.
+- INSP-DATA-03 / INSP-SEC-06 DSA constraints review: 3363c955a4406116cf638140edb7e1271e24c488.
+- QAA 30-case traceability matrix: 94ef1c6407a3fb15959b78c0f9b7a8d5d0e4c097.
+- IVV QA manager review: 325ae0c94d3d2928eb0a5367b5db0127894a45f2.
+- 39 sink-specific subcases: f5c5b7a35dfb027913e9969ae65feacf5f8e0478.
+- INSP-QA-07 review: 7073125437d80bf638be0e19e25f10f827ddddd7.
+- PM integration update 05: 4e000ce47caf5f4fa80ad432b4bdb329dd0e682a.
+- OP review Cycle 60: 0cc7fb8ea36c00817129b9d156a78b254bc8c265.
+- IIC Cycle 60: ad9331372f51c469f914cefc898fd08911796f68.
+- IVV Cycle 60: 57a383fcbe694d28689c10b93531abbd40de0c54.
+- IA Cycle 60: b546aaa211a672e778e90406d4385710c61bd6f0.
+- Board Cycle 60: d7824a212a7e02f5bc088cd9733eb0a5c1fb0616.
+- GM Cycle 60: d6e6815371b0d6332db3a3be0b12f96359d5747a.
+
+## Corrected source facts
+- app.css has a second :root block at lines 248–258 that overrides the earlier root and tokens.css values. Effective root palette is teal/green with residual hard-coded blue/other colors. Earlier "blue-led" characterization is superseded.
+- app.css has 248 hex literal occurrences and 152 distinct hex strings; 24 custom properties are referenced. Selector-level map remains open.
+- Repository lexical scan found 39 direct innerHTML assignments: docs/app.js 10, canonical consulting app.js 21, prototype studio.js 8. The prototype has raw x.status class interpolation at line 35; potential unsafe attribute-context issue, not confirmed exploit.
+- QAA test catalogue: 30 parent cases + 39 sink-specific subcases, all NOT RUN. No harness/fixture IDs yet.
+- FR-019/020/021 are proposed and mapped; not implemented. J-08 authenticated multi-user remains deferred.
+- No normative standard content promoted; 47 process-label locators remain; five lexical candidates/12 occurrences, 16 unresolved labels.
+
+## Next deterministic work after Cycle 60
+1. DSA-01: exact FK cardinalities, unique constraints, delete/cascade policy for every entity; define audit-event/source snapshot preservation and clear scope.
+2. PDD-01/DS-ENG-01: selector-level mapping of all 248 hex occurrences/152 strings; distinguish alpha/shadows, semantic states and effective colors; no CSS edits.
+3. AS-01/FE-01: complete source-to-sink/context proof for all 39 assignments and propose prototype status allowlist/remediation; no code edits.
+4. QAA-01: assign deterministic fixture IDs for all 39 sink subcases and test artifact naming; add deletion failure matrix and exact environment.
+5. PM-01: integrate all updates, confirm no orphan FR/NFR/journey/entity/test dependencies.
+6. OP-01: review deletion, source supersession and recovery acceptance scenarios.
+7. Inspectors → IVV/IA → Board → GM-01 → KM-01.
+
+**Timing control:** Cycle 50 and Cycle 60 Board gates were both late. Next cycle must count substantive work packages visibly and stop exactly at step 5 for inspectors and step 10 for Board. If work is not ready, hold and record incomplete packet rather than silently continuing.
+
+**Hard holds:** no source/CSS/HTML/catalogue/schema changes, implementation, normative promotion, paid services, account/settings/secrets/permissions/billing changes, main changes, merge, deployment or live replacement.
