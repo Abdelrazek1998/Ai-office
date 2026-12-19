@@ -77,3 +77,11 @@ The schema test checks Draft 2020-12 declaration, schema/integrity versions, bou
 3. Test the complete lifecycle journey and lifecycle-bearing backup/restore.
 4. Conduct independent data/operations/security/UX review.
 5. Preserve all existing release and normative-content holds.
+
+
+## 8. CI failure, correction and rerun
+
+- Run 392 (`50440924478`) reached JavaScript syntax validation and FAILED because the duplicate-ID assertion had been inserted with literal backslash-n sequences in the test source. The engine itself was not yet tested; subsequent steps were skipped.
+- Corrected the test file's two malformed line separators in commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
+- Run 393 (`50441020396`) was observed IN_PROGRESS; Chromium installation was still running at the latest readback. No pass is claimed until all relevant jobs finish.
+- This failure is retained as evidence and is not erased by the correction.
