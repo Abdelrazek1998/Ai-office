@@ -1,0 +1,36 @@
+name: Cinematic Prototype Smoke Tests
+
+on:
+  push:
+    branches:
+      - learning/cinematic-web-mastery
+    paths:
+      - "research/cinematic-web-mastery/prototypes/**"
+      - "research/cinematic-web-mastery/tests/**"
+      - ".github/workflows/cinematic-prototype-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cinematic-prototype-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out learning branch
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install temporary Playwright dependency
+        run: npm install --no-save --no-package-lock playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile prototype smoke tests
+        run: node research/cinematic-web-mastery/tests/prototype-smoke.mjs
