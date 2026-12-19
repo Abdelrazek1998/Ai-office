@@ -33,3 +33,11 @@ This is a summary of the publisher's public licensing page, not legal advice and
 **NO REPRODUCTION / NO TRANSLATION / NO SHARED STORAGE / NO COMMERCIAL PRODUCT INTEGRATION WITHOUT EXPRESS APPLICABLE PERMISSION.**
 
 Use official links and retain the full-standard workstream on HOLD pending lawful access and a licence that expressly covers the intended use.
+
+
+## Principal clarification — independent interpretation model (2026-12-19)
+
+The intended Atlas content is original professional explanation linked to a BRCGS document/edition/clause identifier, not copied clause wording. No verbatim text, distinctive examples, tables or close paraphrases should be reproduced.
+
+However, BRCGS's published licensing page expressly calls for permission where BRCGS content is used in products for resale/profit or products designed for training/general guidance, and restricts reproduction, distribution and translation. Whether a specific independently worded interpretation derived from a licensed publication is treated as use of BRCGS content in a commercial digital product requires publisher/licence confirmation. Until then, keep BRCGS-derived interpretations out of the commercial product; use bibliographic references and official links only.
+
