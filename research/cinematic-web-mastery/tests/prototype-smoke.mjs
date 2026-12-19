@@ -109,13 +109,18 @@ try {
         }
         for (const key of ['glass','bronze']) {
           const button = page.locator('[data-material="' + key + '"]');
+          const beforeRenderCount = await page.evaluate(() => window.__p07RenderStats?.().renderCount ?? null);
           await button.focus();
           await page.keyboard.press(key === 'glass' ? 'Enter' : 'Space');
           if (await button.getAttribute('aria-pressed') !== 'true') fail('P07 material selection ' + key + ' ' + viewport.width, 'Native button did not update aria-pressed');
           await page.waitForFunction(value => document.querySelector('#status')?.textContent.includes(value), key.toUpperCase(), { timeout: 2000 }).catch(e => fail('P07 material announcement ' + key + ' ' + viewport.width, e));
+          const afterRenderCount = await page.evaluate(() => window.__p07RenderStats?.().renderCount ?? null);
+          if (beforeRenderCount !== null && afterRenderCount <= beforeRenderCount) fail('P07 material demand render ' + key + ' ' + viewport.width, 'Material change did not trigger a renderer call');
         }
         for (const [selector,label] of [['#chapter-one','origin'],['#chapter-two','refraction'],['#chapter-three','memory']]) {
+          const beforeScrollRender = await page.evaluate(() => window.__p07RenderStats?.().renderCount ?? null);
           await page.locator(selector).scrollIntoViewIfNeeded();
+          await page.waitForFunction(previous => (window.__p07RenderStats?.().renderCount ?? previous) > previous, beforeScrollRender, { timeout: 3000 }).catch(e => fail('P07 scroll demand render ' + label + ' ' + viewport.width, e));
           await page.waitForTimeout(200);
           await page.screenshot({path:path.join('artifacts/screenshots','p07-'+label+'-'+viewport.width+'x'+viewport.height+'.png')});
         }
