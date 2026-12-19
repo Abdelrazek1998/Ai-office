@@ -64,3 +64,13 @@ This source uses safe text assignment for the audit note and property assignment
 ## 6. AS-01 disposition
 
 **PARTIAL — CONTEXT REVIEW ADVANCED; SECURITY NOT CLEARED.** The prototype status interpolation finding requires a tracked corrective action if the prototype remains accessible or is reused. No application code was modified.
+
+
+## 7. Reachability readback
+
+The HTML source references were checked:
+- docs/index.html loads docs/app.js.
+- docs/consulting/index.html loads docs/consulting/app.js.
+- docs/consulting/prototype/index.html loads docs/consulting/prototype/studio.js.
+
+Therefore docs/app.js is not safely classifiable as archived solely from its path, and the prototype has a direct HTML entry point in the repository. Both should be treated as reachable source surfaces unless a separate route/deployment proof shows otherwise. The unsafe x.status class interpolation in prototype line 35 is therefore a real remediation candidate before that route is promoted or reused. No source file was modified.
