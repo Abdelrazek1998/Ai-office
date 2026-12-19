@@ -8,7 +8,8 @@ const cases=[
  ['P03 GLSL transition','/p03-glsl-image-transition/index.html'],
  ['P04 particle field','/p04-fixed-step-particles/index.html'],
  ['P05 raycaster selection','/p05-raycaster-accessible-selection/index.html'],
- ['P06 Arabic RTL composition','/p06-arabic-rtl-cinematic/index.html']
+ ['P06 Arabic RTL composition','/p06-arabic-rtl-cinematic/index.html'],
+ ['P07 integrated Arabic exhibition','/p07-integrated-arabic-cinematic/index.html']
 ];
 const server=await import('node:http').then(({createServer})=>createServer((req,res)=>{
  import('node:fs').then(({createReadStream,existsSync})=>{
