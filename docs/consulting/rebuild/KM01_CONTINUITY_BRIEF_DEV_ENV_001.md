@@ -1132,3 +1132,11 @@ Proceed to Step 03: connect applicability decisions to canonical organization/fa
 - Run 392 failure and correction remain preserved in the Step 02 artifact; do not erase failed evidence.
 - Step 02 automated verification accepted for its narrow tested scope only. No user-facing registry UI or canonical applicability integration exists yet.
 - Next deterministic action: Cycle 180 Step 03 — enforce canonical registry references in applicability decisions and bind them to exact audit-context snapshots.
+
+
+## Cycle 180 Step 03 continuity — canonical applicability linkage
+- Added canonical applicability fields and audit-context validation to `requirement-lifecycle.js`; updated lifecycle schema and app normalization to pass the facility registry.
+- Added `tests/requirement-lifecycle-facility-scope-smoke.js` for matching audit/facility/context, active entity ownership, scope snapshot, cross-facility rejection, tamper detection and normalization round-trip.
+- Step 03 implementation record: `C01-01_DSA_CYCLE_180_STEP03_CANONICAL_APPLICABILITY_LINKAGE.md`.
+- Run 401 / `50441397168` at `d3108907e2158db99517e84027c44e9f6860034c`: syntax, requirement/data-contract tests and D19 passed; browser regression was still in progress; static/offline and filter-collapse checks pending. No full-gate PASS yet.
+- Current UI still uses the legacy snapshot/free-text inputs; canonical registry management and audit-context UI are Step 04. Do not claim user-facing canonical applicability is complete.
