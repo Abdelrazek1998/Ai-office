@@ -274,7 +274,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-audit-questions").fill("هل توجد آلية للتحكم في الإصدارات؟\nهل يتم منع استخدام النسخ الملغاة؟");
   await page.locator("#req-evidence-examples").fill("قائمة الوثائق المعتمدة\nسجل سحب النسخ القديمة");
   await page.locator("#req-force").selectOption("unknown");
-  await page.locator("#req-form button[type="submit"]'.replace('type="submit"', 'type="submit"')).click();
+  await page.locator('#req-form button[type="submit"]').click();
   if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement draft was not added to the explorer");
   const requirementCard=page.locator("#req-list .requirement-card").first();
   if(!(await requirementCard.innerText()).includes("7.5.3")||!(await requirementCard.innerText()).includes("تفسير مهني أصلي"))throw new Error("Requirement card did not display the saved source locator and original interpretation");
