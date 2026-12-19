@@ -43,7 +43,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 import { createParticleState, advanceFrame } from './simulation.mjs';
 const host=document.querySelector('#stage'),fallback=document.querySelector('#fallback'),status=document.querySelector('#status'),toggle=document.querySelector('#toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer,scene,camera,geometry,material,points,observer,resizeObserver,active=false,paused=reduced,lastTime=0,state;
+let renderer,scene,camera,geometry,material,points,observer,resizeObserver,active=false,paused=reduced,lastTime=0,state,onToggle;
 function setStatus(value){status.textContent=value;}
 function draw(){if(renderer&&scene&&camera)renderer.render(scene,camera);}
 function updatePositions(){
@@ -86,7 +86,7 @@ try{
   }else if(!visible&&active){stop();setStatus('PAUSED · OFFSCREEN');}
  },{threshold:.01});
  observer.observe(host);
- const onToggle=()=>{
+ onToggle=()=>{
   paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Resume field':'Pause field';
   if(paused){stop();setStatus('PAUSED BY USER');}
   else if(!reduced){lastTime=0;if(observer&&host.getBoundingClientRect().bottom>0&&host.getBoundingClientRect().top<innerHeight){active=true;renderer.setAnimationLoop(frame);setStatus('FIELD ACTIVE');}}
