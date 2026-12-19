@@ -184,7 +184,7 @@
 
     window.addEventListener('pagehide', () => {
       observer?.disconnect();
-      renderer?.setAnimationLoop(null);
+      stopAnimation();
       renderer?.dispose();
       scene?.traverse(node => {
         if (node.geometry) node.geometry.dispose();
