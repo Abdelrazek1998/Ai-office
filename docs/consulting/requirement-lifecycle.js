@@ -16,7 +16,7 @@
   if(!record(raw))return null;
   const sourceId=text(raw.sourceId,120),publisher=text(raw.publisher,200),documentId=text(raw.documentId,120),title=text(raw.title,300),edition=text(raw.edition,120),officialUrl=text(raw.officialUrl,1000);
   if(!sourceId||!publisher||!documentId||!title||!edition||!/^https:\/\//i.test(officialUrl))return null;
-  return {sourceId,publisher,documentId,title,edition,publicationDate:text(raw.publicationDate,30),effectiveDate:text(raw.effectiveDate,30),sourceType:text(raw.sourceType,60)||"unknown",officialUrl,rightsStatus:"not-assessed",verificationStatus:"metadata-only",retrievedAt:iso(raw.retrievedAt),supersedesSourceId:text(raw.supersedesSourceId,120),supersededBySourceId:""};
+  return {sourceId,publisher,documentId,title,edition,publicationDate:text(raw.publicationDate,30),effectiveDate:text(raw.effectiveDate,30),sourceType:text(raw.sourceType,60)||"unknown",officialUrl,accessClass:text(raw.accessClass,60)||"unknown",rightsStatus:["cleared","restricted","permission-pending","unknown","not-assessed"].includes(raw.rightsStatus)?raw.rightsStatus:"not-assessed",productUseStatus:["cleared","not-cleared","permission-required","not-assessed","not-applicable"].includes(raw.productUseStatus)?raw.productUseStatus:"not-assessed",aiProcessingStatus:["permitted","prohibited-without-permission","not-assessed","not-applicable"].includes(raw.aiProcessingStatus)?raw.aiProcessingStatus:"not-assessed",licenseIdentifier:text(raw.licenseIdentifier,200),permissionEvidenceRef:text(raw.permissionEvidenceRef,300),verificationStatus:["unverified","metadata-verified","locator-verified","source-review-required","superseded"].includes(raw.verificationStatus)?raw.verificationStatus:"metadata-only",retrievedAt:iso(raw.retrievedAt),supersedesSourceId:text(raw.supersedesSourceId,120),supersededBySourceId:""};
  }
  function normalizeRevision(raw,engine){
   if(!record(raw)||!record(raw.snapshot)||!engine?.normalizeRecord)return null;
@@ -36,7 +36,7 @@
   for(const req of arr(requirements,10000)){
    if(!record(req)||!record(req.source))continue;
    const s=req.source, sid=text(s.sourceId,120);if(!sid||sourceIds.has(sid))continue;
-   const source=normalizeSource({sourceId:sid,publisher:s.publisher,documentId:s.documentId,title:s.title,edition:s.edition,sourceType:s.sourceType,officialUrl:s.officialUrl,retrievedAt:s.retrievedAt});
+   const source=normalizeSource({sourceId:sid,publisher:s.publisher,documentId:s.documentId,title:s.title,edition:s.edition,publicationDate:s.publicationDate,effectiveDate:s.effectiveDate,sourceType:s.sourceType,officialUrl:s.officialUrl,accessClass:req.rights?.accessClass,rightsStatus:req.rights?.status,productUseStatus:req.rights?.productUseStatus,aiProcessingStatus:req.rights?.aiProcessingStatus,licenseIdentifier:req.rights?.licenseIdentifier,permissionEvidenceRef:req.rights?.permissionEvidenceRef,verificationStatus:req.sourceVerification,retrievedAt:s.retrievedAt});
    if(source){sourceEditions.push(source);sourceIds.add(sid);}
   }
   const auditIds=new Set(arr(audits,500).filter(record).map(a=>text(a.id,128)));
@@ -103,7 +103,20 @@
   const errors=[],revIds=new Set(),sourceIds=new Set(),auditIds=new Set(arr(audits,500).map(a=>a?.id));
   for(const s of arr(bundle?.sourceEditions)){if(sourceIds.has(s.sourceId))errors.push("duplicate sourceId "+s.sourceId);sourceIds.add(s.sourceId);}
   for(const r of arr(bundle?.requirementRevisions)){if(revIds.has(r.revisionId))errors.push("duplicate revisionId "+r.revisionId);revIds.add(r.revisionId);}
-  for(const r of arr(bundle?.requirementRevisions)){if(r.previousRevisionId&&!revIds.has(r.previousRevisionId))errors.push("broken previous revision "+r.revisionId);}
+  const revisionById=new Map(arr(bundle?.requirementRevisions).map(r=>[r.revisionId,r]));
+  const revisionNumbers=new Set();
+  for(const r of arr(bundle?.requirementRevisions)){
+   const key=r.requirementId+"#"+r.revisionNumber;
+   if(revisionNumbers.has(key))errors.push("duplicate requirement revision number "+key);
+   revisionNumbers.add(key);
+   if(r.previousRevisionId){
+    const previous=revisionById.get(r.previousRevisionId);
+    if(!previous)errors.push("broken previous revision "+r.revisionId);
+    else if(previous.requirementId!==r.requirementId||previous.revisionNumber>=r.revisionNumber)errors.push("invalid previous revision chain "+r.revisionId);
+   }else if(r.revisionNumber!==1)errors.push("non-root revision without previous revision "+r.revisionId);
+   if(r.revisionNumber>1&&!r.previousRevisionId)errors.push("missing revision parent "+r.revisionId);
+   if(r.snapshot?.source?.sourceId&&!sourceIds.has(r.snapshot.source.sourceId))errors.push("missing source edition for revision "+r.revisionId);
+  }
   for(const d of arr(bundle?.applicabilityDecisions)){if(!revIds.has(d.revisionId))errors.push("orphan applicability "+d.decisionId);}
   for(const l of arr(bundle?.auditRequirementLinks)){if(!revIds.has(l.revisionId)||!auditIds.has(l.auditId))errors.push("orphan audit link "+l.linkId);if(l.excludedFromScoring!==true||l.maySetPassFail!==false||l.linkType!=="draft-reference-only")errors.push("unsafe audit link "+l.linkId);}
   for(const s of arr(bundle?.supersessionLinks)){if(!sourceIds.has(s.fromSourceId)||!sourceIds.has(s.toSourceId))errors.push("orphan supersession "+s.supersessionId);}
