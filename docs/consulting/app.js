@@ -563,19 +563,20 @@ function managedRegistryEntity(){
 }
 function loadManagedRegistryEntity(){
  const entity=managedRegistryEntity(),kind=$("#fr-manage-kind")?.value||"organizations";
- const name=$("#fr-edit-name"),code=$("#fr-edit-code"),description=$("#fr-edit-description"),feedback=$("#fr-manage-feedback"),toggle=$("#fr-toggle-status");
- if(!entity){if(name)name.value="";if(code)code.value="";if(description)description.value="";if(feedback)feedback.textContent="لا توجد سجلات من هذا النوع.";if(toggle)toggle.disabled=true;return}
+ const name=$("#fr-edit-name"),code=$("#fr-edit-code"),description=$("#fr-edit-description"),reason=$("#fr-change-reason"),feedback=$("#fr-manage-feedback"),toggle=$("#fr-toggle-status");
+ if(!entity){if(name)name.value="";if(code)code.value="";if(description)description.value="";if(reason)reason.value="";if(feedback)feedback.textContent="لا توجد سجلات من هذا النوع.";if(toggle)toggle.disabled=true;return}
  if(name)name.value=entity.name||"";
  const codeField={organizations:"registrationRef",facilities:"siteCode",productFamilies:"familyCode",products:"productCode",processes:"processCode",lines:"lineCode"}[kind];
  if(code)code.value=entity[codeField]||"";
  if(description)description.value=kind==="facilities"?entity.address||"":kind==="scopes"?entity.scopeText||"":entity.description||"";
+ if(reason)reason.value="";
  if(feedback)feedback.textContent="الحالة: "+(entity.status==="active"?"نشط":entity.status==="inactive"?"غير نشط":"مؤرشف")+" • المراجعة البشرية: غير مثبتة • المعرّف: "+entity.id;
  if(toggle){toggle.disabled=entity.status==="archived";toggle.textContent=entity.status==="active"?"تعطيل السجل":entity.status==="inactive"?"إعادة تفعيل السجل":"مؤرشف";}
 }
 function saveManagedRegistryEntity(){
  const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
  if(!r||!entity){toast("اختر سجلًا قائمًا أولًا.");return}
- const name=$("#fr-edit-name").value.trim(),code=$("#fr-edit-code").value.trim(),description=$("#fr-edit-description").value.trim();
+ const name=$("#fr-edit-name").value.trim(),code=$("#fr-edit-code").value.trim(),description=$("#fr-edit-description").value.trim(),reason=$("#fr-change-reason").value.trim();
  const patch={name};
  if(kind==="organizations")Object.assign(patch,{legalName:name,registrationRef:code});
  if(kind==="facilities")Object.assign(patch,{siteCode:code,address:description});
@@ -585,16 +586,16 @@ function saveManagedRegistryEntity(){
  if(kind==="processes")Object.assign(patch,{processCode:code,description});
  if(kind==="lines")Object.assign(patch,{lineCode:code});
  try{
-  db.facilityRegistry=window.FSAFacilityRegistry.updateEntity(r,kind,entity.id,patch,db.audits);
+  db.facilityRegistry=window.FSAFacilityRegistry.updateEntity(r,kind,entity.id,patch,db.audits,undefined,reason);
   if(save()){renderFacilityRegistry();renderRequirementLifecycle();loadManagedRegistryEntity();toast("تم حفظ تعديل السجل مع الاحتفاظ بلقطة المراجعة السابقة.");}
  }catch(err){toast(err.message||"تعذر تعديل السجل.");}
 }
 function toggleManagedRegistryStatus(){
  const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
  if(!r||!entity){toast("اختر سجلًا قائمًا أولًا.");return}
- const next=entity.status==="active"?"inactive":"active";
+ const next=entity.status==="active"?"inactive":"active",reason=$("#fr-change-reason").value.trim();
  try{
-  db.facilityRegistry=window.FSAFacilityRegistry.setEntityStatus(r,kind,entity.id,next,db.audits);
+  db.facilityRegistry=window.FSAFacilityRegistry.setEntityStatus(r,kind,entity.id,next,db.audits,undefined,reason);
   if(save()){renderFacilityRegistry();renderRequirementLifecycle();loadManagedRegistryEntity();toast(next==="inactive"?"تم تعطيل السجل دون حذفه أو تعديل لقطات المراجعات السابقة.":"تمت إعادة تفعيل السجل.");}
  }catch(err){toast(err.message||"تعذر تغيير حالة السجل.");}
 }
