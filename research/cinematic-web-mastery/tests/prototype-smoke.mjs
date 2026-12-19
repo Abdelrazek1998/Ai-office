@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import axe from 'axe-core';
 
 const root = path.resolve('research/cinematic-web-mastery/prototypes');
 const cases = [
@@ -91,6 +92,15 @@ try {
         await page.keyboard.press('Enter');
         if (await orbit.getAttribute('aria-pressed') !== 'true') fail('P06 keyboard view selection ' + viewport.width, 'View button did not update aria-pressed');
         if (!(await page.locator('#status').innerText()).includes('الممتد')) fail('P06 status feedback ' + viewport.width, 'Arabic status did not update');
+      }
+      await page.addScriptTag({ content: axe.source });
+      const audit = await page.evaluate(async () => window.axe.run(document, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+      }));
+      const findings = audit.violations.map(v => ({ id: v.id, impact: v.impact, description: v.help, nodes: v.nodes.length }));
+      if (findings.length) console.log('AXE:', item.name, viewport.width + 'x' + viewport.height, JSON.stringify(findings));
+      for (const finding of findings.filter(v => ['critical', 'serious'].includes(v.impact))) {
+        fail(item.name + ' accessibility ' + finding.impact, finding.id + ': ' + finding.description + ' (' + finding.nodes + ' nodes)');
       }
       if (pageErrors.length) fail(item.name + ' runtime errors ' + viewport.width, pageErrors.join(' | '));
       await page.close();
