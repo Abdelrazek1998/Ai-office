@@ -572,9 +572,20 @@ Nothing in this section is marked complete until an independently runnable proto
 
 ## 21. P07 Arabic typography contract + complete performance coverage
 
-- **Source audit finding:** the integrated P07 prototype applied negative `letter-spacing` to the Arabic display heading. This contradicted the design brief's Arabic typography rule and risked damaging Arabic glyph spacing. Removed tracking from the Arabic hero heading; Latin metadata retains its separately scoped monospaced tracking.
-- **Regression test:** P07 browser checks now assert the computed heading direction remains RTL and computed `letter-spacing` is `normal` at desktop and mobile widths.
-- **Performance harness correction:** the canonical performance profile previously covered P01–P06 but omitted the integrated P07 experience. Added P07 so the most complete Arabic-first scene is profiled as well.
-- **Validation run:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50456093569 — latest run was in progress at the time this entry was written. Five deterministic simulation unit tests had completed successfully; browser matrix and performance profile had not yet produced a final result. Do not treat these changes as passed until the run completes and its logs are inspected.
+- **Source audit finding (clarified):** the P07 hero `h1` already used `letter-spacing:normal`; the actual defect was `.section h2{letter-spacing:-.045em}` affecting the Arabic section headings. The earlier test incorrectly asserted only on `#hero-title`, so it did not cover the defect.
+- **Correction:** removed negative tracking from `.section h2`; Latin metadata retains its separately scoped monospaced tracking.
+- **Regression test correction:** the browser smoke test now checks computed `letter-spacing:normal` for `#hero-title`, `#materials-title`, `#chapter-one`, `#chapter-two`, `#chapter-three`, and `#visit-title` at desktop and mobile widths.
+- **Performance harness correction:** P07 is included in the canonical profile (P01–P07).
+- **Validation run 50456093569:** completed successfully. It validated the previous source/test state; it did not yet test the new P07 section-heading correction.
 - **Scope boundary:** CSS tracking regression test validates the declared typography rule, not actual Arabic shaping quality. Font availability, ligatures, diacritics, punctuation/bidi, screen-reader reading order, and Android/iOS rendering still need manual review on real devices.
 - **No production merge or deployment.**
+
+## 22. P07 workload experiment results + Arabic heading regression correction
+
+- **Performance run before reduction:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50456093569 — P07 median frame interval 66.7 ms, p95 66.8 ms, max 100 ms, 77 samples, one long task (111 ms).
+- **Performance run after workload reduction:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50456311030 — P07 median 50.0 ms, p95 50.1 ms, max 66.7 ms, 111 samples, one long task (64 ms). Median improved by approximately 25%; sample count increased, but P07 remains materially slower than P02–P06 (16.7 ms median in this run). This is a comparative Chromium/SwiftShader lab result, not a real-GPU or physical-device benchmark. Do not claim 60 FPS.
+- **Other validation in 50456311030:** 5/5 deterministic unit tests; P01–P07 desktop and 390px mobile smoke checks; 6 reduced-motion checks; 7 WebGL-disabled fallbacks; 7 injected WebGL context-loss fallbacks; axe-core scans; no page errors in performance profile. Artifact: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50456311030/artifacts/17296618361 (33 files; screenshots and performance JSON).
+- **Arabic typography defect corrected:** `.section h2` had negative `letter-spacing:-.045em`; the hero `h1` was already normal. Removed negative tracking from section headings. Expanded the browser assertion to cover all six Arabic headings: hero, materials, three chapter headings, and visit heading, at desktop and mobile viewports.
+- **Current validation status:** typography source and test changes were committed to the learning branch; their new CI run must pass before the correction is considered validated.
+- **Next performance investigation:** profile P07 render stages rather than blindly reducing visual quality again. Candidate areas to isolate are continuous animation-loop cost, physical-material shader/light complexity, particle overdraw, and scroll-trigger updates. Any A/B experiment must use identical browser, viewport, warm-up, and sampling windows; keep visual and interaction regressions in the same CI run.
+- **No merge/deployment.
