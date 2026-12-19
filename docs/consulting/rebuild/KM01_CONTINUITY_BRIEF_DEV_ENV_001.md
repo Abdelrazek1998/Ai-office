@@ -151,3 +151,57 @@ Controlling plan updated at commit 343386e7ecac1ccb9398f36d0e7650befcfe0be7; Ope
 - IIC integrated review: `236bf18dfa6cc59ceacdaf9d8fd7656b38d227e5`
 - Board hearing: `ccef4dfa2de9b4667f9987c3060474a93d842ad3`
 - GM executive disposition: `0e3928920adb8fa7a87f18f371bc335c96841c43`
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Follow-up Cycle 20 (2026-12-19)
+
+## 1. Latest Board and executive decisions
+- Board hearing: `BOARD_HEARING_C01-01_FOLLOWUP_CYCLE_20.md` — documentary design work only; implementation remains HOLD.
+- GM-01: `GM_EXECUTIVE_DISPOSITION_C01-01_FOLLOWUP_CYCLE.md` — ACCEPT WITH LIMITATIONS; no source/data changes, alias implementation, IndexedDB, paid services, permissions/secrets/settings changes, main/merge/deployment/live replacement.
+
+## 2. New evidence and exact commits
+- DSA alias/import remediation proposal: `12c7bbb96d44b08cab87cee8b4678982fd177832`.
+- FS-01/OP-01 alias domain review: `c8699fd13dfe8b19103dde381d43ebfcebf0412d`.
+- Exact 47-row process occurrence inventory: `f9b04c629a3f35309a900d118aceed1c6e9f766e`.
+- DSA proposal refined against inspector findings: `186369219325677c55fe611cf7ebda8383f41d31`.
+- DSA department review: `bab8dd0be94e41149c30b0cf6b3340c5b6738b98`.
+- PM review DSA DATA-02: `80035e26f657486178771557a4a4aa15c97ec6de`.
+- OP recheck DSA DATA-02: `590319b70005d551081c39fc246f498bea430b00`.
+- Inspector retest 47/47: `c170a587dbbf719f90d48dd5de91f80da0d755fd`.
+- AS refined import security review: `246a2ff18782a3faf1c9b234b033d69008460372`.
+- QAA test case design: `d4a62de334f69be88c99cb4e070fcf6a489bc94b`.
+- IVV review of QAA design: `c3b561b0087b24e816acf25789fb64d5d80d11ad`.
+- AS 21-sink inventory for app.js: `b0001d8aff2f28daaf1edef16a5d508b81de0ce8`.
+- AS department review: `1f060a4e901d61b4a826cfa9f661929c8dc33ebe`.
+- QAA department review: `50ed0ce482b61b6ad72538a769d888d49cb3d109`.
+- PM cross-department integration: `04e0f000aeb73041dcf92342c34c32a50f4b2837`.
+- OP integrated confirmation: `31558be21819caaa6f59b70e261db266afd7c465`.
+- Inspector integrated review: `04132a866a5f51ff77257862329ba3d212f749d0`.
+- Board follow-up hearing: `628a1966b5f2e8e19e2f1d76ff96b999b823590c`.
+- GM follow-up disposition: `4f030f7605c54154ed7a87935b158bc0fc0334eb`.
+
+## 3. Verified facts and limits
+- 47 unmatched process-label occurrences across 21 labels; all 47 group/array-position locators match source readback.
+- Five lexical candidates cover 12 occurrences; 16 distinct labels remain unresolved. No alias registry or source rewrite exists.
+- Canonical `docs/consulting/app.js` has 21 `.innerHTML` assignments across 18 lines. This is an app.js-only static inventory, not a whole-repository or runtime security clearance.
+- QAA has 23 planned scenarios; IVV accepted test design with limits. No test execution is claimed.
+- No implementation, source data mutation, security clearance, normative promotion, merge or deployment.
+
+## 4. Open tasks / next deterministic sequence
+1. PDD-01: reconcile tokens/components and define all route state transitions, especially unresolved alias and persistence-uncertain states; deliver accessibility/visual protocol.
+2. AS-01: whole-repository sink inventory and import trust-boundary review.
+3. HR-01: unique task-owner map and competence evidence status for core/specialist/design/engineering roles.
+4. PM-01: explicit scope proposal for J-09–J-11 and full FR/NFR → journey → route → entity → test traceability.
+5. DSA-01: preserve source data; stable alias identity/provenance schema proposal only.
+6. QAA-01: stable subcase IDs linked to matrix; IVV-01 independent evidence plan.
+7. OP-01: cross-domain continuity, offline/shift handover and CAPA operational scenario.
+8. Inspectors/IVV/IA → Board → GM-01 → KM-01.
+
+## 5. Continuity controls
+- No employee self-review or self-approval.
+- All findings remain open until exact evidence and independent review.
+- Every five execution steps: inspector scope-drift challenge; every ten: all-role Board hearing and GM disposition.
+- All roles must submit a position or explicit NOT AFFECTED statement; dissent remains visible.
+- If branch/files differ at next session, trust latest readback over this brief and record correction.
