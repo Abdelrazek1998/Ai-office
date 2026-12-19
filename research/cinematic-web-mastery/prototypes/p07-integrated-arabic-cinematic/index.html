@@ -170,18 +170,18 @@ function selectMaterial(key){
 const handlers=buttons.map(button=>{const fn=()=>selectMaterial(button.dataset.material);button.addEventListener('click',fn);return [button,fn];});
 try{
  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight,false);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(innerWidth,innerHeight,false);
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  host.appendChild(renderer.domElement);
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);camera.position.set(0,0,7);
  scene.add(new THREE.HemisphereLight(0xdbe6ef,0x171b20,1.45));
  const key=new THREE.DirectionalLight(0xffdfb4,3.1);key.position.set(-3,4,5);scene.add(key);
  const rim=new THREE.PointLight(0x729eae,16,13);rim.position.set(3,-1,2);scene.add(rim);
- sculpture=new THREE.Mesh(new THREE.TorusKnotGeometry(1.15,.28,180,24,2,3),new THREE.MeshPhysicalMaterial({color:materials.stone.color,metalness:materials.stone.metalness,roughness:materials.stone.roughness,clearcoat:materials.stone.clearcoat}));
+ sculpture=new THREE.Mesh(new THREE.TorusKnotGeometry(1.15,.28,112,14,2,3),new THREE.MeshPhysicalMaterial({color:materials.stone.color,metalness:materials.stone.metalness,roughness:materials.stone.roughness,clearcoat:materials.stone.clearcoat}));
  sculpture.position.set(-1.35,.05,0);scene.add(sculpture);
  orbit=new THREE.Mesh(new THREE.TorusGeometry(1.9,.009,8,180),new THREE.MeshBasicMaterial({color:0xc9ad7c,transparent:true,opacity:.5}));
  orbit.position.copy(sculpture.position);orbit.rotation.set(1.05,.25,-.3);scene.add(orbit);
- const dustCount=260,dustPositions=new Float32Array(dustCount*3);
+ const dustCount=144,dustPositions=new Float32Array(dustCount*3);
  let seed=1701;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
  for(let i=0;i<dustCount;i++){const r=2.2+random()*2.5,a=random()*Math.PI*2;dustPositions[i*3]=Math.cos(a)*r;dustPositions[i*3+1]=(random()-.5)*4;dustPositions[i*3+2]=Math.sin(a)*r-1;}
  const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
@@ -204,7 +204,7 @@ try{
  timeline.to(state,{progress:1,duration:1,ease:'none',onUpdate:apply},0);
  if(reduced){ScrollTrigger.getAll().forEach(t=>t.kill());state.progress=0;apply();status.textContent='STATIC SCENE · REDUCED MOTION';}
  else{ScrollTrigger.refresh();apply();renderer.setAnimationLoop(()=>{sculpture.rotation.y+=.0008;dust.rotation.y+=.00012;render();});}
- resizeObserver=new ResizeObserver(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight,false);apply();});
+ resizeObserver=new ResizeObserver(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(innerWidth,innerHeight,false);apply();});
  resizeObserver.observe(document.documentElement);
  observer=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&!reduced)renderer.setAnimationLoop(null);else if(entries[0].isIntersecting&&!reduced)renderer.setAnimationLoop(()=>{sculpture.rotation.y+=.0008;dust.rotation.y+=.00012;render();});},{threshold:.001});
  observer.observe(document.querySelector('main'));
