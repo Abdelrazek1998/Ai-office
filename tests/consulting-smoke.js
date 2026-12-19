@@ -320,6 +320,24 @@ const server = http.createServer((req,res)=>{
   const requirementBlockers=await requirementCard.locator(".requirement-blockers").innerText();
   if(!requirementBlockers.includes("حقوق")||!requirementBlockers.includes("مراجع")||!requirementBlockers.includes("آلية اعتماد"))throw new Error("Requirement publication blockers did not preserve rights, competence and local-only approval holds");
   const savedRequirement=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirements[0]);
+  // Requirement revision → canonical applicability → draft audit reference.
+  await page.locator("#req-lifecycle-requirement").selectOption({index:1});
+  await page.locator("#req-revision-reason").fill("Clarify practical implementation boundary.");
+  await page.locator("#req-revision-explanation").fill("تفسير مستقل محدث يوضح التطبيق العملي دون نسخ نص المصدر.");
+  await page.locator("#req-create-revision").click();
+  await page.locator("#req-link-audit").selectOption({index:1});
+  await page.locator("#req-app-context").selectOption({index:1});
+  await page.locator("#req-app-product").selectOption({index:1});
+  await page.locator("#req-app-process").selectOption({index:1});
+  await page.locator("#req-app-line").selectOption({index:1});
+  await page.locator("#req-app-status").selectOption("in-scope");
+  await page.locator("#req-app-rationale").fill("The requirement is relevant to the registered facility scope and selected production process.");
+  await page.locator("#req-save-applicability").click();
+  const applicability=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle.applicabilityDecisions[0]);
+  if(!applicability||applicability.auditContextId!==qaContext.contextId||applicability.facilityId!==qaContext.facilityId||applicability.scopeId!==qaContext.scopeId||applicability.productId!==qaContext.productIds[0]||applicability.processId!==qaContext.processIds[0]||applicability.lineId!==qaContext.lineIds[0]||applicability.reviewStatus!=="not-reviewed")throw new Error("Canonical applicability decision did not retain exact context and entity IDs");
+  await page.locator("#req-create-audit-link").click();
+  const draftLink=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle.auditRequirementLinks[0]);
+  if(!draftLink||draftLink.linkType!=="draft-reference-only"||draftLink.excludedFromScoring!==true||draftLink.maySetPassFail!==false)throw new Error("Audit requirement link was not safely restricted to draft-reference-only");
   if(savedRequirement.sourceVerification!=="metadata-verified"||savedRequirement.locator.locatorStatus!=="publisher-metadata-only"||savedRequirement.publicationStatus!=="blocked-rights"||savedRequirement.review.status!=="not-reviewed"||savedRequirement.auditQuestions.length!==2||savedRequirement.evidenceExamples.length!==2||savedRequirement.evidenceExamples.some(x=>x.mandatoryBySource))throw new Error("Requirement draft data contract did not preserve provisional status and non-mandatory evidence examples");
   if(Object.keys(savedRequirement).some(k=>/sourceText|verbatim|fullText|rawClause/i.test(k)))throw new Error("Requirement record contains a prohibited source-text field");
   await page.locator("#req-search").fill("7.5.3");
