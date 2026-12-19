@@ -1140,3 +1140,16 @@ Proceed to Step 03: connect applicability decisions to canonical organization/fa
 - Step 03 implementation record: `C01-01_DSA_CYCLE_180_STEP03_CANONICAL_APPLICABILITY_LINKAGE.md`.
 - Run 401 / `50441397168` at `d3108907e2158db99517e84027c44e9f6860034c`: syntax, requirement/data-contract tests and D19 passed; browser regression was still in progress; static/offline and filter-collapse checks pending. No full-gate PASS yet.
 - Current UI still uses the legacy snapshot/free-text inputs; canonical registry management and audit-context UI are Step 04. Do not claim user-facing canonical applicability is complete.
+
+
+## Cycle 180 Steps 04–06 continuity — UI, browser lifecycle and backup round-trip
+- Step 04 implementation record: `C01-01_UX_CYCLE_180_STEP04_CANONICAL_SCOPE_UI_IMPLEMENTATION.md`. Arabic RTL create/select UI covers organization/facility/scope/product family/product/process/line and audit context. It is not a full registry administration console.
+- Corrected audit selector ordering so the selected audit is restored before contexts are filtered.
+- Step 05 inspector: INSP-180-01 CLOSED for the tested selector-order defect; INSP-180-05 CLOSED for the implemented browser journey. INSP-180-02 (edit/review/archive admin), INSP-180-03 (optional scope policy), INSP-180-04 (one context per audit) remain OPEN.
+- Step 06 report: `C01-01_QAA_CYCLE_180_STEP06_LIFECYCLE_BROWSER_AND_BACKUP_ROUNDTRIP.md`.
+- Exact-head CI run 50443116856 SUCCESS at `681b2cd294f538be1d432a1e0e28c36cbecc0a81`. Passed syntax, requirement/lifecycle and facility engine/schema tests, D19, Playwright browser regression, HTML/CSS/offline checks and desktop/mobile filter-collapse checks.
+- Browser coverage: canonical registry and audit-context creation, requirement revision, canonical applicability, draft-only audit link, source supersession/impact review, JSON backup/restore round-trip preserving context/decision/link/supersession and not-reviewed state, hostile-backup sanitization, legacy normalization and offline reload.
+- D19: 558/558 text-like files, zero read errors, 147 lexical matches (8 obsolete URL, 9 obsolete PDF name, 26 DOI, 80 CXC identifier, 24 suspect locator). No deployed runtime/cache/LocalStorage/binary/external scan is claimed.
+- Earlier failed runs reflect incorrect browser-test fixture expectations; retain those runs as history. Final exact-head run passed.
+- Next deterministic action: Cycle 180 Step 07 — design and implement safe edit/review/inactivation flows for canonical registry entities, with relationship revalidation and immutable-in-practice historical snapshots (while clearly acknowledging LocalStorage is editable). Resolve optional-scope and one-context-per-audit behavior explicitly before broadening the workflow.
+- Maintain zero-cost and isolated-branch constraints; no release or deployment authorization.
