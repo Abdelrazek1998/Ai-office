@@ -14,4 +14,5 @@ for(const name of ['organization','facility','scope','productFamily','product','
 }
 assert.equal(schema.$defs.facility.allOf[1].properties.organizationId.type,'string');
 assert.equal(schema.$defs.auditContext.properties.integrityMode.const,'local-editable-not-tamper-proof');
+assert.equal(schema.$defs.base.properties.reviewStatus.const,'not-reviewed','normalized records cannot claim review acceptance');
 console.log('Facility registry schema smoke tests passed.');
