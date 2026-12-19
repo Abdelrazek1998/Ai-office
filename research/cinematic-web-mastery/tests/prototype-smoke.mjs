@@ -145,7 +145,21 @@ try {
         const rotate=page.locator('#rotate');
         await rotate.click();
         if (await rotate.getAttribute('aria-pressed') !== 'true') fail('P08 alternate view ' + viewport.width, 'View state did not toggle');
+        const canvas=page.locator('#stage canvas');
+        if (await canvas.count()) {
+          const beforeDrag=await page.evaluate(()=>window.__p08Debug?.().renderCount??0);
+          const bounds=await canvas.boundingBox();
+          await page.mouse.move(bounds.x+bounds.width*.45,bounds.y+bounds.height*.48);
+          await page.mouse.down();
+          await page.mouse.move(bounds.x+bounds.width*.58,bounds.y+bounds.height*.48,{steps:4});
+          await page.mouse.up();
+          const afterDrag=await page.evaluate(()=>window.__p08Debug?.().renderCount??0);
+          if(afterDrag<=beforeDrag) fail('P08 pointer drag render '+viewport.width,'Pointer drag did not trigger a render');
+        }
         await page.screenshot({path:path.join('artifacts/screenshots','p08-configurator-'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});
+        await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide')));
+        const cleanup=await page.evaluate(()=>window.__p08Debug?.()??null);
+        if(!cleanup?.disposed||cleanup.resourceCount!==0||cleanup.hasCanvas) fail('P08 lifecycle cleanup '+viewport.width,JSON.stringify(cleanup));
       }
       await page.addScriptTag({ content: axe.source });
       const audit = await page.evaluate(async () => window.axe.run(document, {
