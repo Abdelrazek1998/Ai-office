@@ -1,3 +1,4 @@
+// Canonical facility applicability linkage regression; run through consulting-quality.yml.
 'use strict';
 const assert=require('node:assert/strict');
 const life=require('../docs/consulting/requirement-lifecycle.js');
