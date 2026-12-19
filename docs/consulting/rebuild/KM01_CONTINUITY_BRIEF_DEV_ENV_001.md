@@ -1070,3 +1070,10 @@ All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement a
 GM-C01-01-170-10: **ACCEPT WITH LIMITATIONS; CLOSE CYCLE170; AUTHORIZE CONTROLLED CYCLE180 BUILD; RELEASE HOLD.** See Board hearing and GM disposition files. Cycle180 is limited to canonical facility/process scope, lifecycle end-to-end and backup/restore tests, security, manual accessibility and D19 runtime scope where separately authorized.
 
 All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement, no-secrets and no-account/permission-change constraints remain active.
+
+
+### 8.5 Post-hearing D19 verification addendum
+- App Quality run 50440064148: SUCCESS at scan commit `62a958d4affd2211ab596f1ea0be80449fe8fa62` after Cycle170 closeout documentation was added.
+- Current text-like coverage at that commit: 548/548 files, zero read errors, 144 lexical matches (obsolete URL 8; obsolete PDF filename 9; DOI 26; CXC identifier 80; suspect 19.11.3 locator 21).
+- No new obsolete workspace URL match was introduced by the closeout documentation. D19 remains OPEN for deployed runtime, browser caches, LocalStorage, binary assets and external copies.
+- This addendum supplements the Cycle170 GM decision; it does not change the disposition or release hold.
