@@ -26,7 +26,7 @@ assert.equal(edited.facilities[0].name,'Jeddah Main Plant');
 assert.equal(edited.auditContexts[0].snapshot.facilityName,'Jeddah Plant','editing a master record must not rewrite a historical context snapshot');
 assert.equal(edited.changeEvents.length,1);
 assert.equal(edited.changeEvents[0].action,'metadata-updated');
-assert.equal(edited.changeEvents[0].actorLabel,'local-session-unverified');
+assert.equal(edited.changeEvents[0].actorLabel,'local-unverified');
 assert.match(edited.changeEvents[0].beforeSnapshot,/Jeddah Plant/);
 assert.match(edited.changeEvents[0].afterSnapshot,/Jeddah Main Plant/);
 assert.throws(()=>registry.updateEntity(made.registry,'facilities','FAC-1',{name:'Missing rationale'},audits),/سببًا واضحًا/);
