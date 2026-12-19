@@ -146,7 +146,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
-          if (!/\.filter-toggle\\{display:inline-flex/.test(css)) throw new Error('Workspace filter toggle must be visible on desktop and mobile');
-          if (!/\.global-filter\\.is-collapsed \.global-filter-controls\\{display:none\\}/.test(css)) throw new Error('Collapsed workspace filter state must hide controls at every viewport width');
+          if (!/\.filter-toggle\{display:inline-flex/.test(css)) throw new Error('Workspace filter toggle must be visible on desktop and mobile');
+          if (!/\.global-filter\.is-collapsed \.global-filter-controls\{display:none\}/.test(css)) throw new Error('Collapsed workspace filter state must hide controls at every viewport width');
           console.log('PASS: desktop/mobile workspace-filter collapse contract.');
           NODE
