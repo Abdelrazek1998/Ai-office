@@ -8,12 +8,12 @@
 *{box-sizing:border-box}html{background:var(--bg);scroll-behavior:auto}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
 #world{position:fixed;inset:0;z-index:0;pointer-events:none}#world canvas{width:100%;height:100%;display:block}
 .grain{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,10,13,.94),rgba(8,10,13,.45) 55%,rgba(8,10,13,.1)),linear-gradient(0deg,rgba(8,10,13,.45),transparent 45%); }
-header{position:fixed;z-index:4;top:22px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#aaa69d;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+header{position:fixed;z-index:4;top:22px;left:5vw;right:5vw;display:flex;justify-content:space-between;gap:14px;color:#aaa69d;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 main{position:relative;z-index:2}.chapter{min-height:100svh;display:flex;align-items:center;padding:12vh 10vw;position:relative}.copy{max-width:540px}.kicker{font-size:10px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}.chapter h1,.chapter h2{font-weight:450;letter-spacing:-.065em;line-height:.96;margin:22px 0;font-size:clamp(46px,7.5vw,100px)}.chapter p{max-width:390px;color:var(--muted);line-height:1.8;font-size:15px}.chapter:nth-child(even){justify-content:flex-end;text-align:right}.chapter:nth-child(even) p{margin-left:auto}
 .progress{position:fixed;z-index:5;bottom:26px;left:5vw;right:5vw;height:1px;background:#ffffff30}.progress span{display:block;width:0;height:1px;background:var(--accent);transform-origin:left}
 .note{position:fixed;z-index:5;right:5vw;bottom:40px;color:#85827a;font:10px ui-monospace,monospace;letter-spacing:.1em}
 .fallback{position:fixed;inset:0;z-index:6;display:none;place-items:center;background:#10141a;padding:30px;text-align:center;color:#eee}.fallback.show{display:grid}
-@media(max-width:700px){.chapter{padding:15vh 8vw;align-items:flex-end}.chapter:nth-child(even){justify-content:flex-start;text-align:left}.chapter:nth-child(even) p{margin-left:0}.chapter h1,.chapter h2{font-size:clamp(46px,13vw,72px)}.grain{background:linear-gradient(0deg,rgba(8,10,13,.98),rgba(8,10,13,.45) 72%,rgba(8,10,13,.18))}.note{bottom:38px}}
+@media(max-width:700px){.chapter{padding:15vh 8vw;align-items:flex-end}.chapter:nth-child(even){justify-content:flex-start;text-align:left}.chapter:nth-child(even) p{margin-left:0}.chapter h1,.chapter h2{font-size:clamp(46px,13vw,72px)}.grain{background:linear-gradient(0deg,rgba(8,10,13,.98),rgba(8,10,13,.45) 72%,rgba(8,10,13,.18))}.note{bottom:38px}header{top:14px;flex-direction:column;align-items:flex-start;gap:7px;font-size:9px}.chapter{padding-top:19vh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -52,12 +52,12 @@ try{
  const stops=[{p:0,x:1.65},{p:.28,x:1.65},{p:.42,x:-1.65},{p:.58,x:-1.65},{p:.72,x:1.65},{p:1,x:1.65}];
  let side=stops[stops.length-1].x;
  for(let i=1;i<stops.length;i++){if(p<=stops[i].p){const a=stops[i-1],b=stops[i],t=(p-a.p)/(b.p-a.p);side=a.x+(b.x-a.x)*t;break;}}
- mesh.position.x=side;ring.position.x=side;ring.rotation.z=.2+p*1.4;ring.scale.setScalar(1+p*.18);render();};
+ const mobile=innerWidth<=700;mesh.position.set(mobile?0:side,mobile?1.45:0,0);mesh.scale.setScalar(mobile?.68:1);ring.position.copy(mesh.position);ring.rotation.z=.2+p*1.4;ring.scale.setScalar((1+p*.18)*(mobile?.68:1));render();};
  const timeline=gsap.timeline({scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:1,onUpdate:self=>{bar.style.width=(self.progress*100)+'%';note.textContent='SCENE PROGRESS · '+Math.round(self.progress*100)+'%';}}});
  timeline.to(state,{progress:1,duration:1,ease:'none',onUpdate:apply},0);
  if(reduced){ScrollTrigger.getAll().forEach(t=>t.kill());gsap.set(bar,{width:'0%'});state.progress=0;apply();note.textContent='REDUCED MOTION · STATIC SCENE';}
  else {ScrollTrigger.refresh();apply();}
- const resize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);render();};
+ const resize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);apply();};
  resizeObserver=new ResizeObserver(resize);resizeObserver.observe(document.documentElement);
  const lost=e=>{e.preventDefault();gsap.globalTimeline.pause();ScrollTrigger.getAll().forEach(t=>t.disable());fallback.classList.add('show');note.textContent='WEBGL CONTEXT LOST';};
  renderer.domElement.addEventListener('webglcontextlost',lost);
