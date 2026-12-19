@@ -38,3 +38,11 @@ This is a publisher-policy summary, not legal advice or a determination of a par
 **NO CLAUSE REPRODUCTION / NO DERIVATIVE DIGITAL INTEGRATION / NO AI INGESTION WITHOUT EXPRESS APPLICABLE PERMISSION.**
 
 Official publisher references should be linked directly. Full-text work remains blocked pending lawful access and explicit confirmation that the licence covers the intended internal or commercial product use.
+
+
+## Principal clarification — independent interpretation model (2026-12-19)
+
+The product's intended content is an independently authored interpretation, not verbatim clause reproduction. Record the standard/edition/clause identifier, then express the requirement in original language, with original practical explanation and evidence examples. Do not copy distinctive source phrasing, tables or examples.
+
+This distinction addresses copying of expression but does not automatically settle publisher licensing. ISO's current End Customer Licence Agreement separately controls digital integration, structuring, transformation and operationalization of ISO Publications in software, databases and compliance systems; it also restricts AI processing of the publication without express permission. Consequently, independently worded summaries derived from an ISO publication must not be promoted into the commercial Atlas product until the applicable licence/permission is confirmed. Do not feed ISO publication text into this AI workflow under the current terms.
+
