@@ -16,6 +16,7 @@ on:
       - "tests/d19-repository-scan.js"
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
+      - "tests/requirement-lifecycle-schema-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   pull_request:
@@ -33,6 +34,7 @@ on:
       - "tests/d19-repository-scan.js"
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
+      - "tests/requirement-lifecycle-schema-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
@@ -65,10 +67,12 @@ jobs:
           node --check docs/consulting/requirement-engine.js
           node --check tests/requirement-engine-smoke.js
           node --check tests/d19-repository-scan.js
+          node --check tests/requirement-lifecycle-schema-smoke.js
       - name: Run requirement data contract smoke tests
         run: |
           node tests/requirement-engine-smoke.js
           node tests/requirement-record-v2-smoke.js
+          node tests/requirement-lifecycle-schema-smoke.js
       - name: Run D19 full repository text scan
         run: node tests/d19-repository-scan.js
       - name: Run browser smoke tests
