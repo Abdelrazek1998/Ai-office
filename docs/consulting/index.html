@@ -189,6 +189,31 @@
   <p class="requirement-disclaimer">لا يُسمح بتحويل أي سجل إلى معيار تفتيش معتمد أو نشره داخل المنتج إلا بعد التحقق من المصدر والحقوق، ومراجعة بشرية مختصة مستقلة، وتوثيق انطباقه على النطاق.</p>
   <section class="panel lifecycle-workspace" aria-labelledby="req-lifecycle-heading">
    <div class="doc-workspace-head"><div><span class="eyebrow">REQUIREMENT LIFECYCLE</span><h3 id="req-lifecycle-heading">إصدارات المتطلبات وانطباقها على المنشأة</h3><p>سجل نسخ التفسير، وقرار الانطباق، وأثر تغيير إصدار المصدر. السجل محلي وقابل للتعديل، وليس سجلًا غير قابل للعبث.</p></div><div id="req-lifecycle-count" class="requirement-count" role="status" aria-live="polite">0 نسخة • 0 قرار انطباق • 0 رابط مسودة</div></div>
+   <section class="panel" aria-labelledby="facility-registry-heading">
+    <div class="doc-workspace-head"><div><span class="eyebrow">FACILITY MASTER DATA</span><h4 id="facility-registry-heading">السجل المرجعي للمنشآت والنطاق</h4><p>أنشئ الكيانات واربطها بمعرّفات ثابتة. جميع السجلات الجديدة غير مراجعة بشريًا.</p></div><span id="facility-registry-status" class="requirement-count" role="status" aria-live="polite">لا توجد بيانات مرجعية</span></div>
+    <div class="lifecycle-grid">
+     <label>نوع الكيان<select id="fr-kind"><option value="organizations">مؤسسة / شركة</option><option value="facilities">منشأة / موقع</option><option value="scopes">نطاق المنشأة</option><option value="productFamilies">عائلة منتجات</option><option value="products">منتج</option><option value="processes">عملية</option><option value="lines">خط إنتاج</option></select></label>
+     <label>اسم الكيان<input id="fr-name" maxlength="240" required placeholder="الاسم الواضح للكيان"></label>
+     <label id="fr-org-wrap">المؤسسة المرتبطة<select id="fr-org"><option value="">اختر المؤسسة</option></select></label>
+     <label id="fr-facility-wrap">المنشأة المرتبطة<select id="fr-facility"><option value="">اختر المنشأة</option></select></label>
+     <label id="fr-family-wrap">عائلة المنتجات<select id="fr-family"><option value="">اختياري</option></select></label>
+     <label id="fr-process-wrap">العمليات المرتبطة (معرّفات، كل معرّف في سطر)<textarea id="fr-processes" rows="2" placeholder="PROC-..."></textarea></label>
+     <label>كود / معرّف خارجي<input id="fr-code" maxlength="120" placeholder="اختياري"></label>
+     <label class="full">وصف / نص النطاق / العنوان<textarea id="fr-description" rows="2" maxlength="3000" placeholder="حسب نوع الكيان"></textarea></label>
+     <div class="full"><button type="button" id="fr-create" class="secondary">إضافة إلى السجل المحلي</button></div>
+    </div>
+    <div class="lifecycle-divider"></div>
+    <h4>تثبيت سياق المنشأة داخل مراجعة</h4>
+    <div class="lifecycle-grid">
+     <label>المراجعة<select id="fr-audit"><option value="">اختر مراجعة</option></select></label>
+     <label>المنشأة<select id="fr-context-facility"><option value="">اختر منشأة</option></select></label>
+     <label>نطاق المنشأة<select id="fr-context-scope"><option value="">اختر نطاقًا</option></select></label>
+     <label>المنتجات<select id="fr-context-products" multiple size="4"></select></label>
+     <label>العمليات<select id="fr-context-processes" multiple size="4"></select></label>
+     <label>خطوط الإنتاج<select id="fr-context-lines" multiple size="4"></select></label>
+     <div class="full"><button type="button" id="fr-create-context" class="secondary">حفظ لقطة نطاق المراجعة</button></div>
+    </div>
+   </section>
    <div class="lifecycle-grid">
     <label>المتطلب<select id="req-lifecycle-requirement"><option value="">اختر متطلبًا</option></select></label>
     <label>نسخة التفسير<select id="req-lifecycle-revision"><option value="">اختر نسخة</option></select></label>
@@ -198,8 +223,8 @@
     <div class="lifecycle-divider full"></div>
     <label>المراجعة / نطاق المنشأة<select id="req-link-audit"><option value="">اختر مراجعة</option></select></label>
     <label>حالة الانطباق<select id="req-app-status"><option value="not-assessed">لم يقيّم</option><option value="in-scope">ينطبق</option><option value="out-of-scope">لا ينطبق</option><option value="conditional">مشروط</option><option value="needs-site-evidence">يحتاج دليلًا من الموقع</option></select></label>
-    <label>المنتج / عائلة المنتج<input id="req-app-product" maxlength="160" placeholder="المنتج أو العائلة ذات الصلة"></label>
-    <label>العملية / خط الإنتاج<input id="req-app-process" maxlength="160" placeholder="العملية أو الخط"></label>
+    <label>المنتج<select id="req-app-product"><option value="">اختياري</option></select></label>
+    <label>العملية<select id="req-app-process"><option value="">اختياري</option></select></label><label>خط الإنتاج<select id="req-app-line"><option value="">اختياري</option></select></label><label>سياق المنشأة<select id="req-app-context"><option value="">اختر سياقًا مثبتًا للمراجعة</option></select></label>
     <label class="full">مبرر قرار الانطباق<textarea id="req-app-rationale" rows="3" maxlength="3000" placeholder="اربط القرار بنطاق المنشأة والمنتجات والعمليات وأسباب الاستثناء إن وجدت."></textarea></label>
     <label class="full">مراجع الأدلة (مرجع في كل سطر)<textarea id="req-app-evidence" rows="2" maxlength="3000" placeholder="معرّف سجل أو صورة أو ملاحظة موقع؛ لا تضع بيانات حساسة."></textarea></label>
     <div class="full"><button type="button" id="req-save-applicability" class="secondary">حفظ قرار الانطباق للمراجعة المحددة</button></div>
