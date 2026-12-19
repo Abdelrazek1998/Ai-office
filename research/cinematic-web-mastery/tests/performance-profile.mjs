@@ -41,6 +41,7 @@ try{
    const longTasks=[];
    let observer;
    try{observer=new PerformanceObserver(list=>longTasks.push(...list.getEntries().map(e=>e.duration)));observer.observe({type:'longtask',buffered:true});}catch{}
+   const p07RenderStart=window.__p07RenderStats?.()??null;
    const frames=[];
    let last=0;
    await new Promise(resolve=>{
@@ -57,6 +58,12 @@ try{
     requestAnimationFrame(tick);
    });
    observer?.disconnect();
+   const p07RenderEnd=window.__p07RenderStats?.()??null;
+   const p07Interval=p07RenderStart&&p07RenderEnd?{
+    renderCount:p07RenderEnd.renderCount-p07RenderStart.renderCount,
+    elapsedMs:+(p07RenderEnd.elapsedMs-p07RenderStart.elapsedMs).toFixed(1),
+    rendersPerSecond:+((p07RenderEnd.renderCount-p07RenderStart.renderCount)/Math.max(.001,(p07RenderEnd.elapsedMs-p07RenderStart.elapsedMs)/1000)).toFixed(2)
+   }:null;
    const sorted=[...frames].sort((a,b)=>a-b);
    const percentile=p=>sorted[Math.min(sorted.length-1,Math.floor((sorted.length-1)*p))]||0;
    const nav=performance.getEntriesByType('navigation')[0];
@@ -67,7 +74,7 @@ try{
     navigation:{domContentLoadedMs:+nav.domContentLoadedEventEnd.toFixed(1),loadEventMs:+nav.loadEventEnd.toFixed(1),responseMs:+nav.responseEnd.toFixed(1)},
     resources:{count:resources.length,transferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),0),decodedBodyBytes:resources.reduce((n,r)=>n+(r.decodedBodySize||0),0)},
     jsHeapBytes:performance.memory?.usedJSHeapSize??null,
-    p07RenderStats:window.__p07RenderStats?.()??null,
+    p07RenderStats:{start:p07RenderStart,end:p07RenderEnd,measuredInterval:p07Interval},
     dpr:devicePixelRatio,viewport:{width:innerWidth,height:innerHeight}
    };
   });
