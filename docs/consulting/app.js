@@ -614,8 +614,8 @@ function renderFacilityRegistry(){
  fill("fr-context-lines",r.lines.filter(x=>x.facilityId===fid&&x.status==="active"),"");
  fill("fr-processes",r.processes.filter(x=>x.facilityId===facility?.value&&x.status==="active"),"");
  const audit=$("#fr-audit"),oldAudit=audit?.value;registryOptionList(audit,db.audits||[],"اختر مراجعة",oldAudit);
- const count=Object.values(r).filter(Array.isArray).reduce((n,a)=>n+a.length,0),status=$("#facility-registry-status");
- if(status)status.textContent=r.organizations.length+" مؤسسة • "+r.facilities.length+" منشأة • "+count+" سجل محلي";
+ const count=Object.values(r).filter(Array.isArray).reduce((n,a)=>n+a.length,0),status=$("#facility-registry-status"),registryErrors=window.FSAFacilityRegistry.validateRegistry(r,db.audits);
+ if(status)status.textContent=r.organizations.length+" مؤسسة • "+r.facilities.length+" منشأة • "+count+" سجل محلي"+(registryErrors.length?" • تحذير علاقات: "+registryErrors.length+" — راجع البيانات المستوردة":" • العلاقات المرجعية متسقة بنيويًا");
  const kind=$("#fr-kind")?.value||"organizations";
  $("#fr-org-wrap").hidden=kind!=="facilities";
  $("#fr-facility-wrap").hidden=!["scopes","productFamilies","products","processes","lines"].includes(kind);
