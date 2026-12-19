@@ -7,7 +7,8 @@ const root = path.resolve('research/cinematic-web-mastery/prototypes');
 const cases = [
   { name: 'P01 hero', path: '/p01-threejs-hero/index.html', heading: 'Form follows' },
   { name: 'P02 scroll sequence', path: '/p02-scroll-directed-3d/index.html', heading: 'Every world' },
-  { name: 'P03 GLSL transition', path: '/p03-glsl-image-transition/index.html', heading: 'One image dissolves' }
+  { name: 'P03 GLSL transition', path: '/p03-glsl-image-transition/index.html', heading: 'One image dissolves' },
+  { name: 'P04 particle field', path: '/p04-fixed-step-particles/index.html', heading: 'Order inside' }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
@@ -43,7 +44,7 @@ try {
         await page.locator('#chapter-3').scrollIntoViewIfNeeded();
         await page.waitForTimeout(250);
         if (!(await page.locator('#chapter-3').isVisible())) fail('P02 native scroll ' + viewport.width, 'Last chapter is not visible');
-      } else {
+      } else if (item.name === 'P03 GLSL transition') {
         await page.waitForFunction(() => document.querySelector('#stage canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P03 initialization ' + viewport.width, e));
         const slider = page.locator('#progress');
         await slider.focus();
@@ -52,6 +53,15 @@ try {
         if ((await page.locator('#readout').innerText()).trim() !== '100%') fail('P03 readout ' + viewport.width, 'Output did not update');
         await page.keyboard.press('Home');
         if (await slider.inputValue() !== '0') fail('P03 keyboard Home ' + viewport.width, 'Slider did not return to 0');
+      } else {
+        await page.waitForFunction(() => ['FIELD READY','FIELD ACTIVE'].includes(document.querySelector('#status')?.textContent) || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P04 initialization ' + viewport.width, e));
+        const toggle = page.locator('#toggle');
+        if (await toggle.isEnabled()) {
+          await toggle.click();
+          if ((await page.locator('#status').innerText()).trim() !== 'PAUSED BY USER') fail('P04 pause control ' + viewport.width, 'Pause action did not update status');
+          await toggle.click();
+          if ((await toggle.innerText()).trim() !== 'Pause field') fail('P04 resume control ' + viewport.width, 'Resume action did not restore control label');
+        }
       }
       if (pageErrors.length) fail(item.name + ' runtime errors ' + viewport.width, pageErrors.join(' | '));
       await page.close();
@@ -90,6 +100,8 @@ try {
         if (await slider.inputValue() !== '100' || (await page.locator('#readout').innerText()).trim() !== '100%') {
           fail('P03 no-WebGL keyboard control', 'Slider or output stopped working in fallback');
         }
+      } else if (item.name === 'P04 particle field' && !(await page.locator('#toggle').isDisabled())) {
+        fail('P04 no-WebGL control state', 'Motion control should be disabled when WebGL is unavailable');
       }
       await page.close();
       console.log('PASS:', item.name, 'WebGL-disabled fallback');
