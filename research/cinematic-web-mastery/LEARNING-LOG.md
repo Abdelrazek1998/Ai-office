@@ -428,3 +428,16 @@ Nothing in this section is marked complete until an independently runnable proto
 - This is an external runner package-feed/setup failure, not a prototype failure.
 - **Remediation:** use `npx playwright install chromium` without `--with-deps`. GitHub's Ubuntu hosted runner supplies the common browser libraries; avoid unnecessary apt repository mutation. If Chromium reports a missing shared library, add only the specific missing package or use a documented Playwright-supported runner image rather than retrying the broad apt install.
 - The corrected P01 assertion and P03 fallback-control hardening remain committed, but they are **not yet rerun**. No pass claim is made.
+
+
+## 9. Browser smoke run 50451264883 — PASS
+
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451264883
+- **Commit under test:** `152495bf1005721b4fae317d2fdcb096b094973e`.
+- **Environment:** Ubuntu 24.04 hosted runner, Node 22, Playwright 1.56.1, Chromium 141 + SwiftShader.
+- **Result:** all six viewport/prototype combinations passed: P01, P02, and P03 at 1440×900 and 390×844. Harness output ended with `All cinematic prototype smoke checks passed.` No page errors were reported by the harness.
+- **P01:** initialization assertion now matches the real status contract; desktop and narrow viewport pass.
+- **P03:** keyboard slider End/Home and readout pass in the normal WebGL path; control event handling is now installed outside the renderer initialization try block, preserving the control/readout in a WebGL initialization failure.
+- **What this proves:** browser navigation, semantic heading presence, scene initialization/fallback readiness, P02 final-chapter native scroll visibility, P03 keyboard endpoints/readout, and absence of captured page errors in this Chromium/SwiftShader matrix.
+- **What it does not prove:** visual design quality, screenshot regression, WCAG/axe compliance, screen-reader behavior, real GPU performance, real mobile-device behavior, context-loss recovery, or memory stability. Those remain separate acceptance gates.
+- **Decision:** P01–P03 are now **SMOKE-TESTED**, not professionally validated or production-ready. Next: strengthen failure-path/reduced-motion/accessibility tests, then begin P04/P06 only after those gates are defined.
