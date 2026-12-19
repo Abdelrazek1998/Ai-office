@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Food Safety Atlas Requirement Lifecycle Bundle v1",
+  "description": "Local browser lifecycle model. Revision snapshots and change events are append-only by application convention only; they are not immutable or tamper-proof.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "historyMode",
+    "requirementRevisions",
+    "changeEvents",
+    "applicabilityDecisions",
+    "auditRequirementLinks",
+    "sourceEditions",
+    "supersessionLinks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "historyMode": {
+      "const": "local-append-only-not-tamper-proof"
+    },
+    "requirementRevisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/requirementRevision"
+      },
+      "maxItems": 50000
+    },
+    "changeEvents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/changeEvent"
+      },
+      "maxItems": 100000
+    },
+    "applicabilityDecisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/applicabilityDecision"
+      },
+      "maxItems": 50000
+    },
+    "auditRequirementLinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/auditRequirementLink"
+      },
+      "maxItems": 100000
+    },
+    "sourceEditions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceEdition"
+      },
+      "maxItems": 10000
+    },
+    "supersessionLinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/supersessionLink"
+      },
+      "maxItems": 10000
+    }
+  },
+  "$defs": {
+    "requirementRevision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revisionId",
+        "requirementId",
+        "revisionNumber",
+        "snapshot",
+        "changeReason",
+        "createdAt",
+        "createdByRole",
+        "trustBoundary"
+      ],
+      "properties": {
+        "revisionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "requirementId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "revisionNumber": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "previousRevisionId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "snapshot": {
+          "$ref": "./requirement-record.schema.v2.json"
+        },
+        "changeReason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdByRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "trustBoundary": {
+          "const": "browser-local-only"
+        }
+      }
+    },
+    "changeEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventId",
+        "eventType",
+        "requirementId",
+        "occurredAt",
+        "actorRole",
+        "reason",
+        "integrityClass"
+      ],
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "revision-created",
+            "revision-updated",
+            "review-requested",
+            "source-superseded",
+            "applicability-decided",
+            "audit-link-created",
+            "legacy-import-migrated"
+          ]
+        },
+        "requirementId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "revisionId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "previousRevisionId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "actorRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "integrityClass": {
+          "const": "local-browser-only-not-tamper-proof"
+        }
+      }
+    },
+    "applicabilityDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId",
+        "requirementId",
+        "revisionId",
+        "facilityRef",
+        "status",
+        "rationale",
+        "evidenceRefs",
+        "decidedAt",
+        "decidedByRole",
+        "reviewStatus"
+      ],
+      "properties": {
+        "decisionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "requirementId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "facilityRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "productRef": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "processRef": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "lineRef": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "not-assessed",
+            "in-scope",
+            "out-of-scope",
+            "conditional",
+            "needs-site-evidence"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 3000
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 100
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decidedByRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "reviewStatus": {
+          "type": "string",
+          "enum": [
+            "not-reviewed",
+            "human-review-pending",
+            "human-reviewed",
+            "rejected"
+          ]
+        },
+        "reviewEvidenceRef": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    },
+    "auditRequirementLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "linkId",
+        "auditId",
+        "requirementId",
+        "revisionId",
+        "linkType",
+        "excludedFromScoring",
+        "maySetPassFail",
+        "warning",
+        "linkedAt"
+      ],
+      "properties": {
+        "linkId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "auditId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "requirementId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "revisionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "linkType": {
+          "const": "draft-reference-only"
+        },
+        "excludedFromScoring": {
+          "const": true
+        },
+        "maySetPassFail": {
+          "const": false
+        },
+        "warning": {
+          "const": "DRAFT REFERENCE ONLY — NOT AN APPROVED AUDIT CRITERION"
+        },
+        "linkedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "sourceEdition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "publisher",
+        "documentId",
+        "title",
+        "edition",
+        "sourceType",
+        "officialUrl",
+        "rightsStatus",
+        "verificationStatus"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "documentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "publicationDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "international-standard",
+            "scheme",
+            "scheme-decision",
+            "position-statement",
+            "code-of-practice",
+            "legislation",
+            "customer-requirement",
+            "internal-procedure"
+          ]
+        },
+        "officialUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "rightsStatus": {
+          "type": "string",
+          "enum": [
+            "not-assessed",
+            "permission-pending",
+            "restricted",
+            "cleared"
+          ]
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "metadata-only",
+            "locator-verified",
+            "superseded",
+            "not-verified"
+          ]
+        },
+        "supersededBySourceId": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "supersessionLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supersessionId",
+        "fromSourceId",
+        "toSourceId",
+        "reason",
+        "impactStatus",
+        "createdAt",
+        "createdByRole"
+      ],
+      "properties": {
+        "supersessionId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "fromSourceId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "toSourceId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "impactStatus": {
+          "type": "string",
+          "enum": [
+            "not-reviewed",
+            "review-required",
+            "reviewed-no-impact",
+            "impacted-revisions-identified",
+            "blocked-source-unavailable"
+          ]
+        },
+        "affectedRequirementIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "maxItems": 5000
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdByRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    }
+  }
+}
