@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Food Safety Atlas Facility Registry v1",
-  "description": "Local editable master-data registry. It is not an authenticated or tamper-proof system; review status is a user-entered workflow state.",
+  "description": "Local editable master-data registry. It is not authenticated or tamper-proof; imported review claims are discarded and normalized records remain not-reviewed.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -108,12 +108,7 @@
           ]
         },
         "reviewStatus": {
-          "enum": [
-            "not-reviewed",
-            "under-review",
-            "accepted",
-            "rejected"
-          ]
+          "const": "not-reviewed"
         },
         "createdAt": {
           "type": "string",
