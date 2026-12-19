@@ -11,6 +11,7 @@ const cases=[
  ['P06 Arabic RTL composition','/p06-arabic-rtl-cinematic/index.html'],
  ['P07 integrated Arabic exhibition','/p07-integrated-arabic-cinematic/index.html'],
  ['P08 Arabic product configurator','/p08-product-configurator/index.html'],
+ ['P09 Noor Atelier lighting landing','/p09-noor-atelier/index.html'],
  ['P07 reduced-motion static control','/p07-integrated-arabic-cinematic/index.html']
 ];
 const server=await import('node:http').then(({createServer})=>createServer((req,res)=>{
