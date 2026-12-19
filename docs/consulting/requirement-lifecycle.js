@@ -5,6 +5,7 @@
 })(typeof window!=="undefined"?window:globalThis,function(){
  "use strict";
  const VERSION="1.0", HISTORY="local-append-only-not-tamper-proof";
+ const getRequirementEngine=()=>{if(typeof module!=="undefined"&&module.exports){try{return require("./requirement-engine.js")}catch{}}return typeof globalThis!=="undefined"?globalThis.FSARequirementEngine:null;};
  const text=(v,max=2000)=>typeof v==="string"?v.trim().slice(0,max):"";
  const arr=(v,max=50000)=>Array.isArray(v)?v.slice(0,max):[];
  const id=(prefix)=>prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
@@ -60,7 +61,7 @@
  function createRevision(bundle,requirement,reason,actorRole,now){
   if(!record(requirement)||!text(requirement.requirementId,120))throw Error("متطلب غير صالح");
   if(text(reason,2000).length<5)throw Error("سبب التعديل مطلوب");
-  const next=clone(bundle),engine=globalThis.FSARequirementEngine;
+  const next=clone(bundle),engine=getRequirementEngine();
   const snapshot=engine?.normalizeRecord?engine.normalizeRecord(requirement):null;if(!snapshot)throw Error("محرك المتطلبات غير متاح");
   const prev=latestRevision(next,snapshot.requirementId),stamp=iso(now)||new Date().toISOString();
   const revision={revisionId:id("REV"),requirementId:snapshot.requirementId,revisionNumber:prev?prev.revisionNumber+1:1,previousRevisionId:prev?.revisionId||"",snapshot,changeReason:text(reason,2000),createdAt:stamp,createdByRole:text(actorRole,120)||"local-user",trustBoundary:"browser-local-only"};
