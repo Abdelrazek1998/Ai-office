@@ -553,8 +553,9 @@ function renderRequirements(){
 function facilityRegistry(){return window.FSAFacilityRegistry?.normalizeRegistry(db.facilityRegistry)||null}
 function registryOptionList(select,items,placeholder,selected){
  if(!select)return;
- select.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
- if(selected&&items.some(x=>x.id===selected))select.value=selected;
+ const values=Array.isArray(selected)?selected:[selected];
+ select.innerHTML=(select.multiple?"":'<option value="">'+esc(placeholder)+'</option>')+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
+ if(select.multiple){for(const option of select.options)option.selected=values.includes(option.value)}else if(selected&&items.some(x=>x.id===selected))select.value=selected;
 }
 function renderFacilityRegistry(){
  const r=facilityRegistry();if(!r)return;
@@ -562,14 +563,15 @@ function renderFacilityRegistry(){
  const old={org:org?.value,facility:facility?.value,family:family?.value,contextFacility:contextFacility?.value};
  registryOptionList(org,r.organizations.filter(x=>x.status==="active"),"اختر المؤسسة",old.org);
  registryOptionList(facility,r.facilities.filter(x=>x.status==="active"),"اختر المنشأة",old.facility);
- registryOptionList(family,r.productFamilies.filter(x=>x.status==="active"),"اختياري",old.family);
+ registryOptionList(family,r.productFamilies.filter(x=>x.status==="active"&&(!facility?.value||x.facilityId===facility.value)),"اختياري",old.family);
  registryOptionList(contextFacility,r.facilities.filter(x=>x.status==="active"),"اختر منشأة",old.contextFacility);
  const fid=contextFacility?.value||"";
- const fill=(id,items,placeholder)=>{const el=$("#"+id),v=el?.value;registryOptionList(el,items,placeholder,v)};
+ const fill=(id,items,placeholder)=>{const el=$("#"+id),v=el?.multiple?Array.from(el.selectedOptions).map(x=>x.value):el?.value;registryOptionList(el,items,placeholder,v)};
  fill("fr-context-scope",r.scopes.filter(x=>x.facilityId===fid&&x.status==="active"),"اختر نطاقًا");
  fill("fr-context-products",r.products.filter(x=>x.facilityId===fid&&x.status==="active"),"");
  fill("fr-context-processes",r.processes.filter(x=>x.facilityId===fid&&x.status==="active"),"");
  fill("fr-context-lines",r.lines.filter(x=>x.facilityId===fid&&x.status==="active"),"");
+ fill("fr-processes",r.processes.filter(x=>x.facilityId===facility?.value&&x.status==="active"),"");
  const audit=$("#fr-audit"),oldAudit=audit?.value;registryOptionList(audit,db.audits||[],"اختر مراجعة",oldAudit);
  const count=Object.values(r).filter(Array.isArray).reduce((n,a)=>n+a.length,0),status=$("#facility-registry-status");
  if(status)status.textContent=r.organizations.length+" مؤسسة • "+r.facilities.length+" منشأة • "+count+" سجل محلي";
@@ -591,7 +593,7 @@ function createFacilityRegistryEntity(){
  if(kind==="productFamilies")Object.assign(entity,{facilityId,familyCode:code,description});
  if(kind==="products")Object.assign(entity,{facilityId,familyId:$("#fr-family").value,productCode:code,description});
  if(kind==="processes")Object.assign(entity,{facilityId,processCode:code,description});
- if(kind==="lines")Object.assign(entity,{facilityId,lineCode:code,processIds:$("#fr-processes").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)});
+ if(kind==="lines")Object.assign(entity,{facilityId,lineCode:code,processIds:Array.from($("#fr-processes").selectedOptions).map(x=>x.value)});
  const candidate={...r,[kind]:[...r[kind],entity]},errors=window.FSAFacilityRegistry.validateRegistry(candidate,db.audits);
  if(errors.length){toast("تعذر إضافة السجل: "+errors[0]);return}
  db.facilityRegistry=window.FSAFacilityRegistry.normalizeRegistry(candidate);
@@ -656,7 +658,7 @@ function renderAuditDraftReferences(a){
   return '<article class="lifecycle-entry"><b>'+esc(snap.source?.documentId||snap.source?.title||"مرجع")+' — '+esc(snap.locator?.clauseIdentifier||"")+'</b><p>'+esc(snap.interpretation?.originalExplanation||"لا يوجد تفسير محفوظ.")+'</p><small>'+esc(snap.source?.edition||"")+' • نسخة R'+rev.revisionNumber+'</small><p class="draft-reference-warning">'+esc(link.warning)+'</p></article>';
  }).join("")||'<div class="empty-state">لا توجد مراجع مسودة مرتبطة بهذه المراجعة.</div>';
 }
-$("#fr-kind").onchange=renderFacilityRegistry;$("#fr-context-facility").onchange=renderFacilityRegistry;$("#fr-create").onclick=createFacilityRegistryEntity;$("#fr-create-context").onclick=createFacilityAuditContext;$("#req-link-audit").onchange=()=>renderRequirementLifecycle();$("#req-app-context").onchange=()=>renderRequirementLifecycle();
+$("#fr-kind").onchange=renderFacilityRegistry;$("#fr-facility").onchange=renderFacilityRegistry;$("#fr-context-facility").onchange=renderFacilityRegistry;$("#fr-create").onclick=createFacilityRegistryEntity;$("#fr-create-context").onclick=createFacilityAuditContext;$("#req-link-audit").onchange=()=>renderRequirementLifecycle();$("#req-app-context").onchange=()=>renderRequirementLifecycle();
 $("#req-lifecycle-requirement").onchange=()=>renderRequirementLifecycle();
 $("#req-create-revision").onclick=()=>{
  const e=lifecycle(),req=selectedLifecycleRequirement();if(!e||!req){toast("اختر متطلبًا أولًا.");return}
