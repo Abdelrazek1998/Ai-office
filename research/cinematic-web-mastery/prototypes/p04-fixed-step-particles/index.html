@@ -35,7 +35,7 @@ button:focus-visible{outline:2px solid white;outline-offset:4px}
 </section>
 <section class="visual" aria-label="Decorative animated particle field">
 <div id="stage" aria-hidden="true"></div>
-<div class="fallback" id="fallback" role="status">The 3D particle field is unavailable. The explanation and pause control remain available.</div>
+<div class="fallback" id="fallback" role="status">The 3D particle field is unavailable. The explanation remains available; motion controls are disabled.</div>
 </section>
 </main>
 <script type="module">
@@ -52,7 +52,7 @@ function updatePositions(){
  geometry.attributes.position.needsUpdate=true;
 }
 function stop(){renderer?.setAnimationLoop(null);active=false;}
-function showFallback(){stop();fallback.classList.add('show');setStatus('WEBGL UNAVAILABLE');}
+function showFallback(){stop();fallback.classList.add('show');toggle.disabled=true;toggle.textContent='Field unavailable';setStatus('WEBGL UNAVAILABLE');}
 try{
  state=createParticleState(720,20261219);
  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
@@ -86,17 +86,18 @@ try{
   }else if(!visible&&active){stop();setStatus('PAUSED · OFFSCREEN');}
  },{threshold:.01});
  observer.observe(host);
- toggle.addEventListener('click',()=>{
+ const onToggle=()=>{
   paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Resume field':'Pause field';
   if(paused){stop();setStatus('PAUSED BY USER');}
   else if(!reduced){lastTime=0;if(observer&&host.getBoundingClientRect().bottom>0&&host.getBoundingClientRect().top<innerHeight){active=true;renderer.setAnimationLoop(frame);setStatus('FIELD ACTIVE');}}
   else {updatePositions();draw();setStatus('STATIC · REDUCED MOTION');}
- });
+ };
+ toggle.addEventListener('click',onToggle);
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();showFallback();});
  updatePositions();draw();setStatus(reduced?'STATIC · REDUCED MOTION':'FIELD READY');
 }catch(error){console.error(error);showFallback();}
 window.addEventListener('pagehide',()=>{
- stop();observer?.disconnect();resizeObserver?.disconnect();toggle.removeEventListener('click',()=>{});
+ stop();observer?.disconnect();resizeObserver?.disconnect();toggle.removeEventListener('click',onToggle);
  geometry?.dispose();material?.dispose();renderer?.dispose();
 },{once:true});
 </script>
