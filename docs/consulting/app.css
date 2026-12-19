@@ -419,6 +419,16 @@ main{padding-top:24px}
 .lifecycle-workspace{margin:18px 0;padding:clamp(14px,2vw,24px)}
 .lifecycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lifecycle-grid .full{grid-column:1/-1}
+.lifecycle-grid>label{display:grid;gap:6px;min-width:0;color:var(--ink-2);font-size:12px;font-weight:700}
+.lifecycle-grid input,.lifecycle-grid select,.lifecycle-grid textarea{width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;font-size:13px}
+.lifecycle-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.lifecycle-columns>section{min-width:0}
+.lifecycle-columns h4{margin:0;color:var(--ink);font-size:14px}
+.lifecycle-divider{height:1px;background:var(--line);margin:4px 0}
+.lifecycle-warning{padding:10px 12px;border:1px solid var(--warning);border-radius:9px;background:var(--warning-bg);color:var(--ink-2);font-size:12px;line-height:1.7}
+.audit-draft-reference-panel{margin:14px 0;border-right:4px solid var(--warning)}
+.audit-draft-reference-panel h3{margin:0 0 10px}
+@media(max-width:700px){.lifecycle-columns{grid-template-columns:minmax(0,1fr)}}
 .lifecycle-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
 .lifecycle-entry{min-width:0;padding:13px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow-wrap:anywhere}
 .lifecycle-entry b{display:block;color:var(--ink);font-size:13px}
