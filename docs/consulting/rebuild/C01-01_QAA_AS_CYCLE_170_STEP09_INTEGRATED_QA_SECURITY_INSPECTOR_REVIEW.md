@@ -12,12 +12,20 @@
 - Conclusion: **SUCCESS**.
 - Passed: JavaScript syntax validation; requirement engine/record/lifecycle schema and lifecycle engine smoke tests; D19 full text scan; Playwright browser smoke suite; HTML hook/CSS/offline-cache checks; desktop/mobile workspace-filter collapse contract.
 
+### Latest integrated App Quality Gate
+
+- Run: [50439790526](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50439790526)
+- Tested commit: `e53d5f9705d974f15fe16363ab2d58ae1399b351`
+- Conclusion: **SUCCESS**.
+- Passed syntax, requirement engine/record/lifecycle schema and lifecycle engine smoke tests, 542/542 text-like D19 scan, Playwright browser regression, static HTML/CSS/offline-cache checks and desktop/mobile filter-collapse contract.
+- Browser regression output confirms keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, hostile backup sanitization, five viewport widths, local persistence, offline reload and legacy backup normalization.
+
 ### Requirement lifecycle invariant suite
 
 - Run: [50439790543](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50439790543)
 - Tested code commit: `e53d5f9705d974f15fe16363ab2d58ae1399b351`
 - Conclusion: **SUCCESS**.
-- This run validates the additional partial-migration, strict revision lineage, source-rights and supersession safeguards added after the earlier full browser baseline.
+- This run validates partial migration, strict revision lineage, source-rights propagation, source deduplication, supersession cycle prevention and source metadata reload.
 
 ### Toolchain and accessibility
 
