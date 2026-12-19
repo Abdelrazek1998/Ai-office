@@ -23,7 +23,7 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 |---|---|---|---|---|---|
 | C01-01-DES-01 | PDD-01 | UX-RS-01 | Personas/journeys, requirements | Evidence/assumption map for each journey | PM-01 index | Distinguish validated research from hypotheses; INSP-UX-05 |
 | C01-01-DES-02 | PDD-01 | UX-AR-01 | IA, routes, domain model | Navigation/task/entity relationship map | DES-01 | All journeys mapped across six routes and missing areas; INSP-PROD-04 |
-| C01-01-DES-03 | PDD-01 | PD-SR-01 | Design system, IA, canonical screens | Screen inventory and hierarchy critique | DES-02 | Current vs target clearly separated; no speculative implementation; PDD-01 peer integration |
+| C01-01-DES-03 | PDD-01 | PD-SR-01 | Design system, IA, canonical screens | Screen inventory and hierarchy critique | DES-02 | Current vs target clearly separated; no speculative implementation; independent review INSP-UX-05 |
 | C01-01-DES-04 | PDD-01 | UI-DS-01 | Design tokens, screen inventory | UI component/state inventory | DES-03 | RTL, typography, semantic states, responsive constraints; INSP-UX-05 |
 | C01-01-DES-05 | PDD-01 | IX-DS-01 | User flows, app.js controls | Interaction and state-transition map | DES-02 | Every action, feedback, error, empty, unsaved and interruption state covered; INSP-UX-05 |
 | C01-01-DES-06 | PDD-01 | DS-ENG-01 | MASTER.md, tokens.css, app.css | Token/component-to-canonical-code mapping | DES-04 | Conflicts, unused tokens and one-off styles identified; DSA-01 |
