@@ -108,3 +108,21 @@ The consulting sub-app now has a dedicated product-specific design system, local
 
 ### Evidence and release status
 Latest code/cache commit: `f6f756fe8df6120cb102a28178319931ef50d744`. Files were read back from GitHub. Static source-presence checks passed. Browser/device testing, JS parser execution, screen-reader testing and public Pages deployment are still **NOT TESTED / NOT APPROVED**. The user must not be told the public preview is updated until a real deployment is verified.
+
+
+## 10. Project-local coding skills installed — 2026-12-19
+
+**Scope:** repository-local instructions for compatible coding agents, primarily the consulting / Food Safety Atlas sub-application. These files do not install or activate skills inside ChatGPT and do not create independent/background agents.
+
+| Local skill | Source / status | Purpose |
+|---|---|---|
+| `.claude/skills/ctrl-ux/SKILL.md` | Project-authored adaptation; not an official ctrl-ux extension | Mandatory discovery → journey → IA → interaction contract → design → implementation → browser QA → independent review gates |
+| `.claude/skills/frontend-design/SKILL.md` | Project-authored | Distinctive, Arabic RTL, task-led interface direction for Food Safety Atlas |
+| `.claude/skills/ux/` | Adapted from [shahab7e/ux-skill](https://github.com/shahab7e/ux-skill), MIT; upstream source and license retained | UX audit, navigation, forms, accessibility, mobile and internal dashboards; selected references included |
+| `.claude/skills/playwright-best-practices/` | Adapted from [currents-dev/playwright-best-practices-skill](https://github.com/currents-dev/playwright-best-practices-skill), MIT; upstream source and license retained | Browser E2E, responsive/mobile, accessibility and service-worker/offline QA; selected references included |
+
+**Excluded:** Anthropic's `frontend-design` upstream file was inspected but not copied because the retrieved source points to separate "Complete terms" that were not independently verified in this pass. Vercel's guideline skill was also inspected but not copied because a compatible license was not established. Instead, project-specific frontend design rules were authored locally.
+
+**Compatibility:** Skills are stored in the project under `.claude/skills/` for a compatible Claude Code environment. They are not a ChatGPT skill installation and do not run in the static website. No npm/Python package, CLI, external runtime, API, CDN, paid service, or credential was added.
+
+**Status:** FILES CREATED AND READ-BACK PENDING. No application redesign, merge, or deployment is included in this skill-installation task.
