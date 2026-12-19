@@ -1,0 +1,32 @@
+'use strict';
+const assert=require('node:assert/strict');
+const life=require('../docs/consulting/requirement-lifecycle.js');
+const registryEngine=require('../docs/consulting/facility-registry.js');
+const requirementEngine=require('../docs/consulting/requirement-engine.js');
+const audit={id:'AUD-CANON-1'};
+const registry=registryEngine.normalizeRegistry({
+ organizations:[{id:'ORG-1',name:'Example Organization'}],
+ facilities:[{id:'FAC-1',organizationId:'ORG-1',name:'Main Facility'},{id:'FAC-2',organizationId:'ORG-1',name:'Other Facility'}],
+ scopes:[{id:'SCP-1',facilityId:'FAC-1',name:'Manufacturing Scope'}],
+ products:[{id:'PRD-1',facilityId:'FAC-1',name:'Biscuits'},{id:'PRD-2',facilityId:'FAC-2',name:'Juice'}],
+ processes:[{id:'PROC-1',facilityId:'FAC-1',name:'Baking'}],
+ lines:[{id:'LINE-1',facilityId:'FAC-1',name:'Line 1',processIds:['PROC-1']}]
+});
+const made=registryEngine.createAuditContext(registry,{auditId:audit.id,facilityId:'FAC-1',scopeId:'SCP-1',productIds:['PRD-1'],processIds:['PROC-1'],lineIds:['LINE-1']},[audit],'2026-12-19T02:00:00Z');
+const bundle={requirementRevisions:[{revisionId:'REV-1',requirementId:'REQ-1'}],changeEvents:[],applicabilityDecisions:[]};
+const input={revisionId:'REV-1',auditContextId:made.context.contextId,auditId:audit.id,facilityId:'FAC-1',scopeId:'SCP-1',productId:'PRD-1',processId:'PROC-1',lineId:'LINE-1',status:'in-scope',rationale:'The selected process and product are present in the facility scope.'};
+const result=life.recordApplicability(bundle,input,'2026-12-19T02:01:00Z',made.registry,[audit]);
+assert.equal(result.decision.facilityRef,'FAC-1');
+assert.equal(result.decision.facilityId,'FAC-1');
+assert.equal(result.decision.auditContextId,made.context.contextId);
+assert.equal(result.decision.entitySnapshot.facilityName,'Main Facility');
+assert.equal(result.decision.entitySnapshot.productName,'Biscuits');
+assert.equal(result.decision.reviewStatus,'not-reviewed');
+assert.deepEqual(life.validateBundle(result.bundle,[audit],made.registry),[]);
+assert.throws(()=>life.recordApplicability(bundle,{...input,facilityId:'FAC-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/لا تطابق سياق المراجعة/);
+assert.throws(()=>life.recordApplicability(bundle,{...input,productId:'PRD-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/غير موجود في لقطة نطاق المراجعة/);
+assert.throws(()=>life.recordApplicability(bundle,{...input,auditId:'AUD-OTHER'},'2026-12-19T02:01:00Z',made.registry,[audit]),/لا يطابق المراجعة المحددة/);
+const normalized=life.normalizeBundle(result.bundle,[],[audit],requirementEngine,'2026-12-19T02:02:00Z',made.registry);
+assert.equal(normalized.applicabilityDecisions[0].facilityId,'FAC-1');
+assert.equal(normalized.applicabilityDecisions[0].entitySnapshot.facilityName,'Main Facility');
+console.log('Canonical applicability linkage smoke tests passed.');
