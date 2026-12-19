@@ -387,6 +387,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - At the time of this log update, the run is **QUEUED**; no browser test result exists yet.
 - A queued run is not a pass. Do not mark any prototype as run or verified until the job completes and its logs are inspected.
 
+
+
+**CI failure analysis and correction**
+- First run `50450991514` failed before executing the prototype tests. The runner resolved `ubuntu-latest` to Ubuntu 26.04, while the pinned Playwright 1.56.1 installer did not support that runner image.
+- This is an environment/setup failure, not a prototype test failure; no browser assertions ran.
+- Corrected the workflow to pin `ubuntu-24.04`, a supported runner target for this Playwright setup. A new push-triggered run is expected; its result must be checked independently.
+
 **Known limits**
 - Chromium's SwiftShader WebGL path is a CI smoke check, not a substitute for physical GPU/mobile testing.
 - The harness does not yet perform screenshot baselines, axe-core accessibility checks, memory profiling, context-loss injection, or real-device testing.
