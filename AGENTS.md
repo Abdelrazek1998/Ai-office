@@ -40,3 +40,10 @@ This is a mandatory active-session process, not a claim of always-on memory or b
 
 ## Upstream methodology
 Use the ideas of spec-first clarification, small composable engineering practices, test-first verification, and independent critique as inspiration from the projects recorded in `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md`. Those upstream projects are not installed by this file; local skills are project-specific adaptations.
+
+
+## Project-local coding skills
+- Project-local design and QA skills live under `.claude/skills/`; read `.claude/skills/README.md` before redesign work.
+- For Food Safety Atlas UX work, run `ctrl-ux` first, then `frontend-design`; use `ux` for usability/accessibility critique and `playwright-best-practices` for browser verification.
+- These are instruction files for compatible coding agents (for example Claude Code). They do not activate inside ChatGPT, do not create background workers, and do not execute in the static application.
+- `ctrl-ux` and `frontend-design` are project-authored workflows, not official upstream extensions. Third-party skill sources and licenses are recorded in `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md`.
