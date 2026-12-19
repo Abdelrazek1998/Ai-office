@@ -15,6 +15,7 @@ on:
     paths:
       - 'docs/consulting/requirement-engine.js'
       - 'docs/consulting/requirement-lifecycle.js'
+      - 'docs/consulting/app.js'
       - 'tests/requirement-lifecycle-engine-smoke.js'
       - 'tests/fixtures/requirement-record-v2.demo.json'
       - '.github/workflows/requirement-lifecycle-engine.yml'
