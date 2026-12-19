@@ -770,3 +770,16 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - New smoke test covers exact audit-context/facility/scope/product/process/line references and cross-facility rejection.
 - Run 401 / `50441397168`: syntax, data-contract tests and D19 PASS; browser regression IN PROGRESS; static/offline and filter-collapse checks pending.
 - User-facing registry management and canonical selectors are not yet implemented; Step 04 remains required.
+
+
+### Cycle 180 Step 04–06 verification and inspector disposition — 2026-12-19
+- Step 04 Arabic RTL create/select UI implemented for organization, facility, scope, product family, product, process, line and audit context; exact scope and entity IDs flow into applicability records. Step 04 accepted only for this tested local workflow.
+- Corrected the audit selector/context ordering defect; selected audit is restored before deriving its contexts.
+- Step 05 inspector review updated: INSP-180-01 selector defect CLOSED for the tested single-audit path; INSP-180-05 browser journey gap CLOSED for the implemented journey. Findings INSP-180-02 (registry administration is create-only), INSP-180-03 (scope optional at context creation), and INSP-180-04 (one context per audit) remain OPEN.
+- Step 06 browser journey and local JSON backup/restore round-trip recorded in `C01-01_QAA_CYCLE_180_STEP06_LIFECYCLE_BROWSER_AND_BACKUP_ROUNDTRIP.md`.
+- Exact-head App Quality run 50443116856 SUCCESS at `681b2cd294f538be1d432a1e0e28c36cbecc0a81`: syntax, lifecycle/facility engine and schema smoke tests, D19, Playwright browser regression, HTML/CSS/offline checks and desktop/mobile filter-collapse checks all passed.
+- Browser journey includes canonical registry creation, audit-context snapshot, requirement revision, canonical applicability, draft-only audit link, source supersession/impact review and lifecycle backup/restore round-trip. Backup remains local JSON and is not immutable or tamper-proof.
+- D19 scanned 558/558 text-like files, zero read errors, 147 lexical matches (8 obsolete URL, 9 obsolete PDF name, 26 DOI, 80 CXC identifier, 24 suspect locator). Lexical matches are not automatically defects; deployed runtime/cache/LocalStorage/binary/external scope remains open.
+- Several browser runs failed on incorrect test-fixture counts; those failures remain preserved. Final exact-head run passed; do not erase failed evidence.
+- Next: Step 07 — safe registry edit/review/inactivation lifecycle and visible scope/context policy; no destructive mutation of historical snapshots. Keep Cycle 180 open and release hold.
+- No main changes, merges, deployments, Pages settings, paid services, secrets or permission changes.
