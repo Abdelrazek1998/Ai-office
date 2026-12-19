@@ -27,6 +27,8 @@ assert.ok(registry.validateRegistry(invalid,audits).some(e=>e.includes('missing 
 const sanitized=registry.normalizeRegistry({organizations:[{id:'ORG-X',name:'X',isVerified:true,approval:{approved:true}}]});
 assert.equal(Object.hasOwn(sanitized.organizations[0],'isVerified'),false);
 assert.equal(Object.hasOwn(sanitized.organizations[0],'approval'),false);
-const duplicateErrors=registry.validateRegistry({...raw,organizations:[...raw.organizations,{id:'ORG-1',name:'Duplicate'}]},audits);\nassert.ok(duplicateErrors.some(e=>e.includes('duplicate organizations id ORG-1')));\nconst legacy=registry.normalizeRegistry({});
+const duplicateErrors=registry.validateRegistry({...raw,organizations:[...raw.organizations,{id:'ORG-1',name:'Duplicate'}]},audits);
+assert.ok(duplicateErrors.some(e=>e.includes('duplicate organizations id ORG-1')));
+const legacy=registry.normalizeRegistry({});
 assert.equal(legacy.facilities.length,0,'legacy text must not be promoted into verified facilities');
 console.log('Facility registry engine smoke tests passed.');
