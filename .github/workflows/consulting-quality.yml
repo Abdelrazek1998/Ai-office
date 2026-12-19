@@ -10,6 +10,7 @@ on:
       - "docs/consulting/reference-library.js"
       - "docs/consulting/requirement-engine.js"
       - "docs/consulting/requirement-lifecycle.js"
+      - "docs/consulting/facility-registry.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -19,6 +20,7 @@ on:
       - "tests/requirement-record-v2-smoke.js"
       - "tests/requirement-lifecycle-schema-smoke.js"
       - "tests/requirement-lifecycle-engine-smoke.js"
+      - "tests/facility-registry-engine-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   pull_request:
@@ -30,6 +32,7 @@ on:
       - "docs/consulting/reference-library.js"
       - "docs/consulting/requirement-engine.js"
       - "docs/consulting/requirement-lifecycle.js"
+      - "docs/consulting/facility-registry.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -39,6 +42,7 @@ on:
       - "tests/requirement-record-v2-smoke.js"
       - "tests/requirement-lifecycle-schema-smoke.js"
       - "tests/requirement-lifecycle-engine-smoke.js"
+      - "tests/facility-registry-engine-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
@@ -70,6 +74,8 @@ jobs:
           node --check docs/consulting/app.js
           node --check docs/consulting/requirement-engine.js
           node --check docs/consulting/requirement-lifecycle.js
+          node --check docs/consulting/facility-registry.js
+          node --check tests/facility-registry-engine-smoke.js
           node --check tests/requirement-engine-smoke.js
           node --check tests/d19-repository-scan.js
           node --check tests/requirement-lifecycle-schema-smoke.js
@@ -80,6 +86,7 @@ jobs:
           node tests/requirement-record-v2-smoke.js
           node tests/requirement-lifecycle-schema-smoke.js
           node tests/requirement-lifecycle-engine-smoke.js
+          node tests/facility-registry-engine-smoke.js
       - name: Run D19 full repository text scan
         run: node tests/d19-repository-scan.js
       - name: Run browser smoke tests
