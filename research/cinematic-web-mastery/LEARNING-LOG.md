@@ -597,3 +597,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **New diagnostic A/B profile:** added a second P07 profile with Playwright `reducedMotion:'reduce'`, alongside the normal animated P07 profile. This isolates whether the continuous render/animation loop is a major contributor: if reduced-motion pacing returns near the browser baseline while animated P07 remains slow, the animation/render loop is implicated; if both remain slow, investigate static scene/shader initialization and runner noise. This comparison is still awaiting CI results.
 - **Arabic typography correction status:** source fix and six-heading assertions passed in run 50456540000; no critical/serious axe failures or page errors blocked the run.
 - **No merge/deployment.**
+
+
+## 24. P07 idle-render cadence A/B and 30fps optimization
+
+- **Diagnostic run 50456739913:** completed successfully. Animated P07 recorded median 66.7 ms / p95 66.8 ms / max 83.4 ms over 75 samples; the same prototype under `prefers-reduced-motion: reduce` recorded 16.7 ms / 16.7 ms / 16.8 ms over 180 samples. P02–P06 also recorded approximately 16.7 ms medians in this run.
+- **Interpretation:** the same-page reduced-motion control returning to the browser's nominal 60Hz callback cadence strongly implicates P07's continuous idle render loop as a major contributor in this SwiftShader test. It does not establish hardware-GPU frame time or physical-device performance.
+- **Code change:** commit `768082e` caps P07's idle render loop at 30 renders per second, time-scales the subtle sculpture/dust rotation to preserve motion speed, and leaves GSAP scroll updates and explicit material/resize updates rendering immediately. This is a measured compromise intended to reduce idle GPU work without removing the scene's ambient motion.
+- **Validation status:** the source change is committed on `learning/cinematic-web-mastery`; a new CI run for this exact commit has not yet been observed. Do not call the optimization validated until the exact commit passes the full workflow and the before/after profile is reviewed.
+- **Diagnostic limitations:** the profiler measures browser `requestAnimationFrame` callback intervals, not direct GPU timestamps. The comparison is useful as a controlled relative signal in this runner only. The 30fps cap should be evaluated on real hardware for visual smoothness, thermal/power behavior, and scroll interaction.
+- **No merge/deployment.**
