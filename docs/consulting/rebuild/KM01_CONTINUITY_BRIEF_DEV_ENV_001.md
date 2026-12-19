@@ -1077,3 +1077,37 @@ All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement, 
 - Current text-like coverage at that commit: 548/548 files, zero read errors, 144 lexical matches (obsolete URL 8; obsolete PDF filename 9; DOI 26; CXC identifier 80; suspect 19.11.3 locator 21).
 - No new obsolete workspace URL match was introduced by the closeout documentation. D19 remains OPEN for deployed runtime, browser caches, LocalStorage, binary assets and external copies.
 - This addendum supplements the Cycle170 GM decision; it does not change the disposition or release hold.
+
+
+---
+
+## Cycle 180 continuity — Steps 01–02 (2026-12-19)
+
+### Current baseline and authority
+- Cycle 170 remains CLOSED WITH LIMITATIONS under GM-C01-01-170-10.
+- Cycle 180 controlled build is authorized on `rebuild/consulting-app-from-zero` only; release hold remains active.
+- Verified opening HEAD: `5675b1ab772507500a262f397b76258dd8ff8167`.
+- Step 01 baseline and canonical scope model plan: `C01-01_CYCLE_180_STEP01_CURRENT_HEAD_BASELINE_AND_CANONICAL_SCOPE_MODEL_PLAN.md`.
+
+### Step 02 implementation
+- Added `docs/consulting/facility-registry.js` and `docs/consulting/audit-library/facility-registry.schema.v1.json`.
+- Added engine and schema smoke tests: `tests/facility-registry-engine-smoke.js`, `tests/facility-registry-schema-smoke.js`.
+- Integrated empty-by-default `facilityRegistry` into local DB normalization; added script loading and service-worker cache v66.
+- Updated `.github/workflows/consulting-quality.yml` to syntax-check and run both new tests and verify offline asset loading.
+- Engine hardening: duplicate identifiers are checked against raw imported collections before normalization removes duplicates.
+- Implementation record: `C01-01_DSA_CYCLE_180_STEP02_CANONICAL_FACILITY_REGISTRY_ENGINE.md`.
+- Code/test head: `99d7597b0b9c5be2f11ea73ccebcaf4d8e5635fd`; current documentation head before this continuity update: `bcf035dedeba7c5f167bc35c61d40cc31f957df8`.
+
+### Verification state — do not overstate
+- Run 388 / `50440771096`: CANCELLED during Chromium installation; syntax, smoke, D19 and browser checks were skipped.
+- Runs 389–391 were superseded/cancelled by subsequent commits under the workflow's cancel-in-progress concurrency policy.
+- Run 392 / `50440924478` at code/test head `99d7597b0b9c5be2f11ea73ccebcaf4d8e5635fd`: QUEUED at last readback. No test PASS is claimed yet.
+- The workflow static check for offline registry loading was explicitly added before run 390; run 392 includes the duplicate-ID test hardening.
+
+### Confirmed implementation boundaries
+- Existing legacy audit text is not auto-promoted into master entities.
+- Registry entities and audit contexts are browser-local and editable; no authenticated users, server database, immutable history or secure evidence repository is created.
+- Step 02 establishes the engine and persistence slot only; it does not yet provide the user-facing master-data management forms or bind applicability decisions to canonical IDs.
+
+### Next deterministic action
+Proceed to Step 03: connect applicability decisions to canonical organization/facility/scope/product/process/line IDs and exact audit-context snapshots; then Step 04 builds the Arabic RTL master-data UI. Recheck CI run 392 before claiming engine/schema tests passed. Keep all release, normative-content, zero-cost and isolated-branch holds.
