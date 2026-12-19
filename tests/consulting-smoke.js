@@ -339,8 +339,8 @@ const server = http.createServer((req,res)=>{
   const draftLink=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle.auditRequirementLinks[0]);
   if(!draftLink||draftLink.linkType!=="draft-reference-only"||draftLink.excludedFromScoring!==true||draftLink.maySetPassFail!==false)throw new Error("Audit requirement link was not safely restricted to draft-reference-only");
   // Source supersession UI journey: create a second source edition, register impact, and never auto-promote old interpretations.
-  await page.locator("#req-form").scrollIntoViewIfNeeded();
   if(!(await page.locator("details.requirement-authoring").evaluate(el=>el.open)))await page.locator("details.requirement-authoring summary").click();
+  await page.locator("#req-form").scrollIntoViewIfNeeded();
   await page.locator("#req-publisher").fill("ISO");
   await page.locator("#req-document-id").fill("ISO 22000:2026 QA");
   await page.locator("#req-title").fill("Food safety management systems — QA edition");
@@ -348,7 +348,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-url").fill("https://example.org/iso-22000-2026-qa");
   await page.locator("#req-clause").fill("7.5.3");
   await page.locator("#req-interpretation").fill("تفسير أصلي تجريبي لإصدار مصدر أحدث، لا يتضمن نصًا منقولًا.");
-  await page.locator("#req-form button[type="submit"]").click();
+  await page.locator('#req-form button[type="submit"]').click();
   const sourceIds=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018")?.sourceId,fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA")?.sourceId}});
   if(!sourceIds.old||!sourceIds.fresh)throw new Error("Second source edition was not registered in lifecycle data");
   await page.locator("#req-source-old").selectOption(sourceIds.old);
