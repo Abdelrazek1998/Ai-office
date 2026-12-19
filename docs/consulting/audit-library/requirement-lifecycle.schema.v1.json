@@ -282,6 +282,10 @@
           "type": "string",
           "maxLength": 120
         },
+        "scopeBasis": {
+          "type": "string",
+          "enum": ["facility-wide", "registered-scope"]
+        },
         "productId": {
           "type": "string",
           "maxLength": 120
@@ -317,6 +321,10 @@
             "scopeTitle": {
               "type": "string",
               "maxLength": 240
+            },
+            "scopeBasis": {
+              "type": "string",
+              "enum": ["facility-wide", "registered-scope"]
             },
             "productName": {
               "type": "string",
