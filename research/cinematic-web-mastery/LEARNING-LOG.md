@@ -420,3 +420,11 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Hardening action:** Move P03 slider input handling outside the WebGL initialization `try` path. This preserves a functional keyboard-operable control and truthful numeric readout if renderer/shader initialization fails; the shader uniform is updated only when the material exists.
 - **Evidence boundary:** SwiftShader is software-rendered browser automation, not a physical GPU or real phone test. No FPS, GPU-memory, physical mobile, screen-reader, or context-restoration claim is made.
 - **Next gate:** rerun the browser matrix after these changes; inspect logs. If green, add explicit WebGL failure-path and reduced-motion tests before starting the particle-simulation exercise.
+
+
+## 8. Browser smoke rerun 50451214883 — runner dependency failure
+
+- The rerun did not reach prototype tests. `playwright install --with-deps chromium` invoked apt to refresh all system package repositories; the Microsoft Ubuntu 24.04 package feed returned HTTP 403, causing apt to fail and Playwright browser installation to abort.
+- This is an external runner package-feed/setup failure, not a prototype failure.
+- **Remediation:** use `npx playwright install chromium` without `--with-deps`. GitHub's Ubuntu hosted runner supplies the common browser libraries; avoid unnecessary apt repository mutation. If Chromium reports a missing shared library, add only the specific missing package or use a documented Playwright-supported runner image rather than retrying the broad apt install.
+- The corrected P01 assertion and P03 fallback-control hardening remain committed, but they are **not yet rerun**. No pass claim is made.
