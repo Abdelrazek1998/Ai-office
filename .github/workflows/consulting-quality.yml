@@ -115,6 +115,7 @@ jobs:
           const js = fs.readFileSync('docs/consulting/app.js', 'utf8');
           const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
           const tokens = fs.readFileSync('docs/consulting/design-system/tokens.css', 'utf8');
+          const fieldnotes = fs.readFileSync('docs/consulting/design-system/fieldnotes.css', 'utf8');
           const sw = fs.readFileSync('docs/consulting/sw.js', 'utf8');
           const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
           const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
@@ -127,8 +128,8 @@ jobs:
             return [...new Set(attrs.filter((a, i) => attrs.indexOf(a) !== i))];
           });
           if (duplicateAttributes.length) throw new Error('Duplicate HTML attributes detected');
-          const opens = (css.match(/{/g) || []).length;
-          const closes = (css.match(/}/g) || []).length;
+          const opens = (css.match(/{/g) || []).length + (fieldnotes.match(/{/g) || []).length;
+          const closes = (css.match(/}/g) || []).length + (fieldnotes.match(/}/g) || []).length;
           if (opens !== closes) throw new Error('Unbalanced CSS blocks: ' + opens + '/' + closes);
           const token = name => {
             const line = tokens.split('\n').find(row => row.trim().startsWith('--' + name + ':'));
@@ -148,7 +149,7 @@ jobs:
           }
           const required = ['req-form', 'req-list', 'req-search', 'req-source-filter', 'req-rights-filter', 'req-status-filter', 'req-clause', 'req-interpretation', 'req-audit-questions', 'req-evidence-examples', 'doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
           for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
-          for (const asset of ['./', './index.html', './app.css', './app.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './manifest.webmanifest']) {
+          for (const asset of ['./', './index.html', './app.css', './app.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './design-system/fieldnotes.css', './manifest.webmanifest']) {
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
