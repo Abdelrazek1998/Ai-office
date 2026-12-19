@@ -161,6 +161,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#fr-save-edit").click();
   let registryAfterEdit=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).facilityRegistry);
   if(registryAfterEdit.facilities.find(x=>x.id===qaFacilityId).name!=="QA Facility Renamed"||registryAfterEdit.auditContexts.find(x=>x.contextId===qaContext.contextId).snapshot.facilityName!=="QA Facility")throw new Error("Facility edit rewrote the historical audit-context snapshot");
+  if(!(await page.locator("#fr-change-history").innerText()).includes("Browser regression metadata correction"))throw new Error("Registry change history panel did not show the recorded rationale");
   await page.locator("#fr-change-reason").fill("Attempted deactivation must be blocked while dependent records are active");
   await page.locator("#fr-toggle-status").click();
   registryAfterEdit=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).facilityRegistry);
