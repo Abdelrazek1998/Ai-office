@@ -670,8 +670,10 @@ function renderRequirementLifecycle(){
  auditSel.innerHTML='<option value="">اختر مراجعة</option>'+(db.audits||[]).map(a=>'<option value="'+esc(a.id)+'">'+esc(a.org)+' • '+esc(a.city||"")+' • '+esc(a.standard||"")+'</option>').join("");
  if((db.audits||[]).some(a=>a.id===oldAudit))auditSel.value=oldAudit;
  const registry=facilityRegistry(),contextSel=$("#req-app-context"),oldContext=contextSel?.value,contexts=(registry?.auditContexts||[]).filter(c=>c.auditId===auditSel.value);
- if(contextSel){contextSel.innerHTML='<option value="">اختر سياقًا مثبتًا للمراجعة</option>'+contexts.map(c=>'<option value="'+esc(c.contextId)+'">'+esc(c.snapshot.facilityName)+' • '+esc(c.snapshot.scopeTitle||"نطاق غير محدد")+'</option>').join("");if(contexts.some(c=>c.contextId===oldContext))contextSel.value=oldContext;}
- const selectedContext=contexts.find(c=>c.contextId===contextSel?.value)||contexts[0];
+ if(contextSel){contextSel.innerHTML='<option value="">اختر سياقًا مثبتًا للمراجعة</option>'+contexts.map(c=>'<option value="'+esc(c.contextId)+'">'+esc(c.snapshot.facilityName)+' • '+esc(c.snapshot.scopeTitle||"المنشأة بالكامل — دون نطاق فرعي")+'</option>').join("");if(contexts.some(c=>c.contextId===oldContext))contextSel.value=oldContext;}
+ const selectedContext=contexts.find(c=>c.contextId===contextSel?.value)||null;
+ const scopeNote=$("#req-app-scope-note");
+ if(scopeNote)scopeNote.textContent=!selectedContext?"اختر سياقًا محددًا. يمكن أن تحتوي المراجعة على أكثر من منشأة أو نطاق مستقل.":selectedContext.scopeId?"أساس القرار: نطاق فرعي مسجل («"+selectedContext.snapshot.scopeTitle+"»). لا يمتد القرار تلقائيًا إلى نطاقات أخرى.":"أساس القرار: المنشأة بالكامل دون نطاق فرعي محدد. لا تستخدم هذا السياق لإثبات انطباق خاص بنطاق فرعي؛ أنشئ سياقًا منفصلًا بذلك النطاق.";
  const fillContext=(id,ids,collection,placeholder)=>{const el=$("#"+id);if(!el)return;const items=(registry?.[collection]||[]).filter(x=>ids.includes(x.id)&&x.status==="active");registryOptionList(el,items,placeholder,el.value);};
  fillContext("req-app-product",selectedContext?.productIds||[],"products","اختياري");
  fillContext("req-app-process",selectedContext?.processIds||[],"processes","اختياري");
