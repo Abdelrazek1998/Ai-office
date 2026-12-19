@@ -102,8 +102,11 @@ try {
         await page.waitForFunction(() => document.querySelector('#world canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P07 initialization ' + viewport.width, e));
         const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang,headingDir:getComputedStyle(document.querySelector('h1')).direction,metaDir:getComputedStyle(document.querySelector('.meta')).direction}));
         if (rtl.dir !== 'rtl' || rtl.lang !== 'ar' || rtl.headingDir !== 'rtl' || rtl.metaDir !== 'ltr') fail('P07 bidi contract ' + viewport.width, JSON.stringify(rtl));
-        const headingSpacing = await page.locator('#hero-title').evaluate(el => getComputedStyle(el).letterSpacing);
-        if (headingSpacing !== 'normal') fail('P07 Arabic typography ' + viewport.width, 'Arabic display heading must not use tracking; got ' + headingSpacing);
+        const arabicHeadings = ['#hero-title','#materials-title','#chapter-one','#chapter-two','#chapter-three','#visit-title'];
+        for (const selector of arabicHeadings) {
+          const spacing = await page.locator(selector).evaluate(el => getComputedStyle(el).letterSpacing);
+          if (spacing !== 'normal') fail('P07 Arabic typography ' + selector + ' ' + viewport.width, 'Arabic heading must not use tracking; got ' + spacing);
+        }
         for (const key of ['glass','bronze']) {
           const button = page.locator('[data-material="' + key + '"]');
           await button.focus();
