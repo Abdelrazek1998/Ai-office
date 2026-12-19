@@ -747,3 +747,81 @@ No normative clause, crosswalk, applicability decision, audit criterion, site ca
 ## 7. Next action
 
 Cycle 130 Step 10 is closed. Next cycle is **Cycle 140 Step 01**: complete FSSC BoS #4 and Codex Section 19 locators, make the Codex rights-use decision, improve source-update monitoring and competence evidence, while preserving whole-product balance. Inspector checkpoint after Step 05; all-role Board hearing after Step 10. Keep implementation and release holds.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 140 / Step 10 (2026-12-19)
+
+## 1. Retrieval and authority
+
+Retrieved current Operating Board, Cycle 130 continuity brief, Cycle 130 GM disposition and plan before starting Cycle 140. PCH-01 reviewed the integrated plan; GM-01 authorized documentary research only. No application implementation or runtime work was authorized.
+
+## 2. Cycle 140 records
+
+- PM plan: `C01-01_PM_INTEGRATED_WHOLE_PRODUCT_PLAN_CYCLE_140.md`.
+- HR assignment/competence matrix: `C01-01_HR_CYCLE_140_ASSIGNMENT_AND_COMPETENCE_MATRIX.md`.
+- PCH plan review and GM Step 01 authorization.
+- HR competence evidence review.
+- FSSC Decision #4 full-text verification.
+- Codex Rome 2023 Section 19 complete locator map.
+- Source rights/monitoring control and official edition/retrieval register.
+- Whole-product employee packets: operations, data/evidence, security/privacy, UX/accessibility, analytics and QA/runtime.
+- Department manager reviews Step 03 and PCH cross-domain review Step 04.
+- Inspector Step 05: CONDITIONAL PASS TO PM RECONCILIATION.
+- PM Step 06, OP Step 07, IVV/IA Step 08, Inspector Step 09 and Board hearing Step 10.
+- GM disposition: `GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_140_STEP10.md` — ACCEPT WITH LIMITATIONS; implementation HOLD.
+
+## 3. Source findings and correction
+
+### FSSC BoS Decision #4
+Official December 2026 BoS PDF continuation was verified across printed pages 2–3. Decision #4 is mandatory, dated 09 Dec 2026, effective 01 May 2027, transition 4.5 months. Summary covers main-site wholesale FI scope, permitted exclusion only when Scheme/Annex 1 scope-exclusion requirements are met, and the separate-location FI certification option. No site applicability decision was made.
+
+### Codex CXC 1-1969
+Canonical Rome 2023 publication: FAO Open Knowledge PDF `https://openknowledge.fao.org/3/cc6125en/cc6125en.pdf`, DOI `10.4060/cc6125en`. Official cover confirms Rome 2023 and required citation; official copyright page confirms CC BY-NC-SA 3.0 IGO and directs commercial-use requests to FAO.
+
+Section 19 corrected structure:
+- 19.1–19.12 are the 12 HACCP application steps.
+- 19.11.1 validation and 19.11.2 verification are subsections of Step 11.
+- 19.12 is documentation and record keeping (Step 12).
+- 19.13 is Training, not Step 13.
+- Annex I–IV printed pages 44–47.
+
+**Material correction:** Cycle 130 Codex map used the workspace PDF URL and an inconsistent locator structure. Cycle 140 identifies the canonical Rome 2023 source and corrects the map. Cycle 130 history remains untouched; C140-D19 records correction and requires a downstream-use audit before product use.
+
+### Codex rights
+CC BY-NC-SA 3.0 IGO permits non-commercial copying/adaptation with attribution and share-alike. Food Safety Atlas is potentially commercial, so no copied/adapted Codex expression is to be embedded commercially without written FAO permission. Use official links, bibliographic citations, factual locators and independently authored summaries only.
+
+### Other source domains
+ISO full-text clause work remains blocked pending lawful licensed copies. BRCGS full Issue 9 clause work remains blocked pending lawful licensed copy and document-specific rights review. FSSC dynamic BoS list must be rechecked before any audit use.
+
+## 4. Whole-product and competence status
+
+- HR: 11 Cycle 140 assignments; role IDs structurally separated. Actual qualifications/human reviewer independence NOT ESTABLISHED.
+- Operations: design only; no facility scope, certification scope, site authority or drills.
+- Data: requirements only; no schema, immutable audit snapshot or restore test.
+- Security: NOT CLEARED; C100-D02/D03 open.
+- UX/accessibility: NOT CLEARED; no UI, keyboard or screen-reader test.
+- Analytics: C100-D01 open; no fabricated source-freshness metrics.
+- QA: NOT RUN; runtime/dependency licence/zero-cost CI evidence not verified.
+- Source monitoring: manual monthly review proposed; no scheduled automation.
+- No code/schema/catalogue/dependency changes, downloads, installs or tests occurred.
+
+## 5. Defect disposition
+
+- C130-D16: CLOSED for official Decision #4 source continuation/locator only; site applicability not assessed.
+- C130-D17: CLOSED for Rome 2023 Section 19 locator map only.
+- C130-D18: CLOSED as internal conservative rights decision; commercial reuse remains blocked absent written permission.
+- C140-D19: corrected/documented; downstream-use audit OPEN.
+- C100-D01..D10 and C120-D11..D15 remain OPEN.
+
+## 6. Repository closeout
+
+- Branch: `rebuild/consulting-app-from-zero`.
+- Cycle 140 created documentary artifacts only.
+- Operating Board appended with Cycle 140 closeout; final readback pending.
+- No main changes, merge, deployment, Pages settings, account, permission, connector or live replacement.
+
+## 7. Next action
+
+Cycle 140 Step 10 is closed. Next cycle is **Cycle 150 Step 01**: downstream-use audit for the Codex source correction; ISO/BRCGS source and rights boundaries; source archive/hash feasibility without downloading protected standards; manual source monitoring governance; competence evidence; and whole-product remediation planning. Keep implementation, tests and release on HOLD.
