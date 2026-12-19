@@ -43,7 +43,7 @@
   }
   const auditIds=new Set(arr(audits,500).filter(record).map(a=>text(a.id,128)));
   const revisionIds=new Set(revisions.map(x=>x.revisionId));
-  const applicabilityDecisions=arr(src.applicabilityDecisions).filter(record).map(x=>({decisionId:text(x.decisionId,120)||id("APP"),requirementId:text(x.requirementId,120),revisionId:text(x.revisionId,120),facilityRef:text(x.facilityRef,160),productRef:text(x.productRef,160),processRef:text(x.processRef,160),lineRef:text(x.lineRef,160),status:["not-assessed","in-scope","out-of-scope","conditional","needs-site-evidence"].includes(x.status)?x.status:"not-assessed",rationale:text(x.rationale,3000),evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),decidedAt:iso(x.decidedAt)||stamp,decidedByRole:text(x.decidedByRole,120)||"local-user",reviewStatus:"not-reviewed",reviewEvidenceRef:""})).filter(x=>x.requirementId&&revisionIds.has(x.revisionId)&&x.facilityRef&&x.rationale);
+  const applicabilityDecisions=arr(src.applicabilityDecisions).filter(record).map(x=>({decisionId:text(x.decisionId,120)||id("APP"),requirementId:text(x.requirementId,120),revisionId:text(x.revisionId,120),facilityRef:text(x.facilityRef,160),facilityId:text(x.facilityId,120),scopeId:text(x.scopeId,120),productId:text(x.productId,120),processId:text(x.processId,120),lineId:text(x.lineId,120),auditContextId:text(x.auditContextId,120),auditId:text(x.auditId,160),entitySnapshot:record(x.entitySnapshot)?{facilityName:text(x.entitySnapshot.facilityName,240),organizationName:text(x.entitySnapshot.organizationName,240),scopeTitle:text(x.entitySnapshot.scopeTitle,240),productName:text(x.entitySnapshot.productName,240),processName:text(x.entitySnapshot.processName,240),lineName:text(x.entitySnapshot.lineName,240)}:{},productRef:text(x.productRef,160),processRef:text(x.processRef,160),lineRef:text(x.lineRef,160),status:["not-assessed","in-scope","out-of-scope","conditional","needs-site-evidence"].includes(x.status)?x.status:"not-assessed",rationale:text(x.rationale,3000),evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),decidedAt:iso(x.decidedAt)||stamp,decidedByRole:text(x.decidedByRole,120)||"local-user",reviewStatus:"not-reviewed",reviewEvidenceRef:""})).filter(x=>x.requirementId&&revisionIds.has(x.revisionId)&&x.facilityRef&&x.rationale);
   const auditRequirementLinks=arr(src.auditRequirementLinks,100000).filter(record).map(x=>({linkId:text(x.linkId,120)||id("LNK"),auditId:text(x.auditId,160),requirementId:text(x.requirementId,120),revisionId:text(x.revisionId,120),linkType:"draft-reference-only",excludedFromScoring:true,maySetPassFail:false,warning:"DRAFT REFERENCE ONLY — NOT AN APPROVED AUDIT CRITERION",linkedAt:iso(x.linkedAt)||stamp})).filter(x=>auditIds.has(x.auditId)&&revisionIds.has(x.revisionId)&&x.requirementId);
   const supersessionLinks=arr(src.supersessionLinks,10000).filter(record).map(x=>({supersessionId:text(x.supersessionId,120)||id("SUP"),fromSourceId:text(x.fromSourceId,120),toSourceId:text(x.toSourceId,120),reason:text(x.reason,2000),impactStatus:["not-assessed","review-required","reviewed-no-change","mapping-update-required","closed"].includes(x.impactStatus)?x.impactStatus:"not-assessed",affectedRevisionIds:arr(x.affectedRevisionIds,5000).map(y=>text(y,120)).filter(y=>revisionIds.has(y)),evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),createdAt:iso(x.createdAt)||stamp})).filter(x=>sourceIds.has(x.fromSourceId)&&sourceIds.has(x.toSourceId)&&x.fromSourceId!==x.toSourceId&&x.reason);
   for(const link of supersessionLinks){const oldSource=sourceEditions.find(s=>s.sourceId===link.fromSourceId),newSource=sourceEditions.find(s=>s.sourceId===link.toSourceId);if(oldSource)oldSource.supersededBySourceId=link.toSourceId;if(newSource)newSource.supersedesSourceId=link.fromSourceId;}
@@ -72,13 +72,29 @@
   next.requirementRevisions.push(revision);next.changeEvents.push({eventId:id("EVT"),eventType:prev?"revision-updated":"revision-created",requirementId:snapshot.requirementId,revisionId:revision.revisionId,previousRevisionId:revision.previousRevisionId,occurredAt:stamp,actorRole:revision.createdByRole,reason:revision.changeReason,integrityClass:"local-browser-only-not-tamper-proof"});
   return {bundle:next,revision};
  }
- function recordApplicability(bundle,input,now){
+ function recordApplicability(bundle,input,now,registry,audits){
   const x=record(input)?input:{},rev=arr(bundle?.requirementRevisions).find(r=>r.revisionId===text(x.revisionId,120));
   if(!rev)throw Error("نسخة المتطلب غير موجودة");
-  if(!text(x.facilityRef,160))throw Error("مرجع المنشأة مطلوب");
   if(text(x.rationale,3000).length<5)throw Error("مبرر الانطباق مطلوب");
+  let facilityRef=text(x.facilityRef,160),facilityId="",scopeId="",productId="",processId="",lineId="",auditContextId="",auditId="",entitySnapshot={};
+  if(registry){
+   const contexts=arr(registry.auditContexts),context=contexts.find(c=>c.contextId===text(x.auditContextId,120));
+   if(!context)throw Error("سياق المراجعة المرتبط بالمنشأة غير موجود");
+   auditId=text(x.auditId,160);if(!auditId||context.auditId!==auditId||!arr(audits,500).some(a=>a?.id===auditId))throw Error("سياق المنشأة لا يطابق المراجعة المحددة");
+   facilityId=text(x.facilityId,120);if(!facilityId||context.facilityId!==facilityId)throw Error("المنشأة لا تطابق سياق المراجعة");
+   const facility=arr(registry.facilities).find(e=>e.id===facilityId&&e.status==="active");if(!facility)throw Error("المنشأة غير موجودة أو غير نشطة");
+   scopeId=text(x.scopeId,120);productId=text(x.productId,120);processId=text(x.processId,120);lineId=text(x.lineId,120);
+   const check=(collection,value,label)=>{if(!value)return null;const e=arr(registry[collection]).find(z=>z.id===value&&z.facilityId===facilityId&&z.status==="active");if(!e)throw Error("مرجع "+label+" غير صالح أو لا يتبع المنشأة المحددة");return e;};
+   const scope=scopeId?check("scopes",scopeId,"النطاق"):null,product=productId?check("products",productId,"المنتج"):null,process=processId?check("processes",processId,"العملية"):null,line=lineId?check("lines",lineId,"خط الإنتاج"):null;
+   if(scope&&context.scopeId&&scope.id!==context.scopeId)throw Error("النطاق لا يطابق النطاق المثبت في سياق المراجعة");
+   if(productId&&!context.productIds.includes(productId))throw Error("المنتج غير موجود في لقطة نطاق المراجعة");
+   if(processId&&!context.processIds.includes(processId))throw Error("العملية غير موجودة في لقطة نطاق المراجعة");
+   if(lineId&&!context.lineIds.includes(lineId))throw Error("خط الإنتاج غير موجود في لقطة نطاق المراجعة");
+   facilityRef=facilityId;auditContextId=context.contextId;
+   entitySnapshot={facilityName:context.snapshot.facilityName,organizationName:context.snapshot.organizationName,scopeTitle:context.snapshot.scopeTitle,productName:product?.name||"",processName:process?.name||"",lineName:line?.name||""};
+  }else if(!facilityRef)throw Error("مرجع المنشأة مطلوب");
   const status=["in-scope","out-of-scope","conditional","needs-site-evidence"].includes(x.status)?x.status:"not-assessed";
-  const stamp=iso(now)||new Date().toISOString(),next=clone(bundle),decision={decisionId:id("APP"),requirementId:rev.requirementId,revisionId:rev.revisionId,facilityRef:text(x.facilityRef,160),productRef:text(x.productRef,160),processRef:text(x.processRef,160),lineRef:text(x.lineRef,160),status,rationale:text(x.rationale,3000),evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),decidedAt:stamp,decidedByRole:text(x.decidedByRole,120)||"local-user",reviewStatus:"not-reviewed",reviewEvidenceRef:""};
+  const stamp=iso(now)||new Date().toISOString(),next=clone(bundle),decision={decisionId:id("APP"),requirementId:rev.requirementId,revisionId:rev.revisionId,facilityRef,facilityId,scopeId,productId,processId,lineId,auditContextId,auditId,entitySnapshot,productRef:productId||text(x.productRef,160),processRef:processId||text(x.processRef,160),lineRef:lineId||text(x.lineRef,160),status,rationale:text(x.rationale,3000),evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),decidedAt:stamp,decidedByRole:text(x.decidedByRole,120)||"local-user",reviewStatus:"not-reviewed",reviewEvidenceRef:""};
   next.applicabilityDecisions.push(decision);next.changeEvents.push({eventId:id("EVT"),eventType:"applicability-decided",requirementId:rev.requirementId,revisionId:rev.revisionId,occurredAt:stamp,actorRole:decision.decidedByRole,reason:"Facility/process applicability decision recorded; not independently reviewed.",integrityClass:"local-browser-only-not-tamper-proof"});
   return {bundle:next,decision};
  }
@@ -107,7 +123,7 @@
   for(const rev of next.requirementRevisions.filter(r=>r.snapshot?.source?.sourceId===from)){next.changeEvents.push({eventId:id("EVT"),eventType:"source-superseded",requirementId:rev.requirementId,revisionId:rev.revisionId,occurredAt:stamp,actorRole:text(x.actorRole,120)||"local-user",reason:"Source supersession recorded; locator mapping requires individual impact review.",integrityClass:"local-browser-only-not-tamper-proof"});}
   return {bundle:next,link};
  }
- function validateBundle(bundle,audits){
+ function validateBundle(bundle,audits,registry){
   const errors=[],revIds=new Set(),sourceIds=new Set(),auditIds=new Set(arr(audits,500).map(a=>a?.id));
   for(const s of arr(bundle?.sourceEditions)){if(sourceIds.has(s.sourceId))errors.push("duplicate sourceId "+s.sourceId);sourceIds.add(s.sourceId);}
   for(const r of arr(bundle?.requirementRevisions)){if(revIds.has(r.revisionId))errors.push("duplicate revisionId "+r.revisionId);revIds.add(r.revisionId);}
@@ -126,7 +142,7 @@
    if(r.snapshot?.requirementId!==r.requirementId)errors.push("revision snapshot requirement mismatch "+r.revisionId);
    if(r.snapshot?.source?.sourceId&&!sourceIds.has(r.snapshot.source.sourceId))errors.push("missing source edition for revision "+r.revisionId);
   }
-  for(const d of arr(bundle?.applicabilityDecisions)){const rev=revisionById.get(d.revisionId);if(!rev)errors.push("orphan applicability "+d.decisionId);else if(rev.requirementId!==d.requirementId)errors.push("mismatched applicability requirement "+d.decisionId);}
+  for(const d of arr(bundle?.applicabilityDecisions)){const rev=revisionById.get(d.revisionId);if(!rev)errors.push("orphan applicability "+d.decisionId);else if(rev.requirementId!==d.requirementId)errors.push("mismatched applicability requirement "+d.decisionId);if(registry&&d.facilityId){const context=arr(registry.auditContexts).find(c=>c.contextId===d.auditContextId);if(!context||context.auditId!==d.auditId||context.facilityId!==d.facilityId)errors.push("invalid applicability audit context "+d.decisionId);for(const [field,collection] of [["scopeId","scopes"],["productId","products"],["processId","processes"],["lineId","lines"]])if(d[field]){const entity=arr(registry[collection]).find(e=>e.id===d[field]&&e.facilityId===d.facilityId);if(!entity)errors.push("invalid applicability "+field+" "+d.decisionId);}}}
   for(const l of arr(bundle?.auditRequirementLinks)){const rev=revisionById.get(l.revisionId);if(!rev||!auditIds.has(l.auditId))errors.push("orphan audit link "+l.linkId);else if(rev.requirementId!==l.requirementId)errors.push("mismatched audit-link requirement "+l.linkId);if(l.excludedFromScoring!==true||l.maySetPassFail!==false||l.linkType!=="draft-reference-only")errors.push("unsafe audit link "+l.linkId);}
   for(const s of arr(bundle?.supersessionLinks)){if(!sourceIds.has(s.fromSourceId)||!sourceIds.has(s.toSourceId))errors.push("orphan supersession "+s.supersessionId);}
   return errors;
