@@ -98,8 +98,19 @@
   if(!target)throw Error("السجل المحدد غير موجود");
   if(target.status==="archived"&&nextStatus!=="archived")throw Error("السجل المؤرشف لا يمكن إعادة تفعيله");
   if(nextStatus==="active"&&target.status==="inactive"){
-   const parent=type==="facilities"?r.organizations.find(x=>x.id===target.organizationId):null;
-   if(parent&&parent.status!=="active")throw Error("لا يمكن تفعيل منشأة تابعة لمؤسسة غير نشطة");
+   if(type==="facilities"){
+    const parent=r.organizations.find(x=>x.id===target.organizationId);
+    if(!parent||parent.status!=="active")throw Error("لا يمكن تفعيل منشأة تابعة لمؤسسة غير نشطة");
+   }else{
+    const facility=r.facilities.find(x=>x.id===target.facilityId);
+    const organization=facility?r.organizations.find(x=>x.id===facility.organizationId):null;
+    if(!facility||facility.status!=="active"||!organization||organization.status!=="active")throw Error("لا يمكن تفعيل سجل تابع لمنشأة أو مؤسسة غير نشطة");
+   }
+   if(type==="products"&&target.familyId){
+    const family=r.productFamilies.find(x=>x.id===target.familyId);
+    if(!family||family.status!=="active")throw Error("لا يمكن تفعيل منتج تابع لعائلة منتجات غير نشطة");
+   }
+   if(type==="lines"&&target.processIds.some(pid=>!r.processes.some(p=>p.id===pid&&p.status==="active")))throw Error("لا يمكن تفعيل خط إنتاج مرتبط بعملية غير نشطة");
   }
   if(nextStatus!=="active"){
    const active=(collection,predicate)=>r[collection].some(x=>x.status==="active"&&predicate(x));
