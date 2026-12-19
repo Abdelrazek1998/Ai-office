@@ -466,3 +466,17 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **GM-01:** GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_40.md — ACCEPT WITH LIMITATIONS; implementation NOT AUTHORIZED.
 - **KM-01:** continuity brief updated; HEAD after GM decision de16f968cd8d209854265f610ef06e3859eda7d5. Subsequent KM update commit f07739cd70e5e715d135e2881998dd4296d3f42e.
 - **Hard holds:** no source/data change, implementation, normative promotion, paid service, settings/secrets/permissions/billing change, main/merge/deployment/live replacement.
+
+
+## C01-01 Integrated Data/Design/QA Cycle 60 — 2026-12-19
+- **Planning:** PM-01 remains Planning Department Manager; FR-019..021 now have proposed entity/route/owner/dependency/test mappings in the canonical matrix. J-08 authenticated multi-user remains deferred.
+- **DSA:** entity constraints and LocalStorage failure matrix documented; FK cardinality/delete policy remains open; no schema/code.
+- **PDD:** second app.css root block at lines 248–258 overrides earlier root and tokens.css. Effective root is teal/green with residual hard-coded colors; previous "blue-led" characterization superseded. app.css has 248 hex occurrences/152 distinct strings; selector map open.
+- **Security:** 39 direct innerHTML assignments across docs/app.js (10), consulting app.js (21), prototype studio.js (8); prototype x.status class interpolation at line 35 is a potential unsafe attribute-context finding. Security HOLD.
+- **QA:** 30 parent cases + 39 sink-specific subcases; all NOT RUN; fixture IDs/harness open.
+- **Inspectors:** INSP-DATA-03, INSP-UX-05, INSP-SEC-06, INSP-QA-07 conditional/REWORK; no clearance.
+- **IVV/IA:** documentary readback only; no application validation or technical control assurance.
+- **Board:** BOARD_HEARING_C01-01_CYCLE_60.md; 41 role positions heard; timing deviation recorded; REORIENT.
+- **GM-01:** GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_60.md — ACCEPT WITH LIMITATIONS; implementation NOT AUTHORIZED.
+- **KM-01:** continuity brief updated; verified HEAD d6e6815371b0d6332db3a3be0b12f96359d5747a; KM update commit 23acd34627ba2245bc27e3147ddaaa08f7d6a1ef.
+- **Hard holds:** no source/CSS/HTML/catalogue/schema changes, implementation, normative promotion, paid service, settings/secrets/permissions/billing change, main/merge/deployment/live replacement.
