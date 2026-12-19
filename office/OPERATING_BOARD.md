@@ -763,3 +763,10 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - D19 scanned 554/554 text-like files with zero read errors and 146 lexical matches; runtime/cache/LocalStorage/binary/external scope remains open.
 - Step 02 accepted only for the tested local registry engine/persistence integration. Registry management UI and canonical applicability integration remain pending.
 - Next: Step 03 exact canonical applicability references and audit-context linkage.
+
+
+### Cycle 180 Step 03 status
+- Canonical applicability engine/schema linkage added; app passes the normalized facility registry into lifecycle normalization.
+- New smoke test covers exact audit-context/facility/scope/product/process/line references and cross-facility rejection.
+- Run 401 / `50441397168`: syntax, data-contract tests and D19 PASS; browser regression IN PROGRESS; static/offline and filter-collapse checks pending.
+- User-facing registry management and canonical selectors are not yet implemented; Step 04 remains required.
