@@ -568,3 +568,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Engineering decision:** all experimental quality and loop branches were removed from P01. The original renderer path and intended visual quality were restored; `stopAnimation()` remains a single cleanup helper used for offscreen pause, fallback, and page teardown. No unsupported 60-FPS claim is made.
 - **Interpretation:** SwiftShader scheduling/driver behavior and browser contention remain plausible, but not proven causes. The current harness is not adequate to diagnose actual GPU frame time. Need hardware-accelerated desktop and physical mobile profiling, with GPU/CPU traces, before tuning the real scene.
 - **Branch isolation:** training branch remains 83 commits ahead of `main`, 0 behind. No merge or deployment.
+
+
+## 21. P07 Arabic typography contract + complete performance coverage
+
+- **Source audit finding:** the integrated P07 prototype applied negative `letter-spacing` to the Arabic display heading. This contradicted the design brief's Arabic typography rule and risked damaging Arabic glyph spacing. Removed tracking from the Arabic hero heading; Latin metadata retains its separately scoped monospaced tracking.
+- **Regression test:** P07 browser checks now assert the computed heading direction remains RTL and computed `letter-spacing` is `normal` at desktop and mobile widths.
+- **Performance harness correction:** the canonical performance profile previously covered P01–P06 but omitted the integrated P07 experience. Added P07 so the most complete Arabic-first scene is profiled as well.
+- **Validation run:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50456093569 — latest run was in progress at the time this entry was written. Five deterministic simulation unit tests had completed successfully; browser matrix and performance profile had not yet produced a final result. Do not treat these changes as passed until the run completes and its logs are inspected.
+- **Scope boundary:** CSS tracking regression test validates the declared typography rule, not actual Arabic shaping quality. Font availability, ligatures, diacritics, punctuation/bidi, screen-reader reading order, and Android/iOS rendering still need manual review on real devices.
+- **No production merge or deployment.**
