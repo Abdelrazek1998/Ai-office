@@ -130,6 +130,7 @@
  }
  function createAuditContext(raw,input,audits,now){
   const r=normalizeRegistry(raw),x=isRecord(input)?input:{},auditId=str(x.auditId,120),facilityId=str(x.facilityId,120);
+  const registryErrors=validateRegistry(r,audits);if(registryErrors.length)throw Error("سجل المنشآت يحتوي على علاقات غير متسقة؛ أصلحها قبل إنشاء سياق جديد: "+registryErrors[0]);
   if(!list(audits,500).some(a=>a?.id===auditId))throw Error("المراجعة المحددة غير موجودة");
   const facility=r.facilities.find(f=>f.id===facilityId&&f.status==="active");if(!facility)throw Error("المنشأة غير موجودة أو غير نشطة");
   const org=r.organizations.find(o=>o.id===facility.organizationId);if(!org||org.status!=="active")throw Error("المنظمة المرتبطة بالمنشأة غير موجودة أو غير نشطة");
