@@ -613,7 +613,6 @@ $("#req-supersede-source").onclick=()=>{
  try{const result=e.supersedeSource(db.requirementLifecycle,{fromSourceId:$("#req-source-old").value,toSourceId:$("#req-source-new").value,reason:$("#req-source-reason").value.trim()});db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();$("#req-source-reason").value="";toast("تم تسجيل استبدال المصدر وفتح مراجعة أثر؛ لم يتم ترحيل أي بند تلقائيًا.");}}catch(err){toast(err.message||"تعذر تسجيل الاستبدال.");}
 };
 
-}
 ["req-search","req-source-filter","req-rights-filter","req-status-filter"].forEach(id=>$("#"+id).addEventListener(id==="req-search"?"input":"change",renderRequirements));
 $("#req-form").onsubmit=e=>{
  e.preventDefault();
