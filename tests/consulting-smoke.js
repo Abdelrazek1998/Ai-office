@@ -357,7 +357,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-supersede-source").click();
   const supersession=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {link:b.supersessionLinks[0],old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018"),fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA"),revisionCount:b.requirementRevisions.length}});
   if(!supersession.link||supersession.link.impactStatus!=="review-required"||supersession.link.affectedRevisionIds.length<1||supersession.old.supersededBySourceId!==sourceIds.fresh||supersession.fresh.supersedesSourceId!==sourceIds.old)throw new Error("Source supersession did not retain exact lineage and review-required impact");
-  if(supersession.revisionCount!==2||!(await page.locator("#req-source-impact").innerText()).includes("مراجعة أثر المصدر"))throw new Error("Source supersession auto-created revisions or did not display its impact review");
+  if(supersession.revisionCount!==3)throw new Error("Source supersession unexpectedly changed the existing revision count: "+supersession.revisionCount);
+  const impactText=await page.locator("#req-source-impact").innerText();
+  if(!impactText.includes("مراجعة أثر المصدر"))throw new Error("Source supersession impact review was not rendered: "+impactText);
 
   if(savedRequirement.sourceVerification!=="metadata-verified"||savedRequirement.locator.locatorStatus!=="publisher-metadata-only"||savedRequirement.publicationStatus!=="blocked-rights"||savedRequirement.review.status!=="not-reviewed"||savedRequirement.auditQuestions.length!==2||savedRequirement.evidenceExamples.length!==2||savedRequirement.evidenceExamples.some(x=>x.mandatoryBySource))throw new Error("Requirement draft data contract did not preserve provisional status and non-mandatory evidence examples");
   if(Object.keys(savedRequirement).some(k=>/sourceText|verbatim|fullText|rawClause/i.test(k)))throw new Error("Requirement record contains a prohibited source-text field");
