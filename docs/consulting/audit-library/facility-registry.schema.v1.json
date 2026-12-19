@@ -370,6 +370,10 @@
           "type": "string",
           "maxLength": 120
         },
+        "scopeBasis": {
+          "type": "string",
+          "enum": ["facility-wide", "registered-scope"]
+        },
         "productIds": {
           "type": "array",
           "maxItems": 100,
