@@ -349,7 +349,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-clause").fill("7.5.3");
   await page.locator("#req-interpretation").fill("تفسير أصلي تجريبي لإصدار مصدر أحدث، لا يتضمن نصًا منقولًا.");
   await page.locator('#req-form button[type="submit"]').click();
-  const sourceIds=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018")?.sourceId,fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA")?.sourceId}});
+  const sourceIds=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018")?.sourceId,fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA")?.sourceId,revisionCount:b.requirementRevisions.length}});
   if(!sourceIds.old||!sourceIds.fresh)throw new Error("Second source edition was not registered in lifecycle data");
   await page.locator("#req-source-old").selectOption(sourceIds.old);
   await page.locator("#req-source-new").selectOption(sourceIds.fresh);
@@ -357,7 +357,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-supersede-source").click();
   const supersession=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {link:b.supersessionLinks[0],old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018"),fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA"),revisionCount:b.requirementRevisions.length}});
   if(!supersession.link||supersession.link.impactStatus!=="review-required"||supersession.link.affectedRevisionIds.length<1||supersession.old.supersededBySourceId!==sourceIds.fresh||supersession.fresh.supersedesSourceId!==sourceIds.old)throw new Error("Source supersession did not retain exact lineage and review-required impact");
-  if(supersession.revisionCount!==3)throw new Error("Source supersession unexpectedly changed the existing revision count: "+supersession.revisionCount);
+  if(supersession.revisionCount!==sourceIds.revisionCount)throw new Error("Source supersession unexpectedly changed the existing revision count: before="+sourceIds.revisionCount+" after="+supersession.revisionCount);
   const impactText=await page.locator("#req-source-impact").innerText();
   if(!impactText.includes("مراجعة أثر المصدر"))throw new Error("Source supersession impact review was not rendered: "+impactText);
 
