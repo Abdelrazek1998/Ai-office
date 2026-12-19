@@ -53,7 +53,7 @@ function select(id,source){
  activeId=id;
  objects.forEach((object,index)=>{
   const selected=String(index+1)===String(id);
-  object.material.emissiveIntensity=selected?.55:.08;
+  object.material.emissiveIntensity=selected ? 0.55 : 0.08;
   object.scale.setScalar(selected?1.13:1);
  });
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.id===String(id))));
@@ -89,13 +89,14 @@ try{
  };
  const onPointerLeave=()=>{if(activeId!==null){activeId=null;objects.forEach(o=>o.material.emissiveIntensity=.08);buttons.forEach(b=>b.setAttribute('aria-pressed','false'));status.textContent='SELECT A SIGNAL';renderer.render(scene,camera);}};
  renderer.domElement.addEventListener('pointermove',onPointerMove,{passive:true});
+ renderer.domElement.addEventListener('pointerdown',onPointerMove,{passive:true});
  renderer.domElement.addEventListener('pointerleave',onPointerLeave);
  const resize=()=>{camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight,false);renderer.render(scene,camera);};
  resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();fallbackMode();});
  renderer.render(scene,camera);
  window.addEventListener('pagehide',()=>{
-  resizeObserver?.disconnect();renderer.domElement.removeEventListener('pointermove',onPointerMove);renderer.domElement.removeEventListener('pointerleave',onPointerLeave);
+  resizeObserver?.disconnect();renderer.domElement.removeEventListener('pointermove',onPointerMove);renderer.domElement.removeEventListener('pointerdown',onPointerMove);renderer.domElement.removeEventListener('pointerleave',onPointerLeave);
   geometries.forEach(g=>g.dispose());objects.forEach(o=>o.material.dispose());renderer.dispose();
  },{once:true});
 }catch(error){console.error(error);fallbackMode();}
