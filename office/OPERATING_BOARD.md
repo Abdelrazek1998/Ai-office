@@ -441,3 +441,14 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **Next:** PDD design/state/accessibility reconciliation; AS whole-repository sink inventory; HR competence/task ownership; PM scope and traceability; DSA stable alias ID proposal; QAA/IVV test traceability; OP operational review.
 - **Hard holds:** no source/data changes, normative promotion, paid services, settings/secrets/permissions changes, main/merge/deployment/live replacement.
 - **KM-01:** continuity brief updated at `docs/consulting/rebuild/KM01_CONTINUITY_BRIEF_DEV_ENV_001.md`.
+
+
+## C01-01 Design and HR Cycle 30 — 2026-12-19
+- **PDD-01:** token/state reconciliation recorded; app.css overrides overlapping tokens.css values; MASTER differs from effective palette. No CSS or redesign authorized.
+- **HR-01:** seven self-review manager/employee collisions corrected in task cards; exact readback verified. No app RBAC implied.
+- **Independent review:** HR/PDD documentation baseline conditionally accepted; design acceptance and security clearance withheld.
+- **PM/OP:** integrated packets accepted for Board review only; runtime operations not validated.
+- **Board:** `BOARD_HEARING_C01-01_DESIGN_HR_CYCLE_30.md`; all 41 virtual role positions heard; dissent retained.
+- **GM-01:** `GM_EXECUTIVE_DISPOSITION_C01-01_DESIGN_HR_CYCLE.md`; implementation NOT AUTHORIZED.
+- **KM-01:** continuity brief updated; next work is canonical token proposal/state matrix, HR competence/task mapping, whole-repository sink inventory, PM scope/traceability, stable alias identity and QAA subcase mapping.
+- **Hard holds:** no source/data change, redesign/CSS, normative promotion, paid service, settings/secrets/permissions change, main/merge/deployment/live replacement.
