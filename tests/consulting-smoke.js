@@ -130,7 +130,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#fr-kind").selectOption("lines");
   await page.locator("#fr-facility").selectOption({label:"QA Facility"});
   await page.locator("#fr-name").fill("QA Line 1");
-  await page.locator("#fr-processes").fill(qaProcessId);
+  await page.locator("#fr-processes").selectOption(qaProcessId);
   await page.locator("#fr-create").click();
   await page.locator("#fr-audit").selectOption({index:1});
   await page.locator("#fr-context-facility").selectOption({label:"QA Facility"});
