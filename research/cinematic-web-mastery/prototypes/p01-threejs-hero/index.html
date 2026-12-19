@@ -109,6 +109,7 @@
         camera.aspect = w / h; camera.updateProjectionMatrix();
         renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
         renderer.setSize(w, h, false);
+        if (reduceMotion) render();
       };
       resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(stage);
@@ -137,7 +138,9 @@
       observer = new IntersectionObserver(entries => {
         const visible = entries[0].isIntersecting;
         if (visible && !frameActive) {
-          renderer.setAnimationLoop(render); frameActive = true;
+          if (reduceMotion) render();
+          else renderer.setAnimationLoop(render);
+          frameActive = true;
           status.textContent = reduceMotion ? 'STATIC SCENE · REDUCED MOTION' : 'SCENE ACTIVE';
         } else if (!visible && frameActive) {
           renderer.setAnimationLoop(null); frameActive = false;
