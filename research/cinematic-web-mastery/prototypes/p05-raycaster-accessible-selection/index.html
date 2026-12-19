@@ -47,7 +47,6 @@ p{max-width:400px;color:var(--muted);line-height:1.8;font-size:15px}
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 const host=document.querySelector('#scene'),fallback=document.querySelector('#fallback'),status=document.querySelector('#status');
 const buttons=[...document.querySelectorAll('.choice')];
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer,scene,camera,raycaster,pointer,objects=[],resizeObserver,activeId=null;
 function select(id,source){
  activeId=id;
@@ -64,7 +63,7 @@ function fallbackMode(){
  fallback.classList.add('show');
  status.textContent='3D UNAVAILABLE · BUTTONS ACTIVE';
 }
-buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.id,'control')));
+const buttonHandlers=buttons.map(button=>{const handler=()=>select(button.dataset.id,'control');button.addEventListener('click',handler);return [button,handler];});
 try{
  renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight,false);host.appendChild(renderer.domElement);
@@ -96,7 +95,7 @@ try{
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();fallbackMode();});
  renderer.render(scene,camera);
  window.addEventListener('pagehide',()=>{
-  resizeObserver?.disconnect();renderer.domElement.removeEventListener('pointermove',onPointerMove);renderer.domElement.removeEventListener('pointerdown',onPointerMove);renderer.domElement.removeEventListener('pointerleave',onPointerLeave);
+  resizeObserver?.disconnect();buttonHandlers.forEach(([button,handler])=>button.removeEventListener('click',handler));renderer.domElement.removeEventListener('pointermove',onPointerMove);renderer.domElement.removeEventListener('pointerdown',onPointerMove);renderer.domElement.removeEventListener('pointerleave',onPointerLeave);
   geometries.forEach(g=>g.dispose());objects.forEach(o=>o.material.dispose());renderer.dispose();
  },{once:true});
 }catch(error){console.error(error);fallbackMode();}
