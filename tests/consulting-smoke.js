@@ -256,6 +256,44 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#nc-cancel-edit").isVisible()||await page.locator("#nc-edit-id").inputValue()!=="")throw new Error("NC edit cancel did not reset the editor safely");
 
   await page.locator('[data-page="library"]').click();
+  if(!(await page.locator("#req-count").innerText()).includes("0 من 0"))throw new Error("Requirement explorer did not start with an explicit empty state");
+  const locatorOptions=await page.locator("#req-locator-status option").evaluateAll(nodes=>nodes.map(n=>n.value));
+  if(locatorOptions.includes("verified-against-source"))throw new Error("Draft form allows self-attestation of a verified source locator");
+  await page.locator(".requirement-authoring summary").click();
+  await page.locator("#req-publisher").fill("ISO");
+  await page.locator("#req-document-id").fill("ISO 22000:2018");
+  await page.locator("#req-title").fill("Food safety management systems");
+  await page.locator("#req-edition").fill("2018 + Amd 1:2024");
+  await page.locator("#req-source-type").selectOption("international-standard");
+  await page.locator("#req-url").fill("https://www.iso.org/standard/22000");
+  await page.locator("#req-clause").fill("7.5.3");
+  await page.locator("#req-locator-status").selectOption("publisher-metadata-only");
+  await page.locator("#req-interpretation").fill("تفسير مهني أصلي يوضح ضرورة التحكم في المعلومات الموثقة دون نقل نص المواصفة.");
+  await page.locator("#req-practical-intent").fill("ضمان أن تكون المعلومات الموثقة متاحة ومناسبة ومضبوطة.");
+  await page.locator("#req-mandatory-boundary").fill("يتم فصل المتطلب عن وسائل التطبيق المقترحة.");
+  await page.locator("#req-audit-questions").fill("هل توجد آلية للتحكم في الإصدارات؟\nهل يتم منع استخدام النسخ الملغاة؟");
+  await page.locator("#req-evidence-examples").fill("قائمة الوثائق المعتمدة\nسجل سحب النسخ القديمة");
+  await page.locator("#req-force").selectOption("unknown");
+  await page.locator("#req-form button[type="submit"]'.replace('type="submit"', 'type="submit"')).click();
+  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement draft was not added to the explorer");
+  const requirementCard=page.locator("#req-list .requirement-card").first();
+  if(!(await requirementCard.innerText()).includes("7.5.3")||!(await requirementCard.innerText()).includes("تفسير مهني أصلي"))throw new Error("Requirement card did not display the saved source locator and original interpretation");
+  const requirementBlockers=await requirementCard.locator(".requirement-blockers").innerText();
+  if(!requirementBlockers.includes("حقوق")||!requirementBlockers.includes("مراجع")||!requirementBlockers.includes("آلية اعتماد"))throw new Error("Requirement publication blockers did not preserve rights, competence and local-only approval holds");
+  const savedRequirement=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirements[0]);
+  if(savedRequirement.sourceVerification!=="metadata-verified"||savedRequirement.locator.locatorStatus!=="publisher-metadata-only"||savedRequirement.publicationStatus!=="blocked-rights"||savedRequirement.review.status!=="not-reviewed"||savedRequirement.auditQuestions.length!==2||savedRequirement.evidenceExamples.length!==2||savedRequirement.evidenceExamples.some(x=>x.mandatoryBySource))throw new Error("Requirement draft data contract did not preserve provisional status and non-mandatory evidence examples");
+  if(Object.keys(savedRequirement).some(k=>/sourceText|verbatim|fullText|rawClause/i.test(k)))throw new Error("Requirement record contains a prohibited source-text field");
+  await page.locator("#req-search").fill("7.5.3");
+  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement search did not match its clause locator");
+  await page.locator("#req-search").fill("not-a-match");
+  if(!(await page.locator("#req-count").innerText()).includes("0 من 1"))throw new Error("Requirement search did not exclude an unmatched record");
+  await page.locator("#req-search").fill("");
+  await page.locator("#req-rights-filter").selectOption("not-assessed");
+  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement rights filter did not return the unassessed draft");
+  await page.locator("#req-rights-filter").selectOption("");
+  await page.locator("#req-status-filter").selectOption("blocked-rights");
+  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement status filter did not return the rights-blocked draft");
+  await page.locator("#req-status-filter").selectOption("");
   await page.locator("#doc-list [data-doc]").first().click();
   await page.setViewportSize({width:1440,height:1000});
   await page.locator("#doc-workspace").scrollIntoViewIfNeeded();
@@ -301,7 +339,7 @@ const server = http.createServer((req,res)=>{
   const backupFile={name:"qa-backup.json",mimeType:"application/json",buffer:Buffer.from(backupData)};
   await page.locator("#import-json").setInputFiles(backupFile);
   await page.locator("#import-preview").waitFor({state:"visible"});
-  if(!(await page.locator("#import-summary").innerText()).includes("مراجعة"))throw new Error("Restore preview did not summarize backup");
+  if(!(await page.locator("#import-summary").innerText()).includes("مراجعة")||!(await page.locator("#import-summary").innerText()).includes("1 سجل متطلبات"))throw new Error("Restore preview did not summarize the requirement records");
   await page.locator("#cancel-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not cancel");
   await page.locator("#import-json").setInputFiles(backupFile);
@@ -330,7 +368,7 @@ const server = http.createServer((req,res)=>{
   }
 
   const storage=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")||"null"));
-  if(!storage||storage.audits.length!==1||storage.ncs.length!==1||storage.docs.length<1)throw new Error("Expected records were not persisted locally");
+  if(!storage||storage.audits.length!==1||storage.ncs.length!==1||storage.docs.length<1||!Array.isArray(storage.requirements)||storage.requirements.length!==1)throw new Error("Expected audit, NC, document and requirement records were not persisted locally");
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload({waitUntil:"networkidle"});
   if(!(await page.evaluate(()=>!!navigator.serviceWorker.controller)))throw new Error("Service worker did not control the page after reload");
