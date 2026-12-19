@@ -159,7 +159,9 @@ const materials={
  glass:{color:0x86aeb9,metalness:.24,roughness:.12,clearcoat:1,label:'الزجاج'},
  bronze:{color:0xb78b55,metalness:.78,roughness:.3,clearcoat:.5,label:'النحاس'}
 };
-function render(){if(renderer&&scene&&camera)renderer.render(scene,camera);}
+let renderCount=0,renderStartedAt=performance.now();
+function render(){if(renderer&&scene&&camera){renderer.render(scene,camera);renderCount++;}}
+window.__p07RenderStats=()=>({renderCount,elapsedMs:performance.now()-renderStartedAt});
 let lastIdleFrame=0;
 function startIdleLoop(){if(reduced||!renderer)return;lastIdleFrame=0;renderer.setAnimationLoop(now=>{if(now-lastIdleFrame<1000/30)return;const delta=lastIdleFrame?Math.min((now-lastIdleFrame)/16.667,2):1;lastIdleFrame=now;sculpture.rotation.y+=.0008*delta;dust.rotation.y+=.00012*delta;render();});}
 function selectMaterial(key){
