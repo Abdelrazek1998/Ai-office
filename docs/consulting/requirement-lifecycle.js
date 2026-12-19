@@ -23,8 +23,10 @@
   const snapshot=engine.normalizeRecord(raw.snapshot);if(!snapshot?.requirementId)return null;
   const revisionNumber=Number(raw.revisionNumber);
   if(!Number.isInteger(revisionNumber)||revisionNumber<1)return null;
+  const importedRequirementId=text(raw.requirementId,120);
+  if(importedRequirementId&&importedRequirementId!==snapshot.requirementId)return null;
   const revisionId=text(raw.revisionId,120)||id("REV");
-  return {revisionId,requirementId:text(raw.requirementId,120)||snapshot.requirementId,revisionNumber,previousRevisionId:text(raw.previousRevisionId,120),snapshot,changeReason:text(raw.changeReason,2000)||"Imported snapshot; provenance unverified.",createdAt:iso(raw.createdAt)||new Date().toISOString(),createdByRole:text(raw.createdByRole,120)||"local-import",trustBoundary:"browser-local-only"};
+  return {revisionId,requirementId:snapshot.requirementId,revisionNumber,previousRevisionId:text(raw.previousRevisionId,120),snapshot,changeReason:text(raw.changeReason,2000)||"Imported snapshot; provenance unverified.",createdAt:iso(raw.createdAt)||new Date().toISOString(),createdByRole:text(raw.createdByRole,120)||"local-import",trustBoundary:"browser-local-only"};
  }
  function normalizeBundle(raw,requirements,audits,engine,now){
   const src=record(raw)?raw:{}, stamp=iso(now)||new Date().toISOString();
@@ -45,12 +47,13 @@
   const auditRequirementLinks=arr(src.auditRequirementLinks,100000).filter(record).map(x=>({linkId:text(x.linkId,120)||id("LNK"),auditId:text(x.auditId,160),requirementId:text(x.requirementId,120),revisionId:text(x.revisionId,120),linkType:"draft-reference-only",excludedFromScoring:true,maySetPassFail:false,warning:"DRAFT REFERENCE ONLY — NOT AN APPROVED AUDIT CRITERION",linkedAt:iso(x.linkedAt)||stamp})).filter(x=>auditIds.has(x.auditId)&&revisionIds.has(x.revisionId)&&x.requirementId);
   const supersessionLinks=arr(src.supersessionLinks,10000).filter(record).map(x=>({supersessionId:text(x.supersessionId,120)||id("SUP"),fromSourceId:text(x.fromSourceId,120),toSourceId:text(x.toSourceId,120),reason:text(x.reason,2000),impactStatus:["not-assessed","review-required","reviewed-no-change","mapping-update-required","closed"].includes(x.impactStatus)?x.impactStatus:"not-assessed",affectedRevisionIds:arr(x.affectedRevisionIds,5000).map(y=>text(y,120)).filter(y=>revisionIds.has(y)),evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),createdAt:iso(x.createdAt)||stamp})).filter(x=>sourceIds.has(x.fromSourceId)&&sourceIds.has(x.toSourceId)&&x.fromSourceId!==x.toSourceId&&x.reason);
   for(const link of supersessionLinks){const oldSource=sourceEditions.find(s=>s.sourceId===link.fromSourceId),newSource=sourceEditions.find(s=>s.sourceId===link.toSourceId);if(oldSource)oldSource.supersededBySourceId=link.toSourceId;if(newSource)newSource.supersedesSourceId=link.fromSourceId;}
-  if(!revisions.length&&arr(requirements,10000).length){
+  if(arr(requirements,10000).length){
+   const revisionedRequirements=new Set(revisions.map(r=>r.requirementId));
    for(const req of arr(requirements,10000)){
-    if(!record(req)||!text(req.requirementId,120)||!engine?.normalizeRecord)continue;
+    if(!record(req)||!text(req.requirementId,120)||revisionedRequirements.has(text(req.requirementId,120))||!engine?.normalizeRecord)continue;
     const snapshot=engine.normalizeRecord(req);if(!snapshot)continue;
     const revision={revisionId:id("REV"),requirementId:snapshot.requirementId,revisionNumber:1,previousRevisionId:"",snapshot,changeReason:"Initial local migration from Requirement Record v2; imported approval and verification claims are not trusted.",createdAt:stamp,createdByRole:"migration",trustBoundary:"browser-local-only"};
-    revisions.push(revision);
+    revisions.push(revision);revisionedRequirements.add(snapshot.requirementId);
     changeEvents.push({eventId:id("EVT"),eventType:"legacy-import-migrated",requirementId:snapshot.requirementId,revisionId:revision.revisionId,previousRevisionId:"",occurredAt:stamp,actorRole:"migration",reason:"Created initial local revision from legacy requirement record.",integrityClass:"local-browser-only-not-tamper-proof"});
    }
   }
@@ -117,13 +120,14 @@
    if(r.previousRevisionId){
     const previous=revisionById.get(r.previousRevisionId);
     if(!previous)errors.push("broken previous revision "+r.revisionId);
-    else if(previous.requirementId!==r.requirementId||previous.revisionNumber>=r.revisionNumber)errors.push("invalid previous revision chain "+r.revisionId);
+    else if(previous.requirementId!==r.requirementId||previous.revisionNumber!==r.revisionNumber-1)errors.push("invalid previous revision chain "+r.revisionId);
    }else if(r.revisionNumber!==1)errors.push("non-root revision without previous revision "+r.revisionId);
    if(r.revisionNumber>1&&!r.previousRevisionId)errors.push("missing revision parent "+r.revisionId);
+   if(r.snapshot?.requirementId!==r.requirementId)errors.push("revision snapshot requirement mismatch "+r.revisionId);
    if(r.snapshot?.source?.sourceId&&!sourceIds.has(r.snapshot.source.sourceId))errors.push("missing source edition for revision "+r.revisionId);
   }
-  for(const d of arr(bundle?.applicabilityDecisions)){if(!revIds.has(d.revisionId))errors.push("orphan applicability "+d.decisionId);}
-  for(const l of arr(bundle?.auditRequirementLinks)){if(!revIds.has(l.revisionId)||!auditIds.has(l.auditId))errors.push("orphan audit link "+l.linkId);if(l.excludedFromScoring!==true||l.maySetPassFail!==false||l.linkType!=="draft-reference-only")errors.push("unsafe audit link "+l.linkId);}
+  for(const d of arr(bundle?.applicabilityDecisions)){const rev=revisionById.get(d.revisionId);if(!rev)errors.push("orphan applicability "+d.decisionId);else if(rev.requirementId!==d.requirementId)errors.push("mismatched applicability requirement "+d.decisionId);}
+  for(const l of arr(bundle?.auditRequirementLinks)){const rev=revisionById.get(l.revisionId);if(!rev||!auditIds.has(l.auditId))errors.push("orphan audit link "+l.linkId);else if(rev.requirementId!==l.requirementId)errors.push("mismatched audit-link requirement "+l.linkId);if(l.excludedFromScoring!==true||l.maySetPassFail!==false||l.linkType!=="draft-reference-only")errors.push("unsafe audit link "+l.linkId);}
   for(const s of arr(bundle?.supersessionLinks)){if(!sourceIds.has(s.fromSourceId)||!sourceIds.has(s.toSourceId))errors.push("orphan supersession "+s.supersessionId);}
   return errors;
  }
