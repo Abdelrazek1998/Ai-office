@@ -557,6 +557,47 @@ function registryOptionList(select,items,placeholder,selected){
  select.innerHTML=(select.multiple?"":'<option value="">'+esc(placeholder)+'</option>')+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
  if(select.multiple){for(const option of select.options)option.selected=values.includes(option.value)}else if(selected&&items.some(x=>x.id===selected))select.value=selected;
 }
+function managedRegistryEntity(){
+ const r=facilityRegistry(),kind=$("#fr-manage-kind")?.value||"organizations",id=$("#fr-manage-entity")?.value;
+ return r?.[kind]?.find(x=>x.id===id)||null;
+}
+function loadManagedRegistryEntity(){
+ const entity=managedRegistryEntity(),kind=$("#fr-manage-kind")?.value||"organizations";
+ const name=$("#fr-edit-name"),code=$("#fr-edit-code"),description=$("#fr-edit-description"),feedback=$("#fr-manage-feedback"),toggle=$("#fr-toggle-status");
+ if(!entity){if(name)name.value="";if(code)code.value="";if(description)description.value="";if(feedback)feedback.textContent="لا توجد سجلات من هذا النوع.";if(toggle)toggle.disabled=true;return}
+ if(name)name.value=entity.name||"";
+ const codeField={organizations:"registrationRef",facilities:"siteCode",productFamilies:"familyCode",products:"productCode",processes:"processCode",lines:"lineCode"}[kind];
+ if(code)code.value=entity[codeField]||"";
+ if(description)description.value=kind==="facilities"?entity.address||"":kind==="scopes"?entity.scopeText||"":entity.description||"";
+ if(feedback)feedback.textContent="الحالة: "+(entity.status==="active"?"نشط":entity.status==="inactive"?"غير نشط":"مؤرشف")+" • المراجعة البشرية: غير مثبتة • المعرّف: "+entity.id;
+ if(toggle){toggle.disabled=entity.status==="archived";toggle.textContent=entity.status==="active"?"تعطيل السجل":entity.status==="inactive"?"إعادة تفعيل السجل":"مؤرشف";}
+}
+function saveManagedRegistryEntity(){
+ const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
+ if(!r||!entity){toast("اختر سجلًا قائمًا أولًا.");return}
+ const name=$("#fr-edit-name").value.trim(),code=$("#fr-edit-code").value.trim(),description=$("#fr-edit-description").value.trim();
+ const patch={name};
+ if(kind==="organizations")Object.assign(patch,{legalName:name,registrationRef:code});
+ if(kind==="facilities")Object.assign(patch,{siteCode:code,address:description});
+ if(kind==="scopes")Object.assign(patch,{title:name,scopeText:description});
+ if(kind==="productFamilies")Object.assign(patch,{familyCode:code,description});
+ if(kind==="products")Object.assign(patch,{productCode:code,description});
+ if(kind==="processes")Object.assign(patch,{processCode:code,description});
+ if(kind==="lines")Object.assign(patch,{lineCode:code});
+ try{
+  db.facilityRegistry=window.FSAFacilityRegistry.updateEntity(r,kind,entity.id,patch,db.audits);
+  if(save()){renderFacilityRegistry();renderRequirementLifecycle();loadManagedRegistryEntity();toast("تم حفظ تعديل السجل مع الاحتفاظ بلقطة المراجعة السابقة.");}
+ }catch(err){toast(err.message||"تعذر تعديل السجل.");}
+}
+function toggleManagedRegistryStatus(){
+ const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
+ if(!r||!entity){toast("اختر سجلًا قائمًا أولًا.");return}
+ const next=entity.status==="active"?"inactive":"active";
+ try{
+  db.facilityRegistry=window.FSAFacilityRegistry.setEntityStatus(r,kind,entity.id,next,db.audits);
+  if(save()){renderFacilityRegistry();renderRequirementLifecycle();loadManagedRegistryEntity();toast(next==="inactive"?"تم تعطيل السجل دون حذفه أو تعديل لقطات المراجعات السابقة.":"تمت إعادة تفعيل السجل.");}
+ }catch(err){toast(err.message||"تعذر تغيير حالة السجل.");}
+}
 function renderFacilityRegistry(){
  const r=facilityRegistry();if(!r)return;
  const org=$("#fr-org"),facility=$("#fr-facility"),family=$("#fr-family"),contextFacility=$("#fr-context-facility");
@@ -580,6 +621,8 @@ function renderFacilityRegistry(){
  $("#fr-facility-wrap").hidden=!["scopes","productFamilies","products","processes","lines"].includes(kind);
  $("#fr-family-wrap").hidden=kind!=="products";
  $("#fr-process-wrap").hidden=kind!=="lines";
+ const manageKind=$("#fr-manage-kind"),manageEntity=$("#fr-manage-entity"),prior=manageEntity?.value,selectedKind=manageKind?.value||"organizations",items=r[selectedKind]||[];
+ if(manageEntity){manageEntity.innerHTML='<option value="">اختر سجلًا</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' • '+esc(x.status==="active"?"نشط":x.status==="inactive"?"غير نشط":"مؤرشف")+'</option>').join("");if(items.some(x=>x.id===prior))manageEntity.value=prior;else if(items.length)manageEntity.value=items[0].id;if(manageEntity.value!==prior)loadManagedRegistryEntity();}
 }
 function createFacilityRegistryEntity(){
  const r=facilityRegistry(),kind=$("#fr-kind").value,name=$("#fr-name").value.trim(),stamp=new Date().toISOString();
@@ -658,7 +701,8 @@ function renderAuditDraftReferences(a){
   return '<article class="lifecycle-entry"><b>'+esc(snap.source?.documentId||snap.source?.title||"مرجع")+' — '+esc(snap.locator?.clauseIdentifier||"")+'</b><p>'+esc(snap.interpretation?.originalExplanation||"لا يوجد تفسير محفوظ.")+'</p><small>'+esc(snap.source?.edition||"")+' • نسخة R'+rev.revisionNumber+'</small><p class="draft-reference-warning">'+esc(link.warning)+'</p></article>';
  }).join("")||'<div class="empty-state">لا توجد مراجع مسودة مرتبطة بهذه المراجعة.</div>';
 }
-$("#fr-kind").onchange=renderFacilityRegistry;$("#fr-facility").onchange=renderFacilityRegistry;$("#fr-context-facility").onchange=renderFacilityRegistry;$("#fr-create").onclick=createFacilityRegistryEntity;$("#fr-create-context").onclick=createFacilityAuditContext;$("#req-link-audit").onchange=()=>renderRequirementLifecycle();$("#req-app-context").onchange=()=>renderRequirementLifecycle();
+$("#fr-kind").onchange=renderFacilityRegistry;$("#fr-facility").onchange=renderFacilityRegistry;$("#fr-context-facility").onchange=renderFacilityRegistry;$("#fr-create").onclick=createFacilityRegistryEntity;$("#fr-create-context").onclick=createFacilityAuditContext;
+$("#fr-manage-kind").onchange=()=>{renderFacilityRegistry();loadManagedRegistryEntity()};$("#fr-manage-entity").onchange=loadManagedRegistryEntity;$("#fr-save-edit").onclick=saveManagedRegistryEntity;$("#fr-toggle-status").onclick=toggleManagedRegistryStatus;$("#req-link-audit").onchange=()=>renderRequirementLifecycle();$("#req-app-context").onchange=()=>renderRequirementLifecycle();
 $("#req-lifecycle-requirement").onchange=()=>renderRequirementLifecycle();
 $("#req-create-revision").onclick=()=>{
  const e=lifecycle(),req=selectedLifecycleRequirement();if(!e||!req){toast("اختر متطلبًا أولًا.");return}
