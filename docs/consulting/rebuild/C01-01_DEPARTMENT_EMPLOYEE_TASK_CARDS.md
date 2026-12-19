@@ -15,7 +15,7 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 |---|---|---|---|---|---|
 | C01-01-PM-01 | PM-01 | RA-01 | Product requirements, IA, WBS, app routes | Requirement/route/journey index | WP-A inventory | All FR/NFR mapped or explicitly missing; source links. Reviewer PCH-01 |
 | C01-01-PM-02 | PM-01 | ES-01 | Current product and workflow docs | Gap/action register with unique IDs | PM-01 index | Every gap has owner, evidence, priority and return path. Reviewer KM-01 |
-| C01-01-PM-03 | GM-01 | PM-01 | All department packets | Integrated coverage matrix and dependency map | All department tasks | No orphan requirement or hidden scope; independent review OP-01 |
+| C01-01-PM-03 | PM-01 | RA-01 | All department packets | Draft integrated coverage matrix and dependency map | All department packets returned by department heads | PM-01 integrates and verifies plan coverage; OP-01 independently reviews operational dependencies |
 
 ## Product design & UX — Manager: PDD-01
 
@@ -36,7 +36,7 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 |---|---|---|---|---|---|
 | C01-01-ENG-01 | DSA-01 | FE-01 | index.html, app.js, app.css, sw.js | Route/component/source map | PM-01 index | Each route/control mapped to source and known behavior; INSP-DATA-03 |
 | C01-01-ENG-02 | DSA-01 | DV-01 | workflows, manifest, service worker, dependency refs | Build/dependency/offline map | ENG-01 | Local/free dependency inventory and no billing assumptions; AS-01 |
-| C01-01-ENG-03 | PCH-01 | DSA-01 | Data model spec, app source, audit library | Entity/data-flow and persistence gap report | ENG-01 | Current vs proposed model distinguished; source provenance and migration gaps; INSP-DATA-03 |
+| C01-01-ENG-03 | DSA-01 | FE-01 | Data model spec, app source, audit library | Entity/data-flow and persistence gap report draft | ENG-01 | DSA-01 reviews/integrates; current vs proposed model distinguished; source provenance and migration gaps; INSP-DATA-03 |
 
 ## Food safety & standards — Coordinator: FS-01
 
@@ -87,3 +87,8 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 ## Corrective ownership control — HR-02
 
 The manager column is separate from the employee owner column. The seven conflicts identified in `C01-01_HR_TASK_OWNERSHIP_CONFLICT_AUDIT.md` have been corrected: PM-01, DSA-01, OP-01, IVV-01, IA-01, HR-01 and KM-01 remain accountable employee owners, but another manager now reviews their output. A task is blocked if manager and employee owner resolve to the same role unless an explicit independent substitute manager is documented and approved. Independent reviewer remains distinct from both delivery owner and manager.
+
+
+## Planning department authority clarification
+
+**PM-01 is the Planning Department Manager.** PM-01 owns the integrated project plan, task decomposition standards, cross-department dependency control, coverage matrix integration and escalation of omissions. PM-01 does not replace department heads or execute every employee task. In C01-01-PM-03, RA-01 prepares the draft integration matrix as the assigned employee; PM-01 reviews, corrects and integrates it as Planning Department Manager; OP-01 independently challenges operational coherence. The GM-01 remains the executive authority, not the Planning Department Manager.
