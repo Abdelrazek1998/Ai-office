@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const life=require('../docs/consulting/requirement-lifecycle.js');
 const registryEngine=require('../docs/consulting/facility-registry.js');
 const requirementEngine=require('../docs/consulting/requirement-engine.js');
+const fixture=require('./fixtures/requirement-record-v2.demo.json');
 const audit={id:'AUD-CANON-1'};
 const registry=registryEngine.normalizeRegistry({
  organizations:[{id:'ORG-1',name:'Example Organization'}],
@@ -13,8 +14,10 @@ const registry=registryEngine.normalizeRegistry({
  lines:[{id:'LINE-1',facilityId:'FAC-1',name:'Line 1',processIds:['PROC-1']}]
 });
 const made=registryEngine.createAuditContext(registry,{auditId:audit.id,facilityId:'FAC-1',scopeId:'SCP-1',productIds:['PRD-1'],processIds:['PROC-1'],lineIds:['LINE-1']},[audit],'2026-12-19T02:00:00Z');
-const bundle={requirementRevisions:[{revisionId:'REV-1',requirementId:'REQ-1'}],changeEvents:[],applicabilityDecisions:[]};
-const input={revisionId:'REV-1',auditContextId:made.context.contextId,auditId:audit.id,facilityId:'FAC-1',scopeId:'SCP-1',productId:'PRD-1',processId:'PROC-1',lineId:'LINE-1',status:'in-scope',rationale:'The selected process and product are present in the facility scope.'};
+const requirement=requirementEngine.normalizeRecord({...fixture,requirementId:'REQ-1'});
+const bundle=life.normalizeBundle({},[requirement],[audit],requirementEngine,'2026-12-19T02:00:00Z');
+const revisionId=bundle.requirementRevisions[0].revisionId;
+const input={revisionId,auditContextId:made.context.contextId,auditId:audit.id,facilityId:'FAC-1',scopeId:'SCP-1',productId:'PRD-1',processId:'PROC-1',lineId:'LINE-1',status:'in-scope',rationale:'The selected process and product are present in the facility scope.'};
 const result=life.recordApplicability(bundle,input,'2026-12-19T02:01:00Z',made.registry,[audit]);
 assert.equal(result.decision.facilityRef,'FAC-1');
 assert.equal(result.decision.facilityId,'FAC-1');
