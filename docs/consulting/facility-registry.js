@@ -53,6 +53,10 @@
   for(const key of ["productFamilies","products","processes","lines"]){for(const x of r[key])if(!ids.facilities.has(x.facilityId))errors.push(key+" "+x.id+" has missing facility");}
   for(const p of r.products){if(p.familyId&&(!ids.productFamilies.has(p.familyId)||ids.productFamilies.get(p.familyId).facilityId!==p.facilityId))errors.push("product "+p.id+" has invalid family relationship");}
   for(const line of r.lines){for(const processId of line.processIds){const p=ids.processes.get(processId);if(!p||p.facilityId!==line.facilityId)errors.push("line "+line.id+" has invalid process relationship "+processId);}}
+  for(const f of r.facilities){const org=ids.organizations.get(f.organizationId);if(f.status==="active"&&org&&org.status!=="active")errors.push("active facility "+f.id+" has inactive organization");}
+  for(const key of ["scopes","productFamilies","products","processes","lines"])for(const child of r[key])if(child.status==="active"){const facility=ids.facilities.get(child.facilityId);if(facility&&facility.status!=="active")errors.push("active "+key+" "+child.id+" has inactive facility");}
+  for(const product of r.products)if(product.status==="active"&&product.familyId){const family=ids.productFamilies.get(product.familyId);if(family&&family.status!=="active")errors.push("active product "+product.id+" has inactive product family");}
+  for(const line of r.lines)if(line.status==="active"&&line.processIds.some(pid=>ids.processes.get(pid)?.status!=="active"))errors.push("active line "+line.id+" references an inactive process");
   const auditIds=new Set(list(audits,500).filter(isRecord).map(a=>str(a.id,120)));
   for(const c of r.auditContexts){
    if(!auditIds.has(c.auditId))errors.push("audit context "+c.contextId+" has missing audit");
