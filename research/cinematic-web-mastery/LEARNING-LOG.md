@@ -680,7 +680,7 @@ Nothing in this section is marked complete until an independently runnable proto
 
 - **Failed attempt:** run [50459713654](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459713654) failed only at the desktop P07 origin-scroll demand-render assertion. The logs showed the other prototype smoke tests, material interaction checks, reduced-motion checks, WebGL-disabled fallbacks, and context-loss fallbacks passing. The scroll assertion was too sensitive to landing exactly at the ScrollTrigger start boundary, where progress may remain zero.
 - **Test correction:** the Playwright test now scrolls beyond the trigger boundary before waiting for an actual increase in `window.__p07RenderStats().renderCount`. This preserves the purpose of the assertion instead of weakening it to a DOM-only check.
-- **Validation run:** [50459818895](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459818895), source commit `e88376f`. Deterministic tests and the complete desktop/mobile smoke step passed, including the new renderer-call assertions for material selection and chapter scrolling. The performance-profile step is still running; do not mark the full workflow complete until it and artifact upload finish.
+- **Validation run:** [50459818895](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459818895), source commit `e88376f`. Deterministic tests and the complete desktop/mobile smoke step passed, including the new renderer-call assertions for material selection and chapter scrolling. The performance-profile step and artifact upload subsequently completed successfully. See section 34 for the measured result.
 - **Learning:** test the behavior at a point where the intended state transition is guaranteed. Scroll-trigger boundary conditions are part of the test contract; the right fix is to cross the boundary explicitly, not to remove the renderer assertion.
 - **No merge/deployment.**
 
@@ -690,3 +690,23 @@ Nothing in this section is marked complete until an independently runnable proto
 - Formalized review responsibilities, the discover-to-record operating cycle, ten-step checkpoint reports, evidence standards, acceptance/rework/block decisions, capability progression, and branch/production scope protection.
 - The named roles are structured review functions, not claims of independent staff or background agents.
 - Ongoing work proceeds on the learning branch without routine user prompts; decisions involving scope, spending, credentials, permissions, production data, merge, or deployment remain explicit approval gates.
+
+
+## 34. P07 interaction-gate and full CI acceptance result
+
+- **Full CI:** run [50459818895](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459818895) completed with conclusion `success` for source commit `e88376f`. Deterministic simulation tests, desktop/mobile smoke, performance profile, and artifact upload all passed.
+- **Interaction regression assertions:** desktop (1440×900) and mobile (390×844) both passed. The test confirms actual renderer calls after keyboard selection of glass/bronze materials and after scroll movement across each chapter trigger boundary.
+- **Compatibility checks:** reduced-motion behavior, WebGL-disabled fallbacks, and WebGL context-loss fallbacks passed for the tested prototype set. No page errors were reported in the performance profile.
+- **P07 idle profile (Chromium + SwiftShader, 1440×900):** 0 renderer calls over 3,001.8 ms (0 renders/sec); page-level rAF median 16.7 ms, p95 16.7 ms, max 16.8 ms across 180 samples. Reduced-motion control: 0 renderer calls over 3,013.7 ms; rAF median 16.7 ms, p95 16.7 ms, max 16.8 ms.
+- **P07 decision:** conditional acceptance for the learning prototype's automated browser scope. Demand rendering and interaction invalidation are verified in this lab. Not production acceptance: real GPU/mobile profiling, sustained scroll/material performance, touch-device validation, Arabic shaping/bidi and screen-reader review remain open.
+- **Artifact:** CI uploaded screenshots and performance JSON. The workflow retains artifacts for 7 days from upload.
+- **No merge/deployment.**
+
+## 35. Governance checkpoint — P07 closeout
+
+- **Completed:** demand-rendering A/B; direct renderer instrumentation; material/scroll renderer assertions; desktop/mobile browser smoke; reduced-motion, WebGL-disabled and context-loss fallbacks; performance profile; governance charter; documented regression analysis.
+- **Accepted evidence:** runs 50459460167 and 50459818895. The failed run 50459713654 remains recorded as a useful regression-test failure, not hidden or overwritten.
+- **Open risks:** no physical-device GPU evidence; no real Android/iOS interaction review; no screen-reader validation; no independent Arabic typography/shaping/bidi audit; no long-duration active-scroll/material-change benchmark.
+- **Skills demonstrated:** renderer invalidation and demand rendering, instrumentation of actual render calls, test design around scroll-trigger boundaries, CI failure analysis, and evidence-based performance interpretation.
+- **Next cycle:** P08 will focus on an original interactive 3D product configurator with a deterministic state model, accessible non-canvas controls, material/finish variants, responsive layout, and a testable rendering lifecycle. Its scope will include active interaction performance and cleanup/resource-disposal tests. P07's open physical-device checks remain explicitly outstanding; P08 does not convert them into completed evidence.
+- **Branch protection:** current learning branch is 118 commits ahead of `main`, 0 behind at this checkpoint. No merge or deployment.
