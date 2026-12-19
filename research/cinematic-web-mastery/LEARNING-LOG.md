@@ -196,15 +196,15 @@ Nothing in this section is marked complete until an independently runnable proto
 
 | ID | Exercise | Evidence required | Status |
 |---|---|---|---|
-| P01 | Three.js hero object with idle motion, pointer damping, and offscreen pause | Runnable source; lifecycle test; frame-time log | NOT STARTED |
-| P02 | GSAP timeline drives normalized progress shared by camera and DOM title | Source; scrub/reverse/interrupt test | NOT STARTED |
-| P03 | ScrollTrigger camera movement across 2–3 views while preserving native scroll | Desktop/mobile test; keyboard navigation | NOT STARTED |
-| P04 | GLSL UV distortion transition with tunable uniform | Shader source; visual states; reduced-motion alternative | NOT STARTED |
+| P01 | Three.js hero object with idle motion, pointer damping, and offscreen pause | Runnable source; lifecycle test; frame-time log | SMOKE-TESTED; not performance-verified |
+| P02 | GSAP timeline drives normalized progress shared by camera and DOM title | Source; scrub/reverse/interrupt test | SMOKE-TESTED; interaction depth still to validate |
+| P03 | GLSL UV distortion transition with tunable uniform | Shader source; visual states; reduced-motion alternative | SMOKE-TESTED; visual review still pending |
+| P04 | Fixed-step particle simulation; compare 60 Hz and 120 Hz; bound frame delta and catch-up work | Deterministic unit tests; browser rendering; pause/fallback | UNIT + BROWSER SMOKE PASS; not performance-measured |
 | P05 | Raycaster hover with keyboard-accessible DOM equivalent | Pointer, keyboard, touch, focus tests | NOT STARTED |
-| P06 | Fixed-step particle simulation; compare 60 Hz and 120 Hz | Deterministic output and timing report | NOT STARTED |
-| P07 | WebGL-disabled and context-lost fallback | Forced failure/recovery test | NOT STARTED |
-| P08 | Arabic RTL typography and motion proof | Real Arabic content; bidi; screen-reader test | NOT STARTED |
-| P09 | Performance and memory profiling | Device/browser/viewport/DPR logs; screenshots | NOT STARTED |
+| P06 | WebGL-disabled and context-lost fallback | Forced failure/recovery test | PARTIAL: WebGL-disabled path tested; context-loss recovery not implemented |
+| P07 | Arabic RTL typography and motion proof | Real Arabic content; bidi; screen-reader test | NOT STARTED |
+| P08 | Performance and memory profiling | Device/browser/viewport/DPR logs; screenshots | NOT STARTED |
+| P09 | Accessibility and visual regression review | Keyboard, screen reader, contrast, screenshots, responsive states | NOT STARTED |
 | P10 | Original end-to-end cinematic concept, designed and implemented without copying a reference | Design rationale, source, critique, test report | NOT STARTED |
 
 ## 5. Acceptance gates for claiming professional readiness
@@ -453,3 +453,14 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Total:** 11 explicit checks passed; harness ended with `All cinematic prototype smoke checks passed.`
 - **Limitations remain:** This is automated Chromium + SwiftShader validation. It does not replace visual screenshot review, WCAG/axe and screen-reader tests, real-device GPU profiling, real mobile touch testing, or WebGL context-loss restoration/recovery. The prototypes intentionally display a reload/fallback message rather than claiming context restoration.
 - **Status decision:** P01–P03 have baseline, reduced-motion, and forced-WebGL-failure smoke coverage. They remain practice prototypes, not certified accessible, performance-validated, or production-ready.
+
+
+## 11. P04 — Fixed-step particle field: first implementation and tests
+
+- **Files:** `research/cinematic-web-mastery/prototypes/p04-fixed-step-particles/index.html`, `simulation.mjs`; unit tests at `research/cinematic-web-mastery/tests/particle-simulation.test.mjs`.
+- **Simulation model:** deterministic seeded initialization; fixed 1/60-second integration step; frame-delta clamp at 100 ms; maximum five catch-up steps per rendered frame; explicit accounting for dropped simulation time when overloaded.
+- **Rendering:** Three.js `Points`/`BufferGeometry`, capped DPR, observer-based offscreen pause, semantic DOM explanation, pause/resume button, reduced-motion static frame, WebGL fallback, resource cleanup.
+- **Unit evidence:** 5 Node built-in tests passed: seeded initialization repeatability; 60 Hz vs 120 Hz state equivalence over equal simulated duration; large-delta clamping and bounded work; invalid input rejection; repeated-run determinism.
+- **Browser evidence:** run 50451537710 passed P04 at desktop and narrow viewport, pause/resume behavior, and forced WebGL-disabled fallback. Workflow: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451537710
+- **Known follow-up:** Add a reduced-motion assertion for P04; make the pause control explicitly static/disabled under reduced motion. Review the visual composition with screenshots and test pause/resume while the section leaves/re-enters the viewport. The prototype has not been measured on a physical GPU or mobile device.
+- **Decision:** P04 has initial unit and browser smoke evidence, not a measured performance result or professional sign-off.
