@@ -53,7 +53,7 @@ const report = {
   generatedAt:new Date().toISOString(),
   commit:process.env.GITHUB_SHA||'local-unpinned',
   branch:process.env.GITHUB_REF_NAME||'local',
-  method:'Recursive repository scan of text-like files by extension; UTF-8 decode; line-level matching.',
+  method:'Recursive whole-repository scan of current Cycle 170 checkout, including governance closeout records, across text-like files by extension; UTF-8 decode; line-level matching.',
   filesDiscovered:files.length,
   textFilesScanned:scanned,
   readErrors:errors.length,
