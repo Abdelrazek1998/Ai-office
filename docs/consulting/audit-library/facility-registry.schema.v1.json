@@ -1,0 +1,458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Food Safety Atlas Facility Registry v1",
+  "description": "Local editable master-data registry. It is not an authenticated or tamper-proof system; review status is a user-entered workflow state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "integrityMode",
+    "organizations",
+    "facilities",
+    "scopes",
+    "productFamilies",
+    "products",
+    "processes",
+    "lines",
+    "auditContexts"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "integrityMode": {
+      "const": "local-editable-not-tamper-proof"
+    },
+    "organizations": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/organization"
+      }
+    },
+    "facilities": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/facility"
+      }
+    },
+    "scopes": {
+      "type": "array",
+      "maxItems": 20000,
+      "items": {
+        "$ref": "#/$defs/scope"
+      }
+    },
+    "productFamilies": {
+      "type": "array",
+      "maxItems": 20000,
+      "items": {
+        "$ref": "#/$defs/productFamily"
+      }
+    },
+    "products": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    },
+    "processes": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/process"
+      }
+    },
+    "lines": {
+      "type": "array",
+      "maxItems": 50000,
+      "items": {
+        "$ref": "#/$defs/line"
+      }
+    },
+    "auditContexts": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/auditContext"
+      }
+    }
+  },
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "status",
+        "reviewStatus"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive",
+            "archived"
+          ]
+        },
+        "reviewStatus": {
+          "enum": [
+            "not-reviewed",
+            "under-review",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "organization": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "legalName": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "country": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "registrationRef": {
+              "type": "string",
+              "maxLength": 160
+            }
+          }
+        }
+      ]
+    },
+    "facility": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "organizationId"
+          ],
+          "properties": {
+            "organizationId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "siteCode": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "country": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "address": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        }
+      ]
+    },
+    "scope": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "facilityId"
+          ],
+          "properties": {
+            "facilityId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "scopeText": {
+              "type": "string",
+              "maxLength": 3000
+            },
+            "effectiveFrom": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "effectiveTo": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          }
+        }
+      ]
+    },
+    "productFamily": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "facilityId"
+          ],
+          "properties": {
+            "facilityId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "familyCode": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      ]
+    },
+    "product": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "facilityId"
+          ],
+          "properties": {
+            "facilityId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "familyId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "productCode": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      ]
+    },
+    "process": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "facilityId"
+          ],
+          "properties": {
+            "facilityId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "processCode": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        }
+      ]
+    },
+    "line": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "facilityId"
+          ],
+          "properties": {
+            "facilityId": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "lineCode": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "processIds": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "maxLength": 120
+              }
+            }
+          }
+        }
+      ]
+    },
+    "auditContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contextId",
+        "auditId",
+        "facilityId",
+        "productIds",
+        "processIds",
+        "lineIds",
+        "snapshot",
+        "capturedAt",
+        "reviewStatus",
+        "integrityMode"
+      ],
+      "properties": {
+        "contextId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "auditId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "scopeId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "productIds": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string"
+          }
+        },
+        "processIds": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string"
+          }
+        },
+        "lineIds": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string"
+          }
+        },
+        "snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "facilityName",
+            "organizationName",
+            "scopeTitle",
+            "products",
+            "processes",
+            "lines"
+          ],
+          "properties": {
+            "facilityName": {
+              "type": "string"
+            },
+            "organizationName": {
+              "type": "string"
+            },
+            "scopeTitle": {
+              "type": "string"
+            },
+            "products": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "processes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "capturedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewStatus": {
+          "enum": [
+            "not-reviewed",
+            "under-review",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "integrityMode": {
+          "const": "local-editable-not-tamper-proof"
+        }
+      }
+    }
+  }
+}
