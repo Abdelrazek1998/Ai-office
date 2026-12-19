@@ -9,6 +9,7 @@ on:
       - "docs/consulting/sw.js"
       - "docs/consulting/reference-library.js"
       - "docs/consulting/requirement-engine.js"
+      - "docs/consulting/requirement-lifecycle.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -17,6 +18,7 @@ on:
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
       - "tests/requirement-lifecycle-schema-smoke.js"
+      - "tests/requirement-lifecycle-engine-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   pull_request:
@@ -27,6 +29,7 @@ on:
       - "docs/consulting/sw.js"
       - "docs/consulting/reference-library.js"
       - "docs/consulting/requirement-engine.js"
+      - "docs/consulting/requirement-lifecycle.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -35,6 +38,7 @@ on:
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
       - "tests/requirement-lifecycle-schema-smoke.js"
+      - "tests/requirement-lifecycle-engine-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
@@ -65,14 +69,17 @@ jobs:
         run: |
           node --check docs/consulting/app.js
           node --check docs/consulting/requirement-engine.js
+          node --check docs/consulting/requirement-lifecycle.js
           node --check tests/requirement-engine-smoke.js
           node --check tests/d19-repository-scan.js
           node --check tests/requirement-lifecycle-schema-smoke.js
+          node --check tests/requirement-lifecycle-engine-smoke.js
       - name: Run requirement data contract smoke tests
         run: |
           node tests/requirement-engine-smoke.js
           node tests/requirement-record-v2-smoke.js
           node tests/requirement-lifecycle-schema-smoke.js
+          node tests/requirement-lifecycle-engine-smoke.js
       - name: Run D19 full repository text scan
         run: node tests/d19-repository-scan.js
       - name: Run browser smoke tests
@@ -129,5 +136,8 @@ jobs:
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
+          if (!sw.includes(JSON.stringify('./requirement-lifecycle.js'))) throw new Error('Offline cache is missing requirement lifecycle engine');
+          if (!html.includes('requirement-lifecycle.js')) throw new Error('Requirement lifecycle engine is not loaded by the app');
+          for (const id of ['req-lifecycle-requirement','req-lifecycle-revision','req-revision-reason','req-revision-explanation','req-app-status','req-app-rationale','req-app-evidence','req-link-audit','req-create-revision','req-save-applicability','req-create-audit-link','req-source-old','req-source-new','req-source-reason','req-supersede-source','req-lifecycle-history','audit-draft-references']) if (!ids.includes(id)) throw new Error('Missing lifecycle UI hook: ' + id);
           console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, wcagPairs: contrastPairs.length, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
           NODE
