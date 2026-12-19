@@ -11,8 +11,24 @@ const draft = engine.normalizeRecord({...demo,requirementId:'REQ-TEST-0001',sour
 assert.equal(engine.validateDraft(draft).valid, true);
 assert.ok(engine.publicationBlockers(draft).length >= 6, 'draft must remain blocked from product publication');
 assert.ok(engine.publicationBlockers(draft).some(x => x.includes('الإصدار المحلي')), 'local-only build must never claim formal approval');
-const importedApproval = engine.normalizeRecord({...draft, publicationStatus:'approved-for-product'});
+const importedApproval = engine.normalizeRecord({
+  ...draft,
+  sourceVerification:'locator-verified',
+  locator:{...draft.locator,locatorStatus:'verified-against-source'},
+  rights:{...draft.rights,status:'cleared',productUseStatus:'cleared',aiProcessingStatus:'permitted',licenseIdentifier:'claimed licence',reviewedAt:'2026-12-19T00:00:00Z'},
+  interpretation:{...draft.interpretation,status:'human-reviewed'},
+  review:{status:'human-reviewed',humanReviewerName:'Unverified name',competenceEvidenceRef:'unverified-ref',reviewedAt:'2026-12-19T00:00:00Z',independenceCheck:'pass'},
+  publicationStatus:'approved-for-product'
+});
 assert.equal(importedApproval.publicationStatus, 'blocked-competence', 'imported approval claims must be downgraded');
+assert.equal(importedApproval.sourceVerification, 'unverified', 'imported locator verification must not be trusted');
+assert.equal(importedApproval.locator.locatorStatus, 'unverified', 'imported verified clause claim must be downgraded');
+assert.equal(importedApproval.rights.status, 'not-assessed', 'imported rights clearance must not be trusted');
+assert.equal(importedApproval.rights.productUseStatus, 'not-assessed', 'imported product-use clearance must not be trusted');
+assert.equal(importedApproval.interpretation.status, 'draft-original', 'imported human-review claim must be downgraded');
+assert.equal(importedApproval.review.status, 'not-reviewed', 'imported reviewer status must not be trusted');
+assert.equal(importedApproval.review.humanReviewerName, '', 'imported reviewer identity must not be trusted');
+assert.ok(engine.publicationBlockers(importedApproval).length >= 6);
 assert.equal(engine.filterRecords([draft],{search:'5.1'}).length,1);
 assert.equal(engine.filterRecords([draft],{rights:'cleared'}).length,0);
 console.log('PASS: requirement engine sanitization, draft validation, publication gates and filtering.');
