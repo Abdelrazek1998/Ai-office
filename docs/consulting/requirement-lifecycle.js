@@ -31,8 +31,8 @@
   const requirementRevisions=arr(src.requirementRevisions).map(x=>normalizeRevision(x,engine)).filter(Boolean);
   const seen=new Set(), revisions=requirementRevisions.filter(x=>{if(seen.has(x.revisionId))return false;seen.add(x.revisionId);return true;});
   const changeEvents=arr(src.changeEvents,100000).filter(record).map(x=>({eventId:text(x.eventId,120)||id("EVT"),eventType:["revision-created","revision-updated","review-requested","source-superseded","applicability-decided","audit-link-created","legacy-import-migrated"].includes(x.eventType)?x.eventType:"revision-updated",requirementId:text(x.requirementId,120),revisionId:text(x.revisionId,120),previousRevisionId:text(x.previousRevisionId,120),occurredAt:iso(x.occurredAt)||stamp,actorRole:text(x.actorRole,120)||"local-import",reason:text(x.reason,2000)||"Imported event; actor and history are not authenticated.",integrityClass:"local-browser-only-not-tamper-proof"}));
-  const sourceEditions=arr(src.sourceEditions,10000).map(normalizeSource).filter(Boolean);
-  const sourceIds=new Set(sourceEditions.map(x=>x.sourceId));
+  const sourceEditions=[],sourceIds=new Set();
+  for(const source of arr(src.sourceEditions,10000).map(normalizeSource).filter(Boolean)){if(sourceIds.has(source.sourceId))continue;sourceIds.add(source.sourceId);sourceEditions.push(source);}
   for(const req of arr(requirements,10000)){
    if(!record(req)||!record(req.source))continue;
    const s=req.source, sid=text(s.sourceId,120);if(!sid||sourceIds.has(sid))continue;
@@ -92,6 +92,10 @@
   if(!next.sourceEditions.some(s=>s.sourceId===from)||!next.sourceEditions.some(s=>s.sourceId===to)||from===to)throw Error("يجب اختيار إصدارين مختلفين ومسجلين");
   if(text(x.reason,2000).length<5)throw Error("سبب الاستبدال مطلوب");
   if(next.supersessionLinks.some(s=>s.fromSourceId===from&&s.toSourceId===to))throw Error("علاقة الاستبدال مسجلة بالفعل");
+  const incoming=next.supersessionLinks.filter(s=>s.toSourceId===to);
+  if(incoming.some(s=>s.fromSourceId!==from))throw Error("الإصدار الجديد مرتبط بالفعل بإصدار سابق مختلف");
+  const reaches=(start,target)=>{const stack=[start],seen=new Set();while(stack.length){const node=stack.pop();if(node===target)return true;if(seen.has(node))continue;seen.add(node);for(const edge of next.supersessionLinks)if(edge.fromSourceId===node)stack.push(edge.toSourceId);}return false;};
+  if(reaches(to,from))throw Error("علاقة الاستبدال ستنشئ دورة غير صالحة");
   const affected=next.requirementRevisions.filter(r=>r.snapshot?.source?.sourceId===from).map(r=>r.revisionId),stamp=iso(now)||new Date().toISOString();
   const link={supersessionId:id("SUP"),fromSourceId:from,toSourceId:to,reason:text(x.reason,2000),impactStatus:"review-required",affectedRevisionIds:affected,evidenceRefs:arr(x.evidenceRefs,100).map(y=>text(y,300)).filter(Boolean),createdAt:stamp};
   next.supersessionLinks.push(link);
