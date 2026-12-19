@@ -42,6 +42,10 @@ assert.throws(()=>life.recordApplicability(bundle,{...input,facilityId:'FAC-2'},
 assert.throws(()=>life.recordApplicability(bundle,{...input,productId:'PRD-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/غير صالح أو لا يتبع المنشأة المحددة/);
 assert.throws(()=>life.recordApplicability(bundle,{...input,auditId:'AUD-OTHER'},'2026-12-19T02:01:00Z',made.registry,[audit]),/لا يطابق المراجعة المحددة/);
 assert.throws(()=>life.recordApplicability(bundle,{...input,scopeId:''},'2026-12-19T02:01:00Z',made.registry,[audit]),/النطاق لا يطابق/);
+const inactiveOwnerRegistry={...made.registry,organizations:made.registry.organizations.map(o=>({...o,status:'inactive'}))};
+assert.throws(()=>life.recordApplicability(bundle,input,'2026-12-19T02:01:00Z',inactiveOwnerRegistry,[audit]),/المؤسسة المالكة/,'applicability must reject an active facility whose owner is inactive');
+const inactiveFamilyRegistry={...made.registry,productFamilies:[{id:'PF-1',facilityId:'FAC-1',name:'Inactive family',status:'inactive'}]};
+assert.throws(()=>life.recordApplicability(bundle,input,'2026-12-19T02:01:00Z',inactiveFamilyRegistry,[audit]),/عائلة المنتجات/,'applicability must reject a product whose family is inactive');
 const tampered={...result.bundle,applicabilityDecisions:result.bundle.applicabilityDecisions.map(d=>({...d,productId:'PRD-2'}))};
 assert.ok(life.validateBundle(tampered,[audit],made.registry).some(e=>e.includes('invalid applicability productId')));
 const normalized=life.normalizeBundle(result.bundle,[],[audit],requirementEngine,'2026-12-19T02:02:00Z',made.registry);
