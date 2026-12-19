@@ -47,9 +47,9 @@ p{max-width:400px;color:var(--muted);line-height:1.8;font-size:15px}
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
 const host=document.querySelector('#scene'),fallback=document.querySelector('#fallback'),status=document.querySelector('#status');
 const buttons=[...document.querySelectorAll('.choice')];
-let renderer,scene,camera,raycaster,pointer,objects=[],resizeObserver,activeId=null;
+let renderer,scene,camera,raycaster,pointer,objects=[],resizeObserver,activeId=null,activeSource=null;
 function select(id,source){
- activeId=id;
+ activeId=id;activeSource=source;
  objects.forEach((object,index)=>{
   const selected=String(index+1)===String(id);
   object.material.emissiveIntensity=selected ? 0.55 : 0.08;
@@ -86,7 +86,7 @@ try{
   const hit=raycaster.intersectObjects(objects,false)[0];
   if(hit&&hit.object.userData.id!==activeId)select(hit.object.userData.id,'pointer');
  };
- const onPointerLeave=()=>{if(activeId!==null){activeId=null;objects.forEach(o=>o.material.emissiveIntensity=.08);buttons.forEach(b=>b.setAttribute('aria-pressed','false'));status.textContent='SELECT A SIGNAL';renderer.render(scene,camera);}};
+ const onPointerLeave=()=>{if(activeId!==null&&activeSource==='pointer'){activeId=null;activeSource=null;objects.forEach(o=>o.material.emissiveIntensity=.08);buttons.forEach(b=>b.setAttribute('aria-pressed','false'));status.textContent='SELECT A SIGNAL';renderer.render(scene,camera);}};
  renderer.domElement.addEventListener('pointermove',onPointerMove,{passive:true});
  renderer.domElement.addEventListener('pointerdown',onPointerMove,{passive:true});
  renderer.domElement.addEventListener('pointerleave',onPointerLeave);
