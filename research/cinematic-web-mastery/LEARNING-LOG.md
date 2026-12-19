@@ -464,3 +464,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Browser evidence:** run 50451537710 passed P04 at desktop and narrow viewport, pause/resume behavior, and forced WebGL-disabled fallback. Workflow: https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451537710
 - **Known follow-up:** Add a reduced-motion assertion for P04; make the pause control explicitly static/disabled under reduced motion. Review the visual composition with screenshots and test pause/resume while the section leaves/re-enters the viewport. The prototype has not been measured on a physical GPU or mobile device.
 - **Decision:** P04 has initial unit and browser smoke evidence, not a measured performance result or professional sign-off.
+
+
+## 12. P04 reduced-motion correction — rerun PASS
+
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451621259
+- Five deterministic Node unit tests passed again (5/5).
+- Browser smoke passed P01–P04 at 1440×900 and 390×844 (8 checks), reduced-motion checks for P01/P02/P04 (3 checks), and forced WebGL-disabled fallback checks for P01–P04 (4 checks). P04 pause/resume also passed in the normal desktop/mobile paths.
+- P04 now disables the pause/play control and labels it `Static mode` when reduced motion is requested. The fallback disables the motion control when WebGL cannot initialize. Event-listener teardown uses the same named callback registered during setup.
+- **Total browser checks:** 15 explicit PASS lines, plus 5/5 unit tests. Workflow conclusion: SUCCESS.
+- Still unverified: real-device performance, GPU memory, screenshot-level art direction, touch testing on physical devices, screen-reader audit, and context-loss restoration.
