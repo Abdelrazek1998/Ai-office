@@ -1,4 +1,6 @@
-# HR-01 — Cycle 160 Step 02: Competence and Independence Reconciliation
+# HR-01 — Supplemental competence and independence note after Cycle 160 close
+
+> **Record classification:** This is a post-close supplemental note, not a formal Cycle 160 Step 02 deliverable. Cycle 160 remains closed; Cycle 170's HR assignment and competence matrix governs the current work. This note does not reopen Cycle 160.
 
 **Date:** 2026-12-19  
 **Branch:** `rebuild/consulting-app-from-zero`  
