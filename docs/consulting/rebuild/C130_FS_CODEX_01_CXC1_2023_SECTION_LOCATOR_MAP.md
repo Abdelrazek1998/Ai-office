@@ -1,0 +1,79 @@
+# FS-CODEX-01 — Codex CXC 1-1969 (2023) Section and Locator Map
+
+**Publisher:** FAO / WHO Codex Alimentarius Commission  
+**Source:** General Principles of Food Hygiene, CXC 1-1969, Rome 2023  
+**Official PDF:** https://workspace.fao.org/sites/codex/Standards/CXC%201-1969/CXC_001e.pdf  
+**Official publication page:** https://www.fao.org/fao-who-codexalimentarius/publications/en/  
+**Retrieved:** 2026-12-19  
+**Status:** OFFICIAL TEXT AND VISIBLE LOCATORS REVIEWED; LEARNING MAP ONLY.
+
+## 1. Edition and permitted use
+
+- Title page identifies FAO/WHO, CXC 1-1969, Rome 2023.
+- Required citation printed in the source: FAO and WHO. 2023. *General Principles of Food Hygiene*. Codex Alimentarius Code of Practice, No. CXC 1-1969. Codex Alimentarius Commission. Rome. DOI: 10.4060/cc6125en.
+- Copyright page states CC BY-NC-SA 3.0 IGO.
+- Copying, redistribution and adaptation are permitted for non-commercial purposes with appropriate citation; adaptations must use the same or equivalent licence. FAO/WHO endorsement and logo use are not permitted. Third-party components may require separate permission.
+- Commercial product reuse/adaptation is not assumed permitted. Keep any such use BLOCKED pending explicit rights review.
+
+## 2. Official contents and stable page locators
+
+The contents page provides these section/page locators (PDF printed page numbers):
+
+| Section | Title | Printed page | Learning/workspace relevance |
+|---|---|---:|---|
+| 1 | Introduction | 1 | Purpose and preventive food-hygiene context |
+| 2 | Objectives | 2 | GHP/HACCP objectives |
+| 3 | Scope | 3 | Food-chain scope |
+| 4 | Use | 3 | Intended users, flexibility and context |
+| 5 | General principles | 4 | Preventive, science-based approach; GHP foundation; validation/monitoring |
+| 6 | Definitions | 6 | Controlled terminology |
+| 7 | Introduction and control of food hazards | 8 | GHPs and hazard-control foundation |
+| 8 | Primary production | 9 | Sector context |
+| 9 | Establishment – design of facilities and equipment | 11 | Facility/equipment hygiene |
+| 10 | Training and competence | 15 | Role knowledge and competence |
+| 11 | Establishment maintenance, cleaning and disinfection, and pest control | 17 | Sanitation/maintenance controls |
+| 12 | Personal hygiene | 21 | Personnel hygiene |
+| 13 | Control of operation | 23 | Process/operational hygiene controls |
+| 14 | Product information and consumer awareness | 29 | Product information and consumer communication |
+| 15 | Transportation | 31 | Transport hygiene |
+| 16 | Introduction to HACCP | 32 | HACCP purpose and relationship to GHPs |
+| 17 | Principles of the HACCP system | 33 | Seven principles |
+| 18 | General guidelines for application | 33 | Preconditions, flexibility and customization |
+| 19 | Application | 35 | Twelve successive application steps |
+
+The contents page is visible at PDF printed pages 1–2; source lines 40–63 in the official searchable PDF include the same section/page list.
+
+## 3. HACCP locator map
+
+- Section 16, printed page 32: introduction; searchable PDF lines 803–811.
+- Section 17, printed page 33: seven principles; searchable PDF lines 817–839.
+- Section 18, printed pages 33–34: general application guidance; lines 841–864. Includes prerequisite programmes/GHPs before HACCP, competence and customization.
+- Section 19, printed pages 35 onward: application in successive steps; lines 865 onward.
+- Section 19.1, printed page 35: team and scope; lines 866–871.
+- Section 19.2, printed page 35: product description; lines 872–874.
+- Section 19.3, printed page 36: intended use/users; lines 877–880.
+- Section 19.4, printed page 36: flow diagram; lines 881–890.
+- Section 19.5, printed page 36: on-site flow confirmation; section begins at line 892.
+- Section 19.11, printed page 41: validation and verification; lines 977–1006.
+- Section 19.12, printed page 42: documentation and records; lines 1012–1028.
+- Section 19.13, printed page 42: training; lines 1030–1034.
+- Annex I, printed page 44: HACCP measures, logic sequence and example.
+- Annex II, printed page 45: logic sequence for application.
+- Annex III, printed page 46: example hazard-analysis worksheet.
+- Annex IV, printed page 47: tools to determine CCPs.
+
+These are source locators for learning and citation, not a claim that every line was independently reviewed or that the learning map is an audit checklist.
+
+## 4. Domain boundaries that must remain explicit
+
+- GHP/PRP foundation is not interchangeable with a site hazard analysis.
+- The Codex text says the HACCP system focuses on significant hazards and should be customized to the food business; generic examples are not automatically applicable.
+- Codex HACCP principles and terminology must not be silently relabelled as ISO 22000/FSSC OPRP requirements.
+- A generic decision tree is a tool, not a substitute for competent reasoning, validation and site evidence.
+- No CCP, critical limit, OPRP, hazard ranking, monitoring frequency or audit finding is generated by this map.
+
+## 5. Product learning/workflow implications
+
+A learning workspace may organize source-linked topics around GHPs, preliminary steps, hazard analysis, CCP determination, critical limits, monitoring, corrective actions, validation/verification, and records. A live site workflow must separately capture actual product/process/intended-use evidence, scientific rationale, approval authority and verification records.
+
+**Disposition:** Accept as an official-source locator and learning map. Use short attributed paraphrase and links only within the licence; no commercial derivative content is authorized by this review.
