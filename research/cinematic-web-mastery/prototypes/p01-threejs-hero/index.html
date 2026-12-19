@@ -150,14 +150,14 @@
       const animate = () => { render(); animationFrameId = requestAnimationFrame(animate); };
       const startAnimation = () => {
         if (useManualRaf) { if (!animationFrameId) animationFrameId = requestAnimationFrame(animate); }
-        else startAnimation();
+        else renderer.setAnimationLoop(render);
       };
 
       observer = new IntersectionObserver(entries => {
         const visible = entries[0].isIntersecting;
         if (visible && !frameActive) {
           if (reduceMotion) render();
-          else renderer.setAnimationLoop(render);
+          else startAnimation();
           frameActive = true;
           status.textContent = reduceMotion ? 'STATIC SCENE · REDUCED MOTION' : 'SCENE ACTIVE';
         } else if (!visible && frameActive) {
