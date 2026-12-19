@@ -30,6 +30,9 @@ b.sourceEditions.push(life.normalizeBundle({sourceEditions:[source2]},[],[],engi
 const sup=life.supersedeSource(b,{fromSourceId:'SRC-LIFE-1',toSourceId:'SRC-LIFE-2',reason:'Publisher released a new edition.'},'2026-12-19T04:00:00.000Z');
 b=sup.bundle;assert.equal(sup.link.impactStatus,'review-required');assert.equal(sup.link.affectedRevisionIds.length,2);
 assert.equal(life.impact(b,'SRC-LIFE-1').reviewRequired,1);
+const reloaded=life.normalizeBundle(b,[req],[audit],engine,'2026-12-19T06:00:00.000Z');
+assert.equal(reloaded.sourceEditions.find(s=>s.sourceId==='SRC-LIFE-1').supersededBySourceId,'SRC-LIFE-2');
+assert.equal(reloaded.sourceEditions.find(s=>s.sourceId==='SRC-LIFE-2').supersedesSourceId,'SRC-LIFE-1');
 assert.throws(()=>life.supersedeSource(b,{fromSourceId:'SRC-LIFE-2',toSourceId:'SRC-LIFE-1',reason:'This reverse link would create a cycle.'}),/دورة غير صالحة/);
 assert.deepEqual(life.validateBundle(b,[audit]),[]);
 const imported=life.normalizeBundle(b,[{...req,review:{status:'human-reviewed'}}],[audit],engine,'2026-12-19T05:00:00.000Z');
