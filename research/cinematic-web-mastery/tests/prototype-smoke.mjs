@@ -12,7 +12,8 @@ const cases = [
   { name: 'P04 particle field', path: '/p04-fixed-step-particles/index.html', heading: 'Order inside' },
   { name: 'P05 raycaster selection', path: '/p05-raycaster-accessible-selection/index.html', heading: 'Choose what catches' },
   { name: 'P06 Arabic RTL composition', path: '/p06-arabic-rtl-cinematic/index.html', heading: 'حين يصبح الضوء' },
-  { name: 'P07 integrated Arabic exhibition', path: '/p07-integrated-arabic-cinematic/index.html', heading: 'مَدَى' }
+  { name: 'P07 integrated Arabic exhibition', path: '/p07-integrated-arabic-cinematic/index.html', heading: 'مَدَى' },
+  { name: 'P08 Arabic product configurator', path: '/p08-product-configurator/index.html', heading: 'أَثَر' }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
@@ -98,7 +99,7 @@ try {
         await page.keyboard.press('Enter');
         if (await orbit.getAttribute('aria-pressed') !== 'true') fail('P06 keyboard view selection ' + viewport.width, 'View button did not update aria-pressed');
         if (!(await page.locator('#status').innerText()).includes('الممتد')) fail('P06 status feedback ' + viewport.width, 'Arabic status did not update');
-      } else {
+      } else if (item.name === 'P07 integrated Arabic exhibition') {
         await page.waitForFunction(() => document.querySelector('#world canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P07 initialization ' + viewport.width, e));
         const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang,headingDir:getComputedStyle(document.querySelector('h1')).direction,metaDir:getComputedStyle(document.querySelector('.meta')).direction}));
         if (rtl.dir !== 'rtl' || rtl.lang !== 'ar' || rtl.headingDir !== 'rtl' || rtl.metaDir !== 'ltr') fail('P07 bidi contract ' + viewport.width, JSON.stringify(rtl));
@@ -126,6 +127,25 @@ try {
           await page.waitForTimeout(200);
           await page.screenshot({path:path.join('artifacts/screenshots','p07-'+label+'-'+viewport.width+'x'+viewport.height+'.png')});
         }
+      } else if (item.name === 'P08 Arabic product configurator') {
+        await page.waitForFunction(() => window.__p08Debug || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P08 initialization ' + viewport.width, e));
+        const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang}));
+        if (rtl.dir !== 'rtl' || rtl.lang !== 'ar') fail('P08 Arabic document contract ' + viewport.width, JSON.stringify(rtl));
+        const brass = page.locator('[data-finish="brass"]');
+        await brass.focus(); await page.keyboard.press('Enter');
+        if (await brass.getAttribute('aria-pressed') !== 'true') fail('P08 finish keyboard selection ' + viewport.width, 'Brass finish was not selected');
+        if (!(await page.locator('#price').innerText()).includes('1070')) fail('P08 finish price ' + viewport.width, 'Expected 1070 SAR after brass selection');
+        const cool = page.locator('[data-light="cool"]');
+        await cool.focus(); await page.keyboard.press('Space');
+        if (await cool.getAttribute('aria-pressed') !== 'true') fail('P08 light keyboard selection ' + viewport.width, 'Cool light was not selected');
+        if (!(await page.locator('#price').innerText()).includes('1110')) fail('P08 combined price ' + viewport.width, 'Expected 1110 SAR after finish and light selection');
+        await page.locator('#reset').click();
+        if (!(await page.locator('#price').innerText()).includes('890')) fail('P08 reset price ' + viewport.width, 'Reset did not restore base price');
+        if (await page.locator('[data-finish="graphite"]').getAttribute('aria-pressed') !== 'true') fail('P08 reset finish ' + viewport.width, 'Reset did not restore graphite');
+        const rotate=page.locator('#rotate');
+        await rotate.click();
+        if (await rotate.getAttribute('aria-pressed') !== 'true') fail('P08 alternate view ' + viewport.width, 'View state did not toggle');
+        await page.screenshot({path:path.join('artifacts/screenshots','p08-configurator-'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});
       }
       await page.addScriptTag({ content: axe.source });
       const audit = await page.evaluate(async () => window.axe.run(document, {
@@ -145,7 +165,7 @@ try {
   }
 
   // Reduced-motion behavior: P01 must render a single static frame; P02 must not run scroll choreography.
-  for (const item of [cases[0], cases[1], cases[3], cases[4], cases[5], cases[6]]) {
+  for (const item of [cases[0], cases[1], cases[3], cases[4], cases[5], cases[6], cases[7]]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
     if (!response?.ok()) fail(item.name + ' reduced-motion HTTP', 'HTTP response was not successful');
@@ -164,10 +184,14 @@ try {
       await page.locator('#view-orbit').focus();
       await page.keyboard.press('Space');
       if (await page.locator('#view-orbit').getAttribute('aria-pressed') !== 'true') fail('P06 reduced-motion keyboard', 'Static scene controls should remain keyboard-operable');
-    } else {
+    } else if (item.name === 'P07 integrated Arabic exhibition') {
       await page.locator('[data-material="glass"]').focus();
       await page.keyboard.press('Enter');
       if (await page.locator('[data-material="glass"]').getAttribute('aria-pressed') !== 'true') fail('P07 reduced-motion material', 'Material selection should remain usable in static mode');
+    } else {
+      await page.locator('[data-finish="ivory"]').focus();
+      await page.keyboard.press('Enter');
+      if (await page.locator('[data-finish="ivory"]').getAttribute('aria-pressed') !== 'true') fail('P08 reduced-motion finish', 'Product options should remain usable in reduced-motion mode');
     }
     await page.close();
     console.log('PASS:', item.name, 'reduced-motion');
@@ -205,6 +229,11 @@ try {
         await page.locator('[data-material="bronze"]').focus();
         await page.keyboard.press('Enter');
         if (await page.locator('[data-material="bronze"]').getAttribute('aria-pressed') !== 'true') fail('P07 no-WebGL material control', 'Material selection failed without WebGL');
+      } else if (item.name === 'P08 Arabic product configurator') {
+        await page.locator('[data-finish="ivory"]').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('[data-finish="ivory"]').getAttribute('aria-pressed') !== 'true') fail('P08 no-WebGL finish control', 'Finish selection failed without WebGL');
+        if (!(await page.locator('#price').innerText()).includes('1010')) fail('P08 no-WebGL price', 'Price did not update without WebGL');
       }
       await page.close();
       console.log('PASS:', item.name, 'WebGL-disabled fallback');
@@ -246,6 +275,11 @@ try {
         await page.locator('[data-material="bronze"]').focus();
         await page.keyboard.press('Space');
         if (await page.locator('[data-material="bronze"]').getAttribute('aria-pressed') !== 'true') fail('P07 context-loss controls', 'Material selection stopped after context loss');
+      }
+      if (item.name === 'P08 Arabic product configurator') {
+        await page.locator('[data-light="neutral"]').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('[data-light="neutral"]').getAttribute('aria-pressed') !== 'true') fail('P08 context-loss controls', 'Light selection stopped after context loss');
       }
     }
     await page.close();
