@@ -1,4 +1,5 @@
 name: Consulting App Quality Gate # Browser regression + static integrity + FSSC paragraph assignment
+# Release staging branch: run the complete source-quality suite before any merge or deployment.
 
 on:
   push:
