@@ -349,7 +349,7 @@ const server = http.createServer((req,res)=>{
   if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement rights filter did not return the unassessed draft");
   await page.locator("#req-rights-filter").selectOption("");
   await page.locator("#req-status-filter").selectOption("blocked-rights");
-  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement status filter did not return the rights-blocked draft");
+  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement status filter did not return the rights-blocked draft; count="+(await page.locator("#req-count").innerText())+"; stored="+JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirements[0]?.publicationStatus))+"; filtered="+JSON.stringify(await page.evaluate(()=>window.FSARequirementEngine.filterRecords(JSON.parse(localStorage.getItem("fsco_offline_v1")).requirements,{status:"blocked-rights"}).map(x=>x.publicationStatus))));
   await page.locator("#req-status-filter").selectOption("");
   await page.locator("#doc-list [data-doc]").first().click();
   await page.setViewportSize({width:1440,height:1000});
