@@ -73,7 +73,7 @@
     }
 
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true, powerPreference:'low-power' });
+      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:quality !== 'lite', powerPreference:'low-power' });
       const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);
       const renderScale = Math.min(1, maxRenderWidth / (stage.clientWidth * pixelRatio));
       renderer.setPixelRatio(pixelRatio);
@@ -89,10 +89,12 @@
       scene.add(new THREE.HemisphereLight(0xcbd9e8, 0x211a14, 1.25));
       const key = new THREE.DirectionalLight(0xffe2b5, 3.2);
       key.position.set(-3, 4, 5); scene.add(key);
-      const rim = new THREE.PointLight(0x6d9ebc, 18, 12);
-      rim.position.set(3, -1, 2); scene.add(rim);
+      if (quality !== 'lite') {
+        const rim = new THREE.PointLight(0x6d9ebc, 18, 12);
+        rim.position.set(3, -1, 2); scene.add(rim);
+      }
 
-      const geometry = new THREE.IcosahedronGeometry(1.45, 4);
+      const geometry = new THREE.IcosahedronGeometry(1.45, quality === 'lite' ? 2 : 4);
       const material = new THREE.MeshStandardMaterial({
         color:0x9b8c73, metalness:.68, roughness:.27
       });
@@ -100,7 +102,7 @@
       object.position.set(1.65, 0, 0);
       scene.add(object);
 
-      const ringGeometry = new THREE.TorusGeometry(2.05, .006, 8, 180);
+      const ringGeometry = new THREE.TorusGeometry(2.05, .006, 8, quality === 'lite' ? 96 : 180);
       const ringMaterial = new THREE.MeshBasicMaterial({ color:0xc6b28e, transparent:true, opacity:.42 });
       const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       ring.position.copy(object.position);
