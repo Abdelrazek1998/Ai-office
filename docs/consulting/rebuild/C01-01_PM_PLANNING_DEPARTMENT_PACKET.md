@@ -25,3 +25,8 @@
 ## Planning department disposition
 
 **PARTIAL.** RA-01 and ES-01 deliverables accepted for integration. PM-01 retains ownership of the matrix rework. Return to PM-01 for completion; then OP-01 operational review and independent inspection.
+
+
+## Planning department authority correction — PM-01
+
+PM-01 is confirmed as the **Planning Department Manager**. The planning department owns the integrated plan, task decomposition standard, cross-department dependency map, whole-product capability coverage and plan-compliance gate. GM-01 is executive authority, not the Planning Department Manager. To preserve no-self-review, C01-01-PM-03 is now delegated to RA-01 for the draft integrated matrix; PM-01 reviews and integrates it as department manager, with OP-01 independent operational challenge. See `C01-01_PM_PLANNING_DEPARTMENT_CHARTER.md` and the corrected task cards. The previous row showing PM-01 as employee owner under GM-01 is superseded.
