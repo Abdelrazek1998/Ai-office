@@ -22,7 +22,7 @@ const server=await import('node:http').then(({createServer})=>createServer((req,
 }));
 await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 await mkdir('artifacts/performance',{recursive:true});
-const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader']});
+const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
 const results=[];
 try{
  for(const [name,path] of cases){
