@@ -40,10 +40,14 @@ try{
    const frames=[];
    let last=0;
    await new Promise(resolve=>{
+    let settled=false;
+    const finish=()=>{if(!settled){settled=true;clearTimeout(watchdog);resolve();}};
+    const watchdog=setTimeout(finish,5000);
     const tick=now=>{
+     if(settled)return;
      if(last)frames.push(now-last);
      last=now;
-     if(frames.length>=180){resolve();return;}
+     if(frames.length>=180){finish();return;}
      requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
