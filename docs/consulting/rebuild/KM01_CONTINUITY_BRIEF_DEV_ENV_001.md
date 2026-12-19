@@ -819,7 +819,7 @@ ISO full-text clause work remains blocked pending lawful licensed copies. BRCGS 
 
 - Branch: `rebuild/consulting-app-from-zero`.
 - Cycle 140 created documentary artifacts only.
-- Operating Board appended with Cycle 140 closeout; final readback pending.
+- Operating Board appended with Cycle 140 closeout; readback verified at 72,273 characters with original history retained and Cycle 140 section at the end. Operating Board update commit: `cc046fc5bdcab7fe29ddcbad44c9ea6bce1da951`.
 - No main changes, merge, deployment, Pages settings, account, permission, connector or live replacement.
 
 ## 7. Next action
