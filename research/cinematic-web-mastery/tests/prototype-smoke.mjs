@@ -13,7 +13,8 @@ const cases = [
   { name: 'P05 raycaster selection', path: '/p05-raycaster-accessible-selection/index.html', heading: 'Choose what catches' },
   { name: 'P06 Arabic RTL composition', path: '/p06-arabic-rtl-cinematic/index.html', heading: 'حين يصبح الضوء' },
   { name: 'P07 integrated Arabic exhibition', path: '/p07-integrated-arabic-cinematic/index.html', heading: 'مَدَى' },
-  { name: 'P08 Arabic product configurator', path: '/p08-product-configurator/index.html', heading: 'أَثَر' }
+  { name: 'P08 Arabic product configurator', path: '/p08-product-configurator/index.html', heading: 'أَثَر' },
+  { name: 'P09 Noor Atelier lighting landing', path: '/p09-noor-atelier/index.html', heading: 'الضوء ليس إضافة.' }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
@@ -127,6 +128,30 @@ try {
           await page.waitForTimeout(200);
           await page.screenshot({path:path.join('artifacts/screenshots','p07-'+label+'-'+viewport.width+'x'+viewport.height+'.png')});
         }
+      } else if (item.name === 'P09 Noor Atelier lighting landing') {
+        await page.waitForFunction(() => window.__p09Debug || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P09 initialization ' + viewport.width, e));
+        const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang}));
+        if (rtl.dir !== 'rtl' || rtl.lang !== 'ar') fail('P09 Arabic document contract ' + viewport.width, JSON.stringify(rtl));
+        const neutral=page.locator('[data-light="neutral"]');
+        await neutral.focus(); await page.keyboard.press('Enter');
+        if (await neutral.getAttribute('aria-pressed') !== 'true' || !(await page.locator('#status').innerText()).includes('3500K')) fail('P09 light-temperature keyboard control ' + viewport.width, 'Neutral lighting state did not update');
+        const cool=page.locator('[data-light="cool"]');
+        await cool.focus(); await page.keyboard.press('Space');
+        if (await cool.getAttribute('aria-pressed') !== 'true' || !(await page.locator('#status').innerText()).includes('5000K')) fail('P09 cool-light keyboard control ' + viewport.width, 'Cool lighting state did not update');
+        const canvas=page.locator('#scene');
+        if (await canvas.count()) {
+          await canvas.scrollIntoViewIfNeeded();
+          const bounds=await canvas.boundingBox();
+          const before=await page.evaluate(()=>window.__p09Debug?.().renderCount??0);
+          await page.mouse.move(bounds.x+bounds.width*.4,bounds.y+bounds.height*.5);
+          await page.mouse.down(); await page.mouse.move(bounds.x+bounds.width*.55,bounds.y+bounds.height*.5,{steps:4}); await page.mouse.up();
+          const debug=await page.evaluate(()=>window.__p09Debug?.()??null);
+          if(debug && (debug.moveCount===0 || debug.renderCount<=before)) fail('P09 pointer interaction ' + viewport.width, JSON.stringify({before,debug}));
+          await page.screenshot({path:path.join('artifacts/screenshots','p09-noor-'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});
+          await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide')));
+          const cleaned=await page.evaluate(()=>window.__p09Debug?.()??null);
+          if(!cleaned?.disposed || cleaned.resourceCount!==0) fail('P09 lifecycle cleanup ' + viewport.width, JSON.stringify(cleaned));
+        }
       } else if (item.name === 'P08 Arabic product configurator') {
         await page.waitForFunction(() => window.__p08Debug || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P08 initialization ' + viewport.width, e));
         const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang}));
@@ -181,7 +206,7 @@ try {
   }
 
   // Reduced-motion behavior: P01 must render a single static frame; P02 must not run scroll choreography.
-  for (const item of [cases[0], cases[1], cases[3], cases[4], cases[5], cases[6], cases[7]]) {
+  for (const item of [cases[0], cases[1], cases[3], cases[4], cases[5], cases[6], cases[7], cases[8]]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
     if (!response?.ok()) fail(item.name + ' reduced-motion HTTP', 'HTTP response was not successful');
@@ -204,6 +229,10 @@ try {
       await page.locator('[data-material="glass"]').focus();
       await page.keyboard.press('Enter');
       if (await page.locator('[data-material="glass"]').getAttribute('aria-pressed') !== 'true') fail('P07 reduced-motion material', 'Material selection should remain usable in static mode');
+    } else if (item.name === 'P09 Noor Atelier lighting landing') {
+      await page.locator('[data-light="cool"]').focus();
+      await page.keyboard.press('Enter');
+      if (await page.locator('[data-light="cool"]').getAttribute('aria-pressed') !== 'true') fail('P09 reduced-motion light control', 'Light temperature selection failed in reduced-motion mode');
     } else {
       await page.locator('[data-finish="ivory"]').focus();
       await page.keyboard.press('Enter');
@@ -245,6 +274,10 @@ try {
         await page.locator('[data-material="bronze"]').focus();
         await page.keyboard.press('Enter');
         if (await page.locator('[data-material="bronze"]').getAttribute('aria-pressed') !== 'true') fail('P07 no-WebGL material control', 'Material selection failed without WebGL');
+      } else if (item.name === 'P09 Noor Atelier lighting landing') {
+        await page.locator('[data-light="neutral"]').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('[data-light="neutral"]').getAttribute('aria-pressed') !== 'true') fail('P09 no-WebGL lighting controls', 'Light controls failed without WebGL');
       } else if (item.name === 'P08 Arabic product configurator') {
         await page.locator('[data-finish="ivory"]').focus();
         await page.keyboard.press('Enter');
@@ -291,6 +324,11 @@ try {
         await page.locator('[data-material="bronze"]').focus();
         await page.keyboard.press('Space');
         if (await page.locator('[data-material="bronze"]').getAttribute('aria-pressed') !== 'true') fail('P07 context-loss controls', 'Material selection stopped after context loss');
+      }
+      if (item.name === 'P09 Noor Atelier lighting landing') {
+        await page.locator('[data-light="warm"]').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('[data-light="warm"]').getAttribute('aria-pressed') !== 'true') fail('P09 context-loss controls', 'Lighting controls stopped after context loss');
       }
       if (item.name === 'P08 Arabic product configurator') {
         await page.locator('[data-light="neutral"]').focus();
