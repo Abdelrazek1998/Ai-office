@@ -62,6 +62,57 @@
   }
   return [...new Set(errors)];
  }
+ const EDITABLE={
+  organizations:["name","legalName","country","registrationRef"],
+  facilities:["name","siteCode","country","city","address"],
+  scopes:["name","title","scopeText","effectiveFrom","effectiveTo","evidenceRefs"],
+  productFamilies:["name","familyCode","description"],
+  products:["name","familyId","productCode","description"],
+  processes:["name","processCode","description"],
+  lines:["name","lineCode","processIds"]
+ };
+ function updateEntity(raw,type,entityId,patch,audits,now){
+  if(!COLLECTIONS.includes(type))throw Error("نوع السجل غير مدعوم");
+  const r=normalizeRegistry(raw),target=r[type].find(x=>x.id===str(entityId,120));
+  if(!target)throw Error("السجل المحدد غير موجود");
+  const input=isRecord(patch)?patch:{},allowed=EDITABLE[type],next={...target};
+  for(const key of allowed)if(Object.prototype.hasOwnProperty.call(input,key)){
+   if(key==="name"){const value=str(input[key],240);if(!value)throw Error("اسم السجل مطلوب");next.name=value;}
+   else if(key==="title"){const value=str(input[key],240);if(!value)throw Error("عنوان النطاق مطلوب");next.title=value;}
+   else if(key==="evidenceRefs")next.evidenceRefs=refs(input[key]);
+   else if(key==="processIds")next.processIds=refs(input[key]);
+   else if(key==="effectiveFrom"||key==="effectiveTo")next[key]=date(input[key]);
+   else if(key==="description")next.description=str(input[key],1000);
+   else if(key==="scopeText")next.scopeText=str(input[key],3000);
+   else next[key]=str(input[key],key==="address"?500:240);
+  }
+  next.updatedAt=date(now)||new Date().toISOString();
+  const candidate={...r,[type]:r[type].map(x=>x.id===target.id?next:x)};
+  const errors=validateRegistry(candidate,audits);
+  if(errors.length)throw Error("التعديل يخالف علاقات السجل: "+errors[0]);
+  return normalizeRegistry(candidate);
+ }
+ function setEntityStatus(raw,type,entityId,nextStatus,audits,now){
+  if(!COLLECTIONS.includes(type)||!["active","inactive","archived"].includes(nextStatus))throw Error("حالة السجل غير مدعومة");
+  const r=normalizeRegistry(raw),target=r[type].find(x=>x.id===str(entityId,120));
+  if(!target)throw Error("السجل المحدد غير موجود");
+  if(target.status==="archived"&&nextStatus!=="archived")throw Error("السجل المؤرشف لا يمكن إعادة تفعيله");
+  if(nextStatus==="active"&&target.status==="inactive"){
+   const parent=type==="facilities"?r.organizations.find(x=>x.id===target.organizationId):null;
+   if(parent&&parent.status!=="active")throw Error("لا يمكن تفعيل منشأة تابعة لمؤسسة غير نشطة");
+  }
+  if(nextStatus!=="active"){
+   const active=(collection,predicate)=>r[collection].some(x=>x.status==="active"&&predicate(x));
+   if(type==="organizations"&&active("facilities",x=>x.organizationId===target.id))throw Error("أوقف المنشآت التابعة قبل إيقاف المؤسسة");
+   if(type==="facilities"&&["scopes","productFamilies","products","processes","lines"].some(k=>active(k,x=>x.facilityId===target.id)))throw Error("أوقف النطاقات والمنتجات والعمليات والخطوط التابعة قبل إيقاف المنشأة");
+   if(type==="productFamilies"&&active("products",x=>x.familyId===target.id))throw Error("انقل المنتجات التابعة أو أوقفها قبل إيقاف عائلة المنتجات");
+   if(type==="processes"&&active("lines",x=>x.processIds.includes(target.id)))throw Error("أزل العملية من الخطوط النشطة أو أوقف الخطوط قبل إيقاف العملية");
+  }
+  const candidate={...r,[type]:r[type].map(x=>x.id===target.id?{...x,status:nextStatus,updatedAt:date(now)||new Date().toISOString()}:x)};
+  const errors=validateRegistry(candidate,audits);
+  if(errors.length)throw Error("تعذر تغيير حالة السجل: "+errors[0]);
+  return normalizeRegistry(candidate);
+ }
  function createAuditContext(raw,input,audits,now){
   const r=normalizeRegistry(raw),x=isRecord(input)?input:{},auditId=str(x.auditId,120),facilityId=str(x.facilityId,120);
   if(!list(audits,500).some(a=>a?.id===auditId))throw Error("المراجعة المحددة غير موجودة");
@@ -72,10 +123,9 @@
   const resolve=(key,collection)=>list(x[key],100).map(v=>str(v,120)).filter(Boolean).map(entityId=>{const e=r[collection].find(z=>z.id===entityId&&z.facilityId===facilityId&&z.status==="active");if(!e)throw Error("مرجع "+collection+" غير صالح أو لا يتبع المنشأة المحددة");return e;});
   const products=resolve("productIds","products"),processes=resolve("processIds","processes"),lines=resolve("lineIds","lines");
   for(const line of lines)if(line.processIds.some(pid=>!processes.some(p=>p.id===pid))&&line.processIds.length)throw Error("يجب أن تتضمن المراجعة العمليات المرتبطة بخط الإنتاج المختار");
-  if(r.auditContexts.some(c=>c.auditId===auditId))throw Error("يوجد بالفعل سياق منشأة لهذه المراجعة");
   const context={contextId:id("CTX"),auditId,facilityId,scopeId,productIds:products.map(p=>p.id),processIds:processes.map(p=>p.id),lineIds:lines.map(p=>p.id),snapshot:{facilityName:facility.name,organizationName:org.name,scopeTitle:scope?.title||"",products:products.map(p=>p.name),processes:processes.map(p=>p.name),lines:lines.map(p=>p.name)},capturedAt:date(now)||new Date().toISOString(),reviewStatus:"not-reviewed",integrityMode:MODE};
   r.auditContexts.push(context);
   return {registry:r,context};
  }
- return {VERSION,MODE,COLLECTIONS,emptyRegistry,normalizeRegistry,validateRegistry,createAuditContext};
+ return {VERSION,MODE,COLLECTIONS,emptyRegistry,normalizeRegistry,validateRegistry,updateEntity,setEntityStatus,createAuditContext};
 });
