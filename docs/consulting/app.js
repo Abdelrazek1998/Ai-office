@@ -821,7 +821,6 @@ $("#cancel-import").onclick=()=>{pendingImport=null;$("#import-preview").hidden=
 initGlobalFilters();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.addEventListener("online",()=>$("#offline-state").textContent="متصل");window.addEventListener("offline",()=>$("#offline-state").textContent="أوفلاين");
-if(active){tip.hidden=true;tip.textContent="";return;}btn.setAttribute("aria-pressed","true");tip.textContent=factoryNotes[btn.dataset.factoryZone]||"ملاحظة توضيحية.";tip.hidden=false;}));
 let validationErrorId=0;
 function clearFieldError(field){
  if(!field||!field.validity||!field.validity.valid)return;
