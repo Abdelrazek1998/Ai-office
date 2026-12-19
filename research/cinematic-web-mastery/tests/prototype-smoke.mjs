@@ -9,7 +9,7 @@ const cases = [
   { name: 'P02 scroll sequence', path: '/p02-scroll-directed-3d/index.html', heading: 'Every world' },
   { name: 'P03 GLSL transition', path: '/p03-glsl-image-transition/index.html', heading: 'One image dissolves' }
 ];
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
   const file = path.resolve(root, '.' + pathname);
