@@ -122,6 +122,8 @@
   if(scopeId&&!scope)throw Error("نطاق المنشأة غير صالح");
   const resolve=(key,collection)=>list(x[key],100).map(v=>str(v,120)).filter(Boolean).map(entityId=>{const e=r[collection].find(z=>z.id===entityId&&z.facilityId===facilityId&&z.status==="active");if(!e)throw Error("مرجع "+collection+" غير صالح أو لا يتبع المنشأة المحددة");return e;});
   const products=resolve("productIds","products"),processes=resolve("processIds","processes"),lines=resolve("lineIds","lines");
+  const sameIds=(left,right)=>[...left].sort().join("|")===[...right].sort().join("|");
+  if(r.auditContexts.some(c=>c.auditId===auditId&&c.facilityId===facilityId&&c.scopeId===scopeId&&sameIds(c.productIds,products.map(p=>p.id))&&sameIds(c.processIds,processes.map(p=>p.id))&&sameIds(c.lineIds,lines.map(p=>p.id))))throw Error("سياق المراجعة نفسه مسجل بالفعل؛ عدّل السجل أو اختر نطاقًا مختلفًا");
   for(const line of lines)if(line.processIds.some(pid=>!processes.some(p=>p.id===pid))&&line.processIds.length)throw Error("يجب أن تتضمن المراجعة العمليات المرتبطة بخط الإنتاج المختار");
   const context={contextId:id("CTX"),auditId,facilityId,scopeId,scopeBasis:scopeId?"registered-scope":"facility-wide",productIds:products.map(p=>p.id),processIds:processes.map(p=>p.id),lineIds:lines.map(p=>p.id),snapshot:{facilityName:facility.name,organizationName:org.name,scopeTitle:scope?.title||"",products:products.map(p=>p.name),processes:processes.map(p=>p.name),lines:lines.map(p=>p.name)},capturedAt:date(now)||new Date().toISOString(),reviewStatus:"not-reviewed",integrityMode:MODE};
   r.auditContexts.push(context);
