@@ -625,3 +625,12 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Correction:** centralized idle rendering in `startIdleLoop()`, including the 30fps cadence and delta-scaled rotation, and reused that same function for both initial startup and IntersectionObserver resume. Pausing offscreen still stops the animation loop. Commit `d84389c`.
 - **Validation:** the geometry/particle-reduction run `50458149906` had passed browser smoke checks and was still profiling when this defect was found. Its performance result must not be used to validate the corrected code. A fresh CI run for commit `d84389c` is required.
 - **No merge/deployment.**
+
+
+## 27. Shared idle-loop scope correction
+
+- **Follow-up code review:** centralizing `startIdleLoop()` exposed a JavaScript lexical-scope issue: the helper was outside the initialization `try` block, while `dust` had been declared with block-scoped `const` inside that block. The asynchronous animation callback could therefore reference an out-of-scope identifier when it resumed.
+- **Correction:** promoted the dust mesh binding to the same outer scope as the animation helper and assigned it during scene initialization. Commit `e824cde`.
+- **Validation:** the preceding run for `d84389c` had not completed its smoke-test step when this scope issue was found. That run is not accepted as validation. A new CI run for `e824cde` must pass smoke tests and profile before the shared loop is considered verified.
+- **Measurement quality note:** the existing profiler's frame interval series measures the page's general `requestAnimationFrame` cadence, not an instrumented count of actual Three.js `renderer.render()` calls. Treat it as a main-thread scheduling/load proxy, not proof that the renderer itself is capped at 30fps. A direct render-call counter is a worthwhile next instrumentation improvement.
+- **No merge/deployment.**
