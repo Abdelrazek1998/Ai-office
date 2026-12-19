@@ -26,6 +26,17 @@ assert.equal(result.decision.auditContextId,made.context.contextId);
 assert.equal(result.decision.entitySnapshot.facilityName,'Main Facility');
 assert.equal(result.decision.entitySnapshot.productName,'Biscuits');
 assert.equal(result.decision.reviewStatus,'not-reviewed');
+assert.equal(result.decision.scopeBasis,'registered-scope');
+assert.equal(result.decision.entitySnapshot.scopeBasis,'registered-scope');
+const facilityWide=registryEngine.createAuditContext(made.registry,{auditId:audit.id,facilityId:'FAC-2',productIds:['PRD-2']},[audit],'2026-12-19T02:02:30Z');
+assert.equal(facilityWide.context.scopeBasis,'facility-wide');
+assert.equal(facilityWide.registry.auditContexts.length,2,'a single audit can hold multiple explicit facility contexts');
+const facilityWideDecision=life.recordApplicability(bundle,{...input,auditContextId:facilityWide.context.contextId,facilityId:'FAC-2',scopeId:'',productId:'PRD-2',processId:'',lineId:'',rationale:'Facility-wide applicability basis; no narrower scope was selected.'},'2026-12-19T02:03:00Z',facilityWide.registry,[audit]);
+assert.equal(facilityWideDecision.decision.scopeBasis,'facility-wide');
+assert.equal(facilityWideDecision.decision.entitySnapshot.scopeBasis,'facility-wide');
+const inactiveHistoricalRegistry={...made.registry,products:made.registry.products.map(p=>p.id==='PRD-1'?{...p,status:'inactive'}:p)};
+assert.deepEqual(life.validateBundle(result.bundle,[audit],inactiveHistoricalRegistry),[],'historical decisions must remain valid when a referenced entity is later inactivated');
+
 assert.deepEqual(life.validateBundle(result.bundle,[audit],made.registry),[]);
 assert.throws(()=>life.recordApplicability(bundle,{...input,facilityId:'FAC-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/لا تطابق سياق المراجعة/);
 assert.throws(()=>life.recordApplicability(bundle,{...input,productId:'PRD-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/غير صالح أو لا يتبع المنشأة المحددة/);
