@@ -45,8 +45,9 @@
   return out;
  }
  function validateRegistry(raw,audits){
-  const r=normalizeRegistry(raw),errors=[],ids={};
-  for(const key of COLLECTIONS){ids[key]=new Map();for(const x of r[key]){if(ids[key].has(x.id))errors.push("duplicate "+key+" id "+x.id);ids[key].set(x.id,x);}}
+  const source=isRecord(raw)?raw:{},r=normalizeRegistry(source),errors=[],ids={};
+  for(const key of COLLECTIONS){const rawIds=new Set();for(const x of list(source[key])){const rawId=isRecord(x)?str(x.id,120):"";if(rawId&&rawIds.has(rawId))errors.push("duplicate "+key+" id "+rawId);if(rawId)rawIds.add(rawId);}ids[key]=new Map();for(const x of r[key])ids[key].set(x.id,x);}
+  const rawContextIds=new Set();for(const x of list(source.auditContexts)){const rawId=isRecord(x)?str(x.contextId,120):"";if(rawId&&rawContextIds.has(rawId))errors.push("duplicate audit context id "+rawId);if(rawId)rawContextIds.add(rawId);}
   for(const f of r.facilities){if(!ids.organizations.has(f.organizationId))errors.push("facility "+f.id+" has missing organization");}
   for(const s of r.scopes){if(!ids.facilities.has(s.facilityId))errors.push("scope "+s.id+" has missing facility");if(s.effectiveFrom&&s.effectiveTo&&Date.parse(s.effectiveTo)<Date.parse(s.effectiveFrom))errors.push("scope "+s.id+" has invalid effective date range");}
   for(const key of ["productFamilies","products","processes","lines"]){for(const x of r[key])if(!ids.facilities.has(x.facilityId))errors.push(key+" "+x.id+" has missing facility");}
