@@ -245,3 +245,57 @@ Controlling plan updated at commit 343386e7ecac1ccb9398f36d0e7650befcfe0be7; Ope
 6. QAA-01: stable subcase IDs linked to matrix; IVV-01 independently reviews.
 7. OP-01: cross-domain operational scenario update.
 8. Inspectors/IVV/IA → Board → GM-01 → KM-01.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Integrated Cycle 40 (2026-12-19)
+
+## Latest branch readback
+- Branch: rebuild/consulting-app-from-zero
+- Verified HEAD after GM disposition: de16f968cd8d209854265f610ef06e3859eda7d5
+- Compared base 14688fdf0c3417498b076168b4001acb1aebb2c3 to HEAD: 15 commits / 15 documentation files changed; **zero HTML/JS/CSS source files changed**.
+- Main branch, deployment and live application were not touched.
+
+## Current governance
+- Board hearing: BOARD_HEARING_C01-01_CYCLE_40.md — 41 role positions heard; REORIENT / documentary baselines only; dissent retained.
+- GM-01: GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_40.md — ACCEPT WITH LIMITATIONS; implementation NOT AUTHORIZED.
+- PM-01 explicitly remains Planning Department Manager. PM-03 draft is delegated to RA-01; PM-01 integrates; OP-01 independently challenges operational dependencies.
+- HR-01: 29 task rows; row/header columns aligned 29/29; manager/employee distinct 29/29; reviewer routes recorded including Board review for IA-01.
+
+## New deliverables and evidence
+- Planning charter: C01-01_PM_PLANNING_DEPARTMENT_CHARTER.md — commit f60b884297a3a4af4a64f782c28fa23e688d4468.
+- Planning packet correction: commit fab80e641d67ef933a96c7e9b9d7b74edb898b57.
+- PDD token/state proposal: commit ef97fbbb1aa2a55a75de8a6e99f871dfd9b37893.
+- AS whole-repository sink inventory: commit cd40cf101532a403c16f11d33b5f407b55e07fe5.
+- PDD department packet: commit 3c60c90600d03c706acc01f4df3b130e625aa152.
+- INSP-UX-05 review: commit 3a7a3ff18ae8d8365a78441a73c974c3e004f248.
+- INSP-SEC-06 review: commit a238eab04aac99e02055c3f7eefa3b1d85e47e3e.
+- PM integrated update 03: commit 2401e0817c0ae5843b4a9b727be1d23850ba09a5.
+- OP integration review: commit 837b0b6aa46881c5dca28c532e6ce85be2a2b5c2.
+- IIC cycle 40 review: commit 9376b886a57e9acd439ab7b1eec1c2ce088e0b2f.
+- IVV review: commit c21d204f14d8a38e75f4791619c27a3b31d58974.
+- IA review: commit de01e6a2a0b09496d44e57198bafbe6060fe6e32.
+- HR full assignment reconciliation: commit 2761e079770f2ecfd105302d13ca038c6e0b985c.
+- Board hearing: commit 999c146136392aa36bd8c566382cb0406ca42d8d.
+- GM disposition: commit de16f968cd8d209854265f610ef06e3859eda7d5.
+
+## Verified facts / limitations
+- Repository-wide lexical scan of 15 HTML/JS/CSS files found 39 direct innerHTML assignments: docs/app.js 10, canonical consulting app.js 21, prototype studio.js 8. No other searched direct sink patterns detected. This is not AST/data-flow analysis or security clearance.
+- MASTER is target art direction; tokens.css intended runtime source. Proposed color contrast spot-checks are not rendered component conformance.
+- 47 process-label occurrence locators remain; five lexical candidates / 12 occurrences; 16 unresolved labels. No alias registry or source mutation.
+- 23 alias/import test cases remain design-only and NOT RUN.
+- No screenshots, manual keyboard/dialog/screen-reader tests, runtime fault injection, SAST/DAST or penetration test.
+- Standards catalogue remains HOLD; no verified normative content promoted.
+
+## Next deterministic work after Board 40
+1. PM-01/RA-01: expand whole-product coverage matrix and make explicit J-09–J-11 scope recommendation, including admin/identity, source-update, retention/export/clear, recovery and support journeys; map every NFR to route, owner and test IDs.
+2. PDD-01: complete token-to-code and hard-coded color inventory; bind all route states to components and actual current behavior.
+3. AS-01/FE-01: sink-to-source/context proof for all 39 assignments; inspect inline event attributes and URL sinks; prove active/legacy/prototype reachability.
+4. DSA-01/FE-01: stable alias ID/provenance proposal and staged import state machine, preserving source labels and data.
+5. HR-01: re-run assignment audit on any task-card edit and continue competence evidence.
+6. QAA-01/IVV-01: stable test IDs mapped to FR/NFR and plan isolated synthetic fault-injection harness.
+7. OP-01: handover, persistence recovery and CAPA scenario acceptance criteria.
+8. Inspectors → IVV/IA → Board → GM-01 → KM-01.
+
+**Hard holds:** no source/data change, implementation, normative promotion, paid service, settings/secrets/permissions/billing change, main change, merge, deployment or live replacement.
