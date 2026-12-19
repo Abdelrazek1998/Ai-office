@@ -120,6 +120,7 @@
   </section>
   <div class="audit-filters panel" aria-label="فلاتر نتائج التفتيش"><label>نتيجة التفتيش<select id="audit-filter-status"><option value="">كل النتائج</option><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></label><label>المرجع<select id="audit-filter-reference"><option value="">كل المراجع</option><option value="iso22000">ISO 22000:2018</option><option value="fssc7">FSSC 22000 V7</option><option value="prp100">ISO 22002-100:2025</option><option value="prp1">ISO 22002-1:2025</option><option value="prp2">ISO 22002-2:2025</option><option value="prp4">ISO 22002-4:2025</option><option value="prp5">ISO 22002-5:2025</option><option value="prp6">ISO 22002-6:2025</option><option value="prp7">ISO 22002-7:2025</option></select></label><label>حالة التحقق المرجعي<select id="audit-filter-verification"><option value="">كل الحالات</option><option value="needs-review">يحتاج مراجعة مرجعية</option><option value="verified">تم التحقق</option></select></label><button type="button" id="audit-filter-reset" class="secondary">مسح الفلاتر</button></div>
   <div id="section-tabs" class="section-tabs"></div>
+  <section id="audit-draft-reference-panel" class="panel audit-draft-reference-panel" hidden aria-labelledby="audit-draft-reference-heading"><h3 id="audit-draft-reference-heading">مراجع المتطلبات المرتبطة — مسودات فقط</h3><div id="audit-draft-references"></div><p class="doc-editor-note">المراجع أدناه لا تؤثر على نتائج الأسئلة أو نسبة المطابقة، ولا تعد معايير تفتيش معتمدة.</p></section>
   <div id="question-list" class="question-list"></div>
  </div>
 </section>
@@ -186,6 +187,34 @@
    </form>
   </details>
   <p class="requirement-disclaimer">لا يُسمح بتحويل أي سجل إلى معيار تفتيش معتمد أو نشره داخل المنتج إلا بعد التحقق من المصدر والحقوق، ومراجعة بشرية مختصة مستقلة، وتوثيق انطباقه على النطاق.</p>
+  <section class="panel lifecycle-workspace" aria-labelledby="req-lifecycle-heading">
+   <div class="doc-workspace-head"><div><span class="eyebrow">REQUIREMENT LIFECYCLE</span><h3 id="req-lifecycle-heading">إصدارات المتطلبات وانطباقها على المنشأة</h3><p>سجل نسخ التفسير، وقرار الانطباق، وأثر تغيير إصدار المصدر. السجل محلي وقابل للتعديل، وليس سجلًا غير قابل للعبث.</p></div><div id="req-lifecycle-count" class="requirement-count" role="status" aria-live="polite">0 نسخة • 0 قرار انطباق • 0 رابط مسودة</div></div>
+   <div class="lifecycle-grid">
+    <label>المتطلب<select id="req-lifecycle-requirement"><option value="">اختر متطلبًا</option></select></label>
+    <label>نسخة التفسير<select id="req-lifecycle-revision"><option value="">اختر نسخة</option></select></label>
+    <label class="full">سبب إنشاء نسخة جديدة<textarea id="req-revision-reason" rows="2" maxlength="2000" placeholder="وضح سبب التعديل وما الذي تغير."></textarea></label>
+    <label class="full">التفسير المستقل في النسخة الجديدة<textarea id="req-revision-explanation" rows="3" maxlength="5000" placeholder="اكتب التفسير بصياغة أصلية، ولا تنسخ نص المواصفة."></textarea></label>
+    <div class="full"><button type="button" id="req-create-revision" class="secondary">إنشاء نسخة جديدة مع الاحتفاظ بالسابقة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <label>المراجعة / نطاق المنشأة<select id="req-link-audit"><option value="">اختر مراجعة</option></select></label>
+    <label>حالة الانطباق<select id="req-app-status"><option value="not-assessed">لم يقيّم</option><option value="in-scope">ينطبق</option><option value="out-of-scope">لا ينطبق</option><option value="conditional">مشروط</option><option value="needs-site-evidence">يحتاج دليلًا من الموقع</option></select></label>
+    <label>المنتج / عائلة المنتج<input id="req-app-product" maxlength="160" placeholder="المنتج أو العائلة ذات الصلة"></label>
+    <label>العملية / خط الإنتاج<input id="req-app-process" maxlength="160" placeholder="العملية أو الخط"></label>
+    <label class="full">مبرر قرار الانطباق<textarea id="req-app-rationale" rows="3" maxlength="3000" placeholder="اربط القرار بنطاق المنشأة والمنتجات والعمليات وأسباب الاستثناء إن وجدت."></textarea></label>
+    <label class="full">مراجع الأدلة (مرجع في كل سطر)<textarea id="req-app-evidence" rows="2" maxlength="3000" placeholder="معرّف سجل أو صورة أو ملاحظة موقع؛ لا تضع بيانات حساسة."></textarea></label>
+    <div class="full"><button type="button" id="req-save-applicability" class="secondary">حفظ قرار الانطباق للمراجعة المحددة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <p class="full lifecycle-warning">ربط المتطلب بالمراجعة أدناه مرجع مسودة فقط؛ لا يغيّر نتيجة أي سؤال ولا يدخل في حساب نسبة المطابقة ولا يحدد نجاح/فشل التدقيق.</p>
+    <div class="full"><button type="button" id="req-create-audit-link" class="secondary">ربط النسخة كمصدر مسودة للمراجعة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <label>المصدر السابق<select id="req-source-old"><option value="">اختر المصدر السابق</option></select></label>
+    <label>المصدر الجديد<select id="req-source-new"><option value="">اختر المصدر الجديد</option></select></label>
+    <label class="full">سبب تسجيل استبدال المصدر<textarea id="req-source-reason" rows="2" maxlength="2000" placeholder="اذكر سبب الاستبدال ومصدر التحقق."></textarea></label>
+    <div class="full"><button type="button" id="req-supersede-source" class="secondary">تسجيل استبدال المصدر وفتح مراجعة الأثر</button></div>
+   </div>
+   <div class="lifecycle-columns"><section><h4>تاريخ المتطلب وقرارات الانطباق</h4><div id="req-lifecycle-history" class="lifecycle-history" aria-live="polite"><div class="empty-state">اختر متطلبًا لعرض تاريخه.</div></div></section><section><h4>أثر تغيير إصدارات المصادر</h4><div id="req-source-impact" class="lifecycle-history" aria-live="polite"><div class="empty-state">لا توجد علاقات استبدال مصادر مسجلة.</div></div></section></div>
+   <p class="doc-editor-note">هذه الدورة تحفظ الإصدارات والقرارات محليًا على الجهاز. لا توفر مصادقة للمستخدم أو توقيعًا رقميًا أو سجلًا غير قابل للتلاعب أو اعتمادًا بشريًا موثقًا.</p>
+  </section>
  </section>
  <div class="toolbar"><input id="doc-search" placeholder="ابحث عن إجراء أو سجل..."><select id="doc-filter" aria-label="تصفية مكتبة الوثائق حسب النوع"><option value="">كل الأنواع</option><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></div>
  <div id="doc-list" class="doc-grid"></div>
