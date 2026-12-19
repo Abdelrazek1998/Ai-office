@@ -25,6 +25,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
+fs.mkdirSync('artifacts/screenshots', { recursive: true });
 let browser;
 let failures = 0;
 const fail = (label, error) => { failures++; console.error('FAIL:', label, error?.message || error); };
@@ -103,6 +104,8 @@ try {
         fail(item.name + ' accessibility ' + finding.impact, finding.id + ': ' + finding.description + ' (' + finding.nodes + ' nodes)');
       }
       if (pageErrors.length) fail(item.name + ' runtime errors ' + viewport.width, pageErrors.join(' | '));
+      const screenshotName = item.name.toLowerCase().replaceAll(' ', '-') + '-' + viewport.width + 'x' + viewport.height + '.png';
+      await page.screenshot({ path: path.join('artifacts/screenshots', screenshotName), fullPage: true });
       await page.close();
       console.log('PASS:', item.name, viewport.width + 'x' + viewport.height);
     }
