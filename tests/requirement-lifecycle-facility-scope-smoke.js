@@ -36,4 +36,12 @@ assert.ok(life.validateBundle(tampered,[audit],made.registry).some(e=>e.includes
 const normalized=life.normalizeBundle(result.bundle,[],[audit],requirementEngine,'2026-12-19T02:02:00Z',made.registry);
 assert.equal(normalized.applicabilityDecisions[0].facilityId,'FAC-1');
 assert.equal(normalized.applicabilityDecisions[0].entitySnapshot.facilityName,'Main Facility');
+// UI regression: restore the selected audit before deriving its facility contexts.
+const fs=require('node:fs');
+const appSource=fs.readFileSync(require.resolve('../docs/consulting/app.js'),'utf8');
+const auditRenderStart=appSource.indexOf('function renderRequirementLifecycle(){');
+const auditSelectBuild=appSource.indexOf('auditSel.innerHTML=',auditRenderStart);
+const auditRestore=appSource.indexOf('auditSel.value=oldAudit;',auditSelectBuild);
+const contextFilter=appSource.indexOf('filter(c=>c.auditId===auditSel.value)',auditSelectBuild);
+assert.ok(auditSelectBuild>=0&&auditRestore>auditSelectBuild&&contextFilter>auditRestore,'selected audit must be restored before resolving its facility contexts');
 console.log('Canonical applicability linkage smoke tests passed.');
