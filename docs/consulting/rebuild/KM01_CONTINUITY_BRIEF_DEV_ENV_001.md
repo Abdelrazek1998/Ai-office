@@ -1118,3 +1118,8 @@ Proceed to Step 03: connect applicability decisions to canonical organization/fa
 - Corrected the two literal line-break escapes in `tests/facility-registry-engine-smoke.js`, commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
 - Run 393 (`50441020396`) is IN PROGRESS; Chromium installation had not yet completed at last readback. No engine/schema/browser/D19 PASS is claimed.
 - Step 02 remains implemented but QA acceptance is PENDING until run 393 or a later exact-HEAD run succeeds; if failure persists, return to DSA-01/QAA-01 for rework.
+
+
+### Run 393 progress update
+- Run 393 / `50441020396`: JavaScript syntax validation SUCCESS; requirement data-contract smoke tests SUCCESS (includes registry engine/schema); D19 repository scan SUCCESS.
+- Browser regression IN PROGRESS; screenshots/static HTML-CSS-offline checks/filter-collapse checks not yet complete. Whole workflow is not yet PASS.
