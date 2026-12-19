@@ -26,6 +26,7 @@
  function normalizeRecord(raw){
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
   const s=raw.source&&typeof raw.source==="object"?raw.source:{},l=raw.locator&&typeof raw.locator==="object"?raw.locator:{},r=raw.rights&&typeof raw.rights==="object"?raw.rights:{},i=raw.interpretation&&typeof raw.interpretation==="object"?raw.interpretation:{},a=raw.applicability&&typeof raw.applicability==="object"?raw.applicability:{},v=raw.review&&typeof raw.review==="object"?raw.review:{};
+  const requestedPublicationStatus=pick(raw.publicationStatus,enums.publicationStatus,"draft");
   const relationships=Array.isArray(raw.relationships)?raw.relationships.slice(0,50).map(x=>({
    targetSourceId:text(x?.targetSourceId,100),targetLocator:text(x?.targetLocator,100),
    relationshipType:pick(x?.relationshipType,["complementary","sector-specific","scheme-additional","legislative","customer","guidance","informational","possible-overlap"],"informational"),
@@ -43,7 +44,7 @@
    auditQuestions:list(raw.auditQuestions,50),
    evidenceExamples:Array.isArray(raw.evidenceExamples)?raw.evidenceExamples.slice(0,50).filter(x=>x&&typeof x==="object").map(x=>({description:text(x.description,1000),evidenceType:pick(x.evidenceType,["record","observation","interview","measurement","test-result","photograph","document","other"],"other"),mandatoryBySource:x.mandatoryBySource===true,caveat:text(x.caveat,1000)})):[],
    relationships,review:{status:pick(v.status,enums.reviewStatus,"not-reviewed"),reviewerRole:text(v.reviewerRole,120),humanReviewerName:text(v.humanReviewerName,200),competenceEvidenceRef:text(v.competenceEvidenceRef,300),independenceCheck:pick(v.independenceCheck,enums.independenceCheck,"not-assessed"),reviewedAt:text(v.reviewedAt,60),reviewNotes:text(v.reviewNotes,2000)},
-   publicationStatus:pick(raw.publicationStatus,enums.publicationStatus,"draft"),
+   publicationStatus:requestedPublicationStatus==="approved-for-product"?"blocked-competence":requestedPublicationStatus,
    createdAt:text(raw.createdAt,60),updatedAt:text(raw.updatedAt,60),supersedesRequirementId:text(raw.supersedesRequirementId,120),notes:text(raw.notes,3000)
   };
  }
@@ -58,13 +59,14 @@
  function publicationBlockers(raw){
   const r=normalizeRecord(raw);if(!r)return["سجل غير صالح"];
   const out=[];
-  if(r.sourceVerification!=="locator-verified"||r.locator.locatorStatus!=="verified-against-source")out.push("لم يتم التحقق من المصدر ورقم البند مقابل النسخة المعتمدة");
-  if(r.rights.status!=="cleared"||r.rights.productUseStatus!=="cleared")out.push("حقوق استخدام المحتوى داخل المنتج غير مثبتة");
-  if(r.interpretation.status!=="human-reviewed")out.push("التفسير لم يراجعه إنسان مختص");
-  if(r.review.status!=="human-reviewed"||!r.review.competenceEvidenceRef)out.push("لا يوجد دليل كفاءة لمراجع بشري");
+  if(!r.source.sourceId||!r.source.officialUrl||r.sourceVerification!=="locator-verified"||r.locator.locatorStatus!=="verified-against-source")out.push("لم يتم التحقق من المصدر ورقم البند مقابل النسخة المعتمدة");
+  if(r.rights.status!=="cleared"||r.rights.productUseStatus!=="cleared"||!r.rights.licenseIdentifier||!r.rights.reviewedAt)out.push("حقوق استخدام المحتوى داخل المنتج غير مثبتة أو غير موثقة");
+  if(r.interpretation.status!=="human-reviewed"||!r.interpretation.originalExplanation)out.push("التفسير لم يراجعه إنسان مختص");
+  if(r.review.status!=="human-reviewed"||!r.review.humanReviewerName||!r.review.reviewedAt||!r.review.competenceEvidenceRef)out.push("لا يوجد دليل كفاءة ومراجعة بشرية موثقة");
   if(r.review.independenceCheck!=="pass")out.push("استقلالية المراجعة لم تثبت");
   if(!["in-scope","out-of-scope","conditional","needs-site-evidence"].includes(r.applicability.status)||!r.applicability.rationale)out.push("قرار الانطباق ومبرراته غير مكتملة");
   if(r.sourceVerification==="superseded"||r.publicationStatus==="superseded")out.push("السجل أو مصدره مستبدل");
+  out.push("لا توجد في الإصدار المحلي الحالي آلية اعتماد بشرية موثقة أو نشر رسمي للمتطلبات");
   return out;
  }
  function filterRecords(records,filters){
