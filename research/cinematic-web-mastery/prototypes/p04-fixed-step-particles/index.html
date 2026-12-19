@@ -43,6 +43,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 import { createParticleState, advanceFrame } from './simulation.mjs';
 const host=document.querySelector('#stage'),fallback=document.querySelector('#fallback'),status=document.querySelector('#status'),toggle=document.querySelector('#toggle');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduced){toggle.disabled=true;toggle.textContent='Static mode';}
 let renderer,scene,camera,geometry,material,points,observer,resizeObserver,active=false,paused=reduced,lastTime=0,state,onToggle;
 function setStatus(value){status.textContent=value;}
 function draw(){if(renderer&&scene&&camera)renderer.render(scene,camera);}
