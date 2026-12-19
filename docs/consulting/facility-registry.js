@@ -11,7 +11,7 @@
  const date=v=>{const s=str(v,40);return s&&Number.isFinite(Date.parse(s))?new Date(s).toISOString():"";};
  const id=prefix=>prefix+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
  const state=v=>["active","inactive","archived"].includes(v)?v:"active";
- const review=v=>["not-reviewed","under-review","accepted","rejected"].includes(v)?v:"not-reviewed";
+ const review=()=> "not-reviewed";
  const refs=v=>list(v,100).map(x=>str(x,300)).filter(Boolean);
  const entity=(raw,type)=>{
   if(!isRecord(raw))return null;
