@@ -22,6 +22,7 @@ on:
       - "tests/requirement-lifecycle-engine-smoke.js"
       - "tests/facility-registry-engine-smoke.js"
       - "tests/facility-registry-schema-smoke.js"
+      - "tests/requirement-lifecycle-facility-scope-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   pull_request:
@@ -45,6 +46,7 @@ on:
       - "tests/requirement-lifecycle-engine-smoke.js"
       - "tests/facility-registry-engine-smoke.js"
       - "tests/facility-registry-schema-smoke.js"
+      - "tests/requirement-lifecycle-facility-scope-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
@@ -79,6 +81,7 @@ jobs:
           node --check docs/consulting/facility-registry.js
           node --check tests/facility-registry-engine-smoke.js
           node --check tests/facility-registry-schema-smoke.js
+          node --check tests/requirement-lifecycle-facility-scope-smoke.js
           node --check tests/requirement-engine-smoke.js
           node --check tests/d19-repository-scan.js
           node --check tests/requirement-lifecycle-schema-smoke.js
@@ -91,6 +94,7 @@ jobs:
           node tests/requirement-lifecycle-engine-smoke.js
           node tests/facility-registry-engine-smoke.js
           node tests/facility-registry-schema-smoke.js
+          node tests/requirement-lifecycle-facility-scope-smoke.js
       - name: Run D19 full repository text scan
         run: node tests/d19-repository-scan.js
       - name: Run browser smoke tests
