@@ -43,7 +43,8 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")==="false")await page.locator("#gf-toggle").click();
   if(!(await page.locator("#global-filter-controls").isVisible()))throw new Error("Global filters did not open before desktop collapse test");
   await page.locator("#gf-toggle").click();
-  if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="false"||await page.locator("#global-filter-controls").isVisible())throw new Error("Desktop global filters did not collapse");
+   const desktopCollapseState=await page.evaluate(()=>{const panel=document.querySelector("#global-filter"),toggle=document.querySelector("#gf-toggle"),controls=document.querySelector("#global-filter-controls");return{ariaExpanded:toggle?.getAttribute("aria-expanded"),panelClass:panel?.className,controlsHidden:controls?.hidden,controlsDisplay:controls?getComputedStyle(controls).display:null,controlsRect:controls?.getBoundingClientRect().height}});
+   if(desktopCollapseState.ariaExpanded!=="false"||!desktopCollapseState.controlsHidden||await page.locator("#global-filter-controls").isVisible())throw new Error("Desktop global filters did not collapse: "+JSON.stringify(desktopCollapseState));
   await page.locator("#gf-toggle").click();
   if(await page.locator("#gf-toggle").getAttribute("aria-expanded")!=="true"||!(await page.locator("#global-filter-controls").isVisible()))throw new Error("Desktop global filters did not expand");
   await page.setViewportSize({width:390,height:844});
