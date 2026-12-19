@@ -9,7 +9,8 @@ const cases=[
  ['P04 particle field','/p04-fixed-step-particles/index.html'],
  ['P05 raycaster selection','/p05-raycaster-accessible-selection/index.html'],
  ['P06 Arabic RTL composition','/p06-arabic-rtl-cinematic/index.html'],
- ['P07 integrated Arabic exhibition','/p07-integrated-arabic-cinematic/index.html']
+ ['P07 integrated Arabic exhibition','/p07-integrated-arabic-cinematic/index.html'],
+ ['P07 reduced-motion static control','/p07-integrated-arabic-cinematic/index.html']
 ];
 const server=await import('node:http').then(({createServer})=>createServer((req,res)=>{
  import('node:fs').then(({createReadStream,existsSync})=>{
@@ -28,7 +29,8 @@ const results=[];
 const profiles=cases;
 try{
  for(const [name,path] of profiles){
-  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+  const staticControl=name==='P07 reduced-motion static control';
+  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1,reducedMotion:staticControl?'reduce':'no-preference'});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const response=await page.goto(base+path,{waitUntil:'networkidle',timeout:45000});
