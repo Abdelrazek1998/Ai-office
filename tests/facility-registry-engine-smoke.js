@@ -37,6 +37,7 @@ const secondContext=registry.createAuditContext(made.registry,{auditId:'AUD-1',f
 assert.equal(secondContext.context.auditId,'AUD-1');
 assert.equal(secondContext.context.facilityId,'FAC-2');
 assert.equal(secondContext.registry.auditContexts.length,2,'one audit must support multiple explicit facility contexts');
+assert.throws(()=>registry.createAuditContext(made.registry,{auditId:'AUD-1',facilityId:'FAC-1',scopeId:'SCP-1',productIds:['PRD-1'],processIds:['PROC-1'],lineIds:['LINE-1']},audits),/مسجل بالفعل/,'an identical duplicate context must be rejected');
 
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',productIds:['PRD-2']},audits),/غير صالح/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',processIds:['PROC-2']},audits),/غير صالح/);
