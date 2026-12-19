@@ -355,3 +355,53 @@ Controlling plan updated at commit 343386e7ecac1ccb9398f36d0e7650befcfe0be7; Ope
 **Timing control:** Cycle 50 and Cycle 60 Board gates were both late. Next cycle must count substantive work packages visibly and stop exactly at step 5 for inspectors and step 10 for Board. If work is not ready, hold and record incomplete packet rather than silently continuing.
 
 **Hard holds:** no source/CSS/HTML/catalogue/schema changes, implementation, normative promotion, paid services, account/settings/secrets/permissions/billing changes, main changes, merge, deployment or live replacement.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 70 / Step 10 (2026-12-19)
+
+## Verified repository state
+- Branch: rebuild/consulting-app-from-zero.
+- Verified HEAD after GM-01 disposition: 51fea0db1b1de108279966dfab39d8a14d410833.
+- Compared Cycle 60 GM HEAD d6e6815371b0d6332db3a3be0b12f96359d5747a to Cycle 70 HEAD: 28 commits, 28 changed files, zero HTML/JS/TS/JSX/CSS source changes.
+- All changes in this cycle are documentation/governance artifacts. No merge, deployment, Pages change or live app replacement.
+
+## Step-05 checkpoint
+- Independent inspector balance review: INDEPENDENT_INSPECTOR_BALANCE_REVIEW_C01_CYCLE_70_STEP05.md.
+- Decision: REORIENT / conditional design pass only.
+- DSA cardinality/delete policy needed concurrency binding, corrupt graph handling and deterministic backup failure states.
+- PDD semantic color family inventory needed selector/component/state validation and computed contrast evidence.
+- Security HOLD; QA NOT RUN.
+
+## Step-06 to Step-10 work
+- DSA-01 refined cardinality/supersession/delete rules in C01-01_DSA_CARDINALITY_DELETE_POLICY_REFINEMENT_06.md.
+- DSA-01 manager review: C01-01_DSA_MANAGER_REVIEW_DATA04_REFINEMENT_07.md; accepts for independent review with open items.
+- INSP-DATA-03 / INSP-SEC-06 / INSP-QA-07 review: INDEPENDENT_INSPECTOR_DATA04_QAA_FIXTURE_REVIEW_07.md; conditional design pass, security HOLD, QA NOT RUN.
+- AS-01 remediation proposal: C01-01_AS01_PROTOTYPE_STATUS_REMEDIATION_PROPOSAL_05.md. Prototype raw x.status class interpolation remains uncorrected; no source change.
+- QAA-01 exact 39 fixture manifest: C01-01_QAA_39_SINK_EXACT_FIXTURE_MANIFEST_08.md; 39 rows, synthetic inputs/assertions, no harness/test run.
+- IVV-01 manager review: C01-01_IVV_QAA_FIXTURE_REGISTER_MANAGER_REVIEW_07.md; accepts test design with rework.
+- PM-01 integrated update: C01-01_PM_CROSS_DEPARTMENT_INTEGRATION_UPDATE_07.md.
+- OP-01 step-10 review: C01-01_OP01_INTEGRATION_REVIEW_CYCLE_70_STEP10.md; documentary coherence only.
+
+## Board and executive decision
+- Board hearing: BOARD_HEARING_C01-01_CYCLE_70_STEP10.md.
+- Board heard all listed virtual role positions; dissent retained.
+- Board decision: ACCEPT DOCUMENTARY DESIGN WITH LIMITATIONS; REORIENT NEXT CYCLE; HOLD IMPLEMENTATION.
+- GM-01 disposition: GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_70_STEP10.md — ACCEPT WITH LIMITATIONS for documentary design only.
+- Implementation NOT AUTHORIZED. Security NOT CLEARED. Accessibility NOT CLEARED. QA NOT RUN. Release NOT APPROVED.
+
+## Current open items
+1. DSA-01: add optimistic concurrency/version binding to preview, corrupt graph traversal outcomes, partial backup states and deterministic LocalStorage quota/SecurityError/readback/rollback failure outcomes.
+2. AS-01/FE-01: source-to-sink proof for all 39 assignments; refine prototype enum remediation and route reachability evidence.
+3. QAA-01: isolated fixture reset/cleanup and harness specification; no test can be reported PASS without exact-HEAD artifacts.
+4. PDD-01: selector-to-component/state mapping and computed-style/contrast evidence plan; no CSS edit.
+5. OP-01: protect core P0 inspection, evidence, NC/CAPA, shift handover and recovery; validate J-09/10/11 without displacing P0.
+6. PM-01: maintain whole-product FR/NFR/journey/entity/test coverage and dependencies; no orphan scope.
+7. Independent inspectors at next Step 05, full Board hearing at next Step 10.
+
+## Next-cycle step counter
+Cycle 70 Step 10 is closed. Next substantive work begins at Cycle 80 Step 01. Count each deliverable/review as one numbered step. Stop after Step 05 for independent balance review and after Step 10 for Board hearing. Do not silently continue beyond either checkpoint.
+
+## Hard holds
+No source/CSS/HTML/schema/catalogue implementation; no IndexedDB migration or destructive clear; no normative content promotion; no paid services/trials/metered APIs/billing/spend; no account/security settings, secrets, permissions or Pages changes; no main changes, merge, deployment or live replacement.
