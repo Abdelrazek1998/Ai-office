@@ -67,3 +67,8 @@ No scheduler, recurring job, background monitor, notification or automated feed 
 ## 5. Decision
 
 **ACCEPT METADATA-ONLY PROVENANCE AND MANUAL MONITORING DESIGN.** Keep protected source archives, content hashing, automated monitoring and normative integration on HOLD pending specific authorization and licence review.
+
+
+## Principal clarification — metadata versus independent interpretation
+
+Metadata-only provenance remains the current safe default for protected ISO/BRCGS material. The product's intended content method is independently authored interpretation tied to an exact clause identifier, not copied standard text. That method is not an automatic licence exemption: ISO digital integration/AI terms and BRCGS product-use permission requirements still require review before product embedding. No protected source ingestion into AI, PDF archiving, content hash, or commercial promotion is authorized by this design note.
