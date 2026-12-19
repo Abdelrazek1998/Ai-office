@@ -123,3 +123,20 @@ Zero cost. No paid service, trial, metered API, billing or spending. No secrets 
 ## 8. PM-01 opening recommendation
 
 **AUTHORIZE DOCUMENTARY RESEARCH AND READ-ONLY REPOSITORY INSPECTION ONLY.** Keep implementation, tests and release on HOLD. D19 remains open pending a complete downstream-use inventory. ISO/BRCGS use remains restricted to official links, bibliographic metadata and independently authored material within applicable terms.
+
+
+## Principal clarification — independent interpretation model (2026-12-19)
+
+The intended Atlas content is **not verbatim clause reproduction**. The working method is to identify the exact standard/edition/clause number, review the source through lawful access, and author an independently worded professional explanation of the requirement, practical intent, evidence to examine and audit questions. Do not copy sentence structure, distinctive examples, tables or extended source phrasing.
+
+This is the content-design direction, not a blanket legal clearance. ISO's current End Customer Licence Agreement separately describes digital integration, structuring, transformation and operationalization of ISO Publications in software, databases, compliance systems and AI-enabled tools as licence-controlled uses. BRCGS separately requires permission for content used in products for resale/profit or products designed for training/general guidance. Codex Rome 2023 carries CC BY-NC-SA 3.0 IGO, so commercial adaptation remains restricted absent applicable permission.
+
+Therefore:
+- independent wording is the intended authoring method;
+- no verbatim text or source-derived tables are to be copied;
+- exact clause-number references and bibliographic metadata may be recorded as identifiers, subject to accurate citation;
+- whether a particular independently worded interpretation stored in a commercial digital product is permitted must be confirmed against the applicable publisher licence/permission;
+- do not use an ISO publication as AI input or ask an AI system to summarize/process its protected text under the current ISO terms without express permission;
+- the user may provide their own independently authored notes for editorial structuring, but that does not by itself establish product-integration rights.
+
+The product design must distinguish **source reference**, **independent interpretation**, **operational guidance**, and **audit evidence**. Never label an authored interpretation as the exact wording of the standard or as an officially approved interpretation.
