@@ -40,7 +40,7 @@
    if(!contextId||!auditId||!facilityId||seenContexts.has(contextId))return null;
    seenContexts.add(contextId);
    const snapshot=isRecord(x.snapshot)?x.snapshot:{};
-   return {contextId,auditId,facilityId,scopeId:str(x.scopeId,120),productIds:refs(x.productIds),processIds:refs(x.processIds),lineIds:refs(x.lineIds),snapshot:{facilityName:str(snapshot.facilityName,240),organizationName:str(snapshot.organizationName,240),scopeTitle:str(snapshot.scopeTitle,240),products:list(snapshot.products,100).map(y=>str(y,240)).filter(Boolean),processes:list(snapshot.processes,100).map(y=>str(y,240)).filter(Boolean),lines:list(snapshot.lines,100).map(y=>str(y,240)).filter(Boolean)},capturedAt:date(x.capturedAt),reviewStatus:review(x.reviewStatus),integrityMode:MODE};
+   return {contextId,auditId,facilityId,scopeId:str(x.scopeId,120),scopeBasis:str(x.scopeId,120)?"registered-scope":"facility-wide",productIds:refs(x.productIds),processIds:refs(x.processIds),lineIds:refs(x.lineIds),snapshot:{facilityName:str(snapshot.facilityName,240),organizationName:str(snapshot.organizationName,240),scopeTitle:str(snapshot.scopeTitle,240),products:list(snapshot.products,100).map(y=>str(y,240)).filter(Boolean),processes:list(snapshot.processes,100).map(y=>str(y,240)).filter(Boolean),lines:list(snapshot.lines,100).map(y=>str(y,240)).filter(Boolean)},capturedAt:date(x.capturedAt),reviewStatus:review(x.reviewStatus),integrityMode:MODE};
   }).filter(Boolean);
   return out;
  }
@@ -123,7 +123,7 @@
   const resolve=(key,collection)=>list(x[key],100).map(v=>str(v,120)).filter(Boolean).map(entityId=>{const e=r[collection].find(z=>z.id===entityId&&z.facilityId===facilityId&&z.status==="active");if(!e)throw Error("مرجع "+collection+" غير صالح أو لا يتبع المنشأة المحددة");return e;});
   const products=resolve("productIds","products"),processes=resolve("processIds","processes"),lines=resolve("lineIds","lines");
   for(const line of lines)if(line.processIds.some(pid=>!processes.some(p=>p.id===pid))&&line.processIds.length)throw Error("يجب أن تتضمن المراجعة العمليات المرتبطة بخط الإنتاج المختار");
-  const context={contextId:id("CTX"),auditId,facilityId,scopeId,productIds:products.map(p=>p.id),processIds:processes.map(p=>p.id),lineIds:lines.map(p=>p.id),snapshot:{facilityName:facility.name,organizationName:org.name,scopeTitle:scope?.title||"",products:products.map(p=>p.name),processes:processes.map(p=>p.name),lines:lines.map(p=>p.name)},capturedAt:date(now)||new Date().toISOString(),reviewStatus:"not-reviewed",integrityMode:MODE};
+  const context={contextId:id("CTX"),auditId,facilityId,scopeId,scopeBasis:scopeId?"registered-scope":"facility-wide",productIds:products.map(p=>p.id),processIds:processes.map(p=>p.id),lineIds:lines.map(p=>p.id),snapshot:{facilityName:facility.name,organizationName:org.name,scopeTitle:scope?.title||"",products:products.map(p=>p.name),processes:processes.map(p=>p.name),lines:lines.map(p=>p.name)},capturedAt:date(now)||new Date().toISOString(),reviewStatus:"not-reviewed",integrityMode:MODE};
   r.auditContexts.push(context);
   return {registry:r,context};
  }
