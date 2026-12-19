@@ -300,8 +300,37 @@ Nothing in this section is marked complete until an independently runnable proto
 5. Build P02: a GSAP timeline that drives one normalized progress value shared by DOM typography and a 3D camera/object state.
 
 
+
+### 2026-12-19 — Practical exercise P02 authored: scroll-directed 3D sequence
+
+**Prototype**
+- Path: `research/cinematic-web-mastery/prototypes/p02-scroll-directed-3d/index.html`
+- Purpose: a three-chapter editorial narrative where native document scroll controls a Three.js camera/object sequence.
+- Stack: Three.js 0.180.0, GSAP 3.14.2, ScrollTrigger.
+- **[CODE REVIEW]** A single normalized `state.progress` is animated by a GSAP timeline; the same value updates camera position, object rotation/position, and orbital ring.
+- **[CODE REVIEW]** Scroll remains native; text is semantic HTML and the canvas is `aria-hidden`.
+- **[CODE REVIEW]** Reduced-motion mode removes ScrollTriggers and presents a static 3D frame while keeping all chapter text readable.
+- **[CODE REVIEW]** DPR is capped at 1.5; ResizeObserver updates camera aspect and renderer size; pagehide disposes geometry/materials, kills triggers/timeline, disconnects observer, and disposes renderer.
+- **[CODE REVIEW]** Context loss pauses GSAP and disables ScrollTriggers, then exposes an explicit fallback. Context restoration is not implemented; reload is required.
+- **[HYPOTHESIS]** The scene composition and camera offsets need visual review at narrow/mobile aspect ratios.
+- **[HYPOTHESIS]** The exact CDN ESM import paths/versions need a browser network/runtime check; code inspection cannot prove the modules resolve.
+- **[HYPOTHESIS]** ScrollTrigger refresh behavior should be tested after font loading, viewport resizing, and dynamic content changes.
+
+**Verification status**
+- Source file committed to the learning branch.
+- Not run in a browser; no screenshot, scroll-sync, reduced-motion, context-loss, keyboard, screen-reader, or physical-device test has been performed.
+- P02 status: **AUTHORED — NOT RUN / NOT VERIFIED**. Do not count as mastered.
+
+**Next actions**
+1. Run P01 and P02 in a real browser; record browser/version, OS/device, viewport, DPR, and any console errors.
+2. Validate scroll progress is monotonic, reversible, and stable after resize.
+3. Confirm reduced-motion produces no scroll-driven camera movement.
+4. Add automated checks for page content and fallback visibility.
+5. Begin P03: shader-based image transition with a DOM/keyboard-safe equivalent and explicit GPU resource lifecycle.
+
+
 ---
 
 ## 7. Change log
 
-- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero prototype; source review found and corrected observer/pointer cleanup gaps. Prototype remains unrun and unverified.
+- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero and P02 scroll-directed 3D prototypes. Source review corrected P01 observer/pointer cleanup; both prototypes remain unrun and unverified.
