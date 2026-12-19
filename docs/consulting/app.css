@@ -424,6 +424,7 @@ main{padding-top:24px}
 .lifecycle-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .lifecycle-columns>section{min-width:0}
 .lifecycle-columns h4{margin:0;color:var(--ink);font-size:14px}
+.registry-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lifecycle-divider{height:1px;background:var(--line);margin:4px 0}
 .lifecycle-warning{padding:10px 12px;border:1px solid var(--warning);border-radius:9px;background:var(--warning-bg);color:var(--ink-2);font-size:12px;line-height:1.7}
 .audit-draft-reference-panel{margin:14px 0;border-right:4px solid var(--warning)}
