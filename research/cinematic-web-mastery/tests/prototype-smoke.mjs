@@ -37,7 +37,7 @@ try {
       const heading = await page.locator('h1').first().innerText().catch(() => '');
       if (!heading.includes(item.heading)) fail(item.name + ' semantic heading ' + viewport.width, 'Expected heading text not found');
       if (item.name === 'P01 hero') {
-        await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('SCENE READY') || document.querySelector('#fallback.visible'), null, { timeout: 15000 }).catch(e => fail('P01 initialization ' + viewport.width, e));
+        await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('SCENE ACTIVE') || document.querySelector('#status')?.textContent.includes('REDUCED MOTION') || document.querySelector('#fallback.visible'), null, { timeout: 15000 }).catch(e => fail('P01 initialization ' + viewport.width, e));
       } else if (item.name === 'P02 scroll sequence') {
         await page.waitForFunction(() => document.querySelector('#note')?.textContent.includes('READY') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P02 initialization ' + viewport.width, e));
         await page.locator('#chapter-3').scrollIntoViewIfNeeded();
