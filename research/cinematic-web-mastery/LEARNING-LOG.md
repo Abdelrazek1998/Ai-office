@@ -527,3 +527,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Result:** P01, P02, P03, P04, P05, and P06 all showed their fallback after context loss. Semantic headings remained visible. P05 keyboard selection and P06 Arabic view selection remained functional after the loss. All baseline viewport, reduced-motion, WebGL-disabled, and context-loss checks passed; final harness output `All cinematic prototype smoke checks passed.`
 - **Interpretation:** the six prototypes now demonstrate graceful fallback on both WebGL initialization failure and injected context loss. They do **not** restore the lost WebGL context automatically; users receive a fallback/reload path. Context restoration remains deliberately unimplemented and should not be described as supported.
 - **Decision:** fallback resilience gate passes in automated Chromium/SwiftShader. Real GPU driver failure and recovery still require device testing.
+
+
+## 17. Automated accessibility scan — axe-core initial pass
+
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50452280018
+- **Tooling:** axe-core 4.10.3 injected into Chromium/Playwright; WCAG 2.0 A/AA, 2.1 A/AA, and 2.2 AA rule tags.
+- **Coverage:** all six prototypes at 1440×900 and 390×844, after their baseline interaction checks (12 page states scanned).
+- **Observed output:** no `AXE:` violation lines were emitted, and the workflow passed. In this harness, any axe violation would be logged; critical and serious violations would fail the job. Therefore, no axe violations were reported in these 12 tested page states.
+- **Important limit:** automated axe scans do not prove full WCAG conformance. They do not replace screen-reader/manual keyboard review, actual touch testing, visual review of focus indicators, cognitive/usability evaluation, or Arabic speech/bidi verification. The axe rule set also does not measure visual design quality.
+- **Decision:** initial automated WCAG scan passes; manual accessibility validation remains open.
