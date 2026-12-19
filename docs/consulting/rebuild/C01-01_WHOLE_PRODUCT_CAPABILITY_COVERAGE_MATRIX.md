@@ -126,3 +126,44 @@ Department heads must verify each employee's deliverable and interface before th
 ## 10. Test ID governance
 
 The test IDs added above are planned identifiers, not executed tests or PASS results. QAA-01 must create test cases with preconditions, steps, expected/actual results, exact commit, environment and evidence. IVV-01 independently verifies results. Any blocked/unexecuted test remains BLOCKED/NOT RUN, never PASS. IDs must be stable across later cycles.
+
+
+## 11. Explicit product scope decision proposal — J-08 to J-11
+
+The following is the Planning Department Manager's recommendation submitted for Board decision; it is not yet final product-scope approval.
+
+| Journey | Scope recommendation | Priority | Current release boundary | Proposed test |
+|---|---|---|---|---|
+| J-08 Admin/role ownership/reviewer conflict | Keep role attribution and reviewer-conflict visibility; authenticated multi-user identity/permissions remain out of current release scope | P1 | No authentication or enforced segregation; static labels only | T-ROL-001 |
+| J-09 Source edition update/review/supersession/impact | Include controlled manual source/version register and impact workflow | P1 | No automated scraping, unlicensed text ingestion or unverified clause promotion | T-SRC-001 |
+| J-10 Workspace export/retention/clear/verify | Include user-controlled data lifecycle and verified clear | P0 | No silent deletion; preview scope, backup implications, confirmation and readback required | T-RET-001 |
+| J-11 First-run help/support/error/recovery | Include local help and actionable error/recovery guidance | P1 | No paid support/telemetry service; diagnostics must exclude private evidence and secrets | T-HELP-001 |
+
+PM-01 recommends J-09 P1, J-10 P0 and J-11 P1. J-08 authenticated multi-user is deferred from current release; local role attribution remains. Final scope awaits Board/GM decision.
+
+## 12. Proposed functional requirements FR-019 to FR-021
+
+| Requirement | Priority | Proposed acceptance | Journey | Route | Owner | Planned test |
+|---|---|---|---|---|---|---|
+| FR-019 Controlled source edition lifecycle | P1 | Register publisher, edition/version, issue date, access/license status, reviewer, supersession and affected requirements/audits; never auto-promote unverified clauses | J-09 | Library / source governance (route gap) | FS-01 / RA-STD-01 / DSA-01 | T-SRC-001 |
+| FR-020 User-controlled data retention/export/clear | P0 | Preview scope, export/backup where selected, require explicit confirmation, clear only selected local scope and read back/verify result with recovery guidance | J-10 | Reports / data controls | DSA-01 / AS-01 / QAA-01 | T-RET-001 |
+| FR-021 First-run guidance and recovery support | P1 | Provide local first-run guidance, actionable save/import/offline error recovery and privacy-safe diagnostics without sending data externally | J-11 | Home / shared shell / reports | PDD-01 / OP-01 / QAA-01 | T-HELP-001 |
+
+These are proposed additions; they are not implemented or accepted requirements until Board decision.
+
+## 13. Detailed NFR traceability addendum
+
+| NFR | Journey and route | Accountable department | Planned test | Evidence required |
+|---|---|---|---|---|
+| NFR-001 Zero cost | All journeys; build/dependencies | DV-01 / AS-01 / IA-01 | T-COST-001 | Dependency/workflow review; no billing, trial, metered API or overage path |
+| NFR-002 Data integrity | J-02/J-03/J-04/J-06/J-10; setup/audit/nc/reports | DSA-01 / QAA-01 | T-DATA-001 | Schema/reference validation, backup round-trip, import atomicity, restore and deletion tests |
+| NFR-003 Privacy by default | All journeys; shared shell/reports | AS-01 / IA-01 | T-PRIV-001 | Network/storage data-flow review, shared-device/export warning, no external transfer or secrets |
+| NFR-004 Mobile usability | J-01..J-11; all routes | PDD-01 / UX-01 | T-MOB-001 | 320/360/390 px route/task evidence, no overflow, controls usable |
+| NFR-005 Accessibility | All journeys/routes/dialogs | A11Y-01 / PDD-01 | T-A11Y-001 | Keyboard, focus, labels, dialog, contrast, AT and reduced-motion evidence |
+| NFR-006 Reliability | J-02..J-07/J-10/J-11; setup/audit/nc/library/reports | DSA-01 / QAA-01 / OP-01 | T-REL-001 | Exact-HEAD tests, failure preservation and recovery, no uncaught core-flow errors |
+| NFR-007 Performance | J-01/J-02/J-03/J-04; home/setup/audit/nc | FE-01 / UX-01 | T-PERF-001 | Reproducible load/interaction baseline and low-device fallback |
+| NFR-008 Progressive enhancement | J-02/J-03/J-07; home/setup/audit | FE-01 / PDD-01 | T-FALL-001 | No-WebGL/reduced-motion/offline functional fallback |
+| NFR-009 Maintainability | All routes and data/reference/report boundaries | DSA-01 / FE-01 / QAA-01 | T-MAINT-001 | Approved module boundaries, migrations, reproducible tests and dependency record |
+| NFR-010 Responsive visual quality | J-01..J-11; all routes | PDD-01 / QA-DES-01 | T-VISUAL-001 | Exact-commit screenshot set and review at agreed viewports |
+
+All listed tests are planned identifiers only. No test execution or PASS is implied.
