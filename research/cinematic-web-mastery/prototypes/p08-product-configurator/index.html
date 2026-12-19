@@ -115,7 +115,7 @@ const selectionNode=document.querySelector('#selection');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state=createInitialState();
 let renderer=null,scene=null,camera=null,root=null,finishMaterial=null,shadeMaterial=null,bulbMaterial=null,bulbLight=null;
-let resizeObserver=null,intersectionObserver=null,disposed=false,dragging=false,lastX=0,renderCount=0;
+let resizeObserver=null,intersectionObserver=null,disposed=false,dragging=false,lastX=0,renderCount=0,pointerDownCount=0,pointerMoveCount=0,lastPointerType='none';
 const resources=new Set();
 const listeners=[];
 const track=resource=>{resources.add(resource);return resource;};
@@ -180,8 +180,8 @@ function buildScene(){
  intersectionObserver.observe(stage);
  status.textContent='SCENE READY';
 }
-function onPointerDown(event){if(disposed||!root)return;dragging=true;lastX=event.clientX;renderer?.domElement.setPointerCapture?.(event.pointerId);}
-function onPointerMove(event){if(!dragging||!root)return;const dx=event.clientX-lastX;lastX=event.clientX;root.rotation.y+=dx*.008;render();}
+function onPointerDown(event){if(disposed||!root)return;pointerDownCount++;lastPointerType=event.pointerType||'unknown';dragging=true;lastX=event.clientX;try{renderer?.domElement.setPointerCapture?.(event.pointerId);}catch(error){status.textContent='POINTER CAPTURE UNAVAILABLE';}}
+function onPointerMove(event){if(!dragging||!root)return;pointerMoveCount++;const dx=event.clientX-lastX;lastX=event.clientX;root.rotation.y+=dx*.008;render();}
 function onPointerUp(){dragging=false;}
 function dispose(){
  if(disposed)return;
@@ -193,7 +193,7 @@ function dispose(){
  resources.clear();
  status.textContent='SCENE DISPOSED';
 }
-window.__p08Debug=()=>({disposed,renderCount,resourceCount:resources.size,hasCanvas:!!stage.querySelector('canvas'),state:{...state}});
+window.__p08Debug=()=>({disposed,renderCount,resourceCount:resources.size,hasCanvas:!!stage.querySelector('canvas'),dragging,pointerDownCount,pointerMoveCount,lastPointerType,rotationY:root?.rotation.y??null,state:{...state}});
 window.addEventListener('pagehide',dispose,{once:true});
 finishButtons.forEach(button=>listen(button,'click',()=>{state=selectFinish(state,button.dataset.finish);applyState();}));
 lightButtons.forEach(button=>listen(button,'click',()=>{state=selectLight(state,button.dataset.light);applyState();}));
