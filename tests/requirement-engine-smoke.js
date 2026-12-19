@@ -9,7 +9,10 @@ assert.deepEqual(engine.publicationBlockers(clean).filter(x=>x.includes('حقو�
 assert.equal(engine.validateDraft(demo).valid, false, 'incomplete demo fixture must not validate as a draft');
 const draft = engine.normalizeRecord({...demo,requirementId:'REQ-TEST-0001',source:{...demo.source,publisher:'Publisher',documentId:'DOC-1',title:'Test standard',edition:'2025',sourceType:'international-standard',officialUrl:'https://publisher.example/standard'},locator:{clauseIdentifier:'5.1',locatorStatus:'unverified'},interpretation:{...demo.interpretation,originalExplanation:'Original explanation written independently for this test record.'}});
 assert.equal(engine.validateDraft(draft).valid, true);
-assert.ok(engine.publicationBlockers(draft).length >= 5, 'draft must remain blocked from product publication');
+assert.ok(engine.publicationBlockers(draft).length >= 6, 'draft must remain blocked from product publication');
+assert.ok(engine.publicationBlockers(draft).some(x => x.includes('الإصدار المحلي')), 'local-only build must never claim formal approval');
+const importedApproval = engine.normalizeRecord({...draft, publicationStatus:'approved-for-product'});
+assert.equal(importedApproval.publicationStatus, 'blocked-competence', 'imported approval claims must be downgraded');
 assert.equal(engine.filterRecords([draft],{search:'5.1'}).length,1);
 assert.equal(engine.filterRecords([draft],{rights:'cleared'}).length,0);
 console.log('PASS: requirement engine sanitization, draft validation, publication gates and filtering.');
