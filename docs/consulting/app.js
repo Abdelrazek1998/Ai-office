@@ -178,13 +178,15 @@ function applyGlobalFilterChange(){
  refreshGlobalFilterOptions();syncGlobalFilterUI();
  $("#gf-feedback").textContent="";
  refreshGlobalFilterCounts();
- renderHome();renderNC();renderDocs();
+ renderHome();renderNC();renderDocs();renderRequirements();
  if($("#page-audit").classList.contains("active"))renderAudit();
 }
+function engineRequirementCount(){return Array.isArray(db.requirements)?db.requirements.length:0}
 function refreshGlobalFilterCounts(){
  const audits=filteredAudits(),ids=new Set(audits.map(a=>a.id)),ncs=db.ncs.filter(n=>ncMatchesGlobal(n)).length;
  const docs=db.docs.filter(d=>!globalFilters.search||(d.title+" "+d.code+" "+d.desc).toLocaleLowerCase("ar").includes(globalFilters.search.toLocaleLowerCase("ar"))).length;
- $("#global-filter-count").textContent=audits.length+" مراجعة • "+ncs+" حالة • "+docs+" وثيقة";
+ const requirements=engineRequirementCount();
+ $("#global-filter-count").textContent=audits.length+" مراجعة • "+ncs+" حالة • "+docs+" وثيقة • "+requirements+" متطلب";
 }
 function initGlobalFilters(){
  try{const saved=JSON.parse(localStorage.getItem(GLOBAL_FILTER_KEY)||"null");if(saved&&typeof saved==="object")globalFilters={...globalFilters,...saved}}catch{}
@@ -556,9 +558,9 @@ $("#req-form").onsubmit=e=>{
   locator:{clauseIdentifier:$("#req-clause").value.trim(),locatorStatus},
   sourceVerification:locatorStatus==="verified-against-source"?"locator-verified":locatorStatus==="publisher-metadata-only"?"metadata-verified":"unverified",
   rights:{accessClass:"unknown",status:"not-assessed",productUseStatus:"not-assessed",aiProcessingStatus:"not-assessed"},
-  interpretation:{status:"draft-original",originalExplanation:$("#req-interpretation").value.trim(),normativeForce:$("#req-force").value,authoredAt:now},
+  interpretation:{status:"draft-original",originalExplanation:$("#req-interpretation").value.trim(),practicalIntent:$("#req-practical-intent").value.trim(),mandatoryBoundary:$("#req-mandatory-boundary").value.trim(),normativeForce:$("#req-force").value,authoredAt:now},
   applicability:{status:"not-assessed",rationale:"لم يتم تقييم انطباق هذا المتطلب على منشأة أو نطاق محدد."},
-  auditQuestions:[],evidenceExamples:[],relationships:[],
+  auditQuestions:$("#req-audit-questions").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,50),evidenceExamples:$("#req-evidence-examples").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,50).map(description=>({description,evidenceType:"other",mandatoryBySource:false,caveat:"مثال استرشادي؛ لا يصبح إلزاميًا إلا إذا ثبت من المصدر."})),relationships:[],
   review:{status:"not-reviewed",reviewerRole:"غير معين",independenceCheck:"not-assessed"},
   publicationStatus:"blocked-rights",createdAt:now,updatedAt:now
  };
