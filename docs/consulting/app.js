@@ -561,10 +561,26 @@ function managedRegistryEntity(){
  const r=facilityRegistry(),kind=$("#fr-manage-kind")?.value||"organizations",id=$("#fr-manage-entity")?.value;
  return r?.[kind]?.find(x=>x.id===id)||null;
 }
+function renderManagedRegistryHistory(){
+ const host=$("#fr-change-history");if(!host)return;
+ host.replaceChildren();
+ const entity=managedRegistryEntity(),r=facilityRegistry();
+ const events=(r?.changeEvents||[]).filter(x=>!entity||(x.entityType===$("#fr-manage-kind").value&&x.entityId===entity.id)).slice(-10).reverse();
+ if(!events.length){host.textContent="لا توجد تغييرات مسجلة لهذا السجل.";return}
+ events.forEach(event=>{
+  const card=document.createElement("div");card.className="requirement-count";
+  const heading=document.createElement("strong");heading.textContent=(event.action==="metadata-updated"?"تعديل بيانات":"تغيير حالة")+" • "+event.entityType+" / "+event.entityId;
+  const meta=document.createElement("p");meta.textContent=(event.occurredAt||"وقت غير متاح")+" • منفذ غير موثق • سجل محلي قابل للتعديل";
+  const reason=document.createElement("p");reason.textContent="السبب: "+(event.reason||"غير مسجل");
+  const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="عرض لقطة قبل / بعد";
+  const before=document.createElement("pre"),after=document.createElement("pre");before.textContent="قبل: "+(event.beforeSnapshot||"—");after.textContent="بعد: "+(event.afterSnapshot||"—");
+  details.append(summary,before,after);card.append(heading,meta,reason,details);host.append(card);
+ });
+}
 function loadManagedRegistryEntity(){
  const entity=managedRegistryEntity(),kind=$("#fr-manage-kind")?.value||"organizations";
  const name=$("#fr-edit-name"),code=$("#fr-edit-code"),description=$("#fr-edit-description"),reason=$("#fr-change-reason"),feedback=$("#fr-manage-feedback"),toggle=$("#fr-toggle-status");
- if(!entity){if(name)name.value="";if(code)code.value="";if(description)description.value="";if(reason)reason.value="";if(feedback)feedback.textContent="لا توجد سجلات من هذا النوع.";if(toggle)toggle.disabled=true;return}
+ if(!entity){if(name)name.value="";if(code)code.value="";if(description)description.value="";if(reason)reason.value="";if(feedback)feedback.textContent="لا توجد سجلات من هذا النوع.";if(toggle)toggle.disabled=true;renderManagedRegistryHistory();return}
  if(name)name.value=entity.name||"";
  const codeField={organizations:"registrationRef",facilities:"siteCode",productFamilies:"familyCode",products:"productCode",processes:"processCode",lines:"lineCode"}[kind];
  if(code)code.value=entity[codeField]||"";
@@ -572,6 +588,7 @@ function loadManagedRegistryEntity(){
  if(reason)reason.value="";
  if(feedback)feedback.textContent="الحالة: "+(entity.status==="active"?"نشط":entity.status==="inactive"?"غير نشط":"مؤرشف")+" • المراجعة البشرية: غير مثبتة • المعرّف: "+entity.id;
  if(toggle){toggle.disabled=entity.status==="archived";toggle.textContent=entity.status==="active"?"تعطيل السجل":entity.status==="inactive"?"إعادة تفعيل السجل":"مؤرشف";}
+ renderManagedRegistryHistory();
 }
 function saveManagedRegistryEntity(){
  const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
