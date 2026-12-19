@@ -63,13 +63,18 @@
     let renderer, scene, camera, object, observer, resizeObserver, onPointer, frameActive = false;
     let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
     const clock = new THREE.Clock();
+    let animationFrameId = 0;
+    function stopAnimation() {
+      if (animationFrameId) { cancelAnimationFrame(animationFrameId); animationFrameId = 0; }
+      stopAnimation();
+    }
     const quality = new URLSearchParams(location.search).get('quality') || 'standard';
     const maxRenderWidth = quality === 'low' ? 768 : 1152;
 
     function showFallback(message) {
       fallback.classList.add('visible');
       status.textContent = message;
-      if (renderer) renderer.setAnimationLoop(null);
+      stopAnimation();
     }
 
     try {
@@ -141,6 +146,12 @@
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
       };
+      const useManualRaf = new URLSearchParams(location.search).get('loop') === 'raf';
+      const animate = () => { render(); animationFrameId = requestAnimationFrame(animate); };
+      const startAnimation = () => {
+        if (useManualRaf) { if (!animationFrameId) animationFrameId = requestAnimationFrame(animate); }
+        else startAnimation();
+      };
 
       observer = new IntersectionObserver(entries => {
         const visible = entries[0].isIntersecting;
@@ -150,7 +161,7 @@
           frameActive = true;
           status.textContent = reduceMotion ? 'STATIC SCENE · REDUCED MOTION' : 'SCENE ACTIVE';
         } else if (!visible && frameActive) {
-          renderer.setAnimationLoop(null); frameActive = false;
+          stopAnimation(); frameActive = false;
           status.textContent = 'SCENE PAUSED · OFFSCREEN';
         }
       }, { threshold:0.01 });
