@@ -1,4 +1,6 @@
-# Cycle 160 — Step 01: Current-Head Baseline, D19 Repository Inventory and Build Authorization Reconciliation
+# Supplemental note after Cycle 160 close — current-head baseline and build-direction reconciliation
+
+> **Record classification:** This is a post-close supplemental note, not a formal Cycle 160 Step 01 deliverable. Cycle 160 remains closed under GM-C01-01-160-10. The active implementation sequence is Cycle 170, authorized on the isolated rebuild branch. This note does not reopen or replace the Cycle 170 opening baseline.
 
 **Date:** 2026-12-19  
 **Branch:** `rebuild/consulting-app-from-zero`  
