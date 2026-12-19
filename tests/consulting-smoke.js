@@ -157,9 +157,11 @@ const server = http.createServer((req,res)=>{
   await page.locator("#fr-manage-kind").selectOption("facilities");
   await page.locator("#fr-manage-entity").selectOption(qaFacilityId);
   await page.locator("#fr-edit-name").fill("QA Facility Renamed");
+  await page.locator("#fr-change-reason").fill("Browser regression metadata correction");
   await page.locator("#fr-save-edit").click();
   let registryAfterEdit=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).facilityRegistry);
   if(registryAfterEdit.facilities.find(x=>x.id===qaFacilityId).name!=="QA Facility Renamed"||registryAfterEdit.auditContexts.find(x=>x.contextId===qaContext.contextId).snapshot.facilityName!=="QA Facility")throw new Error("Facility edit rewrote the historical audit-context snapshot");
+  await page.locator("#fr-change-reason").fill("Attempted deactivation must be blocked while dependent records are active");
   await page.locator("#fr-toggle-status").click();
   registryAfterEdit=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).facilityRegistry);
   if(registryAfterEdit.facilities.find(x=>x.id===qaFacilityId).status!=="active")throw new Error("Facility with active dependent entities was incorrectly inactivated");
@@ -167,13 +169,17 @@ const server = http.createServer((req,res)=>{
   await page.locator("#fr-manage-kind").selectOption("products");
   await page.locator("#fr-manage-entity").selectOption(qaProductId);
   await page.locator("#fr-edit-name").fill("QA Biscuit Product Revised");
+  await page.locator("#fr-change-reason").fill("Browser regression product metadata correction");
   await page.locator("#fr-save-edit").click();
+  await page.locator("#fr-change-reason").fill("Product temporarily withdrawn for test");
   await page.locator("#fr-toggle-status").click();
   let productState=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).facilityRegistry);
   if(productState.products.find(x=>x.id===qaProductId).status!=="inactive"||productState.auditContexts.find(x=>x.contextId===qaContext.contextId).snapshot.products[0]!=="QA Biscuit Product")throw new Error("Product inactivation changed its historical audit snapshot");
+  await page.locator("#fr-change-reason").fill("Product returned to active state after test verification");
   await page.locator("#fr-toggle-status").click();
   productState=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).facilityRegistry);
   if(productState.products.find(x=>x.id===qaProductId).status!=="active")throw new Error("Inactive product could not be reactivated");
+  if(productState.changeEvents.length!==4||productState.changeEvents.some(x=>x.actorLabel!=="local-unverified"||x.origin!=="local-unverified"||!x.reason))throw new Error("Registry change history is missing rationales or incorrectly implies a verified actor");
 
   await page.locator('[data-page="audit"]').click();
   await page.setViewportSize({width:1440,height:1000});
@@ -462,8 +468,8 @@ const server = http.createServer((req,res)=>{
   await page.locator("#import-json").setInputFiles(backupFile);
   await page.locator("#confirm-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not close after confirmation");
-  const restoredLifecycle=await page.evaluate(()=>{const db=JSON.parse(localStorage.getItem("fsco_offline_v1"));return {contexts:db.facilityRegistry?.auditContexts?.length||0,decisions:db.requirementLifecycle?.applicabilityDecisions?.length||0,links:db.requirementLifecycle?.auditRequirementLinks?.length||0,supersessions:db.requirementLifecycle?.supersessionLinks?.length||0,review:db.facilityRegistry?.auditContexts?.[0]?.reviewStatus}});
-  if(restoredLifecycle.contexts!==2||restoredLifecycle.decisions!==1||restoredLifecycle.links!==1||restoredLifecycle.supersessions!==1||restoredLifecycle.review!=="not-reviewed")throw new Error("Backup/restore round-trip did not preserve canonical facility context, applicability, draft-only link, supersession and unreviewed status: "+JSON.stringify(restoredLifecycle));
+  const restoredLifecycle=await page.evaluate(()=>{const db=JSON.parse(localStorage.getItem("fsco_offline_v1"));return {contexts:db.facilityRegistry?.auditContexts?.length||0,decisions:db.requirementLifecycle?.applicabilityDecisions?.length||0,links:db.requirementLifecycle?.auditRequirementLinks?.length||0,supersessions:db.requirementLifecycle?.supersessionLinks?.length||0,changeEvents:db.facilityRegistry?.changeEvents?.length||0,review:db.facilityRegistry?.auditContexts?.[0]?.reviewStatus}});
+  if(restoredLifecycle.contexts!==2||restoredLifecycle.decisions!==1||restoredLifecycle.links!==1||restoredLifecycle.supersessions!==1||restoredLifecycle.changeEvents!==4||restoredLifecycle.review!=="not-reviewed")throw new Error("Backup/restore round-trip did not preserve canonical facility context, applicability, draft-only link, supersession and unreviewed status: "+JSON.stringify(restoredLifecycle));
 
 
   await page.locator('[data-page="home"]').click();
