@@ -539,7 +539,7 @@ function renderRequirements(){
  const engine=window.FSARequirementEngine,records=Array.isArray(db.requirements)?db.requirements:[];
  if(!engine){$("#req-list").textContent="تعذر تحميل محرك المتطلبات.";return}
  const filtered=engine.filterRecords(records,{search:$("#req-search").value.trim()||globalFilters.search,sourceType:$("#req-source-filter").value,rights:$("#req-rights-filter").value,status:$("#req-status-filter").value});
- const labels={unverified:"غير متحقق", "metadata-verified":"بيانات المصدر متحققة","locator-verified":"رقم البند متحقق","source-review-required":"تحتاج مراجعة المصدر",superseded:"مستبدل",cleared:"الحقوق مقيّمة",restricted:"مقيد","permission-pending":"بانتظار الإذن",unknown:"غير معلوم","not-assessed":"لم يقيّم",demonstration:"توضيحي",draft:"مسودة","blocked-rights":"موقوف بسبب الحقوق","blocked-competence":"موقوف بسبب الكفاءة","approved-for-product":"مجاز للمنتج","internal-review":"مراجعة داخلية"};
+ const labels={unverified:"غير متحقق", "metadata-verified":"بيانات الناشر مسجلة فقط","locator-verified":"رقم البند متحقق","source-review-required":"تحتاج مراجعة المصدر",superseded:"مستبدل",cleared:"الحقوق مقيّمة",restricted:"مقيد","permission-pending":"بانتظار الإذن",unknown:"غير معلوم","not-assessed":"لم يقيّم",demonstration:"توضيحي",draft:"مسودة","blocked-rights":"موقوف بسبب الحقوق","blocked-competence":"موقوف بسبب الكفاءة","approved-for-product":"مجاز للمنتج","internal-review":"مراجعة داخلية"};
  $("#req-count").textContent="عرض "+filtered.length+" من "+records.length+" سجل";
  $("#req-list").innerHTML=filtered.map(r=>{
   const blockers=engine.publicationBlockers(r);
