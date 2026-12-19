@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="أَثَر — مُكوِّن مصباح ثلاثي الأبعاد بخيارات خامة وإضاءة.">
+<title>أَثَر — مُكوِّن المنتج</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1114;--panel:#141a1e;--ink:#f1eee7;--muted:#a8aaa5;--line:#ffffff20;--brass:#c9a878;--blue:#91a9b0}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.skip{position:absolute;top:12px;right:16px;z-index:10;transform:translateY(-160%);padding:10px;background:var(--ink);color:var(--bg)}
+.skip:focus{transform:translateY(0)}
+header{height:78px;padding:0 6vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:21px;letter-spacing:.02em}
+.brand small{display:block;direction:ltr;text-align:right;color:var(--brass);font:9px ui-monospace,monospace;letter-spacing:.2em}
+.meta{color:var(--brass);font:10px ui-monospace,monospace;letter-spacing:.15em;direction:ltr}
+main{min-height:calc(100svh - 78px);display:grid;grid-template-columns:minmax(340px, .88fr) minmax(0,1.12fr);direction:ltr}
+.visual{position:relative;min-height:690px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#26333a 0,#151e23 42%,#0d1114 78%)}
+#stage{position:absolute;inset:0}
+#stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.visual-copy{position:absolute;left:34px;bottom:34px;z-index:2;direction:ltr}
+.visual-copy strong{display:block;font:11px ui-monospace,monospace;letter-spacing:.18em;color:#d4c3a2}
+.visual-copy span{font-size:11px;color:#a9b1b1}
+.rotate-hint{position:absolute;top:28px;left:30px;z-index:2;font-size:11px;color:#b8c1c1;direction:ltr}
+.panel{direction:rtl;padding:clamp(30px,5vw,76px) clamp(24px,6vw,88px);display:flex;flex-direction:column;justify-content:center;max-width:720px}
+.panel h1{font-size:clamp(48px,6vw,82px);font-weight:450;line-height:1.1;margin:18px 0 12px}
+.lead{font-size:15px;color:var(--muted);line-height:2;max-width:480px;margin:0 0 34px}
+fieldset{border:0;border-top:1px solid var(--line);padding:22px 0 20px;margin:0}
+legend{padding:0 0 14px;font-size:13px;color:#d7d6d0}
+.options{display:flex;gap:10px;flex-wrap:wrap}
+.option{min-height:48px;min-width:110px;border:1px solid var(--line);background:#ffffff05;color:var(--ink);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
+.option[aria-pressed=true]{border-color:var(--brass);background:#c9a87816}
+.option small{font:9px ui-monospace,monospace;color:var(--muted);direction:ltr}
+.swatch{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid #ffffff55;flex:none}
+.finish-graphite{background:#303a40}.finish-brass{background:#a77b45}.finish-ivory{background:#d8d0bd}
+.light-warm{background:#ffb36b}.light-neutral{background:#ffe1b5}.light-cool{background:#c7e2ff}
+.summary{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.summary small{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}
+.price{font:clamp(28px,4vw,40px) ui-monospace,monospace;direction:ltr;color:var(--ink)}
+.currency{font-size:12px;color:var(--muted);margin-inline-start:6px}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.action{min-height:48px;padding:0 20px;border:1px solid var(--brass);background:var(--brass);color:#111;font-size:12px;cursor:pointer}
+.action.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+#status{position:fixed;right:18px;bottom:14px;z-index:8;color:var(--brass);font:9px ui-monospace,monospace;letter-spacing:.1em;direction:ltr}
+.fallback{display:none;margin-top:18px;padding:12px 14px;border:1px solid var(--brass);background:#1d2529;color:#e7e2d7;font-size:12px;line-height:1.8}
+.fallback.show{display:block}
+footer{padding:22px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:#8c928f;font:9px ui-monospace,monospace;letter-spacing:.1em;direction:ltr}
+@media(max-width:820px){
+ header{height:70px;padding:0 6vw}
+ main{grid-template-columns:1fr;grid-template-rows:minmax(360px,52svh) auto}
+ .visual{min-height:360px}
+ .panel{padding:36px 8vw 64px;max-width:none}
+ .panel h1{font-size:58px}
+ .lead{margin-bottom:20px}
+ .option{flex:1;min-width:calc(33.333% - 8px);padding:9px 10px;gap:8px}
+ .summary{padding:18px 0}
+ footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#config">تجاوز إلى خيارات المنتج</a>
+<header><a class="brand" href="#top" aria-label="أثر — بداية الصفحة">أَثَر <small>OBJECT STUDY / 08</small></a><span class="meta">DESIGN YOUR LIGHT</span></header>
+<main id="top">
+<section class="visual" aria-label="معاينة ثلاثية الأبعاد للمصباح">
+<div id="stage" aria-hidden="true"></div>
+<div class="rotate-hint">DRAG TO ROTATE · 3D PREVIEW</div>
+<div class="visual-copy"><strong>ATHAR / LAMP 01</strong><span>SCULPTED LIGHT · MODULAR FINISH</span></div>
+</section>
+<section class="panel" id="config" aria-labelledby="title">
+<div class="meta">THE OBJECT / CONFIGURATION 01</div>
+<h1 id="title">أَثَر</h1>
+<p class="lead">مصباح بتكوين هادئ وخطوط معمارية. غيّر الخامة ودرجة الإضاءة وشاهد الاختيارات على المجسّم مباشرة.</p>
+<fieldset>
+<legend>اختر تشطيب الهيكل</legend>
+<div class="options" role="group" aria-label="تشطيب الهيكل">
+<button class="option" type="button" data-finish="graphite" aria-pressed="true"><span class="swatch finish-graphite"></span>جرافيت</button>
+<button class="option" type="button" data-finish="brass" aria-pressed="false"><span class="swatch finish-brass"></span>نحاس معتّق</button>
+<button class="option" type="button" data-finish="ivory" aria-pressed="false"><span class="swatch finish-ivory"></span>عاجي خزفي</button>
+</div>
+</fieldset>
+<fieldset>
+<legend>درجة حرارة الإضاءة</legend>
+<div class="options" role="group" aria-label="درجة حرارة الإضاءة">
+<button class="option" type="button" data-light="warm" aria-pressed="true"><span class="swatch light-warm"></span>دافئ <small>2700K</small></button>
+<button class="option" type="button" data-light="neutral" aria-pressed="false"><span class="swatch light-neutral"></span>متوازن <small>3500K</small></button>
+<button class="option" type="button" data-light="cool" aria-pressed="false"><span class="swatch light-cool"></span>بارد <small>5000K</small></button>
+</div>
+</fieldset>
+<div class="summary" aria-live="polite">
+<div><small>السعر التقديري</small><strong class="price" id="price">890<span class="currency">ر.س</span></strong></div>
+<div><small>الاختيار الحالي</small><span id="selection">جرافيت · دافئ</span></div>
+</div>
+<div class="actions"><button class="action" id="reset" type="button">إعادة الاختيارات</button><button class="action secondary" id="rotate" type="button" aria-pressed="false">تدوير المعاينة</button></div>
+<div class="fallback" id="fallback" role="status">المعاينة ثلاثية الأبعاد غير متاحة في هذا المتصفح. تظل جميع خيارات المنتج والسعر قابلة للاستخدام.</div>
+</section>
+</main>
+<footer><span>ATHAR / INTERACTIVE PRODUCT STUDY</span><span>FORM · MATERIAL · LIGHT</span></footer>
+<span id="status" role="status" aria-live="polite">SCENE INITIALIZING</span>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import { createInitialState, selectFinish, selectLight, FINISHES, LIGHTS, getPrice, describeSelection } from './configurator-state.mjs';
+
+const stage=document.querySelector('#stage');
+const status=document.querySelector('#status');
+const fallback=document.querySelector('#fallback');
+const finishButtons=[...document.querySelectorAll('[data-finish]')];
+const lightButtons=[...document.querySelectorAll('[data-light]')];
+const priceNode=document.querySelector('#price');
+const selectionNode=document.querySelector('#selection');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let state=createInitialState();
+let renderer=null,scene=null,camera=null,root=null,finishMaterial=null,shadeMaterial=null,bulbMaterial=null,bulbLight=null;
+let resizeObserver=null,intersectionObserver=null,disposed=false,dragging=false,lastX=0,renderCount=0;
+const resources=new Set();
+const listeners=[];
+const track=resource=>{resources.add(resource);return resource;};
+function listen(target,type,handler,options){target.addEventListener(type,handler,options);listeners.push(()=>target.removeEventListener(type,handler,options));}
+function render(){if(renderer&&!disposed&&scene&&camera){renderer.render(scene,camera);renderCount++;}}
+function showFallback(message){fallback.classList.add('show');status.textContent=message;}
+function applyState(){
+ const finish=FINISHES[state.finish],light=LIGHTS[state.light];
+ if(finishMaterial){finishMaterial.color.setHex(finish.color);finishMaterial.needsUpdate=true;}
+ if(shadeMaterial){shadeMaterial.color.setHex(finish.color);shadeMaterial.needsUpdate=true;}
+ if(bulbMaterial){bulbMaterial.emissive.setHex(light.color);bulbMaterial.needsUpdate=true;}
+ if(bulbLight)bulbLight.color.setHex(light.color);
+ finishButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.finish===state.finish)));
+ lightButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.light===state.light)));
+ const summary=describeSelection(state);
+ priceNode.innerHTML=summary.price+'<span class="currency">ر.س</span>';
+ selectionNode.textContent=summary.finish+' · '+summary.light;
+ status.textContent='CONFIG · '+state.finish.toUpperCase()+' / '+state.light.toUpperCase();
+ render();
+}
+function buildScene(){
+ scene=new THREE.Scene();
+ camera=new THREE.PerspectiveCamera(34,1,.1,50);
+ camera.position.set(4.2,3.1,6.2);
+ camera.lookAt(0,1.65,0);
+ renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.setClearColor(0x000000,0);
+ stage.appendChild(renderer.domElement);
+ renderer.domElement.setAttribute('aria-hidden','true');
+ renderer.domElement.setAttribute('tabindex','-1');
+ scene.add(new THREE.HemisphereLight(0xe4edf0,0x263139,2.0));
+ const key=new THREE.DirectionalLight(0xffe0b8,3.1);key.position.set(4,6,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x88a9b8,1.8);rim.position.set(-4,3,-3);scene.add(rim);
+ bulbLight=new THREE.PointLight(LIGHTS[state.light].color,22,7,2);bulbLight.position.set(0,2.7,0);scene.add(bulbLight);
+ root=new THREE.Group();scene.add(root);
+ finishMaterial=track(new THREE.MeshStandardMaterial({color:FINISHES[state.finish].color,metalness:.72,roughness:.31}));
+ shadeMaterial=track(new THREE.MeshStandardMaterial({color:FINISHES[state.finish].color,metalness:.55,roughness:.38,side:THREE.DoubleSide}));
+ bulbMaterial=track(new THREE.MeshStandardMaterial({color:0xffffff,emissive:LIGHTS[state.light].color,emissiveIntensity:2.1,roughness:.2}));
+ const base= new THREE.Mesh(track(new THREE.CylinderGeometry(.76,.82,.18,64)),finishMaterial);base.position.y=.12;root.add(base);
+ const foot=new THREE.Mesh(track(new THREE.CylinderGeometry(.25,.32,.16,48)),finishMaterial);foot.position.y=.28;root.add(foot);
+ const stem=new THREE.Mesh(track(new THREE.CylinderGeometry(.075,.09,2.1,32)),finishMaterial);stem.position.y=1.4;root.add(stem);
+ const collar=new THREE.Mesh(track(new THREE.TorusGeometry(.11,.035,12,40)),finishMaterial);collar.rotation.x=Math.PI/2;collar.position.y=2.42;root.add(collar);
+ const shade=new THREE.Mesh(track(new THREE.CylinderGeometry(.42,.72,.68,64,1,true)),shadeMaterial);shade.position.y=2.77;root.add(shade);
+ const inner=new THREE.Mesh(track(new THREE.CylinderGeometry(.39,.68,.035,64)),new THREE.MeshStandardMaterial({color:0x40362b,metalness:.25,roughness:.55}));inner.position.y=2.43;root.add(inner);resources.add(inner.material);
+ const bulb=new THREE.Mesh(track(new THREE.SphereGeometry(.16,24,16)),bulbMaterial);bulb.position.y=2.52;root.add(bulb);
+ const floorMat=track(new THREE.MeshStandardMaterial({color:0x263138,roughness:.9,metalness:.05}));
+ const floor=new THREE.Mesh(track(new THREE.CircleGeometry(3.8,64)),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=.015;scene.add(floor);
+ const ringMat=track(new THREE.MeshBasicMaterial({color:0x8fa6ad,transparent:true,opacity:.24}));
+ const ring=new THREE.Mesh(track(new THREE.TorusGeometry(1.65,.006,6,120)),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=.025;scene.add(ring);
+ const resize=()=>{if(!renderer||disposed)return;const rect=stage.getBoundingClientRect();const width=Math.max(1,rect.width),height=Math.max(1,rect.height);camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height,false);render();};
+ resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);resize();
+ const contextLost=event=>{event.preventDefault();showFallback('WEBGL CONTEXT LOST · CONTROLS AVAILABLE');};
+ listen(renderer.domElement,'webglcontextlost',contextLost,false);
+ listen(renderer.domElement,'pointerdown',onPointerDown);
+ listen(renderer.domElement,'pointermove',onPointerMove);
+ listen(renderer.domElement,'pointerup',onPointerUp);
+ listen(renderer.domElement,'pointercancel',onPointerUp);
+ listen(renderer.domElement,'lostpointercapture',onPointerUp);
+ intersectionObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))render();});
+ intersectionObserver.observe(stage);
+ status.textContent='SCENE READY';
+}
+function onPointerDown(event){if(disposed||!root)return;dragging=true;lastX=event.clientX;renderer?.domElement.setPointerCapture?.(event.pointerId);}
+function onPointerMove(event){if(!dragging||!root)return;const dx=event.clientX-lastX;lastX=event.clientX;root.rotation.y+=dx*.008;render();}
+function onPointerUp(){dragging=false;}
+function dispose(){
+ if(disposed)return;
+ disposed=true;dragging=false;
+ resizeObserver?.disconnect();intersectionObserver?.disconnect();
+ listeners.splice(0).forEach(remove=>remove());
+ if(renderer){renderer.setAnimationLoop(null);renderer.dispose();renderer.domElement.remove();}
+ for(const resource of resources){try{resource.dispose?.();}catch{}}
+ resources.clear();
+ status.textContent='SCENE DISPOSED';
+}
+window.__p08Debug=()=>({disposed,renderCount,resourceCount:resources.size,hasCanvas:!!stage.querySelector('canvas'),state:{...state}});
+window.addEventListener('pagehide',dispose,{once:true});
+finishButtons.forEach(button=>listen(button,'click',()=>{state=selectFinish(state,button.dataset.finish);applyState();}));
+lightButtons.forEach(button=>listen(button,'click',()=>{state=selectLight(state,button.dataset.light);applyState();}));
+listen(document.querySelector('#reset'),'click',()=>{state=createInitialState();if(root)root.rotation.y=0;applyState();});
+listen(document.querySelector('#rotate'),'click',event=>{const button=event.currentTarget;const active=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(active));if(root){root.rotation.y=active?-.42:0;render();}status.textContent=active?'VIEW · ALTERNATE':'VIEW · FRONT';});
+try{buildScene();applyState();}catch(error){console.error(error);showFallback('WEBGL UNAVAILABLE · CONFIGURATOR ACTIVE');}
+</script>
+</body>
+</html>
