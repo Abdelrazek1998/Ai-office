@@ -821,8 +821,7 @@ $("#cancel-import").onclick=()=>{pendingImport=null;$("#import-preview").hidden=
 initGlobalFilters();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 window.addEventListener("online",()=>$("#offline-state").textContent="متصل");window.addEventListener("offline",()=>$("#offline-state").textContent="أوفلاين");
-const factoryNotes={receive:"الاستلام: مثال للتحقق من حالة المركبة، سلامة العبوات، درجات الحرارة عند انطباقها، ومطابقة بيانات المورد والمستندات. تُحدد الحدود وفق مواصفة المنتج وخطة المنشأة.",process:"المعالجة: مثال لمراجعة تدفق المنتج، التحكم في الزمن والحرارة، الفصل ومنع التلوث التبادلي. لا تُعد هذه القيم حدودًا حرجة معتمدة.",pack:"التعبئة: مثال للتحقق من سلامة مواد التعبئة، صحة الملصق والترميز، إدارة مسببات الحساسية، وكفاءة كشف الأجسام الغريبة عند انطباقه."};
-$$("[data-factory-zone]").forEach(btn=>btn.addEventListener("click",()=>{const tip=$("#factory-tip");const active=btn.getAttribute("aria-pressed")==="true";$$("[data-factory-zone]").forEach(x=>x.setAttribute("aria-pressed","false"));if(active){tip.hidden=true;tip.textContent="";return;}btn.setAttribute("aria-pressed","true");tip.textContent=factoryNotes[btn.dataset.factoryZone]||"ملاحظة توضيحية.";tip.hidden=false;}));
+if(active){tip.hidden=true;tip.textContent="";return;}btn.setAttribute("aria-pressed","true");tip.textContent=factoryNotes[btn.dataset.factoryZone]||"ملاحظة توضيحية.";tip.hidden=false;}));
 let validationErrorId=0;
 function clearFieldError(field){
  if(!field||!field.validity||!field.validity.valid)return;
