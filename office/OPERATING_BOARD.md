@@ -734,3 +734,14 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - Latest text-like coverage: **548/548 files**, zero read errors, 144 overlapping lexical matches: obsolete URL 8, obsolete PDF filename 9, Codex DOI 26, CXC identifier 80, suspect locator 19.11.3 = 21.
 - No additional obsolete workspace URL match was introduced by the Cycle 170 closeout documents. D19 remains OPEN for deployed runtime, browser cache, LocalStorage, binary assets and external copies.
 - This is supplementary evidence and does not alter the Cycle 170 GM disposition or release hold.
+
+
+## Food Safety Atlas — Cycle 180 update (2026-12-19)
+**Status:** CONTROLLED BUILD IN PROGRESS — RELEASE HOLD.
+- Cycle 170 is closed under GM-C01-01-170-10; Cycle 180 remains limited to reversible work on `rebuild/consulting-app-from-zero`.
+- Step 01: exact-head baseline and canonical organization/facility/scope/product/process/line model plan recorded.
+- Step 02: facility registry engine/schema and bounded smoke tests added; local DB normalization, script loading, offline cache v66 and CI workflow updated.
+- CI run 392 (`50440924478`) was QUEUED at last verified readback; no test PASS is claimed. Prior attempts were cancelled before test execution.
+- Legacy audits are not auto-promoted to verified master entities. The registry is local/editable and has no authentication or tamper-proof guarantees.
+- Next: canonical applicability references and audit-context snapshots, then Arabic RTL master-data UI; complete lifecycle/backup/security/accessibility gates remain open.
+- No main changes, merge, deployment, Pages settings, spending, external services, credentials, permissions or normative catalogue promotion.
