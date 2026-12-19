@@ -23,3 +23,8 @@
 ## IVV-01 disposition
 
 **ACCEPT FOR INDEPENDENT REVIEW WITH REWORK ITEMS.** All 30 cases remain NOT RUN. No quality or security clearance.
+
+
+## Follow-up readback — 39 sink-specific subcases
+
+QAA-01 split the broad T-SEC-001 into 39 stable sink-specific subcases: 21 canonical consulting app sinks, 10 general app sinks and 8 prototype sinks. Source line references are tied to baseline commit 14688fdf0c3417498b076168b4001acb1aebb2c3 and must be re-resolved at execution commit. This satisfies the test-design decomposition request; all subcases remain NOT RUN.
