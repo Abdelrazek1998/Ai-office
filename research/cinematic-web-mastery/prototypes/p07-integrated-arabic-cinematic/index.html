@@ -25,7 +25,7 @@ nav{display:flex;gap:28px;color:var(--muted);font-size:12px}
 nav a:hover{color:var(--ink)}
 .meta{font:10px ui-monospace,monospace;letter-spacing:.16em;color:var(--brass);direction:ltr}
 .hero{min-height:calc(100svh - 82px);display:flex;align-items:center;padding:9vh 10vw 12vh}
-.hero-copy{width:min(520px,48%);margin-right:auto}
+.hero-copy{width:min(520px,48%);margin:0}
 .hero h1{font-size:clamp(76px,12vw,156px);font-weight:500;line-height:.95;letter-spacing:-.07em;margin:22px 0 28px}
 .hero .lead{max-width:430px;font-size:clamp(16px,1.6vw,19px);line-height:2;color:#c4c0b7}
 .hero .sub{font-size:11px;color:var(--muted);margin-top:30px}
@@ -37,9 +37,9 @@ nav a:hover{color:var(--ink)}
 .section-inner{max-width:620px}
 .section h2{font-size:clamp(42px,6.5vw,82px);font-weight:450;line-height:1.15;letter-spacing:-.045em;margin:20px 0}
 .section p{color:var(--muted);font-size:15px;line-height:2;max-width:460px}
-.materials{min-height:80svh;grid-template-columns:1fr 1fr;gap:6vw}
-.materials .section-inner{grid-column:2}
-.materials .choices{grid-column:1;grid-row:1;display:grid;gap:10px;align-content:center}
+.materials{min-height:80svh;grid-template-columns:1fr 1fr;gap:6vw;direction:ltr}
+.materials .section-inner{grid-column:2;direction:rtl}
+.materials .choices{grid-column:1;grid-row:1;display:grid;gap:10px;align-content:center;direction:rtl}
 .choice{display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:right;padding:18px 20px;border:1px solid var(--line);background:#ffffff05;color:var(--ink);cursor:pointer}
 .choice[aria-pressed=true]{border-color:var(--brass);background:#c9ad7c16}
 .choice small{font:9px ui-monospace,monospace;color:var(--muted);direction:ltr}
@@ -53,7 +53,7 @@ nav a:hover{color:var(--ink)}
 .visit .section-inner{max-width:680px}
 footer{padding:26px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#8c8b86;font:9px ui-monospace,monospace;letter-spacing:.1em;direction:ltr}
 #status{position:fixed;z-index:4;bottom:22px;left:5vw;color:var(--brass);font:9px ui-monospace,monospace;letter-spacing:.12em;direction:ltr}
-.fallback{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:30px;background:#0b1117f2;text-align:center;line-height:2;color:var(--ink)}
+.fallback{position:fixed;inset:auto 5vw 48px;z-index:10;display:none;place-items:center;padding:14px 18px;background:#17212bea;border:1px solid var(--brass);text-align:center;line-height:1.8;color:var(--ink)}
 .fallback.show{display:grid}
 @media(max-width:760px){
  header{height:auto;min-height:74px;padding:14px 6vw;align-items:flex-start;gap:16px;flex-direction:column}
@@ -109,7 +109,8 @@ footer{padding:26px 6vw;border-top:1px solid var(--line);display:flex;justify-co
 <button class="choice" type="button" data-material="bronze" aria-pressed="false"><span>النحاس</span><small>03 / PATINA</small></button>
 </div>
 </section>
-<section class="chapter" id="story" aria-labelledby="chapter-one">
+<div id="story">
+<section class="chapter" aria-labelledby="chapter-one">
 <div class="section-inner">
 <div class="chapter-index">CHAPTER 01 · ORIGIN</div>
 <h2 id="chapter-one">كل أثر يبدأ من نقطة.</h2>
@@ -130,6 +131,7 @@ footer{padding:26px 6vw;border-top:1px solid var(--line);display:flex;justify-co
 <p>لا تنتهي الحكاية عند المجسّم؛ بل عند المعنى الذي يحمله كل تفصيلٍ إلى ذاكرة من يراه.</p>
 </div>
 </section>
+</div>
 <section class="visit" id="visit" aria-labelledby="visit-title">
 <div class="section-inner">
 <div class="meta">THE VISIT · 01</div>
