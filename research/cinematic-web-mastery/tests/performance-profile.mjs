@@ -24,8 +24,9 @@ await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
 await mkdir('artifacts/performance',{recursive:true});
 const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
 const results=[];
+const profiles=[...cases,['P01 hero low pixel budget','/p01-threejs-hero/index.html?quality=low']];
 try{
- for(const [name,path] of cases){
+ for(const [name,path] of profiles){
   const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
