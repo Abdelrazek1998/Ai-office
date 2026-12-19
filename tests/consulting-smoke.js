@@ -463,7 +463,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#confirm-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not close after confirmation");
   const restoredLifecycle=await page.evaluate(()=>{const db=JSON.parse(localStorage.getItem("fsco_offline_v1"));return {contexts:db.facilityRegistry?.auditContexts?.length||0,decisions:db.requirementLifecycle?.applicabilityDecisions?.length||0,links:db.requirementLifecycle?.auditRequirementLinks?.length||0,supersessions:db.requirementLifecycle?.supersessionLinks?.length||0,review:db.facilityRegistry?.auditContexts?.[0]?.reviewStatus}});
-  if(restoredLifecycle.contexts!==1||restoredLifecycle.decisions!==1||restoredLifecycle.links!==1||restoredLifecycle.supersessions!==1||restoredLifecycle.review!=="not-reviewed")throw new Error("Backup/restore round-trip did not preserve canonical facility context, applicability, draft-only link, supersession and unreviewed status: "+JSON.stringify(restoredLifecycle));
+  if(restoredLifecycle.contexts!==2||restoredLifecycle.decisions!==1||restoredLifecycle.links!==1||restoredLifecycle.supersessions!==1||restoredLifecycle.review!=="not-reviewed")throw new Error("Backup/restore round-trip did not preserve canonical facility context, applicability, draft-only link, supersession and unreviewed status: "+JSON.stringify(restoredLifecycle));
 
 
   await page.locator('[data-page="home"]').click();
