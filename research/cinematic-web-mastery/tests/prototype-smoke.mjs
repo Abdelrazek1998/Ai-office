@@ -158,6 +158,40 @@ try {
   } finally {
     await fallbackBrowser.close();
   }
+
+  // Inject a real WebGL context-loss event and verify each prototype's visible fallback.
+  for (const item of cases) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
+    if (!response?.ok()) fail(item.name + ' context-loss HTTP', 'HTTP response was not successful');
+    await page.waitForSelector('canvas', { timeout: 15000 }).catch(e => fail(item.name + ' context-loss canvas', e));
+    const lost = await page.locator('canvas').first().evaluate(canvas => {
+      const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+      const extension = gl?.getExtension('WEBGL_lose_context');
+      if (!extension) return false;
+      extension.loseContext();
+      return true;
+    }).catch(() => false);
+    if (!lost) {
+      fail(item.name + ' context-loss injection', 'WEBGL_lose_context extension unavailable');
+    } else {
+      const fallbackSelector = item.name === 'P01 hero' ? '#fallback.visible' : '#fallback.show';
+      await page.waitForSelector(fallbackSelector, { timeout: 5000 }).catch(e => fail(item.name + ' context-loss fallback', e));
+      if (!(await page.locator('h1').first().isVisible())) fail(item.name + ' context-loss semantic content', 'Heading disappeared after context loss');
+      if (item.name === 'P05 raycaster selection') {
+        await page.locator('#select-1').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('#select-1').getAttribute('aria-pressed') !== 'true') fail('P05 context-loss controls', 'Keyboard selection stopped after context loss');
+      }
+      if (item.name === 'P06 Arabic RTL composition') {
+        await page.locator('#view-orbit').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('#view-orbit').getAttribute('aria-pressed') !== 'true') fail('P06 context-loss controls', 'RTL view selection stopped after context loss');
+      }
+    }
+    await page.close();
+    console.log(lost ? 'PASS:' : 'FAIL:', item.name, 'WebGL context-loss fallback');
+  }
 } catch (error) {
   fail('Harness execution', error);
 } finally {
