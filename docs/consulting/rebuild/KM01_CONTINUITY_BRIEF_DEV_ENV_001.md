@@ -742,7 +742,7 @@ No normative clause, crosswalk, applicability decision, audit criterion, site ca
 - Last known branch commit before continuity/board update: `12db2faec5706f08b824ec0eecb1a6ca551fca24`.
 - Operating Board restored from the pre-update full file and appended with Cycle 130 closeout; update commit: `b2f539d98ba1c10b9adc7c0b794df0fd2ccf5076`.
 - No main changes, merge, deployment, Pages setting, account, permission, connector or live replacement.
-- The Operating Board file was restored after an intermediate truncated update attempt; the final update uses the full pre-update file content and appends the Cycle 130 section. Final readback is required.
+- The Operating Board file was restored from the full pre-update file and appended with Cycle 130 closeout. Final readback verified: 69,025 characters; original board history retained and Cycle 130 closeout appears at the end. Final board status correction commit: `275dfed33cc7bb4471cafa343e23c370bf04068d`.
 
 ## 7. Next action
 
