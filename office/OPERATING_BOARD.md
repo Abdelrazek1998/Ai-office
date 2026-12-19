@@ -619,3 +619,30 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **Next:** Cycle 140 Step 01 — complete FSSC BoS #4 and Codex Section 19 locators, rights decision and competence/source monitoring, with whole-product balance.
 - **Open defects:** C100-D01..D10, C120-D11..D15, C130-D16..D18 remain open.
 - **Hard holds:** no app source/schema/catalogue changes, no normative promotion, no downloads/installs/tests/hosted CI, no paid services/billing, no account/security/permission/secret/Pages/connector changes, no main/unrelated branch changes, merge, deployment or live replacement.
+
+
+---
+
+## C01-01 Cycle 140 / Step 10 — 2026-12-19
+
+- **PM-01:** Cycle 140 plan maintained whole-product workstreams and exact-source objectives; PCH challenge recorded.
+- **HR-01:** 11 work assignments; owner/manager/reviewer identifiers distinct. Actual professional competence remains NOT ESTABLISHED.
+- **FSSC:** official December 2026 BoS Decision #4 continuation verified across printed pages 2–3. Main-site wholesale FI requirement, Scheme/Annex 1 exclusion condition, and separate-location FI certification option recorded. Mandatory; decision 09 Dec 2026; effective 01 May 2027; transition 4.5 months. Site-specific applicability NOT ASSESSED.
+- **Codex:** canonical Rome 2023 publication is FAO Open Knowledge PDF DOI 10.4060/cc6125en. Section 19 locator map corrected: 19.1–19.12 are the 12 HACCP steps; 19.12 is documentation/records; 19.13 is training. Annex I–IV pages 44–47.
+- **Codex correction:** Cycle 130 workspace-PDF source locator map is historical and superseded where it conflicts with Rome 2023. C140-D19 records the correction; downstream-use audit remains OPEN.
+- **Codex rights:** official 2023 copyright page states CC BY-NC-SA 3.0 IGO. No commercial reproduction/adaptation/embedding without written permission; link/cite and independently authored summaries only.
+- **Source monitoring:** manual monthly review proposed; no scheduled automation configured.
+- **Operations:** source change and FI scope impact requirements documented; site facts, certification scope and drills absent.
+- **Data:** source lineage and historical audit snapshot requirements documented; no schema/restore implementation.
+- **Security:** C100-D02/D03 remain OPEN; SECURITY HOLD.
+- **UX/A11Y:** citation freshness and stale-state requirements documented; no UI/accessibility validation.
+- **Analytics:** C100-D01 remains OPEN; no freshness/compliance KPI populated.
+- **QA/DevOps:** QA NOT RUN; runtime, dependency licence and zero-cost hosted CI not verified.
+- **Inspectors Step 05:** CONDITIONAL PASS TO PM RECONCILIATION.
+- **PM Step 06 / OP Step 07 / IVV-IA Step 08:** documentary review only; limitations retained.
+- **Inspectors Step 09:** CONDITIONAL PASS TO BOARD HEARING; security/QA HOLD dissent retained.
+- **Board Step 10:** all required virtual role positions heard; dissent preserved; no claim of human attendance.
+- **GM-01:** GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_140_STEP10.md — ACCEPT WITH LIMITATIONS; implementation HOLD.
+- **Defects:** C130-D16 CLOSED for source locator only; D17 CLOSED for Rome 2023 locator map only; D18 CLOSED as internal conservative rights decision. C140-D19 corrected/documented, downstream-use audit OPEN. C100-D01..D10 and C120-D11..D15 remain OPEN.
+- **Next:** Cycle 150 Step 01 — downstream-use audit for C140-D19, ISO/BRCGS rights boundaries, source archive/hash feasibility, source monitoring and competence evidence, while maintaining whole-product balance.
+- **Hard holds:** no app source/schema/catalogue changes, no normative promotion, no downloads/installs/tests/hosted CI, no paid services/billing, no account/security/permission/secret/Pages/connector changes, no main/unrelated branch changes, merge, deployment or live replacement.
