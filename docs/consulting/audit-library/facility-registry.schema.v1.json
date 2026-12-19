@@ -351,7 +351,8 @@
         "snapshot",
         "capturedAt",
         "reviewStatus",
-        "integrityMode"
+        "integrityMode",
+        "scopeBasis"
       ],
       "properties": {
         "contextId": {
@@ -372,7 +373,10 @@
         },
         "scopeBasis": {
           "type": "string",
-          "enum": ["facility-wide", "registered-scope"]
+          "enum": [
+            "facility-wide",
+            "registered-scope"
+          ]
         },
         "productIds": {
           "type": "array",
