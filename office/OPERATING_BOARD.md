@@ -745,3 +745,9 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - Legacy audits are not auto-promoted to verified master entities. The registry is local/editable and has no authentication or tamper-proof guarantees.
 - Next: canonical applicability references and audit-context snapshots, then Arabic RTL master-data UI; complete lifecycle/backup/security/accessibility gates remain open.
 - No main changes, merge, deployment, Pages settings, spending, external services, credentials, permissions or normative catalogue promotion.
+
+
+### Cycle 180 Step 02 quality-gate correction
+- Run 392 (`50440924478`) failed at JavaScript syntax validation due to malformed line separators in the newly added duplicate-ID test; no subsequent smoke, D19 or browser tests ran.
+- Test source corrected in commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
+- Run 393 (`50441020396`) remained in progress at last readback; do not accept Step 02 QA until successful exact-HEAD verification.
