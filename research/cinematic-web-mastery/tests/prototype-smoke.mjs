@@ -8,7 +8,8 @@ const cases = [
   { name: 'P01 hero', path: '/p01-threejs-hero/index.html', heading: 'Form follows' },
   { name: 'P02 scroll sequence', path: '/p02-scroll-directed-3d/index.html', heading: 'Every world' },
   { name: 'P03 GLSL transition', path: '/p03-glsl-image-transition/index.html', heading: 'One image dissolves' },
-  { name: 'P04 particle field', path: '/p04-fixed-step-particles/index.html', heading: 'Order inside' }
+  { name: 'P04 particle field', path: '/p04-fixed-step-particles/index.html', heading: 'Order inside' },
+  { name: 'P05 raycaster selection', path: '/p05-raycaster-accessible-selection/index.html', heading: 'Choose what catches' }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
@@ -53,7 +54,7 @@ try {
         if ((await page.locator('#readout').innerText()).trim() !== '100%') fail('P03 readout ' + viewport.width, 'Output did not update');
         await page.keyboard.press('Home');
         if (await slider.inputValue() !== '0') fail('P03 keyboard Home ' + viewport.width, 'Slider did not return to 0');
-      } else {
+      } else if (item.name === 'P04 particle field') {
         await page.waitForFunction(() => ['FIELD READY','FIELD ACTIVE'].includes(document.querySelector('#status')?.textContent) || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P04 initialization ' + viewport.width, e));
         const toggle = page.locator('#toggle');
         if (await toggle.isEnabled()) {
@@ -62,6 +63,19 @@ try {
           await toggle.click();
           if ((await toggle.innerText()).trim() !== 'Pause field') fail('P04 resume control ' + viewport.width, 'Resume action did not restore control label');
         }
+      } else {
+        await page.waitForFunction(() => document.querySelector('#scene canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P05 initialization ' + viewport.width, e));
+        const canvas = page.locator('#scene canvas');
+        if (await canvas.count()) {
+          const bounds = await canvas.boundingBox();
+          await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+          await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('SIGNAL 2 · POINTER'), null, { timeout: 5000 }).catch(e => fail('P05 pointer raycast ' + viewport.width, e));
+        }
+        const first = page.locator('#select-1');
+        await first.focus();
+        await page.keyboard.press('Enter');
+        if (await first.getAttribute('aria-pressed') !== 'true') fail('P05 keyboard selection ' + viewport.width, 'Keyboard selection did not set aria-pressed');
+        if (!(await page.locator('#status').innerText()).includes('SIGNAL 1')) fail('P05 selection feedback ' + viewport.width, 'Selection status did not update');
       }
       if (pageErrors.length) fail(item.name + ' runtime errors ' + viewport.width, pageErrors.join(' | '));
       await page.close();
@@ -105,6 +119,10 @@ try {
         }
       } else if (item.name === 'P04 particle field' && !(await page.locator('#toggle').isDisabled())) {
         fail('P04 no-WebGL control state', 'Motion control should be disabled when WebGL is unavailable');
+      } else if (item.name === 'P05 raycaster selection') {
+        await page.locator('#select-2').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('#select-2').getAttribute('aria-pressed') !== 'true') fail('P05 no-WebGL keyboard control', 'Selection button did not work without WebGL');
       }
       await page.close();
       console.log('PASS:', item.name, 'WebGL-disabled fallback');
