@@ -405,3 +405,18 @@ Nothing in this section is marked complete until an independently runnable proto
 ## 7. Change log
 
 - **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero, P02 scroll-directed 3D, and P03 GLSL image-transition prototypes, plus a branch-scoped Playwright smoke harness. Source review corrected P01 observer/pointer cleanup and P03 input-listener cleanup. The first browser workflow run was queued and had not completed at log time; prototypes remain unverified.
+
+
+---
+
+## 7. Browser smoke run 50451035506 — 2026-12-19
+
+- **Environment:** GitHub Actions, Ubuntu 24.04.5, Node 22.23.5, Playwright 1.56.1, Chromium 141 with SwiftShader; viewport matrix 1440×900 and 390×844.
+- **Runner setup:** PASS. Pinning the runner to Ubuntu 24.04 resolved the earlier Playwright/Ubuntu 26.04 incompatibility. Chromium installation completed.
+- **P02:** PASS at both viewports. Semantic heading, readiness/fallback detection, and final chapter native-scroll visibility passed.
+- **P03:** PASS at both viewports in the WebGL-enabled path. Slider keyboard End/Home and output synchronization passed.
+- **P01:** The page completed the harness iteration at both viewports, but the initialization assertion timed out twice. Root cause: the test required `SCENE READY`, while the implementation reports `SCENE ACTIVE` after its IntersectionObserver starts the render loop. This is a test-contract mismatch, not evidence of a rendering failure. The assertion is corrected to accept `SCENE ACTIVE`, `REDUCED MOTION`, or the explicit fallback.
+- **Overall run:** FAIL, 2 assertion failures, both from the same P01 status mismatch. Do not label the suite green yet.
+- **Hardening action:** Move P03 slider input handling outside the WebGL initialization `try` path. This preserves a functional keyboard-operable control and truthful numeric readout if renderer/shader initialization fails; the shader uniform is updated only when the material exists.
+- **Evidence boundary:** SwiftShader is software-rendered browser automation, not a physical GPU or real phone test. No FPS, GPU-memory, physical mobile, screen-reader, or context-restoration claim is made.
+- **Next gate:** rerun the browser matrix after these changes; inspect logs. If green, add explicit WebGL failure-path and reduced-motion tests before starting the particle-simulation exercise.
