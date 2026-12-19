@@ -441,3 +441,15 @@ Nothing in this section is marked complete until an independently runnable proto
 - **What this proves:** browser navigation, semantic heading presence, scene initialization/fallback readiness, P02 final-chapter native scroll visibility, P03 keyboard endpoints/readout, and absence of captured page errors in this Chromium/SwiftShader matrix.
 - **What it does not prove:** visual design quality, screenshot regression, WCAG/axe compliance, screen-reader behavior, real GPU performance, real mobile-device behavior, context-loss recovery, or memory stability. Those remain separate acceptance gates.
 - **Decision:** P01–P03 are now **SMOKE-TESTED**, not professionally validated or production-ready. Next: strengthen failure-path/reduced-motion/accessibility tests, then begin P04/P06 only after those gates are defined.
+
+
+## 10. Expanded resilience smoke run 50451358965 — PASS
+
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451358965
+- **Commit tested:** `37ff7b5ca091d8b108e33b85dc59b09a15ebe910`.
+- **Baseline matrix:** P01/P02/P03 passed at 1440×900 and 390×844 (6 checks).
+- **Reduced motion:** P01 static-scene state and P02 reduced-motion state passed (2 checks). P01 now renders one frame rather than leaving a perpetual animation loop running when reduced motion is requested; resize redraws the static frame.
+- **Forced WebGL-disabled mode:** all three prototypes displayed their fallback and retained semantic heading content (3 checks). P03's slider remained keyboard-operable and its output updated to 100% without WebGL.
+- **Total:** 11 explicit checks passed; harness ended with `All cinematic prototype smoke checks passed.`
+- **Limitations remain:** This is automated Chromium + SwiftShader validation. It does not replace visual screenshot review, WCAG/axe and screen-reader tests, real-device GPU profiling, real mobile touch testing, or WebGL context-loss restoration/recovery. The prototypes intentionally display a reload/fallback message rather than claiming context restoration.
+- **Status decision:** P01–P03 have baseline, reduced-motion, and forced-WebGL-failure smoke coverage. They remain practice prototypes, not certified accessible, performance-validated, or production-ready.
