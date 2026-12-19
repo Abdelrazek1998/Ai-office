@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Practice 03 — GLSL image transition</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--fg:#f3f0e9;--muted:#aaa69d;--accent:#d0ad7b}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif}
+main{width:min(1120px,90vw);margin:auto;padding:8vh 0 10vh}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+h1{font-weight:450;letter-spacing:-.065em;line-height:.95;font-size:clamp(44px,7vw,86px);max-width:760px;margin:22px 0}
+.intro{color:var(--muted);max-width:560px;line-height:1.8}
+.frame{position:relative;margin:44px 0 22px;aspect-ratio:16/9;min-height:260px;overflow:hidden;background:#171b23;border:1px solid #ffffff20}
+#stage{position:absolute;inset:0}#stage canvas{width:100%;height:100%;display:block}
+.fallback{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;background:linear-gradient(135deg,#1c2833,#4a3028);color:white}.fallback.show{display:grid}
+.controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;color:var(--muted);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.readout{font:11px ui-monospace,monospace;color:var(--accent);min-width:4ch;text-align:right}
+.help{color:#85827a;font-size:12px;line-height:1.7;margin-top:18px}
+@media(max-width:600px){main{padding-top:7vh}.frame{aspect-ratio:4/5;min-height:360px}.controls{grid-template-columns:1fr auto}.controls label{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Creative development study · 003</div>
+<h1>One image dissolves into another.</h1>
+<p class="intro">A procedural transition study. Move the control to reveal how UV distortion, a threshold mask, and a soft edge can create a directional visual change.</p>
+<section class="frame" aria-label="Interactive shader transition preview">
+<div id="stage" aria-hidden="true"></div>
+<div class="fallback" id="fallback" role="status">The WebGL preview is unavailable. The transition control remains documented below; the essential explanation is still available.</div>
+</section>
+<div class="controls">
+<label for="progress">Transition progress</label>
+<input id="progress" type="range" min="0" max="100" value="0" step="1" aria-describedby="help">
+<output class="readout" id="readout" for="progress">0%</output>
+</div>
+<p class="help" id="help">Keyboard: focus the slider and use Left/Right arrows; Home and End jump to either image. The slider is the accessible control for the canvas effect.</p>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+const host=document.querySelector('#stage'),fallback=document.querySelector('#fallback');
+const slider=document.querySelector('#progress'),readout=document.querySelector('#readout');
+let renderer,scene,camera,material,geometry,mesh,resizeObserver,textureA,textureB;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function makeTexture(kind){
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=576;
+ const ctx=canvas.getContext('2d');
+ if(kind===0){
+  const g=ctx.createLinearGradient(0,0,1024,576);g.addColorStop(0,'#182a3c');g.addColorStop(.48,'#526b70');g.addColorStop(1,'#d2a878');ctx.fillStyle=g;ctx.fillRect(0,0,1024,576);
+  for(let i=0;i<18;i++){ctx.fillStyle='rgba(226,213,185,'+(0.025+i*.001)+')';ctx.beginPath();ctx.arc(120+i*47,100+(i%5)*75,18+(i%4)*14,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='rgba(5,12,20,.35)';ctx.fillRect(0,390,1024,186);
+ }else{
+  const g=ctx.createLinearGradient(0,576,1024,0);g.addColorStop(0,'#34202a');g.addColorStop(.5,'#a65f45');g.addColorStop(1,'#e0bd83');ctx.fillStyle=g;ctx.fillRect(0,0,1024,576);
+  for(let i=0;i<12;i++){ctx.fillStyle='rgba(255,225,175,.12)';ctx.beginPath();ctx.ellipse(130+i*76,260+(i%3)*42,90,190,(i%4)*.25,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='rgba(30,16,24,.28)';ctx.fillRect(0,0,1024,576);
+ }
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;return tex;
+}
+try{
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(host.clientWidth,host.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
+ scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+ textureA=makeTexture(0);textureB=makeTexture(1);
+ material=new THREE.ShaderMaterial({
+  uniforms:{uA:{value:textureA},uB:{value:textureB},uProgress:{value:0},uResolution:{value:new THREE.Vector2(host.clientWidth,host.clientHeight)}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position,1.0);}`,
+  fragmentShader:`precision highp float;
+   varying vec2 vUv;uniform sampler2D uA;uniform sampler2D uB;uniform float uProgress;uniform vec2 uResolution;
+   float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+   float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+   void main(){
+    vec2 uv=vUv;float n=noise(uv*vec2(8.,5.));float field=uv.x*.72+uv.y*.18+(n-.5)*.16;
+    float edge=uProgress*1.18-.09;float mask=smoothstep(edge-.055,edge+.055,field);
+    vec2 bend=vec2(n-.5,noise(uv*13.)-.5)*.035*(1.0-abs(mask*2.0-1.0));
+    vec4 a=texture2D(uA,uv+bend);vec4 b=texture2D(uB,uv-bend);
+    vec3 color=mix(a.rgb,b.rgb,mask);
+    float rim=1.0-smoothstep(0.0,.035,abs(field-edge));color+=vec3(.78,.59,.36)*rim*.42;
+    gl_FragColor=vec4(color,1.0);
+   }`
+ });
+ geometry=new THREE.PlaneGeometry(2,2);mesh=new THREE.Mesh(geometry,material);scene.add(mesh);
+ const render=()=>renderer.render(scene,camera);
+ const setProgress=value=>{const p=THREE.MathUtils.clamp(value/100,0,1);material.uniforms.uProgress.value=p;readout.value=Math.round(p*100)+'%';readout.textContent=readout.value;render();};
+ slider.addEventListener('input',()=>setProgress(Number(slider.value)));
+ const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(w,h,false);material.uniforms.uResolution.value.set(w,h);render();};
+ resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);setProgress(Number(slider.value));
+ const lost=e=>{e.preventDefault();fallback.classList.add('show');renderer.setAnimationLoop(null);readout.textContent='WebGL unavailable';};
+ renderer.domElement.addEventListener('webglcontextlost',lost);
+ window.addEventListener('pagehide',()=>{resizeObserver?.disconnect();slider.removeEventListener('input',setProgress);geometry?.dispose();material?.dispose();textureA?.dispose();textureB?.dispose();renderer?.dispose();},{once:true});
+ if(reduced)document.querySelector('.help').textContent+=' Reduced-motion preference detected: no automatic animation runs; the effect changes only when you operate the slider.';
+}catch(error){console.error(error);fallback.classList.add('show');readout.textContent='Unavailable';}
+</script>
+</body></html>
