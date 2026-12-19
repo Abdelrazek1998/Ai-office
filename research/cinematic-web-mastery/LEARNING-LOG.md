@@ -643,3 +643,12 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Interpretation:** despite the capped idle callback, P07's page-level rAF cadence remains poor under this software-rendered environment. This is not a direct measurement of Three.js render-call frequency and cannot isolate CPU versus software-WebGL bottlenecks. Do not claim the 30fps cap has met the performance target.
 - **Next measurement:** instrument actual P07 calls to `renderer.render()` and report render calls per elapsed second alongside rAF intervals. Use that to distinguish renderer cadence from general main-thread scheduling. Consider demand rendering only after measuring scroll/material/resize invalidation and checking that the intended visual experience is preserved.
 - **No merge/deployment.**
+
+
+## 29. Direct P07 renderer-call instrumentation
+
+- Added a P07-only diagnostic counter around the actual `renderer.render(scene,camera)` call, exposed as `window.__p07RenderStats()` with total calls and elapsed time.
+- Extended the performance profile output to capture this renderer-specific counter alongside page-level rAF intervals. This separates actual Three.js render frequency from the browser's general frame scheduling.
+- **Validation run:** CI `50458960771`, source commit `1f6a2e5`, is currently running. At the latest check, deterministic tests had passed and desktop/mobile smoke checks were still in progress; no new performance measurements are available yet.
+- This instrumentation is diagnostic only; it does not change rendering behavior. Do not infer a measured render rate until the run completes and its output is inspected.
+- **No merge/deployment.**
