@@ -617,3 +617,11 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Validation status:** this second geometry/particle reduction is awaiting its own CI run and performance profile. Do not claim a measured benefit until that run completes.
 - **Interpretation limit:** callback cadence and long-task observations under SwiftShader are lab diagnostics only, not direct GPU timings or real-device benchmarks. Real mobile and desktop GPU validation remains outstanding.
 - **No merge/deployment.**
+
+
+## 26. P07 observer-resume path correction
+
+- **Code review finding:** the first 30fps cap was applied to the initial idle loop, but the `IntersectionObserver` resume callback still installed the previous uncapped `setAnimationLoop` callback. When the scene became visible, that callback silently bypassed the cap. This explains why the prior profile's P07 median remained near 50 ms despite the throttle.
+- **Correction:** centralized idle rendering in `startIdleLoop()`, including the 30fps cadence and delta-scaled rotation, and reused that same function for both initial startup and IntersectionObserver resume. Pausing offscreen still stops the animation loop. Commit `d84389c`.
+- **Validation:** the geometry/particle-reduction run `50458149906` had passed browser smoke checks and was still profiling when this defect was found. Its performance result must not be used to validate the corrected code. A fresh CI run for commit `d84389c` is required.
+- **No merge/deployment.**
