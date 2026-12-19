@@ -8,10 +8,14 @@ on:
       - "docs/consulting/app.js"
       - "docs/consulting/sw.js"
       - "docs/consulting/reference-library.js"
+      - "docs/consulting/requirement-engine.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
+      - "tests/requirement-engine-smoke.js"
+      - "tests/requirement-record-v2-smoke.js"
+      - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   pull_request:
     paths:
@@ -20,10 +24,14 @@ on:
       - "docs/consulting/app.js"
       - "docs/consulting/sw.js"
       - "docs/consulting/reference-library.js"
+      - "docs/consulting/requirement-engine.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
+      - "tests/requirement-engine-smoke.js"
+      - "tests/requirement-record-v2-smoke.js"
+      - "tests/fixtures/requirement-record-v2.demo.json"
       - ".github/workflows/consulting-quality.yml"
   workflow_dispatch:
 
@@ -50,7 +58,14 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Validate JavaScript syntax
-        run: node --check docs/consulting/app.js
+        run: |
+          node --check docs/consulting/app.js
+          node --check docs/consulting/requirement-engine.js
+          node --check tests/requirement-engine-smoke.js
+      - name: Run requirement data contract smoke tests
+        run: |
+          node tests/requirement-engine-smoke.js
+          node tests/requirement-record-v2-smoke.js
       - name: Run browser smoke tests
         run: node tests/consulting-smoke.js
       - name: Upload UI screenshots
@@ -99,9 +114,9 @@ jobs:
             const ratio = (Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
             if (ratio < 4.5) throw new Error('Contrast below WCAG AA for ' + fg + ' on ' + bg + ': ' + ratio.toFixed(2));
           }
-          const required = ['doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
+          const required = ['req-form', 'req-list', 'req-search', 'req-source-filter', 'req-rights-filter', 'req-status-filter', 'req-clause', 'req-interpretation', 'req-audit-questions', 'req-evidence-examples', 'doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
           for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
-          for (const asset of ['./', './index.html', './app.css', './app.js', './reference-library.js', './design-system/tokens.css', './manifest.webmanifest']) {
+          for (const asset of ['./', './index.html', './app.css', './app.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './manifest.webmanifest']) {
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
