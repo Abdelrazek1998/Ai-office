@@ -16,7 +16,7 @@ Until the exact terms for each source are independently established:
 - do not create a commercial derivative clause library;
 - do not present public preview/metadata as full-text authority.
 
-For Codex, prior cycle records identify CC BY-NC-SA 3.0 IGO; however, this cycle's current source PDF extraction did not itself expose a licence statement. Therefore the licence attribution and its application to any proposed product use must be revalidated against the official publication rights notice or rights-holder terms. Until that is done, **no republication or derivative embedding**. This is a conservative rights hold, not a legal opinion.
+For Codex CXC 1-1969, Rome 2023, the official FAO Open Knowledge publication (DOI 10.4060/cc6125en) explicitly states CC BY-NC-SA 3.0 IGO on its copyright page. Non-commercial copying, redistribution and adaptation are allowed with attribution; adaptations must use the same or an equivalent licence. Third-party materials may require separate permission. The publication directs commercial-use requests to FAO's licensing process. Because Food Safety Atlas is intended as a potentially commercial product, do not embed copied/adapted Codex expression under this non-commercial licence. Use the official link, bibliographic citation, limited factual locators and independently authored summaries; request written permission for commercial reuse. This is an operational rights gate, not legal advice.
 
 For ISO and BRCGS, full-text work remains blocked until the user provides lawfully licensed copies and confirms the intended use is within their licence. User-supplied copies are not assumed to permit redistribution.
 
