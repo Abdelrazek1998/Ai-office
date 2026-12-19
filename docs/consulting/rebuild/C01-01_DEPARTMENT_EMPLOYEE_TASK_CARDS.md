@@ -52,7 +52,7 @@ Every task below has one accountable virtual role owner, explicit inputs/outputs
 
 ## Operations — Manager: OP-01
 
-| Task ID | Employee owner | Inputs | Output | Dependency | Acceptance / reviewer |
+| Task ID | Department manager | Employee owner | Inputs | Output | Dependency | Acceptance / reviewer |
 |---|---|---|---|---|---|
 | C01-01-OPS-01 | OP-01 | FS-01 | Canonical journeys, FSSC methods | Hypothetical end-to-end food manufacturing scenario | PM-01 index | Every assumption labelled; no actual site evidence; INSP-OPS-08 |
 | C01-01-OPS-02 | GM-01 | OP-01 | OPS-01, NC/CAPA and document workflows | Shift handover/interruption/recovery/handoff map | OPS-01 | Responsibilities and return paths explicit; INSP-OPS-08 |
