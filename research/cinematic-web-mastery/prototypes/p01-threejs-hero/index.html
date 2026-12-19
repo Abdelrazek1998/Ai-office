@@ -63,13 +63,7 @@
     let renderer, scene, camera, object, observer, resizeObserver, onPointer, frameActive = false;
     let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
     const clock = new THREE.Clock();
-    let animationFrameId = 0;
-    function stopAnimation() {
-      if (animationFrameId) { cancelAnimationFrame(animationFrameId); animationFrameId = 0; }
-      renderer?.setAnimationLoop(null);
-    }
-    const quality = new URLSearchParams(location.search).get('quality') || 'standard';
-    const maxRenderWidth = quality === 'low' ? 768 : 1152;
+    function stopAnimation() { renderer?.setAnimationLoop(null); }
 
     function showFallback(message) {
       fallback.classList.add('visible');
@@ -78,9 +72,9 @@
     }
 
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:quality !== 'lite', powerPreference:'low-power' });
+      renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true, powerPreference:'low-power' });
       const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);
-      const renderScale = Math.min(1, maxRenderWidth / (stage.clientWidth * pixelRatio));
+      const renderScale = Math.min(1, 1152 / (stage.clientWidth * pixelRatio));
       renderer.setPixelRatio(pixelRatio);
       renderer.setSize(stage.clientWidth * renderScale, stage.clientHeight * renderScale, false);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -94,12 +88,10 @@
       scene.add(new THREE.HemisphereLight(0xcbd9e8, 0x211a14, 1.25));
       const key = new THREE.DirectionalLight(0xffe2b5, 3.2);
       key.position.set(-3, 4, 5); scene.add(key);
-      if (quality !== 'lite') {
-        const rim = new THREE.PointLight(0x6d9ebc, 18, 12);
-        rim.position.set(3, -1, 2); scene.add(rim);
-      }
+      const rim = new THREE.PointLight(0x6d9ebc, 18, 12);
+      rim.position.set(3, -1, 2); scene.add(rim);
 
-      const geometry = new THREE.IcosahedronGeometry(1.45, quality === 'lite' ? 2 : 4);
+      const geometry = new THREE.IcosahedronGeometry(1.45, 4);
       const material = new THREE.MeshStandardMaterial({
         color:0x9b8c73, metalness:.68, roughness:.27
       });
@@ -107,7 +99,7 @@
       object.position.set(1.65, 0, 0);
       scene.add(object);
 
-      const ringGeometry = new THREE.TorusGeometry(2.05, .006, 8, quality === 'lite' ? 96 : 180);
+      const ringGeometry = new THREE.TorusGeometry(2.05, .006, 8, 180);
       const ringMaterial = new THREE.MeshBasicMaterial({ color:0xc6b28e, transparent:true, opacity:.42 });
       const ring = new THREE.Mesh(ringGeometry, ringMaterial);
       ring.position.copy(object.position);
@@ -118,7 +110,7 @@
         const w = stage.clientWidth, h = stage.clientHeight;
         camera.aspect = w / h; camera.updateProjectionMatrix();
         const pixelRatio = Math.min(devicePixelRatio || 1, 1.5);
-        const renderScale = Math.min(1, maxRenderWidth / (w * pixelRatio));
+        const renderScale = Math.min(1, 1152 / (w * pixelRatio));
         renderer.setPixelRatio(pixelRatio);
         renderer.setSize(w * renderScale, h * renderScale, false);
         if (reduceMotion) render();
@@ -146,18 +138,11 @@
         camera.lookAt(0, 0, 0);
         renderer.render(scene, camera);
       };
-      const useManualRaf = new URLSearchParams(location.search).get('loop') === 'raf';
-      const animate = () => { render(); animationFrameId = requestAnimationFrame(animate); };
-      const startAnimation = () => {
-        if (useManualRaf) { if (!animationFrameId) animationFrameId = requestAnimationFrame(animate); }
-        else renderer.setAnimationLoop(render);
-      };
-
       observer = new IntersectionObserver(entries => {
         const visible = entries[0].isIntersecting;
         if (visible && !frameActive) {
           if (reduceMotion) render();
-          else startAnimation();
+          else renderer.setAnimationLoop(render);
           frameActive = true;
           status.textContent = reduceMotion ? 'STATIC SCENE · REDUCED MOTION' : 'SCENE ACTIVE';
         } else if (!visible && frameActive) {
