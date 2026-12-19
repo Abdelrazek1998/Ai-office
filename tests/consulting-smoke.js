@@ -346,7 +346,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-title").fill("Food safety management systems — QA edition");
   await page.locator("#req-edition").fill("2026");
   await page.locator("#req-url").fill("https://example.org/iso-22000-2026-qa");
-  await page.locator("#req-clause").fill("7.5.3");
+  await page.locator("#req-clause").fill("8.1.1");
   await page.locator("#req-interpretation").fill("تفسير أصلي تجريبي لإصدار مصدر أحدث، لا يتضمن نصًا منقولًا.");
   await page.locator('#req-form button[type="submit"]').click();
   const sourceIds=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018")?.sourceId,fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA")?.sourceId,revisionCount:b.requirementRevisions.length}});
@@ -364,15 +364,15 @@ const server = http.createServer((req,res)=>{
   if(savedRequirement.sourceVerification!=="metadata-verified"||savedRequirement.locator.locatorStatus!=="publisher-metadata-only"||savedRequirement.publicationStatus!=="blocked-rights"||savedRequirement.review.status!=="not-reviewed"||savedRequirement.auditQuestions.length!==2||savedRequirement.evidenceExamples.length!==2||savedRequirement.evidenceExamples.some(x=>x.mandatoryBySource))throw new Error("Requirement draft data contract did not preserve provisional status and non-mandatory evidence examples");
   if(Object.keys(savedRequirement).some(k=>/sourceText|verbatim|fullText|rawClause/i.test(k)))throw new Error("Requirement record contains a prohibited source-text field");
   await page.locator("#req-search").fill("7.5.3");
-  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement search did not match its clause locator");
+  if(!(await page.locator("#req-count").innerText()).includes("1 من 2"))throw new Error("Requirement search did not match its clause locator");
   await page.locator("#req-search").fill("not-a-match");
-  if(!(await page.locator("#req-count").innerText()).includes("0 من 1"))throw new Error("Requirement search did not exclude an unmatched record");
+  if(!(await page.locator("#req-count").innerText()).includes("0 من 2"))throw new Error("Requirement search did not exclude an unmatched record");
   await page.locator("#req-search").fill("");
   await page.locator("#req-rights-filter").selectOption("not-assessed");
-  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement rights filter did not return the unassessed draft");
+  if(!(await page.locator("#req-count").innerText()).includes("2 من 2"))throw new Error("Requirement rights filter did not return the unassessed drafts");
   await page.locator("#req-rights-filter").selectOption("");
   await page.locator("#req-status-filter").selectOption("draft");
-  if(!(await page.locator("#req-count").innerText()).includes("1 من 1"))throw new Error("Requirement status filter did not return the saved draft; count="+(await page.locator("#req-count").innerText())+"; stored="+JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirements[0]?.publicationStatus)));
+  if(!(await page.locator("#req-count").innerText()).includes("2 من 2"))throw new Error("Requirement status filter did not return the saved drafts; count="+(await page.locator("#req-count").innerText())+"; stored="+JSON.stringify(await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirements[0]?.publicationStatus)));
   await page.locator("#req-status-filter").selectOption("");
   await page.locator("#doc-list [data-doc]").first().click();
   await page.setViewportSize({width:1440,height:1000});
