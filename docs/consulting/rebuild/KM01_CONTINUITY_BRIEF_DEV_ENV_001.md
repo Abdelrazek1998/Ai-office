@@ -825,3 +825,49 @@ ISO full-text clause work remains blocked pending lawful licensed copies. BRCGS 
 ## 7. Next action
 
 Cycle 140 Step 10 is closed. Next cycle is **Cycle 150 Step 01**: downstream-use audit for the Codex source correction; ISO/BRCGS source and rights boundaries; source archive/hash feasibility without downloading protected standards; manual source monitoring governance; competence evidence; and whole-product remediation planning. Keep implementation, tests and release on HOLD.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 150 / Step 01 (2026-12-19)
+
+## 1. Retrieval and PCH briefing
+- Re-fetched the active branch ref and confirmed starting HEAD `ad71b530501f5a072437ae67c40e6811a8302fe8`.
+- Read the Operating Board, Cycle 140 continuity/disposition/plan, Codex Rome 2023 locator map, rights/monitoring control, source register and HR assignment matrix.
+- PCH-01 received the Step 01 brief and issued `C01-01_PCH_CHALLENGE_CYCLE_150_STEP01.md`.
+- GM-01 authorized documentary research and read-only inspection only in `GM_EXECUTIVE_AUTHORIZATION_C01-01_CYCLE_150_STEP01.md`.
+
+## 2. Cycle 150 opening artifacts
+- Integrated plan: `C01-01_PM_INTEGRATED_WHOLE_PRODUCT_PLAN_CYCLE_150.md`.
+- HR assignment/competence matrix: `C01-01_HR_CYCLE_150_ASSIGNMENT_AND_COMPETENCE_MATRIX.md` — 13 assignments; owner/manager/reviewer IDs pairwise distinct; competence NOT ESTABLISHED.
+- PCH challenge and GM authorization read back from the active branch.
+- All four new records were fetched from GitHub after creation; exact-HEAD readback succeeded.
+
+## 3. Opening branch and evidence
+- Verified branch: `rebuild/consulting-app-from-zero`.
+- Starting HEAD: `ad71b530501f5a072437ae67c40e6811a8302fe8`.
+- Step 01 final commit after the four documentary files: `f884a56aaf5633b8d8c7154f42e3b82ab592ec1b`.
+- Targeted downstream read-only checks covered:
+  - `office/ACTIVITY_AND_HANDOFF_LEDGER.md`
+  - `projects/FSSC22000_V7/LABORATORY_SOURCE_REGISTER_AND_COMPLIANCE_REVIEW.md`
+  - `docs/consulting/audit-library/source-register.md`
+  - `projects/FSSC22000_V7/LABORATORY_TESTING_MASTER_PLAN.md`
+- These sampled files contained generic Codex source references/current publisher links; no superseded CXC 1-1969 workspace PDF URL was found in the inspected lines. This is not a repository-wide or app-runtime proof. The exact Cycle 130 Codex locator artifact is not yet identified in the current branch.
+
+## 4. Rights and monitoring findings
+- ISO official copyright and End Customer Licence Agreement pages describe copyright protection, licence-specific restrictions, and controls over copying and digital integration; AI/TDM uses require express permission as described on the official page.
+- BRCGS Publishing Licensing describes named-user publication licensing and permission requirements for product-for-profit, redistribution and other listed uses.
+- These findings are recorded in the Cycle 150 plan with official URLs. No protected standards were downloaded, archived, hashed or reproduced.
+- Metadata-only source provenance is the current feasible design. No PDF content hash or source archive was created.
+- Manual monthly source review remains a proposal; no scheduler or background monitoring is configured.
+
+## 5. Defects and limitations
+- C140-D19 remains OPEN; downstream audit is partial and the exact old artifact/app surfaces remain unidentified.
+- C100-D01..D10 and C120-D11..D15 remain OPEN.
+- C130-D16..D18 retain their narrow prior CLOSED dispositions.
+- Competence and human reviewer independence remain NOT ESTABLISHED.
+- Security NOT CLEARED; accessibility NOT CLEARED; QA NOT RUN; implementation HOLD; release NOT APPROVED.
+- No application source, schema, catalogue, dependency, runtime or test changes occurred.
+
+## 6. Next action
+Proceed to **Cycle 150 Step 02**: HR assignment integrity and competence evidence audit, then Step 03 source-rights/downstream-use packets. Preserve the Step 05 inspector checkpoint and Step 10 all-role Board hearing. All hard holds remain in force.
