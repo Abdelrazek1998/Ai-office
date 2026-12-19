@@ -474,3 +474,15 @@ Nothing in this section is marked complete until an independently runnable proto
 - P04 now disables the pause/play control and labels it `Static mode` when reduced motion is requested. The fallback disables the motion control when WebGL cannot initialize. Event-listener teardown uses the same named callback registered during setup.
 - **Total browser checks:** 15 explicit PASS lines, plus 5/5 unit tests. Workflow conclusion: SUCCESS.
 - Still unverified: real-device performance, GPU memory, screenshot-level art direction, touch testing on physical devices, screen-reader audit, and context-loss restoration.
+
+
+## 12. P04 hardening rerun 50451621259 — PASS
+
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451621259
+- **Commit tested:** `f5e07aef57234719e77c336dc479ad460ff36075`.
+- **Unit tests:** 5/5 passed, 0 failed. This includes deterministic seeded state, equivalent simulated state at 60 Hz and 120 Hz, bounded catch-up under a 2-second frame stall, invalid-input rejection, and repeatability.
+- **Browser matrix:** P01–P04 passed at 1440×900 and 390×844 (8 checks); reduced-motion checks passed for P01/P02/P04 (3 checks); forced WebGL-disabled fallback checks passed for P01–P04 (4 checks). Total 15 browser checks passed; no harness-captured page errors; final output `All cinematic prototype smoke checks passed.`
+- **P04 reduced-motion behavior:** the pause/resume control is disabled and explicitly labeled `Static mode` when reduced motion is requested. Automated test confirms the static status and disabled control.
+- **Scope of evidence:** this verifies code paths in Chromium/SwiftShader and deterministic simulation math; it is not a real GPU/mobile benchmark, screenshot-based visual QA, screen-reader audit, or context-restoration test.
+- **Branch isolation:** `learning/cinematic-web-mastery` remains 39 commits ahead of `main`, 0 behind. No merge or production deployment was performed.
+- **Gate decision:** P04 passes its current functional smoke gate. P05 raycaster work can begin in the learning branch; visual/accessibility/performance sign-off for all prototypes remains open.
