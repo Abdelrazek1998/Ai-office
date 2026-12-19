@@ -44,3 +44,8 @@ PM-01 requires the next matrix revision to bind:
 ## 5. PM-01 disposition
 
 **PARTIAL — ACCEPT FOR OP-01 AND INDEPENDENT REVIEW.** No implementation, CSS/HTML change, data/schema mutation, normative promotion, security clearance, merge or deployment.
+
+
+## PM-01 traceability response after Board 50
+
+PM-01 integrated the inspector's requested entity/route/dependency mapping into the canonical coverage matrix. FR-019..021 now have proposed entities, exact sub-workspace placement within the existing Library/Reports/Home routes, accountable departments, dependencies and T-SRC-001/T-RET-001/T-HELP-001. These are target-scope mappings, not implemented routes or entities. J-08 remains local role attribution only; authenticated multi-user access is deferred. The updated matrix remains subject to independent review and future Board/GM decisions.
