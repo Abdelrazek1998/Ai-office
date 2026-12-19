@@ -618,3 +618,64 @@ Cycle 100 Step 10 is closed. Next substantive work begins at Cycle 110 Step 01. 
 - Security NOT CLEARED; accessibility NOT CLEARED; QA NOT RUN; operations NOT READY; normative data NOT VERIFIED; local runtime/license BLOCKED; hosted CI COST BLOCKED; release NOT APPROVED.
 - Cycle 110 Step 10 closed. Next cycle is Cycle 120 Step 01. Inspector checkpoint after Step 05; Board hearing after Step 10.
 - PM-01 remains Planning Department Manager. Preserve inspector STOP / REORIENT / REWORK authority and all employee dissent.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 120 / Step 10 (2026-12-19)
+
+## Verified repository state
+- Branch: `rebuild/consulting-app-from-zero`.
+- Verified HEAD after GM-01 Cycle 120 disposition: `b64b065dfff6ed59b49f1c52604269a5f0ba171d`.
+- Cycle 120 documentary artifacts were created sequentially on this branch; no application source/CSS/HTML/schema/database/catalogue files were changed.
+- No merge, deployment, Pages setting change, account/security/permission/connector change or live replacement.
+
+## Governance chain completed
+1. PM-01 integrated whole-product plan: `C01-01_PM_INTEGRATED_WHOLE_PRODUCT_PLAN_CYCLE_120.md`.
+2. PCH-01 plan review: `C01-01_PCH_REVIEW_PM_INTEGRATED_PLAN_CYCLE_120.md`.
+3. GM-01 Step 01 authorization: `GM_EXECUTIVE_DECISION_C01-01_CYCLE_120_STEP01.md` — documentary/read-only only.
+4. HR-01 assignment matrix: `C01-01_HR_CYCLE_120_TASK_ASSIGNMENT_MATRIX.md` — 12 assignments; distinct owner/manager/reviewer IDs.
+5. PCH/IA assignment reviews: `C01-01_PCH_REVIEW_CYCLE_120_ASSIGNMENTS.md`, `C01-01_IA_AUDIT_CYCLE_120_ASSIGNMENT_CONFLICTS.md`.
+6. Employee source/domain/operations outputs: `C120_RA_STD_01_FREE_OFFICIAL_SOURCE_REGISTER.md`, `C120_FS_FSSC_01_V7_SOURCE_REVIEW.md`, `C120_FS_CODEX_01_HACCP_SOURCE_REVIEW.md`, `C120_FS_ISO_01_PUBLIC_METADATA_REVIEW.md`, `C120_FS_BRC_01_ISSUE9_SOURCE_REVIEW.md`, `C120_FS_MAP_01_RELATIONSHIP_METHOD.md`, `C120_OP01_OPERATIONAL_WORKFLOW_REVIEW.md`.
+7. Employee data/security/UX/KPI/QA outputs: `C120_FE01_DATA_INTEGRITY_REVIEW.md`, `C120_AS01_SECURITY_BOUNDARY_REVIEW.md`, `C120_UX_A11Y_CONTROL_STATE_REVIEW.md`, `C120_ES01_KPI_LINEAGE_REVIEW.md`, `C120_QAA_DV_RUNTIME_COST_GATE.md`.
+8. Department manager reviews: `C01-01_CYCLE_120_DEPARTMENT_MANAGER_REVIEWS_STEP03.md`, `C01-01_CYCLE_120_DEPARTMENT_MANAGER_REVIEWS_STEP04.md`.
+9. Inspector Step 05: `INDEPENDENT_INSPECTOR_CYCLE_120_STEP05_REVIEW.md` — CONDITIONAL PASS to reconciliation.
+10. PM Step 06: `C01-01_PM_INTEGRATED_RECONCILIATION_CYCLE_120_STEP06.md`.
+11. OP Step 07: `C01-01_OP01_INTEGRATION_REVIEW_CYCLE_120_STEP07.md`.
+12. IVV/IA Step 08: `C01-01_IVV_REVIEW_CYCLE_120_STEP08.md`, `C01-01_IA_REVIEW_CYCLE_120_STEP08.md`.
+13. Inspector Step 09: `INDEPENDENT_INSPECTOR_CYCLE_120_STEP09_REVIEW.md` — REORIENT.
+14. Board Step 10: `BOARD_HEARING_C01-01_CYCLE_120_STEP10.md` — all-role hearing and dissent retained.
+15. GM-01 final disposition: `GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_120_STEP10.md` — ACCEPT WITH LIMITATIONS; documentary packets only; implementation HOLD.
+
+## Source findings — public official sources researched
+- FSSC V7 scheme documents: https://www.fssc.com/fssc-22000/scheme-documents/ — official scheme page lists Version 7 and a separate dynamic BoS Decision List (updated 11 Dec 2026 at retrieval).
+- FSSC V7 official scheme PDF: https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7.pdf — V7 published May 2026; five parts, two appendices and five annexes; scheme documents are offered free on the publisher site.
+- FSSC FAQ: https://www.fssc.com/fssc-22000/version-7-faq/ — says manufacturers use ISO 22002-100:2025 and relevant sector-specific parts; category applicability must be checked against Scheme Part 1, Section 3, Table 1. BoS decisions can clarify/override scheme rules.
+- Codex CXC 1-1969 (2023): https://www.fao.org/fao-who-codexalimentarius/publications/ar/ and official PDF https://workspace.fao.org/sites/codex/Standards/CXC%201-1969/CXC_001e.pdf — official free publication; HACCP material moved into the main body in 2023.
+- ISO 22000:2018: https://www.iso.org/standard/22000 — published edition 2; Amendment 1:2024 recorded; ISO/DIS 22000 is a draft under development. Full text not freely available from the official catalogue.
+- ISO 22002-100:2025: https://www.iso.org/standard/22002-100 — published July 2025; public metadata/abstract only, full text paid.
+- ISO 22002-1:2025: https://www.iso.org/standard/22002-1 — published July 2025; official abstract says used with Part 100 for food manufacturing; full text paid.
+- BRCGS Issue 9: https://www.brcgs.com/documents-resources/food-safety-issue-9-standard — official page identifies Issue 9, offers sample and paid full document.
+- BRCGS Interpretation Guideline: https://www.brcgs.com/documents-resources/food-safety-issue-9-interpretation-guideline/ — official sample; publisher states it is not an auditable document.
+- BRCGS Position Statements: https://www.brcgs.com/document-resources-position-statements/ — F926 Issue 9 position statements effective 10 Aug 2026; dynamic status must be refreshed before use.
+- BRCGS December 2026 news confirms Issue 10 technical working-group activity; no final Issue 10 text was identified. No Issue 10 clauses or expected changes are asserted.
+
+## Cycle 120 defects and blockers
+- C100-D01..D10 remain OPEN.
+- C120-D11: no controlled archived official source binaries, file hashes or verified archive status.
+- C120-D12: specialist competence is NOT ESTABLISHED; role titles and documentary outputs are not credentials.
+- C120-D13: dynamic FSSC BoS and BRCGS F926 monitoring needs repeatable review records.
+- C120-D14: no controlled-source clause-level review of FSSC Table 1/category applicability.
+- C120-D15: per-document permitted-use review is incomplete.
+- ISO and full BRCGS clause-level work remains BLOCKED pending user-supplied licensed copies.
+- No normative clause, crosswalk, applicability decision or audit criterion promoted.
+- Security NOT CLEARED; accessibility NOT CLEARED; QA NOT RUN; operations NOT READY; local runtime/license BLOCKED; hosted CI COST BLOCKED; release NOT APPROVED.
+
+## Holds and next cycle
+- No application source/CSS/HTML/schema/database/catalogue changes.
+- No downloads/installations, test execution, hosted CI, paid services, trials, metered APIs, billing or spend.
+- No account/security/permission/secrets/Pages/connector changes.
+- No main branch changes, merge, deployment or live replacement.
+- Cycle 120 Step 10 closed. Next cycle: Cycle 130 Step 01 — source dossier deepening and competence evidence, while preserving whole-product balance.
+- Inspector checkpoint after Step 05; Board hearing after Step 10.
+- PM-01 remains Planning Department Manager. Preserve inspector STOP / REORIENT / REWORK authority and all dissent.
