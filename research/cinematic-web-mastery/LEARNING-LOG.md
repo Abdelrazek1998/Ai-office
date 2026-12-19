@@ -710,3 +710,27 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Skills demonstrated:** renderer invalidation and demand rendering, instrumentation of actual render calls, test design around scroll-trigger boundaries, CI failure analysis, and evidence-based performance interpretation.
 - **Next cycle:** P08 will focus on an original interactive 3D product configurator with a deterministic state model, accessible non-canvas controls, material/finish variants, responsive layout, and a testable rendering lifecycle. Its scope will include active interaction performance and cleanup/resource-disposal tests. P07's open physical-device checks remain explicitly outstanding; P08 does not convert them into completed evidence.
 - **Branch protection:** current learning branch is 118 commits ahead of `main`, 0 behind at this checkpoint. No merge or deployment.
+
+
+## 36. P08 — «أَثَر» product configurator: full automated validation
+
+- **Source:** P08 configurator and state-model tests on the learning branch. Latest source/test correction: `8aaa6217a99f75ff2df3adaafef20441bc3ebfcd`.
+- **Full CI:** [run 50460603407](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50460603407) completed with conclusion `success`. Deterministic simulation/configurator state tests, browser smoke, runtime profile, and screenshot/performance artifact upload all completed.
+- **Desktop/mobile smoke:** P01–P08 passed on Chromium at 1440×900 and 390×844. P08 checks include RTL heading, finish/light selection, computed totals (including 1070 and 1110 SAR cases), reset to 890 SAR, alternate view, pointer-drag render invalidation, and pagehide resource cleanup.
+- **Compatibility/failure-path checks:** P08 reduced-motion, WebGL-disabled fallback, and simulated WebGL context-loss fallback passed. Its HTML configurator controls remained usable in fallback paths. No P08 page errors were reported in the runtime profile.
+- **Regression analysis:** an earlier mobile drag assertion failed because the test attempted pointer interaction while the canvas was outside the viewport (diagnostics showed pointerDownCount=0 and pointerMoveCount=0). The test was corrected to scroll the canvas into view before the drag. The follow-up run passed; the application drag implementation was not weakened to hide the test failure.
+- **Runtime profile (Chromium + SwiftShader, 1440×900):** P08 reported 180 rAF samples; median 16.7 ms, p95 16.7 ms, max 16.8 ms; one observed long task with max 141 ms; navigation DOMContentLoaded 209.0 ms and load 209.6 ms; 3 resources, 298,225 transfer bytes, 2,007,906 decoded body bytes; no page errors. These are lab diagnostics, not real GPU frame timings or physical-device results.
+- **P07 idle regression control:** 0 renderer calls over 3,000.1 ms; reduced-motion control 0 renderer calls over 3,014.7 ms. Both had 16.7 ms median/p95 rAF in the same lab profile.
+- **Interpretation:** P08 meets the automated learning-prototype gate. The 141 ms long task is a performance warning to investigate under active interaction and on real hardware; the idle profile alone does not measure drag/selection frame cost. JS heap output is browser-specific and should not be treated as a stable cross-browser memory benchmark.
+- **Outstanding:** physical Android/iOS tests, real GPU profiling, sustained active-drag/selection performance, touch gesture review, Arabic shaping/bidi and screen-reader/manual accessibility review, and independent design review remain open. CDN availability/offline behavior also remains a known dependency.
+- **Artifacts:** desktop/mobile screenshots and performance JSON uploaded by CI with 7-day retention.
+- **No merge/deployment.**
+
+## 37. Governance checkpoint — P08 closeout
+
+- **Decision:** P08 accepted for the automated learning-prototype scope only; not production-approved.
+- **Evidence:** CI run 50460603407 passed all workflow steps. Failed pointer-test run 50460445527 and its diagnostic evidence remain part of the learning history; the correction was to bring the canvas into view before dispatching pointer input.
+- **Skills exercised:** immutable product configuration state, pricing derivation, non-canvas accessible controls, demand-render invalidation, responsive smoke testing, WebGL fallback/context-loss handling, lifecycle disposal, and CI-based performance profiling.
+- **Capability assessment:** stronger evidence in Three.js application structure and automated QA. Still insufficient evidence for professional readiness because real-device validation, visual craft consistency, accessibility audits, and original end-to-end product delivery remain incomplete.
+- **Next assignment P09:** create a complete original commercial landing experience with a clear conversion goal, a coherent design system, responsive content hierarchy, one purposeful 3D/cinematic interaction, progressive enhancement, and measurable performance/accessibility budgets. Do not add 3D merely for decoration. Require design rationale, semantic HTML, keyboard/reduced-motion equivalents, real mobile review, and a documented performance budget before acceptance.
+- **Branch scope:** work remains on `learning/cinematic-web-mastery`; no merge, no production edits, no deployment.
