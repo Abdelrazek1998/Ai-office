@@ -14,7 +14,8 @@
     "products",
     "processes",
     "lines",
-    "auditContexts"
+    "auditContexts",
+    "changeEvents"
   ],
   "properties": {
     "schemaVersion": {
@@ -77,6 +78,13 @@
       "maxItems": 5000,
       "items": {
         "$ref": "#/$defs/auditContext"
+      }
+    },
+    "changeEvents": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/changeEvent"
       }
     }
   },
@@ -454,6 +462,76 @@
         },
         "integrityMode": {
           "const": "local-editable-not-tamper-proof"
+        }
+      }
+    },
+    "changeEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eventId",
+        "occurredAt",
+        "entityType",
+        "entityId",
+        "action",
+        "reason",
+        "actorLabel",
+        "origin",
+        "integrityMode",
+        "beforeSnapshot",
+        "afterSnapshot"
+      ],
+      "properties": {
+        "eventId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "entityType": {
+          "enum": [
+            "organizations",
+            "facilities",
+            "scopes",
+            "productFamilies",
+            "products",
+            "processes",
+            "lines"
+          ]
+        },
+        "entityId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "action": {
+          "enum": [
+            "metadata-updated",
+            "status-changed"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000
+        },
+        "actorLabel": {
+          "const": "local-unverified"
+        },
+        "origin": {
+          "const": "imported-unverified"
+        },
+        "integrityMode": {
+          "const": "local-editable-not-tamper-proof"
+        },
+        "beforeSnapshot": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "afterSnapshot": {
+          "type": "string",
+          "maxLength": 12000
         }
       }
     }
