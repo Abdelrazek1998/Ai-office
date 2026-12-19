@@ -147,6 +147,8 @@ try {
         if (await rotate.getAttribute('aria-pressed') !== 'true') fail('P08 alternate view ' + viewport.width, 'View state did not toggle');
         const canvas=page.locator('#stage canvas');
         if (await canvas.count()) {
+          await canvas.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(100);
           const beforeDrag=await page.evaluate(()=>window.__p08Debug?.().renderCount??0);
           const bounds=await canvas.boundingBox();
           await page.mouse.move(bounds.x+bounds.width*.45,bounds.y+bounds.height*.48);
