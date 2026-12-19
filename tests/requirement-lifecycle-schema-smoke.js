@@ -1,0 +1,17 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const p = path.join(__dirname,'..','docs','consulting','audit-library','requirement-lifecycle.schema.v1.json');
+const schema = JSON.parse(fs.readFileSync(p,'utf8'));
+assert.equal(schema.properties.schemaVersion.const,'1.0');
+assert.equal(schema.properties.historyMode.const,'local-append-only-not-tamper-proof');
+assert.equal(schema.$defs.auditRequirementLink.properties.linkType.const,'draft-reference-only');
+assert.equal(schema.$defs.auditRequirementLink.properties.excludedFromScoring.const,true);
+assert.equal(schema.$defs.auditRequirementLink.properties.maySetPassFail.const,false);
+assert.equal(schema.$defs.auditRequirementLink.properties.warning.const,'DRAFT REFERENCE ONLY — NOT AN APPROVED AUDIT CRITERION');
+assert.equal(schema.$defs.requirementRevision.properties.trustBoundary.const,'browser-local-only');
+assert.equal(schema.$defs.changeEvent.properties.integrityClass.const,'local-browser-only-not-tamper-proof');
+assert.ok(schema.$defs.applicabilityDecision.required.includes('facilityRef'));
+assert.ok(schema.$defs.supersessionLink.required.includes('impactStatus'));
+console.log('PASS: Requirement lifecycle schema preserves local-only history, explicit applicability and draft-only audit link invariants.');
