@@ -60,9 +60,10 @@ const resources=new Set(),listeners=[];
 const track=x=>(resources.add(x),x);
 const listen=(node,event,fn,opts)=>{node.addEventListener(event,fn,opts);listeners.push(()=>node.removeEventListener(event,fn,opts));};
 function render(){if(!disposed&&renderer&&scene&&camera){renderer.render(scene,camera);renderCount++;}}
-function choose(key){const item=temperatures[key];if(!item)return;mainLight.color.setHex(item.color);mainLight.intensity=item.intensity;fillLight.color.setHex(item.color);controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===key)));status.textContent=item.label;render();}
+function choose(key){const item=temperatures[key];if(!item)return;if(mainLight&&fillLight){mainLight.color.setHex(item.color);mainLight.intensity=item.intensity;fillLight.color.setHex(item.color);}controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===key)));status.textContent=item.label;render();}
 function fallbackScene(){fallback.classList.add('show');status.textContent='3D PREVIEW UNAVAILABLE';}
 function resize(){if(!renderer||disposed)return;const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();render();}
+controls.forEach(b=>listen(b,'click',()=>choose(b.dataset.light)));
 function dispose(){if(disposed)return;disposed=true;dragging=false;resizeObserver?.disconnect();listeners.splice(0).forEach(fn=>fn());renderer?.setAnimationLoop(null);renderer?.dispose();resources.forEach(x=>x.dispose?.());resources.clear();renderer?.domElement.remove();}
 function down(e){downCount++;dragging=true;lastX=e.clientX;try{canvas.setPointerCapture(e.pointerId)}catch{}}
 function move(e){if(!dragging)return;moveCount++;rig.rotation.y+=(e.clientX-lastX)*.007;lastX=e.clientX;render();}
@@ -92,7 +93,6 @@ try{
  const art=new THREE.Mesh(track(new THREE.PlaneGeometry(1.4,1.8)),track(new THREE.MeshStandardMaterial({color:0x303a33,roughness:.9})));art.position.set(1.8,2.5,-3.37);rig.add(art);
  resizeObserver=new ResizeObserver(resize);resizeObserver.observe(stage);resize();
  listen(canvas,'pointerdown',down);listen(canvas,'pointermove',move);listen(canvas,'pointerup',up);listen(canvas,'pointercancel',up);listen(canvas,'lostpointercapture',up);
- controls.forEach(b=>listen(b,'click',()=>choose(b.dataset.light)));
  listen(canvas,'webglcontextlost',e=>{e.preventDefault();fallbackScene()});
  choose('warm');
  window.__p09Debug=()=>({disposed,renderCount,resourceCount:resources.size,downCount,moveCount,rotationY:rig?.rotation.y??0});
