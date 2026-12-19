@@ -153,7 +153,7 @@ gsap.registerPlugin(ScrollTrigger);
 const host=document.querySelector('#world'),status=document.querySelector('#status'),fallback=document.querySelector('#fallback');
 const buttons=[...document.querySelectorAll('[data-material]')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let renderer,scene,camera,sculpture,orbit,resizeObserver,observer,timeline,onContextLost;
+let renderer,scene,camera,sculpture,orbit,dust,resizeObserver,observer,timeline,onContextLost;
 const materials={
  stone:{color:0x9c9a90,metalness:.08,roughness:.82,clearcoat:.08,label:'الحجر'},
  glass:{color:0x86aeb9,metalness:.24,roughness:.12,clearcoat:1,label:'الزجاج'},
@@ -188,7 +188,7 @@ try{
  for(let i=0;i<dustCount;i++){const r=2.2+random()*2.5,a=random()*Math.PI*2;dustPositions[i*3]=Math.cos(a)*r;dustPositions[i*3+1]=(random()-.5)*4;dustPositions[i*3+2]=Math.sin(a)*r-1;}
  const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
  const dustMaterial=new THREE.PointsMaterial({color:0xc6b18d,size:.014,transparent:true,opacity:.55,depthWrite:false});
- const dust=new THREE.Points(dustGeometry,dustMaterial);scene.add(dust);
+ dust=new THREE.Points(dustGeometry,dustMaterial);scene.add(dust);
  const state={progress:0};
  const apply=()=>{
   const p=THREE.MathUtils.clamp(state.progress,0,1);
