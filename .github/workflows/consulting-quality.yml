@@ -153,6 +153,7 @@ jobs:
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
           if (!sw.includes(JSON.stringify('./requirement-lifecycle.js'))) throw new Error('Offline cache is missing requirement lifecycle engine');
+          if (!sw.includes('k.startsWith("fsco-shell-")&&k!==CACHE')) throw new Error('Service worker must preserve unrelated origin caches');
           if (!sw.includes(JSON.stringify('./facility-registry.js'))) throw new Error('Offline cache is missing facility registry engine');
           if (!html.includes('facility-registry.js')) throw new Error('Facility registry engine is not loaded by the app');
           if (!html.includes('requirement-lifecycle.js')) throw new Error('Requirement lifecycle engine is not loaded by the app');
