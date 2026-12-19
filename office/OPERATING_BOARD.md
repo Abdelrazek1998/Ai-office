@@ -615,7 +615,7 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **Inspectors Step 09:** REORIENT next cycle; dissent retained.
 - **Board Step 10:** all-role virtual hearing completed; all required role positions heard; no claim of human attendance.
 - **GM-01:** GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_130_STEP10.md — ACCEPT WITH LIMITATIONS; implementation HOLD.
-- **KM-01:** Cycle 130 continuity update pending final readback.
+- **KM-01:** continuity brief updated and read back; update commit `5d0f14842f2a3db11606071225689950ee0f03d9`.
 - **Next:** Cycle 140 Step 01 — complete FSSC BoS #4 and Codex Section 19 locators, rights decision and competence/source monitoring, with whole-product balance.
 - **Open defects:** C100-D01..D10, C120-D11..D15, C130-D16..D18 remain open.
 - **Hard holds:** no app source/schema/catalogue changes, no normative promotion, no downloads/installs/tests/hosted CI, no paid services/billing, no account/security/permission/secret/Pages/connector changes, no main/unrelated branch changes, merge, deployment or live replacement.
