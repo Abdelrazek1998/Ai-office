@@ -1123,3 +1123,12 @@ Proceed to Step 03: connect applicability decisions to canonical organization/fa
 ### Run 393 progress update
 - Run 393 / `50441020396`: JavaScript syntax validation SUCCESS; requirement data-contract smoke tests SUCCESS (includes registry engine/schema); D19 repository scan SUCCESS.
 - Browser regression IN PROGRESS; screenshots/static HTML-CSS-offline checks/filter-collapse checks not yet complete. Whole workflow is not yet PASS.
+
+
+### Cycle 180 Step 02 final verification — run 393
+- GitHub Actions run `50441020396`: SUCCESS at code/test commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
+- JavaScript syntax, requirement/data-contract smoke tests, facility registry engine/schema tests, D19, browser regression, HTML/CSS/offline static checks and desktop/mobile filter-collapse checks all PASS.
+- D19: 554/554 text-like files, zero read errors, 146 lexical occurrences (8 obsolete URL, 9 obsolete PDF name, 26 DOI, 80 CXC identifier, 23 suspect locator). Lexical matches are not automatically defects; deployed runtime/cache/LocalStorage/binary/external scope remains open.
+- Run 392 failure and correction remain preserved in the Step 02 artifact; do not erase failed evidence.
+- Step 02 automated verification accepted for its narrow tested scope only. No user-facing registry UI or canonical applicability integration exists yet.
+- Next deterministic action: Cycle 180 Step 03 — enforce canonical registry references in applicability decisions and bind them to exact audit-context snapshots.
