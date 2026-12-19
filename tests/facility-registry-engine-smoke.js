@@ -21,6 +21,23 @@ const forgedReview=registry.normalizeRegistry({organizations:[{id:'ORG-F',name:'
 assert.equal(forgedReview.organizations[0].reviewStatus,'not-reviewed','imported review approval must never be trusted');
 assert.equal(forgedReview.auditContexts[0].reviewStatus,'not-reviewed','imported context review approval must never be trusted');
 assert.deepEqual(registry.validateRegistry(made.registry,audits),[]);
+const edited=registry.updateEntity(made.registry,'facilities','FAC-1',{name:'Jeddah Main Plant',city:'Jeddah'},audits,'2026-12-19T01:00:00Z');
+assert.equal(edited.facilities[0].name,'Jeddah Main Plant');
+assert.equal(edited.auditContexts[0].snapshot.facilityName,'Jeddah Plant','editing a master record must not rewrite a historical context snapshot');
+assert.throws(()=>registry.updateEntity(edited,'products','PRD-1',{familyId:'PF-OTHER'},audits),/علاقات السجل/);
+assert.throws(()=>registry.setEntityStatus(edited,'organizations','ORG-1','inactive',audits),/أوقف المنشآت التابعة/);
+assert.throws(()=>registry.setEntityStatus(edited,'processes','PROC-1','inactive',audits),/أزل العملية من الخطوط النشطة/);
+const inactiveProduct=registry.setEntityStatus(edited,'products','PRD-1','inactive',audits,'2026-12-19T01:01:00Z');
+assert.equal(inactiveProduct.products.find(x=>x.id==='PRD-1').status,'inactive');
+assert.deepEqual(inactiveProduct.auditContexts[0].productIds,['PRD-1'],'inactivation must preserve historical audit-context references');
+const reactivated=registry.setEntityStatus(inactiveProduct,'products','PRD-1','active',audits,'2026-12-19T01:02:00Z');
+const archived=registry.setEntityStatus(reactivated,'products','PRD-1','archived',audits,'2026-12-19T01:03:00Z');
+assert.throws(()=>registry.setEntityStatus(archived,'products','PRD-1','active',audits),/لا يمكن إعادة تفعيله/);
+const secondContext=registry.createAuditContext(made.registry,{auditId:'AUD-1',facilityId:'FAC-2'},audits,'2026-12-19T01:04:00Z');
+assert.equal(secondContext.context.auditId,'AUD-1');
+assert.equal(secondContext.context.facilityId,'FAC-2');
+assert.equal(secondContext.registry.auditContexts.length,2,'one audit must support multiple explicit facility contexts');
+
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',productIds:['PRD-2']},audits),/غير صالح/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',processIds:['PROC-2']},audits),/غير صالح/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',lineIds:['LINE-1']},audits),/يجب أن تتضمن/);
