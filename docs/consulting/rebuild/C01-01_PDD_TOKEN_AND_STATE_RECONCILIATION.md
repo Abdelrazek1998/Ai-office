@@ -65,3 +65,8 @@ These are required state definitions; not all are currently implemented.
 ## 6. PDD-01 disposition
 
 **PARTIAL — RECONCILIATION BASELINE ACCEPTED.** No visual redesign or CSS changes authorized. Return to Design System Engineer and UI Designer to prepare a single-source token proposal and component-state matrix. Accessibility Specialist and INSP-UX-05 independently review before PM-01 integration.
+
+
+## 7. Correction after full stylesheet read — supersedes earlier palette characterization
+
+A later full-file inspection found a second app.css :root block at lines 248–258. It overrides the first blue-led root block and tokens.css values. The effective root palette is teal/green (#14665f brand, #172d2a ink, #f2f6f4 background), with residual hard-coded blue and other colors in component rules. Therefore earlier wording that the effective UI is simply blue-led is incomplete and is superseded by C01-01_PDD_CASCADE_CORRECTION_NOTICE.md. No CSS change was made.
