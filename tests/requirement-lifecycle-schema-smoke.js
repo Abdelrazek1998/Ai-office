@@ -13,5 +13,7 @@ assert.equal(schema.$defs.auditRequirementLink.properties.warning.const,'DRAFT R
 assert.equal(schema.$defs.requirementRevision.properties.trustBoundary.const,'browser-local-only');
 assert.equal(schema.$defs.changeEvent.properties.integrityClass.const,'local-browser-only-not-tamper-proof');
 assert.ok(schema.$defs.applicabilityDecision.required.includes('facilityRef'));
+assert.deepEqual(schema.$defs.applicabilityDecision.properties.scopeBasis.enum,['facility-wide','registered-scope']);
+assert.deepEqual(schema.$defs.applicabilityDecision.properties.entitySnapshot.properties.scopeBasis.enum,['facility-wide','registered-scope']);
 assert.ok(schema.$defs.supersessionLink.required.includes('impactStatus'));
 console.log('PASS: Requirement lifecycle schema preserves local-only history, explicit applicability and draft-only audit link invariants.');
