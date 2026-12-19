@@ -70,14 +70,17 @@ try {
   }
 
   // Reduced-motion behavior: P01 must render a single static frame; P02 must not run scroll choreography.
-  for (const item of cases.slice(0, 2)) {
+  for (const item of [cases[0], cases[1], cases[3]]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
     if (!response?.ok()) fail(item.name + ' reduced-motion HTTP', 'HTTP response was not successful');
     if (item.name === 'P01 hero') {
       await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('STATIC SCENE') || document.querySelector('#fallback.visible'), null, { timeout: 15000 }).catch(e => fail('P01 reduced-motion state', e));
-    } else {
+    } else if (item.name === 'P02 scroll sequence') {
       await page.waitForFunction(() => document.querySelector('#note')?.textContent.includes('REDUCED MOTION') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P02 reduced-motion state', e));
+    } else {
+      if (!(await page.locator('#status').innerText()).includes('STATIC · REDUCED MOTION')) fail('P04 reduced-motion status', 'Static mode status missing');
+      if (!(await page.locator('#toggle').isDisabled())) fail('P04 reduced-motion control', 'Pause control should be disabled in static mode');
     }
     await page.close();
     console.log('PASS:', item.name, 'reduced-motion');
