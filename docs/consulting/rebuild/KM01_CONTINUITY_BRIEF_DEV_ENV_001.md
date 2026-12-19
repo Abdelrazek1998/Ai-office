@@ -1111,3 +1111,10 @@ All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement, 
 
 ### Next deterministic action
 Proceed to Step 03: connect applicability decisions to canonical organization/facility/scope/product/process/line IDs and exact audit-context snapshots; then Step 04 builds the Arabic RTL master-data UI. Recheck CI run 392 before claiming engine/schema tests passed. Keep all release, normative-content, zero-cost and isolated-branch holds.
+
+
+### Cycle 180 Step 02 CI correction addendum
+- Run 392 (`50440924478`) FAILED at `node --check tests/facility-registry-engine-smoke.js`: the duplicate-ID assertion insertion contained literal `\\n` characters, causing a SyntaxError. Test, D19 and browser steps were skipped.
+- Corrected the two literal line-break escapes in `tests/facility-registry-engine-smoke.js`, commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
+- Run 393 (`50441020396`) is IN PROGRESS; Chromium installation had not yet completed at last readback. No engine/schema/browser/D19 PASS is claimed.
+- Step 02 remains implemented but QA acceptance is PENDING until run 393 or a later exact-HEAD run succeeds; if failure persists, return to DSA-01/QAA-01 for rework.
