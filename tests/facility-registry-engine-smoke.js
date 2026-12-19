@@ -33,6 +33,13 @@ assert.deepEqual(inactiveProduct.auditContexts[0].productIds,['PRD-1'],'inactiva
 const reactivated=registry.setEntityStatus(inactiveProduct,'products','PRD-1','active',audits,'2026-12-19T01:02:00Z');
 const archived=registry.setEntityStatus(reactivated,'products','PRD-1','archived',audits,'2026-12-19T01:03:00Z');
 assert.throws(()=>registry.setEntityStatus(archived,'products','PRD-1','active',audits),/لا يمكن إعادة تفعيله/);
+const inactiveParentFixture={organizations:[{id:'ORG-P',name:'Parent'}],facilities:[{id:'FAC-P',organizationId:'ORG-P',name:'Inactive facility',status:'inactive'}],productFamilies:[{id:'PF-P',facilityId:'FAC-P',name:'Inactive family',status:'inactive'}],products:[{id:'PRD-P',facilityId:'FAC-P',familyId:'PF-P',name:'Inactive product',status:'inactive'}],processes:[{id:'PROC-P',facilityId:'FAC-P',name:'Inactive process',status:'inactive'}],lines:[{id:'LINE-P',facilityId:'FAC-P',name:'Inactive line',processIds:['PROC-P'],status:'inactive'}]};
+const inactiveParent=registry.normalizeRegistry(inactiveParentFixture);
+assert.throws(()=>registry.setEntityStatus(inactiveParent,'products','PRD-P','active',audits),/منشأة أو مؤسسة غير نشطة/,'a child product cannot be reactivated under an inactive facility');
+const activeFacilityInactiveFamily=registry.normalizeRegistry({...inactiveParentFixture,facilities:[{id:'FAC-P',organizationId:'ORG-P',name:'Active facility'}]});
+assert.throws(()=>registry.setEntityStatus(activeFacilityInactiveFamily,'products','PRD-P','active',audits),/عائلة منتجات غير نشطة/,'a product cannot be reactivated under an inactive family');
+const activeFacilityInactiveProcess=registry.normalizeRegistry({...inactiveParentFixture,facilities:[{id:'FAC-P',organizationId:'ORG-P',name:'Active facility'}],processes:[{id:'PROC-P',facilityId:'FAC-P',name:'Inactive process',status:'inactive'}]});
+assert.throws(()=>registry.setEntityStatus(activeFacilityInactiveProcess,'lines','LINE-P','active',audits),/عملية غير نشطة/,'a line cannot be reactivated while its process is inactive');
 const secondContext=registry.createAuditContext(made.registry,{auditId:'AUD-1',facilityId:'FAC-2'},audits,'2026-12-19T01:04:00Z');
 assert.equal(secondContext.context.auditId,'AUD-1');
 assert.equal(secondContext.context.facilityId,'FAC-2');
