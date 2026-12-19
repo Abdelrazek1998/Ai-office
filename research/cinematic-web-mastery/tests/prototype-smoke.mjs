@@ -120,6 +120,8 @@ try {
         for (const [selector,label] of [['#chapter-one','origin'],['#chapter-two','refraction'],['#chapter-three','memory']]) {
           const beforeScrollRender = await page.evaluate(() => window.__p07RenderStats?.().renderCount ?? null);
           await page.locator(selector).scrollIntoViewIfNeeded();
+          // Move beyond the story trigger's exact start boundary; the first chapter can land at progress 0.
+          await page.evaluate(distance => window.scrollBy(0, distance), Math.max(120, Math.round(viewport.height * .2)));
           await page.waitForFunction(previous => (window.__p07RenderStats?.().renderCount ?? previous) > previous, beforeScrollRender, { timeout: 3000 }).catch(e => fail('P07 scroll demand render ' + label + ' ' + viewport.width, e));
           await page.waitForTimeout(200);
           await page.screenshot({path:path.join('artifacts/screenshots','p07-'+label+'-'+viewport.width+'x'+viewport.height+'.png')});
