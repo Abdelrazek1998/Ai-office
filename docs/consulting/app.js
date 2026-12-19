@@ -93,8 +93,8 @@ function normalizeDB(data){
  }));
  const docs=[...existing,...docsSeed.filter(seed=>!existing.some(d=>d.id===seed.id))];
  const requirements=(Array.isArray(source.requirements)?source.requirements:[]).filter(isRecord).slice(0,10000).map(r=>window.FSARequirementEngine?.normalizeRecord(r)||r).filter(isRecord);
- const requirementLifecycle=window.FSALifecycleEngine?.normalizeBundle(source.requirementLifecycle,requirements,audits,window.FSARequirementEngine)||{schemaVersion:"1.0",historyMode:"local-append-only-not-tamper-proof",requirementRevisions:[],changeEvents:[],applicabilityDecisions:[],auditRequirementLinks:[],sourceEditions:[],supersessionLinks:[]};
  const facilityRegistry=window.FSAFacilityRegistry?.normalizeRegistry(source.facilityRegistry)||{schemaVersion:"1.0",integrityMode:"local-editable-not-tamper-proof",organizations:[],facilities:[],scopes:[],productFamilies:[],products:[],processes:[],lines:[],auditContexts:[]};
+ const requirementLifecycle=window.FSALifecycleEngine?.normalizeBundle(source.requirementLifecycle,requirements,audits,window.FSARequirementEngine,undefined,facilityRegistry)||{schemaVersion:"1.0",historyMode:"local-append-only-not-tamper-proof",requirementRevisions:[],changeEvents:[],applicabilityDecisions:[],auditRequirementLinks:[],sourceEditions:[],supersessionLinks:[]};
  return {...source,audits,ncs,docs,requirements,requirementLifecycle,facilityRegistry};
 }
 function load(){try{return normalizeDB(JSON.parse(localStorage.getItem(DB)))}catch{return normalizeDB(null)}}
