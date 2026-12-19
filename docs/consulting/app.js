@@ -560,7 +560,7 @@ $("#req-form").onsubmit=e=>{
   rights:{accessClass:"unknown",status:"not-assessed",productUseStatus:"not-assessed",aiProcessingStatus:"not-assessed"},
   interpretation:{status:"draft-original",originalExplanation:$("#req-interpretation").value.trim(),practicalIntent:$("#req-practical-intent").value.trim(),mandatoryBoundary:$("#req-mandatory-boundary").value.trim(),normativeForce:$("#req-force").value,authoredAt:now},
   applicability:{status:"not-assessed",rationale:"لم يتم تقييم انطباق هذا المتطلب على منشأة أو نطاق محدد."},
-  auditQuestions:$("#req-audit-questions").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,50),evidenceExamples:$("#req-evidence-examples").value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,50).map(description=>({description,evidenceType:"other",mandatoryBySource:false,caveat:"مثال استرشادي؛ لا يصبح إلزاميًا إلا إذا ثبت من المصدر."})),relationships:[],
+  auditQuestions:$("#req-audit-questions").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,50),evidenceExamples:$("#req-evidence-examples").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,50).map(description=>({description,evidenceType:"other",mandatoryBySource:false,caveat:"مثال استرشادي؛ لا يصبح إلزاميًا إلا إذا ثبت من المصدر."})),relationships:[],
   review:{status:"not-reviewed",reviewerRole:"غير معين",independenceCheck:"not-assessed"},
   publicationStatus:"blocked-rights",createdAt:now,updatedAt:now
  };
