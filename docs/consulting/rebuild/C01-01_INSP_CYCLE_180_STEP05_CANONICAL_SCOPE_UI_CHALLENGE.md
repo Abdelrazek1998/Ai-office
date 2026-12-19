@@ -3,8 +3,8 @@
 **Date:** 2026-12-19  
 **Review role:** INSP-DATA-03 / INSP-OPS-08 (session-based independent challenge)  
 **Reviewed head:** `8e9db56652f31450020f738288d79672e8c691ec`  
-**Corrective candidate:** `0e468e518c83ee6f4ed0a4b41de86cde14c0184`  
-**Status:** ACCEPT WITH OPEN FINDINGS; NOT AN ACCEPTANCE OF RELEASE
+**Verified integration head:** `681b2cd294f538be1d432a1e0e28c36cbecc0a81`  
+**Status:** ACCEPT WITH THREE OPEN FINDINGS; TWO FINDINGS CLOSED BY EXACT-HEAD EVIDENCE; NOT AN ACCEPTANCE OF RELEASE
 
 ## 1. Scope of review
 
@@ -26,8 +26,8 @@ Source-level review of the facility registry engine, applicability lifecycle int
 **Severity:** Moderate functional defect  
 **Evidence:** In `renderRequirementLifecycle()`, the audit selector was reconstructed and context filtering occurred before restoring the previously selected audit.  
 **Risk:** The context selector could show contexts for a different audit than the selected audit.  
-**Disposition:** Corrected in `bd37086031dafd0948ad9803589e77b950c14906`; a regression assertion was added in `0e468e518c83ee6f4ed0a4b41de86cde14c0184`. Exact-head CI is pending.  
-**Closure:** OPEN until the new test and browser journey pass on the same current head.
+**Disposition:** Corrected in `bd37086031dafd0948ad9803589e77b950c14906`; regression assertion and browser audit-context flow passed at exact integration head `681b2cd294f538be1d432a1e0e28c36cbecc0a81`, CI run `50443116856`.  
+**Closure:** CLOSED for the selector-order defect and tested single-audit flow only. Multi-context capability remains a separate open finding.
 
 ## 4. Finding INSP-180-02 — Registry administration is create-only
 
@@ -53,8 +53,8 @@ Source-level review of the facility registry engine, applicability lifecycle int
 ## 7. Finding INSP-180-05 — Browser journey evidence incomplete
 
 **Severity:** Verification gap  
-**Evidence:** Unit/smoke tests cover engine relationships and lifecycle canonical linkage, but do not demonstrate the full user journey in a real browser.  
-**Required action:** Add end-to-end browser tests for registry creation, context creation, audit selection switching, applicability recording, draft-link warning, source supersession and reload persistence.
+**Evidence:** The exact-head Playwright run `50443116856` passed the browser journey covering registry creation, audit-context snapshot, requirement revision, canonical applicability, draft-only audit link, source supersession/impact review and backup/restore round-trip.  
+**Disposition:** CLOSED for the implemented single-context journey covered by this run. This does not establish representative user acceptance, manual assistive-technology validation, or multi-site behavior.
 
 ## 8. Inspector disposition
 
