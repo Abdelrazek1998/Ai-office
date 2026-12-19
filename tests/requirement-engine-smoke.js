@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const engine = require('../docs/consulting/requirement-engine.js');
 const demo = require('./fixtures/requirement-record-v2.demo.json');
-const clean = engine.normalizeRecord({...demo, injectedHtml:'<img src=x onerror=alert(1)>', rights:{status:'cleared',productUseStatus:'cleared'}});
+const clean = engine.normalizeRecord({...demo, injectedHtml:'<img src=x onerror=alert(1)>', rights:{status:'cleared',productUseStatus:'not-assessed'}});
 assert.ok(clean);
 assert.equal(clean.injectedHtml, undefined, 'unknown properties must be discarded');
 assert.deepEqual(engine.publicationBlockers(clean).filter(x=>x.includes('حقوق')), ['حقوق استخدام المحتوى داخل المنتج غير مثبتة']);
