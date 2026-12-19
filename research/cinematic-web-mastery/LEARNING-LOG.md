@@ -674,3 +674,19 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Artifact:** CI uploaded `cinematic-prototype-screenshots` (7.7 MB), available until 2026-12-26.
 - **Remaining validation:** physical Android/iOS devices, real GPU profiling, sustained scroll and material-change performance, touch usability, Arabic font/shaping/bidi review, and screen-reader testing remain outstanding.
 - **No merge/deployment.**
+
+
+## 32. P07 interaction regression gate: trigger-boundary correction
+
+- **Failed attempt:** run [50459713654](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459713654) failed only at the desktop P07 origin-scroll demand-render assertion. The logs showed the other prototype smoke tests, material interaction checks, reduced-motion checks, WebGL-disabled fallbacks, and context-loss fallbacks passing. The scroll assertion was too sensitive to landing exactly at the ScrollTrigger start boundary, where progress may remain zero.
+- **Test correction:** the Playwright test now scrolls beyond the trigger boundary before waiting for an actual increase in `window.__p07RenderStats().renderCount`. This preserves the purpose of the assertion instead of weakening it to a DOM-only check.
+- **Validation run:** [50459818895](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50459818895), source commit `e88376f`. Deterministic tests and the complete desktop/mobile smoke step passed, including the new renderer-call assertions for material selection and chapter scrolling. The performance-profile step is still running; do not mark the full workflow complete until it and artifact upload finish.
+- **Learning:** test the behavior at a point where the intended state transition is guaranteed. Scroll-trigger boundary conditions are part of the test contract; the right fix is to cross the boundary explicitly, not to remove the renderer assertion.
+- **No merge/deployment.**
+
+## 33. Learning governance charter
+
+- Added [GOVERNANCE-CHARTER.md](GOVERNANCE-CHARTER.md) in commit `0a51fbf`.
+- Formalized review responsibilities, the discover-to-record operating cycle, ten-step checkpoint reports, evidence standards, acceptance/rework/block decisions, capability progression, and branch/production scope protection.
+- The named roles are structured review functions, not claims of independent staff or background agents.
+- Ongoing work proceeds on the learning branch without routine user prompts; decisions involving scope, spending, credentials, permissions, production data, merge, or deployment remain explicit approval gates.
