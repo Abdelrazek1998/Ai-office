@@ -32,5 +32,7 @@ jobs:
         run: npm install --no-save --no-package-lock playwright@1.56.1
       - name: Install Chromium
         run: npx playwright install chromium
+      - name: Run deterministic simulation unit tests
+        run: node --test research/cinematic-web-mastery/tests/particle-simulation.test.mjs
       - name: Run desktop and mobile prototype smoke tests
         run: node research/cinematic-web-mastery/tests/prototype-smoke.mjs
