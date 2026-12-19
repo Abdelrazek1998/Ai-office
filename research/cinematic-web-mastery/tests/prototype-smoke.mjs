@@ -154,7 +154,7 @@ try {
           await page.mouse.move(bounds.x+bounds.width*.58,bounds.y+bounds.height*.48,{steps:4});
           await page.mouse.up();
           const afterDrag=await page.evaluate(()=>window.__p08Debug?.().renderCount??0);
-          if(afterDrag<=beforeDrag) fail('P08 pointer drag render '+viewport.width,'Pointer drag did not trigger a render');
+          if(afterDrag<=beforeDrag){const debug=await page.evaluate(()=>window.__p08Debug?.()??null);fail('P08 pointer drag render '+viewport.width,JSON.stringify({beforeDrag,afterDrag,bounds,debug}));}
         }
         await page.screenshot({path:path.join('artifacts/screenshots','p08-configurator-'+viewport.width+'x'+viewport.height+'.png'),fullPage:true});
         await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide')));
