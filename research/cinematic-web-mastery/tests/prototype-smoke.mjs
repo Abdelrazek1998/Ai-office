@@ -45,9 +45,12 @@ try {
         await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('SCENE ACTIVE') || document.querySelector('#status')?.textContent.includes('REDUCED MOTION') || document.querySelector('#fallback.visible'), null, { timeout: 15000 }).catch(e => fail('P01 initialization ' + viewport.width, e));
       } else if (item.name === 'P02 scroll sequence') {
         await page.waitForFunction(() => document.querySelector('#note')?.textContent.includes('READY') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P02 initialization ' + viewport.width, e));
-        await page.locator('#chapter-3').scrollIntoViewIfNeeded();
-        await page.waitForTimeout(250);
-        if (!(await page.locator('#chapter-3').isVisible())) fail('P02 native scroll ' + viewport.width, 'Last chapter is not visible');
+        for (const [chapter, label] of [['#chapter-1','chapter-1'],['#chapter-2','chapter-2'],['#chapter-3','chapter-3']]) {
+          await page.locator(chapter).scrollIntoViewIfNeeded();
+          await page.waitForTimeout(250);
+          if (!(await page.locator(chapter).isVisible())) fail('P02 native scroll ' + viewport.width, label + ' is not visible');
+          await page.screenshot({ path: path.join('artifacts/screenshots', 'p02-' + label + '-' + viewport.width + 'x' + viewport.height + '.png') });
+        }
       } else if (item.name === 'P03 GLSL transition') {
         await page.waitForFunction(() => document.querySelector('#stage canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P03 initialization ' + viewport.width, e));
         const slider = page.locator('#progress');
