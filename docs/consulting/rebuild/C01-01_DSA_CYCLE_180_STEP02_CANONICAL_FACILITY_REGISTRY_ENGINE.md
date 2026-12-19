@@ -92,3 +92,17 @@ The schema test checks Draft 2020-12 declaration, schema/integrity versions, bou
 - **SUCCESS:** JavaScript syntax validation; requirement data-contract smoke tests (including facility registry engine/schema tests); D19 full repository text scan.
 - **IN PROGRESS:** browser smoke tests. Screenshot upload, HTML/CSS/offline static validation and desktop/mobile filter-collapse checks remain pending at this readback.
 - This is partial CI evidence only. Do not call the whole App Quality gate successful until all remaining steps complete.
+
+
+## 9. Run 393 final result — PASS
+
+**GitHub Actions run:** [50441020396](https://github.com/Abdelrazek1998/Ai-office/actions/runs/50441020396) — SUCCESS. Tested code/test commit: `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`. The later commits through the recorded readback changed governance documentation only.
+
+- JavaScript syntax checks: PASS.
+- Requirement data-contract smoke tests: PASS, including `Facility registry engine smoke tests passed.` and `Facility registry schema smoke tests passed.`
+- D19: 554/554 text-like files scanned, zero read errors, 146 lexical occurrences (obsolete workspace URL 8; obsolete PDF name 9; DOI 26; CXC identifier 80; suspect locator 19.11.3 = 23). Matches are lexical candidates, not automatically defects; deployed runtime/cache/LocalStorage/binary/external scope remains outside this scan.
+- Browser regression: PASS — keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, hostile backup sanitization, five viewport widths, local persistence, offline reload and legacy backup normalization.
+- Static HTML/CSS/offline cache checks: PASS, including facility registry script and cached asset.
+- Desktop/mobile workspace-filter collapse contract: PASS.
+
+**Step 02 automated verification: ACCEPTED for the tested local engine/persistence integration only.** This does not accept the user-facing registry workflow, applicability linkage, production security, manual accessibility or release readiness.
