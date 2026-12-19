@@ -338,6 +338,27 @@ const server = http.createServer((req,res)=>{
   await page.locator("#req-create-audit-link").click();
   const draftLink=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle.auditRequirementLinks[0]);
   if(!draftLink||draftLink.linkType!=="draft-reference-only"||draftLink.excludedFromScoring!==true||draftLink.maySetPassFail!==false)throw new Error("Audit requirement link was not safely restricted to draft-reference-only");
+  // Source supersession UI journey: create a second source edition, register impact, and never auto-promote old interpretations.
+  await page.locator("#req-form").scrollIntoViewIfNeeded();
+  if(!(await page.locator("details.requirement-authoring").evaluate(el=>el.open)))await page.locator("details.requirement-authoring summary").click();
+  await page.locator("#req-publisher").fill("ISO");
+  await page.locator("#req-document-id").fill("ISO 22000:2026 QA");
+  await page.locator("#req-title").fill("Food safety management systems — QA edition");
+  await page.locator("#req-edition").fill("2026");
+  await page.locator("#req-url").fill("https://example.org/iso-22000-2026-qa");
+  await page.locator("#req-clause").fill("7.5.3");
+  await page.locator("#req-interpretation").fill("تفسير أصلي تجريبي لإصدار مصدر أحدث، لا يتضمن نصًا منقولًا.");
+  await page.locator("#req-form button[type="submit"]").click();
+  const sourceIds=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018")?.sourceId,fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA")?.sourceId}});
+  if(!sourceIds.old||!sourceIds.fresh)throw new Error("Second source edition was not registered in lifecycle data");
+  await page.locator("#req-source-old").selectOption(sourceIds.old);
+  await page.locator("#req-source-new").selectOption(sourceIds.fresh);
+  await page.locator("#req-source-reason").fill("Publisher edition change recorded for impact review; clause mapping not assumed equivalent.");
+  await page.locator("#req-supersede-source").click();
+  const supersession=await page.evaluate(()=>{const b=JSON.parse(localStorage.getItem("fsco_offline_v1")).requirementLifecycle;return {link:b.supersessionLinks[0],old:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2018"),fresh:b.sourceEditions.find(x=>x.documentId==="ISO 22000:2026 QA"),revisionCount:b.requirementRevisions.length}});
+  if(!supersession.link||supersession.link.impactStatus!=="review-required"||supersession.link.affectedRevisionIds.length<1||supersession.old.supersededBySourceId!==sourceIds.fresh||supersession.fresh.supersedesSourceId!==sourceIds.old)throw new Error("Source supersession did not retain exact lineage and review-required impact");
+  if(supersession.revisionCount!==2||!(await page.locator("#req-source-impact").innerText()).includes("مراجعة أثر المصدر"))throw new Error("Source supersession auto-created revisions or did not display its impact review");
+
   if(savedRequirement.sourceVerification!=="metadata-verified"||savedRequirement.locator.locatorStatus!=="publisher-metadata-only"||savedRequirement.publicationStatus!=="blocked-rights"||savedRequirement.review.status!=="not-reviewed"||savedRequirement.auditQuestions.length!==2||savedRequirement.evidenceExamples.length!==2||savedRequirement.evidenceExamples.some(x=>x.mandatoryBySource))throw new Error("Requirement draft data contract did not preserve provisional status and non-mandatory evidence examples");
   if(Object.keys(savedRequirement).some(k=>/sourceText|verbatim|fullText|rawClause/i.test(k)))throw new Error("Requirement record contains a prohibited source-text field");
   await page.locator("#req-search").fill("7.5.3");
@@ -402,6 +423,9 @@ const server = http.createServer((req,res)=>{
   await page.locator("#import-json").setInputFiles(backupFile);
   await page.locator("#confirm-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not close after confirmation");
+  const restoredLifecycle=await page.evaluate(()=>{const db=JSON.parse(localStorage.getItem("fsco_offline_v1"));return {contexts:db.facilityRegistry?.auditContexts?.length||0,decisions:db.requirementLifecycle?.applicabilityDecisions?.length||0,links:db.requirementLifecycle?.auditRequirementLinks?.length||0,supersessions:db.requirementLifecycle?.supersessionLinks?.length||0,review:db.facilityRegistry?.auditContexts?.[0]?.reviewStatus}});
+  if(restoredLifecycle.contexts!==1||restoredLifecycle.decisions!==1||restoredLifecycle.links!==1||restoredLifecycle.supersessions!==1||restoredLifecycle.review!=="not-reviewed")throw new Error("Backup/restore round-trip did not preserve canonical facility context, applicability, draft-only link, supersession and unreviewed status: "+JSON.stringify(restoredLifecycle));
+
 
   await page.locator('[data-page="home"]').click();
   const recentAudit=page.locator("#recent-audits [data-open]").first();
