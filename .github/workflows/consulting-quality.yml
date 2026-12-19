@@ -13,6 +13,7 @@ on:
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
+      - "tests/d19-repository-scan.js"
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
@@ -29,6 +30,7 @@ on:
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
+      - "tests/d19-repository-scan.js"
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
       - "tests/fixtures/requirement-record-v2.demo.json"
@@ -62,10 +64,13 @@ jobs:
           node --check docs/consulting/app.js
           node --check docs/consulting/requirement-engine.js
           node --check tests/requirement-engine-smoke.js
+          node --check tests/d19-repository-scan.js
       - name: Run requirement data contract smoke tests
         run: |
           node tests/requirement-engine-smoke.js
           node tests/requirement-record-v2-smoke.js
+      - name: Run D19 full repository text scan
+        run: node tests/d19-repository-scan.js
       - name: Run browser smoke tests
         run: node tests/consulting-smoke.js
       - name: Upload UI screenshots
