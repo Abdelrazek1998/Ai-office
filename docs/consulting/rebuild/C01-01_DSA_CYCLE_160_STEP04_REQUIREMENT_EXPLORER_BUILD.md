@@ -48,17 +48,25 @@ No standards content or real clause has been seeded. The demonstration fixture i
 
 ## 5. Verification evidence
 
-At the time of this record:
 - Schema and fixture JSON were fetched from the branch and parsed.
 - Static guardrail checks passed for required fields, demonstration-only status, unverified source/locator, unassessed rights, not-reviewed state, disabled equivalence claim, engine script order, UI hooks, backup/import wiring, service-worker caching and responsive CSS presence.
-- GitHub Actions run 29 (Toolchain Verification) completed SUCCESS at commit `d9100b1753752c77aaf849a8c8d2b36c7e5d8fdc`; this included canonical-route axe scan and the existing accessibility script. It predates the final workflow/test integration commit and is not a full acceptance of the requirement engine.
-- GitHub Actions run 345 for the integrated requirement tests is in progress at the time of writing. No pass is claimed until its exact-head completion and step results are read back.
-- Browser test, screenshots and exact-current-head accessibility remain pending.
+- GitHub Actions run **351** completed **SUCCESS** at exact app/test commit `af1b011d262f52a7d2ad47dca0ecde1e49e9c7cb`.
+  - JavaScript syntax validation: PASS.
+  - Requirement engine smoke tests: PASS.
+  - Requirement Record v2 schema/fixture structural smoke test: PASS.
+  - Browser regression: PASS, including draft creation, rights-blocked state, search/filter behavior, persistence, backup/restore preview, and existing audit/NC/CAPA/document workflows.
+  - Responsive checks: PASS at 320, 360, 390, 768 and 1024 px with no horizontal overflow in the tested routes.
+  - Offline shell/cache, hostile backup sanitization, legacy backup normalization, keyboard focus and reduced-motion checks: PASS within the test scope.
+  - Static HTML hook/CSS structure/offline asset check: PASS (167 IDs, 147 JS selectors, 444 CSS blocks, 12 contrast pairs; cache `fsco-shell-v61`).
+- Earlier run 345 exposed a 320px horizontal overflow after the global count label was lengthened. The count label was restored to its original compact form and run 351 passed the five-width browser regression.
+- Earlier run 350 exposed an outdated test assertion string after strengthening the rights blocker. The assertion was corrected; run 351 passed.
+- Run 29 (Toolchain Verification) had passed axe-core on the canonical routes at commit `d9100b1753752c77aaf849a8c8d2b36c7e5d8fdc`. It predates the final test-only changes; a current-head accessibility rerun is still desirable.
+- These are source/browser test results, not a full penetration test, independent human usability study, production data-integrity/restore assurance, or release approval.
 
 ## 6. Disposition
 
 **SOURCE IMPLEMENTATION: COMPLETE FOR THIS BOUNDED SLICE.**  
-**QA: IN PROGRESS.**  
+**QA: BOUNDED AUTOMATED PASS AT RUN 351; INDEPENDENT REVIEW AND CURRENT-HEAD ACCESSIBILITY RETEST PENDING.**  
 **SECURITY: NOT CLEARED.**  
 **DATA INTEGRITY / RESTORE: NOT FULLY VERIFIED.**  
 **ACCESSIBILITY: PARTIAL PRIOR RUN ONLY; CURRENT SLICE PENDING.**  
