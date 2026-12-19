@@ -623,6 +623,7 @@ function renderRequirementLifecycle(){
  revSel.innerHTML='<option value="">اختر نسخة</option>'+history.slice().reverse().map(r=>'<option value="'+esc(r.revisionId)+'">R'+r.revisionNumber+' • '+esc(new Date(r.createdAt).toLocaleString("ar-SA"))+'</option>').join("");
  if(history.some(r=>r.revisionId===oldRev))revSel.value=oldRev;else if(history.length)revSel.value=history[history.length-1].revisionId;
  auditSel.innerHTML='<option value="">اختر مراجعة</option>'+(db.audits||[]).map(a=>'<option value="'+esc(a.id)+'">'+esc(a.org)+' • '+esc(a.city||"")+' • '+esc(a.standard||"")+'</option>').join("");
+ if((db.audits||[]).some(a=>a.id===oldAudit))auditSel.value=oldAudit;
  const registry=facilityRegistry(),contextSel=$("#req-app-context"),oldContext=contextSel?.value,contexts=(registry?.auditContexts||[]).filter(c=>c.auditId===auditSel.value);
  if(contextSel){contextSel.innerHTML='<option value="">اختر سياقًا مثبتًا للمراجعة</option>'+contexts.map(c=>'<option value="'+esc(c.contextId)+'">'+esc(c.snapshot.facilityName)+' • '+esc(c.snapshot.scopeTitle||"نطاق غير محدد")+'</option>').join("");if(contexts.some(c=>c.contextId===oldContext))contextSel.value=oldContext;}
  const selectedContext=contexts.find(c=>c.contextId===contextSel?.value)||contexts[0];
@@ -630,7 +631,6 @@ function renderRequirementLifecycle(){
  fillContext("req-app-product",selectedContext?.productIds||[],"products","اختياري");
  fillContext("req-app-process",selectedContext?.processIds||[],"processes","اختياري");
  fillContext("req-app-line",selectedContext?.lineIds||[],"lines","اختياري");
- if((db.audits||[]).some(a=>a.id===oldAudit))auditSel.value=oldAudit;
  const historyEl=$("#req-lifecycle-history");
  if(!current)historyEl.innerHTML='<div class="empty-state">اختر متطلبًا لعرض تاريخه.</div>';
  else{
