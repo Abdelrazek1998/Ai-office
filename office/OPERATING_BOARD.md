@@ -452,3 +452,17 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **GM-01:** `GM_EXECUTIVE_DISPOSITION_C01-01_DESIGN_HR_CYCLE.md`; implementation NOT AUTHORIZED.
 - **KM-01:** continuity brief updated; next work is canonical token proposal/state matrix, HR competence/task mapping, whole-repository sink inventory, PM scope/traceability, stable alias identity and QAA subcase mapping.
 - **Hard holds:** no source/data change, redesign/CSS, normative promotion, paid service, settings/secrets/permissions change, main/merge/deployment/live replacement.
+
+
+## C01-01 Integrated Product Coverage Cycle 40 — 2026-12-19
+- **Planning Department:** PM-01 explicitly confirmed as Planning Department Manager; RA-01 prepares the PM-03 draft matrix, PM-01 integrates, OP-01 independently challenges operational dependencies. See C01-01_PM_PLANNING_DEPARTMENT_CHARTER.md.
+- **HR-01:** 29 task rows reconciled; table columns aligned 29/29; department manager differs from employee owner 29/29; independent reviewer/Board route recorded.
+- **PDD-01:** MASTER target direction and tokens.css single runtime source intent; token/component/state proposal and accessibility protocol only. INSP-UX-05 conditional pass; no visual/accessibility clearance.
+- **AS-01:** whole-repository lexical scan of 15 HTML/JS/CSS files found 39 direct innerHTML assignments across docs/app.js (10), consulting/app.js (21), prototype/studio.js (8). INSP-SEC-06 conditional pass for inventory only; security HOLD.
+- **DSA/FS:** 47 occurrence locators, five lexical candidates / 12 occurrences, 16 unresolved labels; no alias registry or source mutation.
+- **QAA/IVV:** 23 test scenarios designed, NOT RUN; IVV partial.
+- **OP-01:** documentary coherence only; runtime persistence, handover and CAPA unvalidated.
+- **Board:** BOARD_HEARING_C01-01_CYCLE_40.md; 41 role positions heard; dissent retained; REORIENT.
+- **GM-01:** GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_40.md — ACCEPT WITH LIMITATIONS; implementation NOT AUTHORIZED.
+- **KM-01:** continuity brief updated; HEAD after GM decision de16f968cd8d209854265f610ef06e3859eda7d5. Subsequent KM update commit f07739cd70e5e715d135e2881998dd4296d3f42e.
+- **Hard holds:** no source/data change, implementation, normative promotion, paid service, settings/secrets/permissions/billing change, main/merge/deployment/live replacement.
