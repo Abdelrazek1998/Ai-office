@@ -27,7 +27,7 @@
   return null;
  };
  const COLLECTIONS=["organizations","facilities","scopes","productFamilies","products","processes","lines"];
- function emptyRegistry(){return {schemaVersion:VERSION,integrityMode:MODE,...Object.fromEntries(COLLECTIONS.map(k=>[k,[]])),auditContexts:[]};}
+ function emptyRegistry(){return {schemaVersion:VERSION,integrityMode:MODE,...Object.fromEntries(COLLECTIONS.map(k=>[k,[]])),auditContexts:[],changeEvents:[]};}
  function normalizeRegistry(raw){
   const src=isRecord(raw)?raw:{},out=emptyRegistry();
   for(const key of COLLECTIONS){
@@ -42,7 +42,21 @@
    const snapshot=isRecord(x.snapshot)?x.snapshot:{};
    return {contextId,auditId,facilityId,scopeId:str(x.scopeId,120),scopeBasis:str(x.scopeId,120)?"registered-scope":"facility-wide",productIds:refs(x.productIds),processIds:refs(x.processIds),lineIds:refs(x.lineIds),snapshot:{facilityName:str(snapshot.facilityName,240),organizationName:str(snapshot.organizationName,240),scopeTitle:str(snapshot.scopeTitle,240),products:list(snapshot.products,100).map(y=>str(y,240)).filter(Boolean),processes:list(snapshot.processes,100).map(y=>str(y,240)).filter(Boolean),lines:list(snapshot.lines,100).map(y=>str(y,240)).filter(Boolean)},capturedAt:date(x.capturedAt),reviewStatus:review(x.reviewStatus),integrityMode:MODE};
   }).filter(Boolean);
+  out.changeEvents=list(src.changeEvents,10000).filter(isRecord).map(x=>({
+   eventId:str(x.eventId,120),occurredAt:date(x.occurredAt),entityType:COLLECTIONS.includes(x.entityType)?x.entityType:"",entityId:str(x.entityId,120),
+   action:["metadata-updated","status-changed"].includes(x.action)?x.action:"metadata-updated",reason:str(x.reason,1000),
+   actorLabel:"local-unverified",origin:"imported-unverified",integrityMode:MODE,
+   beforeSnapshot:str(x.beforeSnapshot,12000),afterSnapshot:str(x.afterSnapshot,12000)
+  })).filter(x=>x.eventId&&x.occurredAt&&x.entityType&&x.entityId);
   return out;
+ }
+ function appendChangeEvent(registry,target,type,action,reason,before,after,now){
+  const rationale=str(reason,1000);
+  if(rationale.length<8)throw Error("اكتب سببًا واضحًا للتعديل أو تغيير الحالة (8 أحرف على الأقل).");
+  const event={eventId:id("EVT"),occurredAt:date(now)||new Date().toISOString(),entityType:type,entityId:target.id,action,reason:rationale,
+   actorLabel:"local-session-unverified",origin:"created-in-local-session",integrityMode:MODE,
+   beforeSnapshot:JSON.stringify(before),afterSnapshot:JSON.stringify(after)};
+  return {...registry,changeEvents:[...registry.changeEvents,event].slice(-10000)};
  }
  function validateRegistry(raw,audits){
   const source=isRecord(raw)?raw:{},r=normalizeRegistry(source),errors=[],ids={};
@@ -75,7 +89,7 @@
   processes:["name","processCode","description"],
   lines:["name","lineCode","processIds"]
  };
- function updateEntity(raw,type,entityId,patch,audits,now){
+ function updateEntity(raw,type,entityId,patch,audits,now,reason){
   if(!COLLECTIONS.includes(type))throw Error("نوع السجل غير مدعوم");
   const r=normalizeRegistry(raw),target=r[type].find(x=>x.id===str(entityId,120));
   if(!target)throw Error("السجل المحدد غير موجود");
@@ -94,9 +108,10 @@
   const candidate={...r,[type]:r[type].map(x=>x.id===target.id?next:x)};
   const errors=validateRegistry(candidate,audits);
   if(errors.length)throw Error("التعديل يخالف علاقات السجل: "+errors[0]);
-  return normalizeRegistry(candidate);
+  const withEvent=appendChangeEvent(candidate,target,type,"metadata-updated",reason,target,next,now);
+  return normalizeRegistry(withEvent);
  }
- function setEntityStatus(raw,type,entityId,nextStatus,audits,now){
+ function setEntityStatus(raw,type,entityId,nextStatus,audits,now,reason){
   if(!COLLECTIONS.includes(type)||!["active","inactive","archived"].includes(nextStatus))throw Error("حالة السجل غير مدعومة");
   const r=normalizeRegistry(raw),target=r[type].find(x=>x.id===str(entityId,120));
   if(!target)throw Error("السجل المحدد غير موجود");
@@ -126,7 +141,9 @@
   const candidate={...r,[type]:r[type].map(x=>x.id===target.id?{...x,status:nextStatus,updatedAt:date(now)||new Date().toISOString()}:x)};
   const errors=validateRegistry(candidate,audits);
   if(errors.length)throw Error("تعذر تغيير حالة السجل: "+errors[0]);
-  return normalizeRegistry(candidate);
+  const updated=candidate[type].find(x=>x.id===target.id);
+  const withEvent=appendChangeEvent(candidate,target,type,"status-changed",reason,{status:target.status},{status:updated.status},now);
+  return normalizeRegistry(withEvent);
  }
  function createAuditContext(raw,input,audits,now){
   const r=normalizeRegistry(raw),x=isRecord(input)?input:{},auditId=str(x.auditId,120),facilityId=str(x.facilityId,120);
