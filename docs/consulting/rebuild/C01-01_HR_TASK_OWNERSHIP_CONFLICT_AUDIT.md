@@ -39,3 +39,16 @@ PCH-01 is used as the accountable oversight manager only where the department he
 ## 4. HR disposition
 
 **REWORK REQUIRED.** Update the task cards and responsibility register to reflect these manager changes. No employee owner is removed; only the review/manager line changes. Any further manager-owner collision found during execution must be corrected before task acceptance.
+
+
+## 5. Structural correction and full assignment readback
+
+The first attempted edit added manager values to rows whose table header still had only an employee-owner column. That produced malformed column alignment; the initial row readback was therefore insufficient to prove the manager field. HR-01 corrected the table headers and all 29 task rows to expose a distinct **Department manager** and **Employee owner** column. A fresh parse/readback then confirmed:
+
+- 29 task rows inspected.
+- 29/29 have a manager and an employee owner.
+- 29/29 manager IDs differ from employee owner IDs.
+- The reviewer for C01-01-DES-03 was changed from PDD-01 (same as manager) to INSP-UX-05.
+- Other reviewer paths remain distinct from the employee owner and manager, with the IA-01 governance task reviewed by the Board.
+
+This corrects the earlier malformed-table issue. The previous readback claim should be superseded by this structural readback. The corrected task card remains a governance document and does not enforce application RBAC.
