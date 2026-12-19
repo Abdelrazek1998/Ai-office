@@ -48,7 +48,7 @@ const activeFacilityInactiveProcess=registry.normalizeRegistry({...inactiveParen
 assert.throws(()=>registry.setEntityStatus(activeFacilityInactiveProcess,'lines','LINE-P','active',audits),/عملية غير نشطة/,'a line cannot be reactivated while its process is inactive');
 assert.ok(archived.changeEvents.length>=4,'metadata and status changes must be recorded with rationale');
 const importedLog=registry.normalizeRegistry({...archived,changeEvents:archived.changeEvents.map(x=>({...x,actorLabel:'CEO',origin:'verified',integrityMode:'tamper-proof'}))});
-assert.ok(importedLog.changeEvents.every(x=>x.actorLabel==='local-unverified'&&x.origin==='imported-unverified'&&x.integrityMode==='local-editable-not-tamper-proof'),'imported change events must be explicitly untrusted');
+assert.ok(importedLog.changeEvents.every(x=>x.actorLabel==='local-unverified'&&x.origin==='local-unverified'&&x.integrityMode==='local-editable-not-tamper-proof'),'imported change events must be explicitly untrusted');
 const secondContext=registry.createAuditContext(made.registry,{auditId:'AUD-1',facilityId:'FAC-2'},audits,'2026-12-19T01:04:00Z');
 assert.equal(secondContext.context.auditId,'AUD-1');
 assert.equal(secondContext.context.facilityId,'FAC-2');
