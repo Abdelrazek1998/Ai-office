@@ -88,10 +88,9 @@
       const rim = new THREE.PointLight(0x6d9ebc, 18, 12);
       rim.position.set(3, -1, 2); scene.add(rim);
 
-      const geometry = new THREE.IcosahedronGeometry(1.45, 5);
-      const material = new THREE.MeshPhysicalMaterial({
-        color:0x9b8c73, metalness:.72, roughness:.22,
-        clearcoat:.9, clearcoatRoughness:.16
+      const geometry = new THREE.IcosahedronGeometry(1.45, 3);
+      const material = new THREE.MeshStandardMaterial({
+        color:0x9b8c73, metalness:.68, roughness:.27
       });
       object = new THREE.Mesh(geometry, material);
       object.position.set(1.65, 0, 0);
