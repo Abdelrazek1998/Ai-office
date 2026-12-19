@@ -14,6 +14,10 @@ assert.equal(b.sourceEditions[0].aiProcessingStatus,'prohibited-without-permissi
 const duplicatedSources=life.normalizeBundle({sourceEditions:[b.sourceEditions[0],b.sourceEditions[0]]},[],[],engine);
 assert.equal(duplicatedSources.sourceEditions.length,1,'duplicate source editions must be collapsed during normalization');
 const first=b.requirementRevisions[0];
+const req2=engine.normalizeRecord({...req,requirementId:'REQ-LIFE-2',source:{...req.source,sourceId:'SRC-LIFE-3',documentId:'DOC-2'}});
+const partialMigration=life.normalizeBundle({requirementRevisions:[first]},[req,req2],[audit],engine,'2026-12-19T00:30:00.000Z');
+assert.equal(partialMigration.requirementRevisions.length,2,'partial legacy bundles must migrate every requirement missing a revision');
+assert.ok(partialMigration.requirementRevisions.some(r=>r.requirementId==='REQ-LIFE-2'));
 const edited={...req,interpretation:{...req.interpretation,originalExplanation:'Updated independent interpretation for a new version.'}};
 let made=life.createRevision(b,edited,'Clarified explanation after source review.','FS-01','2026-12-19T01:00:00.000Z');
 b=made.bundle;
@@ -35,6 +39,10 @@ assert.equal(reloaded.sourceEditions.find(s=>s.sourceId==='SRC-LIFE-1').supersed
 assert.equal(reloaded.sourceEditions.find(s=>s.sourceId==='SRC-LIFE-2').supersedesSourceId,'SRC-LIFE-1');
 assert.throws(()=>life.supersedeSource(b,{fromSourceId:'SRC-LIFE-2',toSourceId:'SRC-LIFE-1',reason:'This reverse link would create a cycle.'}),/دورة غير صالحة/);
 assert.deepEqual(life.validateBundle(b,[audit]),[]);
+const invalidChain={...b,requirementRevisions:[...b.requirementRevisions,{...made.revision,revisionId:'REV-INVALID-3',revisionNumber:3,previousRevisionId:first.revisionId}]};
+assert.ok(life.validateBundle(invalidChain,[audit]).some(x=>x.includes('invalid previous revision chain')),'revision history must be strictly sequential');
+const mismatchedImport=life.normalizeBundle({requirementRevisions:[{...first,requirementId:'REQ-WRONG'}]},[req],[audit],engine,'2026-12-19T05:30:00.000Z');
+assert.equal(mismatchedImport.requirementRevisions[0].requirementId,'REQ-LIFE-1','mismatched revision metadata must not reassign the snapshot to another requirement');
 const imported=life.normalizeBundle(b,[{...req,review:{status:'human-reviewed'}}],[audit],engine,'2026-12-19T05:00:00.000Z');
 assert.equal(imported.requirementRevisions.length,2);
 assert.equal(imported.auditRequirementLinks[0].excludedFromScoring,true);
