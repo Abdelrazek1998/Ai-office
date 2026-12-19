@@ -200,9 +200,9 @@ Nothing in this section is marked complete until an independently runnable proto
 | P02 | GSAP timeline drives normalized progress shared by camera and DOM title | Source; scrub/reverse/interrupt test | SMOKE-TESTED; interaction depth still to validate |
 | P03 | GLSL UV distortion transition with tunable uniform | Shader source; visual states; reduced-motion alternative | SMOKE-TESTED; visual review still pending |
 | P04 | Fixed-step particle simulation; compare 60 Hz and 120 Hz; bound frame delta and catch-up work | Deterministic unit tests; browser rendering; pause/fallback | UNIT + BROWSER SMOKE PASS; not performance-measured |
-| P05 | Raycaster hover with keyboard-accessible DOM equivalent | Pointer, keyboard, touch, focus tests | NOT STARTED |
+| P05 | Raycaster hover with keyboard-accessible DOM equivalent | Pointer, keyboard, touch, focus tests | BROWSER SMOKE PASS: pointer + Enter/Space + fallback; physical touch/screen reader pending |
 | P06 | WebGL-disabled and context-lost fallback | Forced failure/recovery test | PARTIAL: WebGL-disabled path tested; context-loss recovery not implemented |
-| P07 | Arabic RTL typography and motion proof | Real Arabic content; bidi; screen-reader test | NOT STARTED |
+| P07 | Arabic RTL typography and motion proof | Real Arabic content; bidi; screen-reader test | INITIAL RTL/BIDI SMOKE PASS; visual shaping and screen reader pending |
 | P08 | Performance and memory profiling | Device/browser/viewport/DPR logs; screenshots | NOT STARTED |
 | P09 | Accessibility and visual regression review | Keyboard, screen reader, contrast, screenshots, responsive states | NOT STARTED |
 | P10 | Original end-to-end cinematic concept, designed and implemented without copying a reference | Design rationale, source, critique, test report | NOT STARTED |
@@ -508,3 +508,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Current tested behavior:** pointer raycast, keyboard Enter/Space, reduced-motion static interaction, no-WebGL button operation, desktop/mobile viewport smoke.
 - **Remaining:** focus-visible screenshot/visual check, real touch device, screen-reader audit, pointer-leave UX review, context-loss testing, and color contrast measurement.
 - **Decision:** P05's current interaction smoke gate passes. It is still a prototype, not an accessibility certification.
+
+
+## 15. P07 — Arabic RTL cinematic composition: initial browser pass
+
+- **Prototype:** `research/cinematic-web-mastery/prototypes/p06-arabic-rtl-cinematic/index.html` (exercise P07 in the learning backlog; prototype filename P06 reflects creation order).
+- **Design intent:** Arabic editorial hero, right-to-left document flow and heading, left-to-right isolation of Latin technical tokens with `<bdi dir="ltr">`, native buttons, live status feedback, decorative Three.js object/ring, static scene changes rather than autoplay motion, and a useful no-WebGL fallback.
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50452033436
+- **Result:** P01–P06 passed at desktop (1440×900) and mobile-width (390×844) viewports. P07's additional checks passed: document `lang=ar`, root `dir=rtl`, computed heading direction `rtl`, embedded `<bdi>` direction `ltr`, keyboard Enter selection, reduced-motion keyboard operation, and WebGL-disabled fallback selection. All six prototypes passed the matrix; overall workflow success.
+- **Evidence limit:** computed direction and control behavior do not prove correct Arabic glyph shaping, font metrics, line wrapping, punctuation placement, mixed-script reading order for assistive technology, or actual visual quality. No screenshot review, real-device Arabic font validation, or screen-reader audit has been performed.
+- **Next action:** inspect desktop/mobile screenshots, verify Arabic shaping with a real Arabic-capable font on target browsers, review punctuation/numerals/Latin acronyms, and run screen-reader checks before calling RTL support complete.
