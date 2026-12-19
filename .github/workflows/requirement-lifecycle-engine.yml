@@ -1,0 +1,39 @@
+name: Requirement lifecycle engine
+
+on:
+  push:
+    branches:
+      - rebuild/consulting-app-from-zero
+    paths:
+      - 'docs/consulting/requirement-engine.js'
+      - 'docs/consulting/requirement-lifecycle.js'
+      - 'tests/requirement-lifecycle-engine-smoke.js'
+      - 'tests/fixtures/requirement-record-v2.demo.json'
+      - '.github/workflows/requirement-lifecycle-engine.yml'
+  pull_request:
+    paths:
+      - 'docs/consulting/requirement-engine.js'
+      - 'docs/consulting/requirement-lifecycle.js'
+      - 'tests/requirement-lifecycle-engine-smoke.js'
+      - 'tests/fixtures/requirement-record-v2.demo.json'
+      - '.github/workflows/requirement-lifecycle-engine.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax validation
+        run: |
+          node --check docs/consulting/requirement-engine.js
+          node --check docs/consulting/requirement-lifecycle.js
+          node --check docs/consulting/app.js
+      - name: Lifecycle invariant tests
+        run: node tests/requirement-lifecycle-engine-smoke.js
