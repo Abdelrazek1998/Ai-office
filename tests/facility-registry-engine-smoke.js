@@ -50,6 +50,7 @@ assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facili
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',processIds:['PROC-2']},audits),/غير صالح/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',lineIds:['LINE-1']},audits),/يجب أن تتضمن/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-2',scopeId:'SCP-1'},audits),/نطاق المنشأة غير صالح/);
+const inconsistentImported=registry.normalizeRegistry({organizations:[{id:'ORG-I',name:'Inactive org',status:'inactive'}],facilities:[{id:'FAC-I',organizationId:'ORG-I',name:'Active facility',status:'active'}],productFamilies:[{id:'PF-I',facilityId:'FAC-I',name:'Inactive family',status:'inactive'}],products:[{id:'PRD-I',facilityId:'FAC-I',familyId:'PF-I',name:'Active product',status:'active'}]});
 assert.throws(()=>registry.createAuditContext(inconsistentImported,{auditId:'AUD-1',facilityId:'FAC-I'},audits),/أصلحها قبل إنشاء سياق جديد/,'context creation must fail closed on imported relationship inconsistencies');
 const invalid=registry.normalizeRegistry({...raw,facilities:[...raw.facilities,{id:'FAC-X',organizationId:'MISSING',name:'Orphan'}]});
 assert.ok(registry.validateRegistry(invalid,audits).some(e=>e.includes('missing organization')));
@@ -61,7 +62,6 @@ assert.ok(duplicateErrors.some(e=>e.includes('duplicate organizations id ORG-1')
 const inconsistentErrors=registry.validateRegistry(inconsistentImported,audits);
 assert.ok(inconsistentErrors.some(e=>e.includes('active facility FAC-I has inactive organization')),'import validation must detect active facility under inactive organization');
 assert.ok(inconsistentErrors.some(e=>e.includes('active product PRD-I has inactive product family')),'import validation must detect active product under inactive family');
-const inconsistentImported=registry.normalizeRegistry({organizations:[{id:'ORG-I',name:'Inactive org',status:'inactive'}],facilities:[{id:'FAC-I',organizationId:'ORG-I',name:'Active facility',status:'active'}],productFamilies:[{id:'PF-I',facilityId:'FAC-I',name:'Inactive family',status:'inactive'}],products:[{id:'PRD-I',facilityId:'FAC-I',familyId:'PF-I',name:'Active product',status:'active'}]});
 const legacy=registry.normalizeRegistry({});
 assert.equal(legacy.facilities.length,0,'legacy text must not be promoted into verified facilities');
 console.log('Facility registry engine smoke tests passed.');
