@@ -81,12 +81,13 @@ try{
  geometry=new THREE.PlaneGeometry(2,2);mesh=new THREE.Mesh(geometry,material);scene.add(mesh);
  const render=()=>renderer.render(scene,camera);
  const setProgress=value=>{const p=THREE.MathUtils.clamp(value/100,0,1);material.uniforms.uProgress.value=p;readout.value=Math.round(p*100)+'%';readout.textContent=readout.value;render();};
- slider.addEventListener('input',()=>setProgress(Number(slider.value)));
+ const onInput=()=>setProgress(Number(slider.value));
+ slider.addEventListener('input',onInput);
  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(w,h,false);material.uniforms.uResolution.value.set(w,h);render();};
  resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host);setProgress(Number(slider.value));
- const lost=e=>{e.preventDefault();fallback.classList.add('show');renderer.setAnimationLoop(null);readout.textContent='WebGL unavailable';};
+ const lost=e=>{e.preventDefault();fallback.classList.add('show');readout.textContent='WebGL unavailable';};
  renderer.domElement.addEventListener('webglcontextlost',lost);
- window.addEventListener('pagehide',()=>{resizeObserver?.disconnect();slider.removeEventListener('input',setProgress);geometry?.dispose();material?.dispose();textureA?.dispose();textureB?.dispose();renderer?.dispose();},{once:true});
+ window.addEventListener('pagehide',()=>{resizeObserver?.disconnect();slider.removeEventListener('input',onInput);geometry?.dispose();material?.dispose();textureA?.dispose();textureB?.dispose();renderer?.dispose();},{once:true});
  if(reduced)document.querySelector('.help').textContent+=' Reduced-motion preference detected: no automatic animation runs; the effect changes only when you operate the slider.';
 }catch(error){console.error(error);fallback.classList.add('show');readout.textContent='Unavailable';}
 </script>
