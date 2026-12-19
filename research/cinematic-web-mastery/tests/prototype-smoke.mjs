@@ -58,6 +58,45 @@ try {
       console.log('PASS:', item.name, viewport.width + 'x' + viewport.height);
     }
   }
+
+  // Reduced-motion behavior: P01 must render a single static frame; P02 must not run scroll choreography.
+  for (const item of cases.slice(0, 2)) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
+    if (!response?.ok()) fail(item.name + ' reduced-motion HTTP', 'HTTP response was not successful');
+    if (item.name === 'P01 hero') {
+      await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('STATIC SCENE') || document.querySelector('#fallback.visible'), null, { timeout: 15000 }).catch(e => fail('P01 reduced-motion state', e));
+    } else {
+      await page.waitForFunction(() => document.querySelector('#note')?.textContent.includes('REDUCED MOTION') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P02 reduced-motion state', e));
+    }
+    await page.close();
+    console.log('PASS:', item.name, 'reduced-motion');
+  }
+
+  // Forced WebGL-off path: semantic content remains present and P03's keyboard control stays live.
+  const fallbackBrowser = await chromium.launch({ headless: true, args: ['--disable-webgl'] });
+  try {
+    for (const item of cases) {
+      const page = await fallbackBrowser.newPage({ viewport: { width: 1280, height: 800 } });
+      const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
+      if (!response?.ok()) fail(item.name + ' no-WebGL HTTP', 'HTTP response was not successful');
+      const fallbackSelector = item.name === 'P01 hero' ? '#fallback.visible' : '#fallback.show';
+      await page.waitForSelector(fallbackSelector, { timeout: 15000 }).catch(e => fail(item.name + ' no-WebGL fallback', e));
+      if (!(await page.locator('h1').first().isVisible())) fail(item.name + ' no-WebGL content', 'Semantic heading is not visible');
+      if (item.name === 'P03 GLSL transition') {
+        const slider = page.locator('#progress');
+        await slider.focus();
+        await page.keyboard.press('End');
+        if (await slider.inputValue() !== '100' || (await page.locator('#readout').innerText()).trim() !== '100%') {
+          fail('P03 no-WebGL keyboard control', 'Slider or output stopped working in fallback');
+        }
+      }
+      await page.close();
+      console.log('PASS:', item.name, 'WebGL-disabled fallback');
+    }
+  } finally {
+    await fallbackBrowser.close();
+  }
 } catch (error) {
   fail('Harness execution', error);
 } finally {
