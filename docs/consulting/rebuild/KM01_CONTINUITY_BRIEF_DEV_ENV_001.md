@@ -1040,3 +1040,33 @@ Cycle170 work:
 6. Full D19 repository content scan and current-head security review.
 
 All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement and no-secret/account-change constraints remain active.
+
+
+## 8. Cycle 170 implementation closeout — 2026-12-19
+
+### 8.1 Exact current branch context
+- Cycle 160 remains closed under GM-C01-01-160-10. The active work was Cycle 170 Steps 06–10, not a reopening of Cycle 160.
+- Three supplemental files named with Cycle160 Step01/02/03 were created during a stale-context transition; they have been reclassified at the top of each file as post-close supplemental notes, not formal Cycle160 steps.
+- Cycle 170 implementation code baseline tested: `e53d5f9705d974f15fe16363ab2d58ae1399b351`.
+- Latest documentation/decision commit at this update: `1b5241a7513afe2d12561569cd57237b5c9594a3`.
+
+### 8.2 Implemented and verified
+- Requirement lifecycle engine and schema; local revision history and change events; partial legacy migration; strict sequential revision lineage; source rights/access metadata preservation; duplicate source edition normalization; supersession cycle prevention and reload metadata.
+- Facility applicability draft capture; exact-revision audit linkage fixed to DRAFT_REFERENCE_ONLY, excluded from scoring and unable to set pass/fail; source supersession impact view.
+- RTL lifecycle UI, audit warning panel, CSS responsiveness and service-worker cache v65.
+- App Quality run 50439790526: SUCCESS at `e53d5f9705d974f15fe16363ab2d58ae1399b351`. Browser regression passed keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, hostile backup sanitization, five viewport widths, local persistence, offline reload and legacy backup normalization. D19 scan 542/542 text-like files, zero read errors, 142 lexical occurrences.
+- Lifecycle invariant run 50439790543: SUCCESS at same code baseline.
+- Toolchain/axe run 50439455914: SUCCESS; zero automated violations across six routes at 390px and 1440px (12 route/viewport combinations).
+
+### 8.3 Residual limitations
+- Facility reference is currently an audit-snapshot proxy; product/process are free text; line entity linkage and canonical facility master data are not implemented.
+- Applicability decisions remain draft and unreviewed; no site evidence authenticity or human competence established.
+- LocalStorage/event history is editable, not immutable/tamper-proof; no auth/server authorization/multi-user secure evidence store.
+- Full browser end-to-end lifecycle journey and lifecycle-bearing backup/restore round-trip remain follow-ups; existing browser regression validates broader shell and legacy backup behavior.
+- D19 remains OPEN for deployed Pages runtime, browser caches, LocalStorage, binary assets and external copies.
+- Manual screen-reader/assistive-technology and representative-user research not completed.
+
+### 8.4 Executive disposition and next action
+GM-C01-01-170-10: **ACCEPT WITH LIMITATIONS; CLOSE CYCLE170; AUTHORIZE CONTROLLED CYCLE180 BUILD; RELEASE HOLD.** See Board hearing and GM disposition files. Cycle180 is limited to canonical facility/process scope, lifecycle end-to-end and backup/restore tests, security, manual accessibility and D19 runtime scope where separately authorized.
+
+All zero-cost, privacy, isolated-branch, no-main/merge/deploy/live-replacement, no-secrets and no-account/permission-change constraints remain active.
