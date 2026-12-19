@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const schema=require('../docs/consulting/audit-library/facility-registry.schema.v1.json');
+assert.equal(schema.$schema,'https://json-schema.org/draft/2020-12/schema');
+assert.equal(schema.properties.schemaVersion.const,'1.0');
+assert.equal(schema.properties.integrityMode.const,'local-editable-not-tamper-proof');
+for(const name of ['organizations','facilities','scopes','productFamilies','products','processes','lines','auditContexts']){
+ assert.ok(schema.required.includes(name),name+' must be required');
+ assert.equal(schema.properties[name].type,'array',name+' must be an array');
+ assert.ok(schema.properties[name].maxItems>0,name+' must have a bounded size');
+}
+for(const name of ['organization','facility','scope','productFamily','product','process','line','auditContext']){
+ assert.ok(schema.$defs[name],name+' schema definition must exist');
+}
+assert.equal(schema.$defs.facility.allOf[1].properties.organizationId.type,'string');
+assert.equal(schema.$defs.auditContext.properties.integrityMode.const,'local-editable-not-tamper-proof');
+console.log('Facility registry schema smoke tests passed.');
