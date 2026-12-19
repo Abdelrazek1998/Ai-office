@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="مَدَى — معرض رقمي للضوء والذاكرة والمادة.">
+<title>مَدَى — معرض الضوء والذاكرة</title>
+<style>
+:root{color-scheme:dark;--bg:#090d11;--ink:#f1eee7;--muted:#aaa69d;--brass:#c9ad7c;--line:#ffffff26;--blue:#8baab7}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.skip{position:fixed;top:10px;right:10px;z-index:20;padding:10px 14px;background:var(--ink);color:var(--bg);transform:translateY(-160%)}
+.skip:focus{transform:translateY(0)}
+#world{position:fixed;inset:0;z-index:0;pointer-events:none}
+#world canvas{width:100%;height:100%;display:block}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 30% 48%,transparent 0 14%,rgba(9,13,17,.2) 48%,rgba(9,13,17,.76) 100%),linear-gradient(90deg,rgba(9,13,17,.1),rgba(9,13,17,.5) 65%,rgba(9,13,17,.86))}
+.site{position:relative;z-index:2}
+header{height:82px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:.02em}
+.brand small{display:block;font:9px ui-monospace,monospace;letter-spacing:.2em;color:var(--brass);direction:ltr}
+nav{display:flex;gap:28px;color:var(--muted);font-size:12px}
+nav a:hover{color:var(--ink)}
+.meta{font:10px ui-monospace,monospace;letter-spacing:.16em;color:var(--brass);direction:ltr}
+.hero{min-height:calc(100svh - 82px);display:flex;align-items:center;padding:9vh 10vw 12vh}
+.hero-copy{width:min(520px,48%);margin-right:auto}
+.hero h1{font-size:clamp(76px,12vw,156px);font-weight:500;line-height:.95;letter-spacing:-.07em;margin:22px 0 28px}
+.hero .lead{max-width:430px;font-size:clamp(16px,1.6vw,19px);line-height:2;color:#c4c0b7}
+.hero .sub{font-size:11px;color:var(--muted);margin-top:30px}
+.actions{display:flex;gap:12px;align-items:center;margin-top:32px;flex-wrap:wrap}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--brass);font-size:12px}
+.primary{background:var(--brass);color:#111}
+.secondary{border-color:var(--line);color:var(--ink)}
+.section{min-height:90svh;padding:12vh 10vw;display:grid;align-items:center}
+.section-inner{max-width:620px}
+.section h2{font-size:clamp(42px,6.5vw,82px);font-weight:450;line-height:1.15;letter-spacing:-.045em;margin:20px 0}
+.section p{color:var(--muted);font-size:15px;line-height:2;max-width:460px}
+.materials{min-height:80svh;grid-template-columns:1fr 1fr;gap:6vw}
+.materials .section-inner{grid-column:2}
+.materials .choices{grid-column:1;grid-row:1;display:grid;gap:10px;align-content:center}
+.choice{display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:right;padding:18px 20px;border:1px solid var(--line);background:#ffffff05;color:var(--ink);cursor:pointer}
+.choice[aria-pressed=true]{border-color:var(--brass);background:#c9ad7c16}
+.choice small{font:9px ui-monospace,monospace;color:var(--muted);direction:ltr}
+.chapter{min-height:100svh;display:flex;align-items:center;padding:12vh 10vw}
+.chapter .section-inner{max-width:520px}
+.chapter:nth-of-type(odd){justify-content:flex-start}
+.chapter:nth-of-type(even){justify-content:flex-end;text-align:right}
+.chapter:nth-of-type(even) p{margin-right:0;margin-left:auto}
+.chapter-index{font:10px ui-monospace,monospace;letter-spacing:.16em;color:var(--brass);direction:ltr}
+.visit{min-height:78svh;border-top:1px solid var(--line);display:flex;align-items:center;padding:12vh 10vw}
+.visit .section-inner{max-width:680px}
+footer{padding:26px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#8c8b86;font:9px ui-monospace,monospace;letter-spacing:.1em;direction:ltr}
+#status{position:fixed;z-index:4;bottom:22px;left:5vw;color:var(--brass);font:9px ui-monospace,monospace;letter-spacing:.12em;direction:ltr}
+.fallback{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:30px;background:#0b1117f2;text-align:center;line-height:2;color:var(--ink)}
+.fallback.show{display:grid}
+@media(max-width:760px){
+ header{height:auto;min-height:74px;padding:14px 6vw;align-items:flex-start;gap:16px;flex-direction:column}
+ nav{gap:18px;flex-wrap:wrap;font-size:11px}
+ .hero{min-height:calc(100svh - 74px);padding:8vh 8vw 10vh;align-items:flex-end}
+ .hero-copy{width:100%;max-width:520px}
+ .hero h1{font-size:clamp(76px,22vw,112px);margin:16px 0}
+ .hero .lead{font-size:15px;max-width:360px}
+ .veil{background:linear-gradient(180deg,rgba(9,13,17,.32),rgba(9,13,17,.1) 30%,rgba(9,13,17,.92) 75%),radial-gradient(ellipse at 50% 22%,transparent 0 8%,rgba(9,13,17,.25) 70%)}
+ .section{min-height:82svh;padding:12vh 8vw}
+ .materials{grid-template-columns:1fr;gap:26px}
+ .materials .section-inner,.materials .choices{grid-column:1;grid-row:auto}
+ .materials .choices{order:2}
+ .chapter{min-height:88svh;padding:12vh 8vw;align-items:flex-end}
+ .chapter:nth-of-type(even){justify-content:flex-start;text-align:right}
+ .chapter:nth-of-type(even) p{margin-left:0}
+ .visit{min-height:70svh;padding:12vh 8vw}
+ #status{bottom:12px;left:5vw;font-size:8px}
+ footer{flex-direction:column;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<div id="world" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
+<div class="site">
+<header>
+<a class="brand" href="#hero" aria-label="مَدَى — إلى البداية">مَدَى <small>MADA / EXHIBITION 01</small></a>
+<nav aria-label="التنقل الرئيسي">
+<a href="#materials">المادة</a><a href="#story">الحكاية</a><a href="#visit">الزيارة</a>
+</nav>
+</header>
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<div class="meta">AN IMMERSIVE DIGITAL EXHIBITION · 01</div>
+<h1 id="hero-title">مَدَى</h1>
+<p class="lead">حين يلتقي الضوء بالمادة، تبدأ الحكاية في اتخاذ شكلٍ يمكن رؤيته.</p>
+<p class="sub">معرض افتراضي عن الضوء والذاكرة وتحوّلات المكان.</p>
+<div class="actions"><a class="primary" href="#materials">اكتشف الأعمال</a><a class="secondary" href="#story">اقرأ الحكاية</a></div>
+</div>
+</section>
+<section class="section materials" id="materials" aria-labelledby="materials-title">
+<div class="section-inner">
+<div class="meta">MATERIAL STUDY · 01</div>
+<h2 id="materials-title">ثلاث مواد، وثلاث طرق لرؤية الضوء.</h2>
+<p>اختر خامة العمل لتتغير استجابة المجسّم للضوء. يظل الاختيار متاحًا بلوحة المفاتيح، حتى عند تعطيل المشهد ثلاثي الأبعاد.</p>
+</div>
+<div class="choices" role="group" aria-label="اختيار خامة المجسّم">
+<button class="choice" type="button" data-material="stone" aria-pressed="true"><span>الحجر</span><small>01 / MATTE</small></button>
+<button class="choice" type="button" data-material="glass" aria-pressed="false"><span>الزجاج</span><small>02 / REFRACT</small></button>
+<button class="choice" type="button" data-material="bronze" aria-pressed="false"><span>النحاس</span><small>03 / PATINA</small></button>
+</div>
+</section>
+<section class="chapter" id="story" aria-labelledby="chapter-one">
+<div class="section-inner">
+<div class="chapter-index">CHAPTER 01 · ORIGIN</div>
+<h2 id="chapter-one">كل أثر يبدأ من نقطة.</h2>
+<p>في البداية، لا نرى سوى سطحٍ يستقبل الضوء. ثم تكشف التفاصيل عن طبقاتٍ لم ننتبه إليها.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="chapter-two">
+<div class="section-inner">
+<div class="chapter-index">CHAPTER 02 · REFRACTION</div>
+<h2 id="chapter-two">ما يتغيّر ليس الضوء وحده.</h2>
+<p>تتبدل زاوية الرؤية، وتتغير الخامة، ويصبح المكان تجربةً تتشكل مع حركة الزائر.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="chapter-three">
+<div class="section-inner">
+<div class="chapter-index">CHAPTER 03 · MEMORY</div>
+<h2 id="chapter-three">ويبقى ما تركه النور.</h2>
+<p>لا تنتهي الحكاية عند المجسّم؛ بل عند المعنى الذي يحمله كل تفصيلٍ إلى ذاكرة من يراه.</p>
+</div>
+</section>
+<section class="visit" id="visit" aria-labelledby="visit-title">
+<div class="section-inner">
+<div class="meta">THE VISIT · 01</div>
+<h2 id="visit-title">ابدأ جولتك من هنا.</h2>
+<p>هذه تجربة تصميمية تجريبية لمعرض افتراضي. لا توجد حجوزات أو بيانات شخصية أو خدمات خلفية في هذا النموذج.</p>
+<div class="actions"><a class="primary" href="#hero">العودة إلى البداية</a><a class="secondary" href="#materials">غيّر الخامة</a></div>
+</div>
+</section>
+</main>
+<footer><span>MADA / DIGITAL EXHIBITION STUDY</span><span>DESIGN · LIGHT · MATERIAL</span></footer>
+</div>
+<span id="status" role="status" aria-live="polite">SCENE INITIALIZING</span>
+<div class="fallback" id="fallback" role="status">المشهد ثلاثي الأبعاد غير متاح حاليًا. يظل محتوى المعرض واختيار الخامات قابلين للاستخدام.</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+import { gsap } from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/index.js';
+import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.14.2/ScrollTrigger.js';
+gsap.registerPlugin(ScrollTrigger);
+const host=document.querySelector('#world'),status=document.querySelector('#status'),fallback=document.querySelector('#fallback');
+const buttons=[...document.querySelectorAll('[data-material]')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer,scene,camera,sculpture,orbit,resizeObserver,observer,timeline,onContextLost;
+const materials={
+ stone:{color:0x9c9a90,metalness:.08,roughness:.82,clearcoat:.08,label:'الحجر'},
+ glass:{color:0x86aeb9,metalness:.24,roughness:.12,clearcoat:1,label:'الزجاج'},
+ bronze:{color:0xb78b55,metalness:.78,roughness:.3,clearcoat:.5,label:'النحاس'}
+};
+function render(){if(renderer&&scene&&camera)renderer.render(scene,camera);}
+function selectMaterial(key){
+ const item=materials[key];if(!item)return;
+ if(sculpture){sculpture.material.color.setHex(item.color);sculpture.material.metalness=item.metalness;sculpture.material.roughness=item.roughness;sculpture.material.clearcoat=item.clearcoat;sculpture.material.needsUpdate=true;}
+ buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.material===key)));
+ status.textContent='MATERIAL · '+key.toUpperCase();
+ render();
+}
+const handlers=buttons.map(button=>{const fn=()=>selectMaterial(button.dataset.material);button.addEventListener('click',fn);return [button,fn];});
+try{
+ renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ host.appendChild(renderer.domElement);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);camera.position.set(0,0,7);
+ scene.add(new THREE.HemisphereLight(0xdbe6ef,0x171b20,1.45));
+ const key=new THREE.DirectionalLight(0xffdfb4,3.1);key.position.set(-3,4,5);scene.add(key);
+ const rim=new THREE.PointLight(0x729eae,16,13);rim.position.set(3,-1,2);scene.add(rim);
+ sculpture=new THREE.Mesh(new THREE.TorusKnotGeometry(1.15,.28,180,24,2,3),new THREE.MeshPhysicalMaterial({color:materials.stone.color,metalness:materials.stone.metalness,roughness:materials.stone.roughness,clearcoat:materials.stone.clearcoat}));
+ sculpture.position.set(-1.35,.05,0);scene.add(sculpture);
+ orbit=new THREE.Mesh(new THREE.TorusGeometry(1.9,.009,8,180),new THREE.MeshBasicMaterial({color:0xc9ad7c,transparent:true,opacity:.5}));
+ orbit.position.copy(sculpture.position);orbit.rotation.set(1.05,.25,-.3);scene.add(orbit);
+ const dustCount=260,dustPositions=new Float32Array(dustCount*3);
+ let seed=1701;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<dustCount;i++){const r=2.2+random()*2.5,a=random()*Math.PI*2;dustPositions[i*3]=Math.cos(a)*r;dustPositions[i*3+1]=(random()-.5)*4;dustPositions[i*3+2]=Math.sin(a)*r-1;}
+ const dustGeometry=new THREE.BufferGeometry();dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
+ const dustMaterial=new THREE.PointsMaterial({color:0xc6b18d,size:.012,transparent:true,opacity:.55,depthWrite:false});
+ const dust=new THREE.Points(dustGeometry,dustMaterial);scene.add(dust);
+ const state={progress:0};
+ const apply=()=>{
+  const p=THREE.MathUtils.clamp(state.progress,0,1);
+  const stops=[{p:0,x:-1.45},{p:.28,x:-1.45},{p:.42,x:1.45},{p:.58,x:1.45},{p:.72,x:-1.45},{p:1,x:-1.45}];
+  let x=stops[stops.length-1].x;
+  for(let i=1;i<stops.length;i++){if(p<=stops[i].p){const a=stops[i-1],b=stops[i],t=(p-a.p)/(b.p-a.p);x=a.x+(b.x-a.x)*t;break;}}
+  const mobile=innerWidth<=760;sculpture.position.set(mobile?0:x,mobile?1.35:.05,0);sculpture.scale.setScalar(mobile?.58:1);
+  orbit.position.copy(sculpture.position);orbit.scale.setScalar(mobile?.58:1);
+  camera.position.set(Math.sin(p*Math.PI)*.22,Math.cos(p*Math.PI*2)*.08,7-p*.65);camera.lookAt(0,0,0);
+  sculpture.rotation.set(.12+p*.7,.25+p*Math.PI*1.3,.08+p*.42);orbit.rotation.z=-.3+p*1.2;
+  dust.rotation.y=p*.35;render();
+ };
+ const story=document.querySelector('#story');
+ timeline=gsap.timeline({scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.8,onUpdate:self=>{state.progress=self.progress;apply();status.textContent='STORY · '+Math.round(self.progress*100)+'%';}}});
+ timeline.to(state,{progress:1,duration:1,ease:'none',onUpdate:apply},0);
+ if(reduced){ScrollTrigger.getAll().forEach(t=>t.kill());state.progress=0;apply();status.textContent='STATIC SCENE · REDUCED MOTION';}
+ else{ScrollTrigger.refresh();apply();renderer.setAnimationLoop(()=>{sculpture.rotation.y+=.0008;dust.rotation.y+=.00012;render();});}
+ resizeObserver=new ResizeObserver(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight,false);apply();});
+ resizeObserver.observe(document.documentElement);
+ observer=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&!reduced)renderer.setAnimationLoop(null);else if(entries[0].isIntersecting&&!reduced)renderer.setAnimationLoop(()=>{sculpture.rotation.y+=.0008;dust.rotation.y+=.00012;render();});},{threshold:.001});
+ observer.observe(document.querySelector('main'));
+ onContextLost=event=>{event.preventDefault();renderer.setAnimationLoop(null);fallback.classList.add('show');status.textContent='WEBGL CONTEXT LOST';};
+ renderer.domElement.addEventListener('webglcontextlost',onContextLost);
+ selectMaterial('stone');status.textContent=reduced?'STATIC SCENE · REDUCED MOTION':'SCENE READY';
+}catch(error){console.error(error);fallback.classList.add('show');status.textContent='3D ENHANCEMENT UNAVAILABLE';}
+window.addEventListener('pagehide',()=>{
+ observer?.disconnect();resizeObserver?.disconnect();timeline?.scrollTrigger?.kill();timeline?.kill();ScrollTrigger.getAll().forEach(t=>t.kill());
+ renderer?.setAnimationLoop(null);handlers.forEach(([button,fn])=>button.removeEventListener('click',fn));
+ if(onContextLost)renderer?.domElement.removeEventListener('webglcontextlost',onContextLost);
+ scene?.traverse(object=>{object.geometry?.dispose();if(object.material){(Array.isArray(object.material)?object.material:[object.material]).forEach(material=>material.dispose());}});
+ renderer?.dispose();
+},{once:true});
+</script>
+</body></html>
