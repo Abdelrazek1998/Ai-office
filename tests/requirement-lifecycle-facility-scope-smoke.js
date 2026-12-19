@@ -27,7 +27,7 @@ assert.equal(result.decision.entitySnapshot.productName,'Biscuits');
 assert.equal(result.decision.reviewStatus,'not-reviewed');
 assert.deepEqual(life.validateBundle(result.bundle,[audit],made.registry),[]);
 assert.throws(()=>life.recordApplicability(bundle,{...input,facilityId:'FAC-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/لا تطابق سياق المراجعة/);
-assert.throws(()=>life.recordApplicability(bundle,{...input,productId:'PRD-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/غير موجود في لقطة نطاق المراجعة/);
+assert.throws(()=>life.recordApplicability(bundle,{...input,productId:'PRD-2'},'2026-12-19T02:01:00Z',made.registry,[audit]),/غير صالح أو لا يتبع المنشأة المحددة/);
 assert.throws(()=>life.recordApplicability(bundle,{...input,auditId:'AUD-OTHER'},'2026-12-19T02:01:00Z',made.registry,[audit]),/لا يطابق المراجعة المحددة/);
 assert.throws(()=>life.recordApplicability(bundle,{...input,scopeId:''},'2026-12-19T02:01:00Z',made.registry,[audit]),/النطاق لا يطابق/);
 const tampered={...result.bundle,applicabilityDecisions:result.bundle.applicabilityDecisions.map(d=>({...d,productId:'PRD-2'}))};
