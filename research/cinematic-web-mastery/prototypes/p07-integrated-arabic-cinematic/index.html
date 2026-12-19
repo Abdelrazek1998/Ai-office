@@ -203,7 +203,7 @@ try{
  timeline=gsap.timeline({scrollTrigger:{trigger:story,start:'top top',end:'bottom bottom',scrub:.8,onUpdate:self=>{state.progress=self.progress;apply();status.textContent='STORY · '+Math.round(self.progress*100)+'%';}}});
  timeline.to(state,{progress:1,duration:1,ease:'none',onUpdate:apply},0);
  if(reduced){ScrollTrigger.getAll().forEach(t=>t.kill());state.progress=0;apply();status.textContent='STATIC SCENE · REDUCED MOTION';}
- else{ScrollTrigger.refresh();apply();renderer.setAnimationLoop(()=>{sculpture.rotation.y+=.0008;dust.rotation.y+=.00012;render();});}
+ else{ScrollTrigger.refresh();apply();let lastIdleFrame=0;renderer.setAnimationLoop(now=>{if(now-lastIdleFrame<1000/30)return;const delta=Math.min((now-lastIdleFrame)/16.667,2);lastIdleFrame=now;sculpture.rotation.y+=.0008*delta;dust.rotation.y+=.00012*delta;render();});}
  resizeObserver=new ResizeObserver(()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.setSize(innerWidth,innerHeight,false);apply();});
  resizeObserver.observe(document.documentElement);
  observer=new IntersectionObserver(entries=>{if(!entries[0].isIntersecting&&!reduced)renderer.setAnimationLoop(null);else if(entries[0].isIntersecting&&!reduced)renderer.setAnimationLoop(()=>{sculpture.rotation.y+=.0008;dust.rotation.y+=.00012;render();});},{threshold:.001});
