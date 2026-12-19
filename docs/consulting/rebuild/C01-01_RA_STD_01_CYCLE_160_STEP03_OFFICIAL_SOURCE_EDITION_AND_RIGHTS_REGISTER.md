@@ -1,4 +1,6 @@
-# RA-STD-01 — Cycle 160 Step 03: Official Source, Edition and Rights Register
+# RA-STD-01 — Supplemental source, edition and rights note after Cycle 160 close
+
+> **Record classification:** This is a post-close supplemental note, not a formal Cycle 160 Step 03 deliverable. Cycle 160 remains closed; Cycle 170's source register and D19 scan govern current work. This note does not reopen Cycle 160.
 
 **Date:** 2026-12-19  
 **Status:** PUBLIC METADATA VERIFIED; FULL-TEXT / PRODUCT-RIGHTS GATES REMAIN SEPARATE.  
