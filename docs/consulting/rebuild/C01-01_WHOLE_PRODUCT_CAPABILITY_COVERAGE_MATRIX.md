@@ -167,3 +167,29 @@ These are proposed additions; they are not implemented or accepted requirements 
 | NFR-010 Responsive visual quality | J-01..J-11; all routes | PDD-01 / QA-DES-01 | T-VISUAL-001 | Exact-commit screenshot set and review at agreed viewports |
 
 All listed tests are planned identifiers only. No test execution or PASS is implied.
+
+
+## 14. PM-01 response to Cycle 50 inspector traceability findings
+
+| Requirement | Proposed data entities | Exact proposed route placement | Owner | Dependency | Test |
+|---|---|---|---|---|---|
+| FR-019 / J-09 | StandardSource, StandardEdition, SourceAccessEvidence, SourceReviewEvent, SupersessionLink, ImpactAssessment, immutable AuditScope reference snapshot | Existing Library route → proposed Sources sub-workspace | FS-01 / RA-STD-01 / DSA-01; PDD-01 for UI | Authorized source/access/license evidence, competence gate, edition identity and impact model | T-SRC-001 |
+| FR-020 / J-10 | WorkspaceDataScope, RetentionPolicyMetadata, DataManagementAction, BackupPackage, AuditEvent | Existing Reports route → proposed Data Management sub-workspace | DSA-01 / AS-01 / QAA-01; OP-01 for operational acceptance | Record relationship graph, backup/restore validation, deletion scope preview and readback | T-RET-001 |
+| FR-021 / J-11 | StaticHelpTopic, RecoveryGuide, SanitizedErrorCode | Home route/shared shell → proposed Help & Recovery panel | PDD-01 / OP-01 / QAA-01 | Actual error-state taxonomy and privacy-safe diagnostics | T-HELP-001 |
+
+### Lifecycle and relationship constraints
+
+- StandardEdition belongs to StandardSource. SupersessionLink relates old and new editions without asserting clause equivalence. ImpactAssessment references affected requirements and issued audit snapshots. Issued audits retain the exact edition snapshot used at the time.
+- DataManagementAction records requested scope, preview counts, confirmation, result and verification. A clear operation must preserve linked-record integrity or explicitly report blocked dependencies; no silent cascade deletion.
+- StaticHelpTopic and RecoveryGuide are local content. SanitizedErrorCode must not include evidence text, customer/site identifiers, credentials, full payload or imported JSON.
+- J-08 current scope remains local role attribution and conflict visibility only. No authenticated user, access control or secure multi-user segregation is implemented.
+
+### Dependency order
+
+1. PM-01 scope/traceability and PDD route proposal.
+2. DSA-01 domain entity and lifecycle constraints; independent data/security review.
+3. HR/FS/RA-STD source access and competence gates for J-09.
+4. QAA-01 test design and OP-01 operational scenarios.
+5. Board/GM authorization before any schema or source implementation.
+
+This is a planning traceability correction only. It does not approve routes, schemas, code or implementation.
