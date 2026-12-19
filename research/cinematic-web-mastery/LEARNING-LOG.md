@@ -607,3 +607,13 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Validation status:** the source change is committed on `learning/cinematic-web-mastery`; a new CI run for this exact commit has not yet been observed. Do not call the optimization validated until the exact commit passes the full workflow and the before/after profile is reviewed.
 - **Diagnostic limitations:** the profiler measures browser `requestAnimationFrame` callback intervals, not direct GPU timestamps. The comparison is useful as a controlled relative signal in this runner only. The 30fps cap should be evaluated on real hardware for visual smoothness, thermal/power behavior, and scroll interaction.
 - **No merge/deployment.**
+
+
+## 25. 30fps cap validation and second P07 workload reduction
+
+- **Run 50457395985:** completed successfully on the 30fps idle-loop change. All deterministic tests, desktop/mobile smoke tests, reduced-motion checks, WebGL-disabled fallbacks, context-loss fallbacks, and performance profiling passed; no page errors were reported.
+- **Measured P07:** animated median 50.0 ms / p95 66.7 ms / max 66.8 ms over 90 samples; reduced-motion static control median 16.7 ms / p95 16.7 ms / max 16.8 ms over 180 samples. Relative to the prior A/B run (66.7 ms median / 66.8 ms p95), median improved about 25%, but p95 did not improve. The 30fps throttle is therefore a partial improvement, not a passing performance target.
+- **Next experiment committed:** reduce TorusKnot tessellation from 112x14 to 72x10, orbit segments from 180 to 96, and dust particles from 144 to 72 (slightly increasing point size to retain visual presence). Commit `8fc6f54`.
+- **Validation status:** this second geometry/particle reduction is awaiting its own CI run and performance profile. Do not claim a measured benefit until that run completes.
+- **Interpretation limit:** callback cadence and long-task observations under SwiftShader are lab diagnostics only, not direct GPU timings or real-device benchmarks. Real mobile and desktop GPU validation remains outstanding.
+- **No merge/deployment.**
