@@ -11,7 +11,8 @@ const cases = [
   { name: 'P03 GLSL transition', path: '/p03-glsl-image-transition/index.html', heading: 'One image dissolves' },
   { name: 'P04 particle field', path: '/p04-fixed-step-particles/index.html', heading: 'Order inside' },
   { name: 'P05 raycaster selection', path: '/p05-raycaster-accessible-selection/index.html', heading: 'Choose what catches' },
-  { name: 'P06 Arabic RTL composition', path: '/p06-arabic-rtl-cinematic/index.html', heading: 'حين يصبح الضوء' }
+  { name: 'P06 Arabic RTL composition', path: '/p06-arabic-rtl-cinematic/index.html', heading: 'حين يصبح الضوء' },
+  { name: 'P07 integrated Arabic exhibition', path: '/p07-integrated-arabic-cinematic/index.html', heading: 'مَدَى' }
 ];
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
 const server = http.createServer((req, res) => {
@@ -88,7 +89,7 @@ try {
         if (await third.getAttribute('aria-pressed') !== 'true') fail('P05 keyboard Space ' + viewport.width, 'Space did not activate native selection button');
         await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('SIGNAL 3'), null, { timeout: 2000 }).catch(e => fail('P05 Space feedback ' + viewport.width, e));
         if (!(await page.locator('#status').innerText()).includes('SIGNAL 3')) fail('P05 Space feedback ' + viewport.width, 'Status did not announce Signal Three');
-      } else {
+      } else if (item.name === 'P06 Arabic RTL composition') {
         await page.waitForFunction(() => document.querySelector('#scene canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P06 initialization ' + viewport.width, e));
         const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang,headingDir:getComputedStyle(document.querySelector('h1')).direction,bdiDir:getComputedStyle(document.querySelector('bdi')).direction}));
         if (rtl.dir !== 'rtl' || rtl.lang !== 'ar' || rtl.headingDir !== 'rtl' || rtl.bdiDir !== 'ltr') fail('P06 bidi contract ' + viewport.width, JSON.stringify(rtl));
@@ -97,6 +98,22 @@ try {
         await page.keyboard.press('Enter');
         if (await orbit.getAttribute('aria-pressed') !== 'true') fail('P06 keyboard view selection ' + viewport.width, 'View button did not update aria-pressed');
         if (!(await page.locator('#status').innerText()).includes('الممتد')) fail('P06 status feedback ' + viewport.width, 'Arabic status did not update');
+      } else {
+        await page.waitForFunction(() => document.querySelector('#world canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P07 initialization ' + viewport.width, e));
+        const rtl = await page.evaluate(() => ({dir:document.documentElement.dir,lang:document.documentElement.lang,headingDir:getComputedStyle(document.querySelector('h1')).direction,metaDir:getComputedStyle(document.querySelector('.meta')).direction}));
+        if (rtl.dir !== 'rtl' || rtl.lang !== 'ar' || rtl.headingDir !== 'rtl' || rtl.metaDir !== 'ltr') fail('P07 bidi contract ' + viewport.width, JSON.stringify(rtl));
+        for (const key of ['glass','bronze']) {
+          const button = page.locator('[data-material="' + key + '"]');
+          await button.focus();
+          await page.keyboard.press(key === 'glass' ? 'Enter' : 'Space');
+          if (await button.getAttribute('aria-pressed') !== 'true') fail('P07 material selection ' + key + ' ' + viewport.width, 'Native button did not update aria-pressed');
+          await page.waitForFunction(value => document.querySelector('#status')?.textContent.includes(value), key.toUpperCase(), { timeout: 2000 }).catch(e => fail('P07 material announcement ' + key + ' ' + viewport.width, e));
+        }
+        for (const [selector,label] of [['#chapter-one','origin'],['#chapter-two','refraction'],['#chapter-three','memory']]) {
+          await page.locator(selector).scrollIntoViewIfNeeded();
+          await page.waitForTimeout(200);
+          await page.screenshot({path:path.join('artifacts/screenshots','p07-'+label+'-'+viewport.width+'x'+viewport.height+'.png')});
+        }
       }
       await page.addScriptTag({ content: axe.source });
       const audit = await page.evaluate(async () => window.axe.run(document, {
@@ -116,7 +133,7 @@ try {
   }
 
   // Reduced-motion behavior: P01 must render a single static frame; P02 must not run scroll choreography.
-  for (const item of [cases[0], cases[1], cases[3], cases[4], cases[5]]) {
+  for (const item of [cases[0], cases[1], cases[3], cases[4], cases[5], cases[6]]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const response = await page.goto('http://127.0.0.1:4173' + item.path, { waitUntil: 'networkidle', timeout: 45000 });
     if (!response?.ok()) fail(item.name + ' reduced-motion HTTP', 'HTTP response was not successful');
@@ -131,10 +148,14 @@ try {
       await page.locator('#select-2').focus();
       await page.keyboard.press('Space');
       if (await page.locator('#select-2').getAttribute('aria-pressed') !== 'true') fail('P05 reduced-motion keyboard', 'Selection buttons should remain usable in reduced-motion mode');
-    } else {
+    } else if (item.name === 'P06 Arabic RTL composition') {
       await page.locator('#view-orbit').focus();
       await page.keyboard.press('Space');
       if (await page.locator('#view-orbit').getAttribute('aria-pressed') !== 'true') fail('P06 reduced-motion keyboard', 'Static scene controls should remain keyboard-operable');
+    } else {
+      await page.locator('[data-material="glass"]').focus();
+      await page.keyboard.press('Enter');
+      if (await page.locator('[data-material="glass"]').getAttribute('aria-pressed') !== 'true') fail('P07 reduced-motion material', 'Material selection should remain usable in static mode');
     }
     await page.close();
     console.log('PASS:', item.name, 'reduced-motion');
@@ -168,6 +189,10 @@ try {
         await page.keyboard.press('Enter');
         if (await page.locator('#view-orbit').getAttribute('aria-pressed') !== 'true') fail('P06 no-WebGL keyboard control', 'Arabic view selection failed without WebGL');
         if (!(await page.locator('#status').innerText()).includes('الممتد')) fail('P06 no-WebGL status', 'Arabic status did not update in fallback');
+      } else if (item.name === 'P07 integrated Arabic exhibition') {
+        await page.locator('[data-material="bronze"]').focus();
+        await page.keyboard.press('Enter');
+        if (await page.locator('[data-material="bronze"]').getAttribute('aria-pressed') !== 'true') fail('P07 no-WebGL material control', 'Material selection failed without WebGL');
       }
       await page.close();
       console.log('PASS:', item.name, 'WebGL-disabled fallback');
@@ -204,6 +229,11 @@ try {
         await page.locator('#view-orbit').focus();
         await page.keyboard.press('Enter');
         if (await page.locator('#view-orbit').getAttribute('aria-pressed') !== 'true') fail('P06 context-loss controls', 'RTL view selection stopped after context loss');
+      }
+      if (item.name === 'P07 integrated Arabic exhibition') {
+        await page.locator('[data-material="bronze"]').focus();
+        await page.keyboard.press('Space');
+        if (await page.locator('[data-material="bronze"]').getAttribute('aria-pressed') !== 'true') fail('P07 context-loss controls', 'Material selection stopped after context loss');
       }
     }
     await page.close();
