@@ -926,3 +926,35 @@ Food Safety Atlas's intended standards content is original professional explanat
 - No paid service, trial, metered API, billing, account/permission/connector/Pages change or secret access occurred.
 - Board and continuity records are being updated as documentary closeout; exact branch HEAD and readback must be verified after these writes.
 - Next cycle: **Cycle 160 Step 01** — retrieve branch/Board/KM/GM disposition; complete feasible D19 inventory; determine specific rights for ISO/BRCGS-derived independent interpretations; preserve the human-authored, no-restricted-AI-ingestion workflow and whole-product backlog.
+
+ 
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 160 / Step 01 (2026-12-19)
+
+## 1. Fresh repository retrieval
+- Branch: `rebuild/consulting-app-from-zero`
+- HEAD: `b9b96090c012f3019bc76ba180ad4aaedfa93cc0`
+- Commit tree SHA: `5f116356b17a0b246b5d4e9eaef90db2dada2f71`
+- Recursive tree: 557 entries; `truncated=false`.
+- Current canonical app, reference library, audit-library schema, industry catalogue, process checklist, design system and test sources were read back.
+
+## 2. Principal direction and GM authorization
+The Principal explicitly instructed the team to continue and build, confirmed licensed access to the relevant standards and stated that the intended use is non-profit. GM-01 authorized controlled implementation on the isolated rebuild branch only. This supersedes Cycle 150's documentary-only hold for reversible branch changes, but not release gates or prohibited external/account actions.
+
+## 3. Current status
+- C140-D19 remains OPEN. Two historical Cycle 130 Codex records are confirmed affected. Full tree inventory is complete, but exhaustive text-content and deployed-runtime scans are not complete.
+- Existing app remains static HTML/CSS/JS and LocalStorage; no production database or secure multi-user evidence store is established.
+- Exact clause mapping is disabled in the reference library; process checklists are explicitly draft.
+- Security, accessibility, QA, runtime, data integrity/restore and operational readiness remain NOT CLEARED.
+- C100-D01..D10 and C120-D11..D15 remain OPEN; C130-D16..D18 retain only their narrow prior closures.
+
+## 4. Current official source baseline
+- FSSC 22000 V7: released 01 May 2026; scheme documents and December 2026 BoS list on the official FSSC site.
+- Food manufacturing PRPs under V7: ISO 22002-100:2025 plus the applicable sector-specific part, per official FSSC FAQ.
+- ISO 22000:2018 plus Amd 1:2024; ISO/DIS 22000 remains a draft under development.
+- BRCGS Food Safety Issue 9; F926 position updates effective 10 August 2026.
+- Codex CXC 1-1969 Rome 2023, DOI 10.4060/cc6125en, CC BY-NC-SA 3.0 IGO.
+
+## 5. Next action
+Proceed to Cycle 160 Step 02 HR evidence reconciliation and Step 03 source/edition/right-status verification, then complete the feasible D19 content scan and implement the requirement/interpretation model on the isolated branch. Keep release HOLD.

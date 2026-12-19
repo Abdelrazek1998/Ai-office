@@ -672,3 +672,18 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **Defects:** C100-D01..D10 OPEN; C120-D11..D15 OPEN; C140-D19 OPEN. C130-D16..D18 retain only their narrow prior CLOSED scope.
 - **Next:** Cycle 160 Step 01 — complete feasible read-only D19 inventory; obtain exact ISO/BRCGS product-use rights determination; design human-authored interpretation workflow without restricted source ingestion into AI; maintain whole-product backlog.
 - **Hard holds:** no app source/schema/catalogue/dependency changes, no tests/downloads/installs/CI, no paid services/billing, no account/security/permission/secret/connector/Pages changes, no main/unrelated branch changes, merge, deployment or live replacement.
+
+ 
+---
+
+## C01-01 Cycle 160 / Step 01 — 2026-12-19
+
+- **Principal authorization:** explicit instruction to continue and build; Principal confirms licensed copies of relevant standards and non-profit intended use.
+- **KM-01:** current branch HEAD `b9b96090c012f3019bc76ba180ad4aaedfa93cc0`; recursive Git tree returned 557 entries with `truncated=false`. Canonical app/source files and schema were read back.
+- **D19:** two confirmed historical Cycle 130 records retain the superseded Codex workspace URL. Current app/source scan in Cycle 150 was bounded. Cycle 160 tree inventory is complete, but text-blob and deployed-runtime coverage remain incomplete; D19 OPEN.
+- **Standards research:** FSSC V7 released 01 May 2026; official FAQ says food manufacturers use ISO 22002-100:2025 with the applicable sector-specific PRP part; V6 audits through 30 April 2027 and V7 upgrade audits 01 May 2027–30 April 2028. ISO 22000:2018 with Amd 1:2024 remains published while DIS is under development. BRCGS Food Safety Issue 9 and F926 position updates remain relevant. Codex CXC 1-1969 Rome 2023 official source and CC BY-NC-SA 3.0 IGO identified.
+- **PCH-01:** ACCEPT WITH CONDITIONS — whole-product balance, source provenance, untrusted-input handling, data integrity, accessibility, no-cost and release hold retained.
+- **GM-01:** AUTHORIZE CONTROLLED IMPLEMENTATION on `rebuild/consulting-app-from-zero` only. Scope includes reversible source/schema/catalogue/test changes. This supersedes Cycle 150's documentary-only hold solely for the isolated branch.
+- **Release boundary:** no merge, deployment, public replacement, paid service, API, billing, account/permission/Pages/connector change, secret access, protected-source copying or unapproved AI ingestion.
+- **Defects:** C100-D01..D10, C120-D11..D15 and C140-D19 remain OPEN. Security, accessibility, QA, runtime, data integrity/restore and operational readiness remain NOT CLEARED.
+- **Next:** Cycle 160 Step 02 HR evidence reconciliation; Step 03 source/edition/rights verification; then D19 content scan and requirement model. The requirement navigator must support setup → applicability → inspection → evidence → NC/CAPA → reporting, not become a detached standards catalogue.
