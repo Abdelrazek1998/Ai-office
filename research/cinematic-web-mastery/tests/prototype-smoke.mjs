@@ -86,6 +86,7 @@ try {
         await third.focus();
         await page.keyboard.press('Space');
         if (await third.getAttribute('aria-pressed') !== 'true') fail('P05 keyboard Space ' + viewport.width, 'Space did not activate native selection button');
+        await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('SIGNAL 3'), null, { timeout: 2000 }).catch(e => fail('P05 Space feedback ' + viewport.width, e));
         if (!(await page.locator('#status').innerText()).includes('SIGNAL 3')) fail('P05 Space feedback ' + viewport.width, 'Status did not announce Signal Three');
       } else {
         await page.waitForFunction(() => document.querySelector('#scene canvas') || document.querySelector('#fallback.show'), null, { timeout: 15000 }).catch(e => fail('P06 initialization ' + viewport.width, e));
