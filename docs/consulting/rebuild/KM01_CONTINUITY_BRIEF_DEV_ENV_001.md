@@ -572,3 +572,49 @@ No paid services/trials/metered APIs/billing/spend; no account/security/permissi
 
 ## Next-cycle step counter
 Cycle 100 Step 10 is closed. Next substantive work begins at Cycle 110 Step 01. Inspector checkpoint after Step 05; Board hearing after Step 10. PM-01 remains Planning Department Manager and integrated-plan owner. Continue only within recorded GM-01 boundaries and preserve all dissent.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Cycle 110 / Step 10 (2026-12-19)
+
+## Verified state before continuity update
+- Branch: \`rebuild/consulting-app-from-zero\`.
+- Pre-update HEAD after Cycle 110 GM disposition: e9170fb92047c7177d75a763d0e8d6f4f4b24ecc.
+- Cycle 110 plan, PCH review, GM Step 01 decision, HR assignment matrix and PCH/IA assignment reviews are present.
+- 12 assignment rows were reviewed; owner / manager / reviewer are pairwise distinct in each row.
+
+## Cycle 110 employee and department evidence
+- ES-01 KPI cohort contract: \`C01-01_ES01_KPI_COHORT_CONTRACT_CYCLE_110.md\`; same filtered visibleNCs cohort for numerator/denominator and five deterministic cases. Source defect remains uncorrected.
+- AS-01 + QAA-01 token mapping: \`C01-01_AS_QAA_39_TOKEN_INPUT_MAPPING_CYCLE_110.md\`; all 39 direct assignment tokens enumerated at three exact source SHAs, while nested helper/input-boundary review remains partial.
+- FE-01 domain invariants: \`C01-01_FE_DOMAIN_RELATIONSHIP_SNAPSHOT_INVARIANTS_CYCLE_110.md\`; conceptual relationship, immutable snapshot, evidence provenance and recovery rules; no physical schema.
+- UX-AR-01 control-handler map: \`C01-01_UX_AR_CONTROL_HANDLER_STATE_MAP_CYCLE_110.md\`; static mapping only; 145-ID reconciliation and computed accessibility evidence open.
+- OP-01 handover exception register: \`C01-01_OP01_HANDOVER_EXCEPTION_REGISTER_CYCLE_110.md\`; six exceptions documented; site authority and runtime drills absent.
+- FS source/competence readiness: \`C01-01_FS_SOURCE_COMPETENCE_READINESS_CYCLE_110.md\`; normative evidence not verified in reviewed project packet.
+- QAA-01 fixture locator matrix: \`C01-01_QAA_39_FIXTURE_TOKEN_LOCATOR_MATRIX_CYCLE_110.md\`; 39 fixture IDs mapped to token/line locators; assertions/harness/run absent.
+- DV-01 local runtime/license status: \`C01-01_DV01_LOCAL_RUNTIME_LICENSE_STATUS_CYCLE_110.md\`; local runtime/license not established; no installation or workflow run.
+- Department manager reviews: Step 03 and Step 04 packets.
+- Inspector Step 05: REORIENT.
+- PM Step 06: C100-D01..D10 all retained; specifications do not close defects.
+- OP Step 07; IVV/IA Step 08; Inspector Step 09: REORIENT.
+- Board hearing: \`BOARD_HEARING_C01-01_CYCLE_110_STEP10.md\`; all-role hearing and dissent retained.
+- GM disposition: \`GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_110_STEP10.md\`; ACCEPT WITH LIMITATIONS, implementation HOLD.
+
+## Cycle 110 unresolved risks
+- C100-D01 KPI source defect remains uncorrected.
+- C100-D02/C100-D03 security input-boundary/helper and prototype enum risks remain.
+- C100-D04 data invariants remain conceptual, not implemented or independently cleared.
+- C100-D05 UI 145-ID and interaction/accessibility reconciliation remains partial.
+- C100-D06 handover requires site-owned authority/threshold inputs and runtime drills.
+- C100-D07 local runtime/license evidence remains blocked.
+- C100-D08 normative source/edition/licensing/competence remains blocked.
+- C100-D09 accessibility not cleared.
+- C100-D10 backup/restore has no isolated runtime evidence.
+
+## Holds and next cycle
+- No application source/CSS/HTML/schema/database/catalogue changes.
+- No test execution, hosted CI, paid services, downloads/installations, account/security/permission/secrets/Pages changes.
+- No main changes, merge, deployment or live replacement.
+- Security NOT CLEARED; accessibility NOT CLEARED; QA NOT RUN; operations NOT READY; normative data NOT VERIFIED; local runtime/license BLOCKED; hosted CI COST BLOCKED; release NOT APPROVED.
+- Cycle 110 Step 10 closed. Next cycle is Cycle 120 Step 01. Inspector checkpoint after Step 05; Board hearing after Step 10.
+- PM-01 remains Planning Department Manager. Preserve inspector STOP / REORIENT / REWORK authority and all employee dissent.
