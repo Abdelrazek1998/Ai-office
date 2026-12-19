@@ -966,7 +966,7 @@ Proceed to Cycle 160 Step 02 HR evidence reconciliation and Step 03 source/editi
 
 ## 1. Exact current state
 - Active branch: `rebuild/consulting-app-from-zero`.
-- Verified current HEAD after Cycle160 Step10: `b9151da6df830a65a63cf99ada42d51111fd74f3`.
+- Pre-closeout source HEAD before the final Board/KM continuity writes: `b9151da6df830a65a63cf99ada42d51111fd74f3`. The Board update committed as `3ee1a0037de8d84e599a6df8d872f5e5b4b5147b`; the continuity update committed as `67f9f10f969c1cfba5a71854fb48d22cd3fc6bd9`. The branch ref was read back after both writes; final current HEAD is verified separately after this record.
 - Tested application/schema/test/workflow baseline: `cb235a8f779b0e71ba2591bd9d6cd85dd0c269eb`.
 - Current app.js, index.html, app.css, requirement-engine.js, sw.js, v2 schema, requirement smoke tests, browser smoke test and quality workflow blobs were read from both refs and had identical blob SHAs.
 - No merge, deployment, Pages setting or live replacement occurred.
