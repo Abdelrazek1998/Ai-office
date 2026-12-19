@@ -1,0 +1,275 @@
+# Cinematic Web Mastery — Research & Practice Log
+
+> **Purpose:** A living engineering and art-direction notebook for developing the ability to conceive, design, implement, critique, and validate high-quality cinematic web experiences.
+>
+> **Status:** Research foundation in progress. This document does not claim professional mastery. Reading a case study is not equivalent to reproducing, profiling, or validating its implementation.
+>
+> **Scope boundary:** This is a learning artifact only. It must not change the production application, GitHub Pages configuration, deployment workflows, credentials, or user data.
+
+## Working principles
+
+1. **Meaning before effects.** Every visual effect must support identity, hierarchy, storytelling, orientation, or feedback.
+2. **Originality over imitation.** Reverse-engineer decisions and constraints; do not reproduce a reference site's visual identity or assets.
+3. **Semantic DOM first.** Keep meaningful text, navigation, controls, forms, and data in accessible HTML. Use Canvas/WebGL for enhancement, not as the sole carrier of information.
+4. **One coherent motion system.** Avoid competing animation clocks and duplicated scroll state.
+5. **Progressive enhancement.** The experience must remain usable without WebGL, with reduced motion, on narrow screens, and under constrained GPU/memory conditions.
+6. **Measure, do not assume.** FPS claims, memory budgets, mobile compatibility, and accessibility require reproducible tests.
+7. **Arabic is a first-class test case.** Validate shaping, bidi, mixed Arabic/Latin content, numerals, punctuation, line wrapping, focus order, and screen-reader output.
+8. **No unnecessary migration.** Select tools to fit the existing architecture; do not migrate a vanilla application to React only to obtain cinematic effects.
+9. **Zero paid dependencies by default.** No paid APIs, hosted services, subscriptions, or licensed assets without explicit approval.
+10. **Production separation.** Prototypes and learning notes stay on this branch until explicitly reviewed and approved.
+
+## Evidence labels
+
+- **[SOURCE]** Directly stated or shown by the cited source.
+- **[CODE REVIEW]** Inference from source code inspected; not runtime proof.
+- **[HYPOTHESIS]** A risk or optimization idea that needs testing.
+- **[REPRODUCED]** Independently implemented and run in a minimal reproduction.
+- **[MEASURED]** Tested with recorded device, browser, settings, and results.
+- **[VERIFIED]** Passed documented acceptance tests.
+
+Never promote a finding to REPRODUCED, MEASURED, or VERIFIED without evidence.
+
+---
+
+## 1. Case-study research
+
+### 1.1 Emotion Agency
+
+- Live experience: https://emotion-agency.com/
+- Technical walkthrough: https://tympanus.net/codrops/2026/12/18/emotion-agency/
+- Stack reported by the walkthrough: Nuxt 4, Vue 3, TypeScript, Three.js, postprocessing, GSAP, ScrollTrigger, SplitText, Lenis, GLSL, Howler/Web Audio.
+- **[SOURCE]** The experience treats pages as places in a connected 3D world. DOM content remains available for semantic text, links, SEO, and prerendering while WebGL supplies spatial transitions and visual atmosphere.
+- **[SOURCE]** The walkthrough describes a shared Three.js renderer, coordinated animation timing, GPU particle data, shader transitions, and an opt-in audio layer.
+- **[SOURCE]** A WebGPU experiment was reconsidered because of browser support; a WebGL-oriented approach was selected instead.
+- **Design lesson:** A connected visual world can make navigation feel like a journey, but only if the spatial metaphor improves orientation rather than obscuring it.
+- **Engineering lesson:** Centralize time and shared state; avoid independent animation loops that drift out of sync.
+- **Caveat:** The walkthrough is not an independent reproduction or performance audit.
+
+### 1.2 Trionn
+
+- Live experience: https://trionn.com/
+- Technical walkthrough: https://tympanus.net/codrops/2026/07/15/the-architecture-behind-trionn-coordinating-gsap-three-js-lenis-and-web-audio/
+- Stack reported: Next.js, React, GSAP, ScrollTrigger, SplitText, Three.js, Lenis, Web Audio API, Tailwind, Swiper.
+- **[SOURCE]** The walkthrough describes coordinated scroll/hover/press state, SplitText reveals, Three.js raycasting, hold-to-interact behavior, and synchronization between Lenis and GSAP.
+- **[SOURCE]** Semantic headings remain in the DOM while the canvas provides the visual layer.
+- **Design lesson:** Interaction should have clear states (idle, hover, pressed/charging, released/reset); audio should respond to state changes, not fire continuously per frame.
+- **Engineering lesson:** A single normalized interaction value can drive multiple visual properties without creating unrelated animation state.
+- **Caveat:** The case study does not establish that every technique is appropriate for a data-heavy application.
+
+### 1.3 Phantom.land
+
+- Live experience: https://www.phantom.land/
+- Technical walkthrough: https://tympanus.net/codrops/2025/06/30/invisible-forces-the-making-of-phantom-lands-interactive-grid-and-3d-face-particle-system/
+- Stack reported: Next.js/React, React Three Fiber, GSAP, SplitText, CustomEase, ScrollTrigger, custom Three.js classes, SASS, postprocessing.
+- **[SOURCE]** The implementation combines an R3F canvas with custom Three.js objects and postprocessing passes. GSAP animates scalar shader uniforms; pointer position is mapped to UV space for visual response.
+- **Design lesson:** Distortion, parallax, and postprocessing need a focal hierarchy. They should not compete with text or controls.
+- **Engineering lesson:** React Three Fiber is an integration layer, not a requirement. Custom Three.js classes may be clearer for complex subsystems.
+- **Caveat:** Every full-screen pass adds GPU work and should be justified and measured.
+
+### 1.4 Scroll-Revealed WebGL Gallery (J0SUKE)
+
+- Demo: https://pixelimageeffect.pages.dev/
+- Source repository: https://github.com/J0SUKE/gsap-threejs-codrops
+- Walkthrough: https://tympanus.net/codrops/2026/02/02/building-a-scroll-revealed-webgl-gallery-with-gsap-three-js-astro-and-barba-js/
+- **[SOURCE]** Repository uses Astro with GSAP, Three.js, Barba.js, and custom GLSL. The walkthrough/source structure includes canvas, media, scroll, text-animation, and shader modules.
+- **[CODE REVIEW]** The media layer reads DOM image bounds, creates matching Three.js planes, loads image textures, and applies shader-based reveal progress.
+- **[CODE REVIEW]** Page transitions use Barba.js and GSAP; Flip is used to preserve visual continuity between gallery and detail views.
+- **[HYPOTHESIS]** Texture disposal and image-load error handling deserve focused review when media objects are recreated or an asset fails. These are review targets, not confirmed defects.
+- **Design lesson:** DOM geometry can anchor WebGL imagery to a normal document layout, retaining responsive content structure while adding shader effects.
+
+### 1.5 Project Universe
+
+- Repository: https://github.com/haitham-kh/project-universe-
+- Live demo: https://haitham-kh.github.io/project-universe/
+- Stack observed: Next.js, React Three Fiber, Three.js, GSAP, Zustand.
+- Files inspected in prior research: AssetOrchestrator, CinematicCamera, Experience, SceneDirector, useDirector, motionMath, sceneConfig, and performance/streaming hooks.
+- **[CODE REVIEW]** AssetOrchestrator describes priority-based loading, limited concurrency, caching/pooling, chapter-level asset management, LOD, and VRAM budgets.
+- **[CODE REVIEW]** Camera updates use scroll progress, damping, mouse parallax, and refs to avoid unnecessary React updates for some high-frequency values.
+- **[CODE REVIEW]** SceneDirector coordinates GSAP timing with the R3F frame loop and centralizes scene/timeline state.
+- **[HYPOTHESIS]** Some store updates may still cause React renders at high frequency; profile actual subscribed components before concluding.
+- **[HYPOTHESIS]** A camera FOV value above 180 degrees is suspicious for a conventional PerspectiveCamera and should not be copied without projection tests.
+- **Design lesson:** Large experiences need a director/state architecture and explicit asset lifecycle; complexity should be isolated behind scene/chapter boundaries.
+- **Caveat:** A stated frame budget or VRAM tier is an architectural target, not evidence that a device achieves it.
+
+### 1.6 Darkmoon — low-end GPU performance
+
+- Article: https://www.dark-moon.org/blog/webgl-performance-low-end-devices/
+- **[SOURCE]** The retrospective discusses a fixed viewport canvas, deferred Three.js loading, poster fallback, context-loss recovery, shader compilation scheduling, reduced-motion behavior, pixel-ratio tuning, and GPU memory problems.
+- **[SOURCE]** It distinguishes physical low-end-device testing from emulation on a more powerful machine; emulation results should not be presented as equivalent to real hardware.
+- **Design lesson:** Preserve the experience's visual identity while reducing invisible or expensive work; do not reflexively strip all effects from mobile.
+- **Engineering lesson:** Test context loss, shader compilation hitches, texture upgrades, DPR scaling, and GPU memory explicitly.
+- **Caveat:** Reported benchmark numbers belong to that site's test setup, not to our future implementation.
+
+### 1.7 Chasing the Moment
+
+- Live experience: https://chasing-the-moment.byholm.co/
+- Walkthrough: https://tympanus.net/codrops/2026/10/12/chasing-the-moment/
+- Stack reported: Three.js, GLSL, GSAP, ScrollTrigger, Lenis, Blender, Mixamo, Canvas 2D, Web Audio.
+- **[SOURCE]** The walkthrough describes a multi-scene short-film structure driven by scroll, a runtime CanvasTexture, instanced city buildings, render targets, raycasting, and a screen-shatter transition.
+- **[SOURCE]** Keyboard-accessible DOM controls accompany a 3D interaction; shader compilation is scheduled during loading; mobile disables an expensive transmission effect; reduced-motion users receive an alternate experience.
+- **Design lesson:** A 3D interaction must have an equivalent accessible control. The cinematic layer should never be the only way to complete an action.
+- **Engineering lesson:** Instancing reduces draw-call overhead for repeated geometry, but does not eliminate geometry, shader, fill-rate, or memory costs.
+
+### 1.8 4WIDE
+
+- Live experience: https://4wide.jp/
+- Case study: https://tympanus.net/codrops/2026/07/07/4wide/
+- **[SOURCE — VERIFY ARTICLE DETAILS BEFORE REUSE]** This case was added as a research lead. Revisit the walkthrough and inspect its exact implementation before recording detailed stack or technique claims.
+- **Research question:** How does its visual language communicate the studio's identity while balancing motion, content hierarchy, and performance?
+
+### 1.9 6G Studio
+
+- Live experience: https://6g-studio.com/
+- Case study: https://tympanus.net/codrops/2026/07/06/6g-studio/
+- **[SOURCE — VERIFY ARTICLE DETAILS BEFORE REUSE]** Added as an art-direction research lead. Verify the article's exact date, stack, and production workflow before relying on technical claims.
+- **Research question:** How are the visual system, typography, imagery, and motion rules kept coherent across the experience?
+
+### 1.10 Podium
+
+- Live experience: https://podium.global/
+- Case study: https://tympanus.net/codrops/2026/06/23/podium-building-a-website-where-running-becomes-storytelling/
+- **[SOURCE — VERIFY ARTICLE DETAILS BEFORE REUSE]** Added as a storytelling and interaction research lead. Inspect exact code examples and mobile behavior before treating any technique as confirmed.
+- **Research question:** How does the site translate a physical activity into narrative pacing and scroll choreography?
+
+---
+
+## 2. Cross-case architectural principles
+
+1. Keep one authoritative animation clock where possible; explicitly coordinate GSAP, scroll, and Three.js/R3F.
+2. Use DOM for semantic meaning, navigation, forms, data, and accessibility. Use WebGL for visual enhancement and spatial interaction.
+3. Prefer shared normalized progress/state values over multiple loosely synchronized animation values.
+4. Render only when useful. Pause or reduce work when scenes are offscreen, idle, or irrelevant; test the interaction with scroll and input before adopting demand rendering.
+5. Use progressive capability tiers and a real static fallback when WebGL is unsupported or context is lost.
+6. Respect native scrolling. Pin only deliberate narrative sections and preserve ordinary document navigation elsewhere.
+7. Centralize setup, media-query variants, event listeners, and teardown.
+8. Make audio opt-in; do not autoplay unexpected sound.
+9. Treat DPR, full-screen shaders, postprocessing, texture size, and overdraw as explicit GPU costs.
+10. Do not choose React Three Fiber solely because it is popular. Choose it when React integration justifies it; otherwise evaluate direct Three.js.
+11. Never assume Latin SplitText examples work for Arabic shaping and bidi.
+12. A benchmark is only meaningful with browser/device, viewport, DPR, scene, duration, and measurement method recorded.
+
+## 3. Cinematic direction and design craft
+
+### 3.1 The visual hierarchy
+
+Before coding a cinematic section, define:
+- Primary message: what must the visitor understand?
+- Focal subject: where should the eye land first?
+- Depth layers: foreground, subject, background, atmosphere.
+- Contrast plan: luminance, color, scale, and whitespace.
+- Motion purpose: reveal, orient, connect, emphasize, or confirm.
+- Exit condition: how does the visitor move to the next task without losing context?
+
+### 3.2 Motion direction
+
+For every animation, specify:
+- Trigger and initial state.
+- Target state and duration.
+- Easing curve and intended physical feeling.
+- Stagger order and hierarchy.
+- Interrupt/reverse behavior.
+- Reduced-motion equivalent.
+- Cleanup behavior when the component unmounts or route changes.
+
+### 3.3 Typography
+
+- Typography is part of the art direction, not a final decoration.
+- Establish a type scale, line lengths, weights, and contrast before adding animation.
+- Keep meaningful text in the DOM.
+- For Arabic, test joining behavior, diacritics, ligatures, bidi isolation, punctuation, mixed numerals/Latin abbreviations, line breaks, and font fallback.
+- Avoid character-by-character animation until shaping and assistive-technology behavior are verified.
+
+### 3.4 Composition and lighting
+
+- Use light/dark contrast to create hierarchy, not to hide weak composition.
+- Reserve high contrast and saturated accents for meaningful focal elements.
+- Ensure text contrast remains sufficient over moving imagery.
+- Design for the full frame and for the crop at narrow viewports.
+- Check the design at actual content density, not with placeholder text alone.
+
+---
+
+## 4. Practical mastery backlog
+
+Nothing in this section is marked complete until an independently runnable prototype and test evidence exist.
+
+| ID | Exercise | Evidence required | Status |
+|---|---|---|---|
+| P01 | Three.js hero object with idle motion, pointer damping, and offscreen pause | Runnable source; lifecycle test; frame-time log | NOT STARTED |
+| P02 | GSAP timeline drives normalized progress shared by camera and DOM title | Source; scrub/reverse/interrupt test | NOT STARTED |
+| P03 | ScrollTrigger camera movement across 2–3 views while preserving native scroll | Desktop/mobile test; keyboard navigation | NOT STARTED |
+| P04 | GLSL UV distortion transition with tunable uniform | Shader source; visual states; reduced-motion alternative | NOT STARTED |
+| P05 | Raycaster hover with keyboard-accessible DOM equivalent | Pointer, keyboard, touch, focus tests | NOT STARTED |
+| P06 | Fixed-step particle simulation; compare 60 Hz and 120 Hz | Deterministic output and timing report | NOT STARTED |
+| P07 | WebGL-disabled and context-lost fallback | Forced failure/recovery test | NOT STARTED |
+| P08 | Arabic RTL typography and motion proof | Real Arabic content; bidi; screen-reader test | NOT STARTED |
+| P09 | Performance and memory profiling | Device/browser/viewport/DPR logs; screenshots | NOT STARTED |
+| P10 | Original end-to-end cinematic concept, designed and implemented without copying a reference | Design rationale, source, critique, test report | NOT STARTED |
+
+## 5. Acceptance gates for claiming professional readiness
+
+### Art direction
+- Can explain the concept, audience, mood, focal hierarchy, typography, color, imagery, and composition.
+- Produces at least three genuinely distinct art directions before selecting one.
+- Final direction is coherent across hero, content, navigation, transitions, and responsive states.
+- Effects are purposeful; removing an effect does not remove essential meaning.
+
+### Interaction and motion
+- Every interaction has defined states and predictable feedback.
+- Motion timing and easing are consistent and intentional.
+- Interruptions, reversals, route changes, and repeated interactions do not create stale animation state.
+- Reduced-motion behavior is designed and tested.
+
+### Engineering
+- Minimal reproductions run independently.
+- No duplicate uncontrolled animation loops.
+- Event listeners, observers, geometries, materials, textures, render targets, and other resources have explicit lifecycle handling.
+- Failure paths cover image errors, WebGL unavailability, context loss, and partial loading.
+- No unsupported claim of performance based only on code inspection.
+
+### Accessibility and localization
+- Semantic DOM remains available.
+- Keyboard and touch alternatives exist for canvas interactions.
+- Focus order and visible focus are correct.
+- Arabic shaping, bidi, mixed content, screen readers, and narrow layouts are tested.
+- Reduced motion and contrast requirements are addressed.
+
+### Performance
+- Record real device/browser, viewport, DPR, GPU tier if available, scene, and test duration.
+- Measure frame-time distribution, not only a single FPS number.
+- Record load cost, texture sizes, GPU resource estimates where available, and memory behavior.
+- Test a real phone; emulation is supplemental, not equivalent.
+- Confirm fallback behavior under constrained conditions.
+
+## 6. Research and practice log
+
+### 2026-12-19 — Consolidation of prior research
+
+**Work consolidated**
+- Emotion Agency, Trionn, Phantom.land, J0SUKE Scroll-Revealed WebGL Gallery, Project Universe, Darkmoon, and Chasing the Moment.
+- Added 4WIDE, 6G Studio, and Podium as research leads; detailed technical claims remain pending verification.
+
+**Key learning**
+- Professional cinematic web design is a synthesis of art direction, storytelling, interaction design, creative development, accessibility, and performance engineering.
+- Technical complexity is not a proxy for design quality.
+- A data-heavy application should not sacrifice task clarity for spectacle.
+- Arabic RTL needs its own implementation and test evidence.
+
+**Limitations**
+- Prior work was primarily source/article review.
+- No independent reproduction, browser QA, real-device performance measurement, or formal accessibility audit has yet been completed for these case studies.
+- Therefore no practical exercise is marked mastered.
+
+**Next actions**
+1. Verify the exact source details for the newly added case studies.
+2. Study cinematography/composition, lighting, typography, and motion direction with concrete visual analyses.
+3. Inspect more open-source repositories with runnable code and licenses.
+4. Build P01 and P02 as isolated prototypes before introducing complex shaders or particle systems.
+5. Run browser tests and record evidence before changing any status.
+
+---
+
+## 7. Change log
+
+- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria.
