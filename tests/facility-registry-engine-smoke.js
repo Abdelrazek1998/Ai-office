@@ -50,6 +50,7 @@ assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facili
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',processIds:['PROC-2']},audits),/غير صالح/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-1',lineIds:['LINE-1']},audits),/يجب أن تتضمن/);
 assert.throws(()=>registry.createAuditContext(normalized,{auditId:'AUD-1',facilityId:'FAC-2',scopeId:'SCP-1'},audits),/نطاق المنشأة غير صالح/);
+assert.throws(()=>registry.createAuditContext(inconsistentImported,{auditId:'AUD-1',facilityId:'FAC-I'},audits),/أصلحها قبل إنشاء سياق جديد/,'context creation must fail closed on imported relationship inconsistencies');
 const invalid=registry.normalizeRegistry({...raw,facilities:[...raw.facilities,{id:'FAC-X',organizationId:'MISSING',name:'Orphan'}]});
 assert.ok(registry.validateRegistry(invalid,audits).some(e=>e.includes('missing organization')));
 const sanitized=registry.normalizeRegistry({organizations:[{id:'ORG-X',name:'X',isVerified:true,approval:{approved:true}}]});
