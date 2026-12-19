@@ -366,8 +366,35 @@ Nothing in this section is marked complete until an independently runnable proto
 4. Build a repeatable automated smoke test that runs only against the learning prototypes and does not alter production workflows.
 
 
+### 2026-12-19 — Isolated browser smoke-test harness added
+
+**Files**
+- Test: `research/cinematic-web-mastery/tests/prototype-smoke.mjs`
+- Workflow: `.github/workflows/cinematic-prototype-smoke.yml`
+
+**Coverage authored**
+- Launches Chromium using Playwright and serves only the three learning prototypes from a temporary local HTTP server.
+- Tests desktop (1440×900) and narrow mobile (390×844) viewports.
+- Checks successful HTTP navigation and expected semantic headings.
+- P01: waits for the scene-ready or explicit fallback state.
+- P02: waits for initialization, scrolls to the final chapter, and checks that native document content remains visible.
+- P03: operates the native range control with keyboard End/Home and checks the accessible output value.
+- Captures uncaught page errors and fails the run if any are present.
+- Workflow triggers only for changes under the cinematic learning prototypes/tests or its own workflow file, and only on `learning/cinematic-web-mastery` pushes (plus manual dispatch). It does not edit or run the consulting app quality workflow.
+
+**Execution evidence**
+- GitHub Actions accepted the workflow and created run `50450991514` for commit `f69166579edd3c66e25419c5d5520df1b08091b6`.
+- At the time of this log update, the run is **QUEUED**; no browser test result exists yet.
+- A queued run is not a pass. Do not mark any prototype as run or verified until the job completes and its logs are inspected.
+
+**Known limits**
+- Chromium's SwiftShader WebGL path is a CI smoke check, not a substitute for physical GPU/mobile testing.
+- The harness does not yet perform screenshot baselines, axe-core accessibility checks, memory profiling, context-loss injection, or real-device testing.
+- CDN imports require network access in the runner.
+
+
 ---
 
 ## 7. Change log
 
-- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero, P02 scroll-directed 3D, and P03 GLSL image-transition prototypes. Source review corrected P01 observer/pointer cleanup and P03 input-listener cleanup; all three remain unrun and unverified.
+- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero, P02 scroll-directed 3D, and P03 GLSL image-transition prototypes, plus a branch-scoped Playwright smoke harness. Source review corrected P01 observer/pointer cleanup and P03 input-listener cleanup. The first browser workflow run was queued and had not completed at log time; prototypes remain unverified.
