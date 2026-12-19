@@ -85,3 +85,10 @@ The schema test checks Draft 2020-12 declaration, schema/integrity versions, bou
 - Corrected the test file's two malformed line separators in commit `0f3020bfa7f7ec8e32fc537e2bfa5804a1440989`.
 - Run 393 (`50441020396`) was observed IN_PROGRESS; Chromium installation was still running at the latest readback. No pass is claimed until all relevant jobs finish.
 - This failure is retained as evidence and is not erased by the correction.
+
+
+### Run 393 progress update
+- Run 393 (`50441020396`) advanced beyond the earlier Chromium-installation state.
+- **SUCCESS:** JavaScript syntax validation; requirement data-contract smoke tests (including facility registry engine/schema tests); D19 full repository text scan.
+- **IN PROGRESS:** browser smoke tests. Screenshot upload, HTML/CSS/offline static validation and desktop/mobile filter-collapse checks remain pending at this readback.
+- This is partial CI evidence only. Do not call the whole App Quality gate successful until all remaining steps complete.
