@@ -413,3 +413,17 @@ main{padding-top:24px}
 @media(max-width:700px){
  .global-filter.is-collapsed .filter-head-actions{flex-direction:row;align-items:center}
 }
+
+/* Cycle 170 — requirement lifecycle */
+.lifecycle-workspace{margin:18px 0;padding:clamp(14px,2vw,24px)}
+.lifecycle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lifecycle-grid .full{grid-column:1/-1}
+.lifecycle-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}
+.lifecycle-entry{min-width:0;padding:13px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);overflow-wrap:anywhere}
+.lifecycle-entry b{display:block;color:var(--ink);font-size:13px}
+.lifecycle-entry span,.lifecycle-entry small{display:block;color:var(--muted);font-size:11px}
+.lifecycle-entry p{margin:7px 0;color:var(--ink-2);font-size:12px}
+.draft-reference-warning{padding:8px 10px;border:1px solid #e7c98e;border-radius:8px;background:var(--warning-bg);color:#754b08!important;font-weight:800}
+.audit-draft-reference-panel{margin:14px 0;border-right:4px solid var(--warning)}
+.audit-draft-reference-panel .requirement-disclaimer{margin:8px 0 12px}
+@media(max-width:620px){.lifecycle-grid{grid-template-columns:minmax(0,1fr)}.lifecycle-grid .full{grid-column:1}}
