@@ -48,7 +48,11 @@ try{
  const state={progress:0};
  // One normalized progress value drives camera, object and ring; GSAP owns scroll choreography.
  const render=()=>renderer.render(scene,camera);
- const apply=()=>{const p=state.progress;camera.position.set(Math.sin(p*Math.PI)*.45,Math.cos(p*Math.PI*2)*.18,7-p*2.2);camera.lookAt(0,0,0);mesh.rotation.set(.15+p*1.2,.2+p*Math.PI*1.4,.1+p*.6);mesh.position.x=-.15+p*.45;ring.rotation.z=.2+p*1.4;ring.scale.setScalar(1+p*.18);render();};
+ const apply=()=>{const p=state.progress;camera.position.set(Math.sin(p*Math.PI)*.45,Math.cos(p*Math.PI*2)*.18,7-p*2.2);camera.lookAt(0,0,0);mesh.rotation.set(.15+p*1.2,.2+p*Math.PI*1.4,.1+p*.6);// Keep the 3D focal object opposite the alternating chapter copy.
+ const stops=[{p:0,x:1.65},{p:.28,x:1.65},{p:.42,x:-1.65},{p:.58,x:-1.65},{p:.72,x:1.65},{p:1,x:1.65}];
+ let side=stops[stops.length-1].x;
+ for(let i=1;i<stops.length;i++){if(p<=stops[i].p){const a=stops[i-1],b=stops[i],t=(p-a.p)/(b.p-a.p);side=a.x+(b.x-a.x)*t;break;}}
+ mesh.position.x=side;ring.position.x=side;ring.rotation.z=.2+p*1.4;ring.scale.setScalar(1+p*.18);render();};
  const timeline=gsap.timeline({scrollTrigger:{trigger:'main',start:'top top',end:'bottom bottom',scrub:1,onUpdate:self=>{bar.style.width=(self.progress*100)+'%';note.textContent='SCENE PROGRESS · '+Math.round(self.progress*100)+'%';}}});
  timeline.to(state,{progress:1,duration:1,ease:'none',onUpdate:apply},0);
  if(reduced){ScrollTrigger.getAll().forEach(t=>t.kill());gsap.set(bar,{width:'0%'});state.progress=0;apply();note.textContent='REDUCED MOTION · STATIC SCENE';}
