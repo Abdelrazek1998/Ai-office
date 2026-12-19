@@ -548,6 +548,71 @@ function renderRequirements(){
   return '<article class="requirement-card"><div class="requirement-meta"><span>'+esc(r.source.publisher)+'</span><span>•</span><span>'+esc(r.source.documentId)+'</span><span>•</span><span>'+esc(r.source.edition)+'</span></div><h4>'+esc(r.source.title)+' — '+esc(r.locator.clauseIdentifier)+'</h4><p><b>التفسير الأصلي:</b> '+esc(r.interpretation.originalExplanation||"لم يكتب بعد.")+'</p><div class="requirement-badges"><span class="requirement-badge">'+esc(labels[r.sourceVerification]||r.sourceVerification)+'</span><span class="requirement-badge">'+esc(clauseState)+'</span><span class="requirement-badge">'+esc(labels[r.rights.status]||r.rights.status)+'</span><span class="requirement-badge">'+esc(labels[r.publicationStatus]||r.publicationStatus)+'</span></div>'+(blockers.length?'<div class="requirement-blockers"><b>موانع الاعتماد/النشر:</b><ul>'+blockers.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':'<div class="requirement-badges"><span class="requirement-badge">اجتاز موانع النشر المسجلة</span></div>')+'</article>';
  }).join("")||'<div class="empty-state">لا توجد سجلات تطابق الفلاتر. لا توجد حتى الآن متطلبات معيارية معتمدة في هذا السجل.</div>';
  renderRequirementLifecycle();
+ }
+function lifecycle(){return window.FSALifecycleEngine}
+function selectedLifecycleRequirement(){return (db.requirements||[]).find(r=>r.requirementId===$("#req-lifecycle-requirement")?.value)||null}
+function renderRequirementLifecycle(){
+ const e=lifecycle();if(!e)return;
+ const bundle=db.requirementLifecycle||e.normalizeBundle({},db.requirements,db.audits,window.FSARequirementEngine);
+ db.requirementLifecycle=bundle;
+ const reqSel=$("#req-lifecycle-requirement"),revSel=$("#req-lifecycle-revision"),auditSel=$("#req-link-audit");
+ if(!reqSel)return;
+ const oldReq=reqSel.value,oldRev=revSel.value,oldAudit=auditSel.value;
+ reqSel.innerHTML='<option value="">اختر متطلبًا</option>'+(db.requirements||[]).map(r=>'<option value="'+esc(r.requirementId)+'">'+esc(r.source?.documentId||r.source?.title||r.requirementId)+' — '+esc(r.locator?.clauseIdentifier||"بند غير محدد")+'</option>').join("");
+ if((db.requirements||[]).some(r=>r.requirementId===oldReq))reqSel.value=oldReq;
+ const current=selectedLifecycleRequirement(),history=current?e.history(bundle,current.requirementId):[];
+ revSel.innerHTML='<option value="">اختر نسخة</option>'+history.slice().reverse().map(r=>'<option value="'+esc(r.revisionId)+'">R'+r.revisionNumber+' • '+esc(new Date(r.createdAt).toLocaleString("ar-SA"))+'</option>').join("");
+ if(history.some(r=>r.revisionId===oldRev))revSel.value=oldRev;else if(history.length)revSel.value=history[history.length-1].revisionId;
+ auditSel.innerHTML='<option value="">اختر مراجعة</option>'+(db.audits||[]).map(a=>'<option value="'+esc(a.id)+'">'+esc(a.org)+' • '+esc(a.city||"")+' • '+esc(a.standard||"")+'</option>').join("");
+ if((db.audits||[]).some(a=>a.id===oldAudit))auditSel.value=oldAudit;
+ const historyEl=$("#req-lifecycle-history");
+ if(!current)historyEl.innerHTML='<div class="empty-state">اختر متطلبًا لعرض تاريخه.</div>';
+ else{
+  const decisions=bundle.applicabilityDecisions.filter(x=>x.requirementId===current.requirementId);
+  const links=bundle.auditRequirementLinks.filter(x=>x.requirementId===current.requirementId);
+  const revHtml=history.map(x=>'<article class="lifecycle-entry"><b>النسخة R'+x.revisionNumber+'</b><span>'+esc(new Date(x.createdAt).toLocaleString("ar-SA"))+'</span><p>'+esc(x.changeReason)+'</p><small>'+esc(x.revisionId)+' • سجل محلي قابل للتعديل</small></article>').join("");
+  const appHtml=decisions.map(x=>'<article class="lifecycle-entry"><b>قرار انطباق: '+esc(x.status)+'</b><span>'+esc(x.facilityRef)+'</span><p>'+esc(x.rationale)+'</p><small>مراجعة بشرية: غير مثبتة • '+esc(x.decidedAt)+'</small></article>').join("");
+  const linkHtml=links.map(x=>'<article class="lifecycle-entry"><b>مرجع مسودة لمراجعة '+esc(x.auditId)+'</b><p>'+esc(x.warning)+'</p><small>مستبعد من التقييم والنتائج • '+esc(x.linkedAt)+'</small></article>').join("");
+  historyEl.innerHTML=revHtml+appHtml+linkHtml||'<div class="empty-state">لا توجد أحداث لهذا المتطلب بعد.</div>';
+ }
+ const sourceOpts=bundle.sourceEditions.map(s=>'<option value="'+esc(s.sourceId)+'">'+esc(s.publisher+' • '+s.documentId+' • '+s.edition)+'</option>').join("");
+ $("#req-source-old").innerHTML='<option value="">اختر المصدر السابق</option>'+sourceOpts;
+ $("#req-source-new").innerHTML='<option value="">اختر المصدر الجديد</option>'+sourceOpts;
+ $("#req-lifecycle-count").textContent=bundle.requirementRevisions.length+" نسخة • "+bundle.applicabilityDecisions.length+" قرار انطباق • "+bundle.auditRequirementLinks.length+" رابط مسودة";
+ $("#req-source-impact").innerHTML=bundle.supersessionLinks.map(s=>'<article class="lifecycle-entry"><b>مراجعة أثر المصدر</b><p>'+esc(s.fromSourceId)+' ← '+esc(s.toSourceId)+'</p><small>الحالة: '+esc(s.impactStatus)+' • نسخ متأثرة: '+s.affectedRevisionIds.length+'</small></article>').join("")||'<div class="empty-state">لا توجد علاقات استبدال مصادر مسجلة.</div>';
+}
+function renderAuditDraftReferences(a){
+ const panel=$("#audit-draft-reference-panel"),host=$("#audit-draft-references");if(!panel||!host)return;
+ const links=(db.requirementLifecycle?.auditRequirementLinks||[]).filter(x=>x.auditId===a.id);
+ panel.hidden=!links.length;
+ host.innerHTML=links.map(link=>{
+  const rev=(db.requirementLifecycle?.requirementRevisions||[]).find(x=>x.revisionId===link.revisionId),snap=rev?.snapshot;if(!snap)return "";
+  return '<article class="lifecycle-entry"><b>'+esc(snap.source?.documentId||snap.source?.title||"مرجع")+' — '+esc(snap.locator?.clauseIdentifier||"")+'</b><p>'+esc(snap.interpretation?.originalExplanation||"لا يوجد تفسير محفوظ.")+'</p><small>'+esc(snap.source?.edition||"")+' • نسخة R'+rev.revisionNumber+'</small><p class="draft-reference-warning">'+esc(link.warning)+'</p></article>';
+ }).join("")||'<div class="empty-state">لا توجد مراجع مسودة مرتبطة بهذه المراجعة.</div>';
+}
+$("#req-lifecycle-requirement").onchange=()=>renderRequirementLifecycle();
+$("#req-create-revision").onclick=()=>{
+ const e=lifecycle(),req=selectedLifecycleRequirement();if(!e||!req){toast("اختر متطلبًا أولًا.");return}
+ const reason=$("#req-revision-reason").value.trim(),explanation=$("#req-revision-explanation").value.trim();
+ if(reason.length<5||explanation.length<20){toast("أدخل سبب التعديل وتفسيرًا مستقلًا لا يقل عن 20 حرفًا.");return}
+ const next={...req,interpretation:{...req.interpretation,originalExplanation:explanation,status:"draft-original",authoredAt:new Date().toISOString()},updatedAt:new Date().toISOString(),publicationStatus:"draft"};
+ try{const result=e.createRevision(db.requirementLifecycle,next,reason,"local-user");db.requirementLifecycle=result.bundle;const idx=db.requirements.findIndex(x=>x.requirementId===req.requirementId);if(idx>=0)db.requirements[idx]=next;if(save()){renderRequirements();$("#req-revision-reason").value="";$("#req-revision-explanation").value="";toast("تم إنشاء نسخة جديدة مع الاحتفاظ بالنسخة السابقة.");}}catch(err){toast(err.message||"تعذر إنشاء النسخة.");}
+};
+$("#req-save-applicability").onclick=()=>{
+ const e=lifecycle(),req=selectedLifecycleRequirement(),revisionId=$("#req-lifecycle-revision").value,audit=db.audits.find(x=>x.id===$("#req-link-audit").value);
+ if(!e||!req||!audit||!revisionId){toast("اختر المتطلب والنسخة ومراجعة المنشأة.");return}
+ try{const result=e.recordApplicability(db.requirementLifecycle,{revisionId,facilityRef:"FACILITY-SNAPSHOT:"+audit.id,productRef:$("#req-app-product").value.trim(),processRef:$("#req-app-process").value.trim(),status:$("#req-app-status").value,rationale:$("#req-app-rationale").value.trim(),evidenceRefs:$("#req-app-evidence").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)});db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();$("#req-app-rationale").value="";$("#req-app-evidence").value="";toast("تم حفظ قرار الانطباق لهذا النطاق فقط؛ لم تتم مراجعته بشريًا.");}}catch(err){toast(err.message||"تعذر حفظ القرار.");}
+};
+$("#req-create-audit-link").onclick=()=>{
+ const e=lifecycle(),revisionId=$("#req-lifecycle-revision").value,auditId=$("#req-link-audit").value;
+ if(!e||!revisionId||!auditId){toast("اختر نسخة متطلب ومراجعة.");return}
+ try{const result=e.linkDraftReference(db.requirementLifecycle,{revisionId,auditId},db.audits);db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();const a=current();if(a)renderAuditDraftReferences(a);toast("تم الربط كمرجع مسودة فقط؛ لا يؤثر على نتيجة التدقيق أو النسبة.");}}catch(err){toast(err.message||"تعذر الربط.");}
+};
+$("#req-supersede-source").onclick=()=>{
+ const e=lifecycle();if(!e)return;
+ try{const result=e.supersedeSource(db.requirementLifecycle,{fromSourceId:$("#req-source-old").value,toSourceId:$("#req-source-new").value,reason:$("#req-source-reason").value.trim()});db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();$("#req-source-reason").value="";toast("تم تسجيل استبدال المصدر وفتح مراجعة أثر؛ لم يتم ترحيل أي بند تلقائيًا.");}}catch(err){toast(err.message||"تعذر تسجيل الاستبدال.");}
+};
+
 }
 ["req-search","req-source-filter","req-rights-filter","req-status-filter"].forEach(id=>$("#"+id).addEventListener(id==="req-search"?"input":"change",renderRequirements));
 $("#req-form").onsubmit=e=>{
