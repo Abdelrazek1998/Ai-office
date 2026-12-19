@@ -181,12 +181,10 @@ function applyGlobalFilterChange(){
  renderHome();renderNC();renderDocs();renderRequirements();
  if($("#page-audit").classList.contains("active"))renderAudit();
 }
-function engineRequirementCount(){return Array.isArray(db.requirements)?db.requirements.length:0}
 function refreshGlobalFilterCounts(){
  const audits=filteredAudits(),ids=new Set(audits.map(a=>a.id)),ncs=db.ncs.filter(n=>ncMatchesGlobal(n)).length;
  const docs=db.docs.filter(d=>!globalFilters.search||(d.title+" "+d.code+" "+d.desc).toLocaleLowerCase("ar").includes(globalFilters.search.toLocaleLowerCase("ar"))).length;
- const requirements=engineRequirementCount();
- $("#global-filter-count").textContent=audits.length+" مراجعة • "+ncs+" حالة • "+docs+" وثيقة • "+requirements+" متطلب";
+ $("#global-filter-count").textContent=audits.length+" مراجعة • "+ncs+" حالة • "+docs+" وثيقة";
 }
 function initGlobalFilters(){
  try{const saved=JSON.parse(localStorage.getItem(GLOBAL_FILTER_KEY)||"null");if(saved&&typeof saved==="object")globalFilters={...globalFilters,...saved}}catch{}
