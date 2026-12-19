@@ -268,8 +268,40 @@ Nothing in this section is marked complete until an independently runnable proto
 4. Build P01 and P02 as isolated prototypes before introducing complex shaders or particle systems.
 5. Run browser tests and record evidence before changing any status.
 
+
+### 2026-12-19 — Practical exercise P01 authored: Three.js cinematic hero
+
+**Prototype**
+- Path: `research/cinematic-web-mastery/prototypes/p01-threejs-hero/index.html`
+- Purpose: isolate a single 3D hero scene with semantic DOM content, pointer damping, reduced-motion behavior, adaptive pixel ratio, resize observation, offscreen pause, and a visible fallback.
+- Rendering: Three.js `WebGLRenderer.setAnimationLoop()`; no independent hand-written requestAnimationFrame loop.
+- Visual direction: restrained metallic icosahedron, warm key light, cool rim light, thin orbital ring, large editorial headline, dark atmospheric background.
+- Progressive enhancement: canvas is `aria-hidden`; heading and explanatory content remain HTML; fallback is shown if WebGL initialization fails.
+- Lifecycle: IntersectionObserver pauses rendering offscreen; ResizeObserver tracks stage dimensions; pagehide disconnects observers and pointer listener, stops the animation loop, disposes scene geometry/materials, and disposes renderer.
+- External dependency: Three.js 0.180.0 loaded from jsDelivr CDN. This is free to access but requires network access; it is not bundled and therefore this prototype is not yet offline/self-contained.
+
+**Code-review findings and known limitations**
+- **[CODE REVIEW]** The initial draft did not disconnect ResizeObserver or remove the pointer listener. This was corrected in a follow-up commit.
+- **[CODE REVIEW]** WebGL context restoration deliberately displays a reload fallback instead of pretending GPU resources were restored. A future exercise must implement and test actual resource reconstruction.
+- **[CODE REVIEW]** Reduced-motion mode still renders a static 3D frame while visible; it removes autonomous object movement and pointer response. A fully static image fallback may be preferable for devices where even one WebGL render is undesirable.
+- **[CODE REVIEW]** The scene is intentionally minimal; no postprocessing, textures, particle system, route transition, or complex camera choreography is included.
+- **[HYPOTHESIS]** Mobile composition, lighting readability, and actual GPU cost need device testing.
+
+**Verification status**
+- Source file committed to the learning branch.
+- No browser execution, build, screenshot comparison, WebGL failure injection, accessibility audit, or physical-device profiling has been performed in this session.
+- Therefore P01 status remains **AUTHORED — NOT RUN / NOT VERIFIED**. It is not counted as mastered.
+
+**Next practical steps**
+1. Run the prototype in a browser and fix runtime errors.
+2. Test WebGL unavailable and context-lost states.
+3. Test keyboard and screen-reader reading order; verify the canvas is ignored by assistive technology.
+4. Test desktop and a real mobile device; record viewport, DPR, browser, GPU, frame-time observations, and memory behavior.
+5. Build P02: a GSAP timeline that drives one normalized progress value shared by DOM typography and a 3D camera/object state.
+
+
 ---
 
 ## 7. Change log
 
-- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria.
+- **2026-12-19:** Created the learning notebook on a dedicated non-production branch. Consolidated research notes, evidence labels, practical exercises, and mastery criteria. Added P01 Three.js hero prototype; source review found and corrected observer/pointer cleanup gaps. Prototype remains unrun and unverified.
