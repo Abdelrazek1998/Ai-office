@@ -709,3 +709,20 @@ All approved work must follow this chain: **PM-01 integrated plan → Department
 - **Defects:** C100-D01..D10 OPEN; C120-D11..D15 OPEN; C140-D19 OPEN. C130-D16..D18 retain only narrow prior CLOSED scope.
 - **Next:** Cycle 170 — requirement revision history, facility/process applicability, draft-only audit linkage excluded from scoring, source supersession/impact view, backup/restore/migration tests, full D19 and current-head security review.
 - **Hard holds:** no normative promotion, no certification claims, no paid services/billing, no secrets or account/permission changes, no main branch, merge, deployment or live replacement. No production auth/database/storage without separate authorization.
+
+
+---
+
+## C01-01 Cycle 170 / Step 10 — 2026-12-19
+
+- **Principal direction:** build the Food Safety Atlas. Cycle 170 controlled build authorized on this isolated branch only.
+- **Step 01–05:** existing Cycle 170 baseline, HR assignment matrix, D19/source scan, lifecycle data model and UX wireflow remain the governing pre-build records. Cycle 160 remains closed; three later supplemental notes are explicitly classified as post-close notes, not Cycle 160 steps.
+- **Step 06 / DSA:** local revision snapshots, sequential lineage, partial legacy migration, change events and source rights metadata preservation implemented in `requirement-lifecycle.js`.
+- **Step 07 / OP-FS:** applicability draft capture implemented; current facility reference is an audit snapshot proxy, product/process are free text and line master-data linkage is absent.
+- **Step 08 / DSA-OP:** exact-revision audit links fixed to DRAFT_REFERENCE_ONLY, excluded from scoring and unable to set pass/fail.
+- **Step 09 / QAA-AS-IVV:** App Quality run 50439790526 and lifecycle invariant run 50439790543 SUCCESS at code commit `e53d5f9705d974f15fe16363ab2d58ae1399b351`. Full browser regression, schema/engine tests, 542/542 text-file D19 scan, static/offline checks and desktop/mobile filter collapse passed. Toolchain/axe run 50439455914 SUCCESS with zero automated axe violations across six routes at 390px and 1440px.
+- **D19:** latest scan found 8 obsolete workspace URL matches and 9 obsolete PDF-name matches, all within historical/corrective text paths in the scanned checkout; 26 DOI, 79 CXC identifier and 20 suspect locator matches are lexical occurrences, not automatically defects. Runtime/browser-cache/LocalStorage/binary/external copies remain uninspected; D19 OPEN.
+- **Step 10 / Board and GM:** hearing and executive disposition recorded in `BOARD_HEARING_C01-01_CYCLE_170_STEP10.md` and `GM_EXECUTIVE_DISPOSITION_C01-01_CYCLE_170_STEP10.md`. GM decision: ACCEPT WITH LIMITATIONS; CLOSE CYCLE170; AUTHORIZE CONTROLLED CYCLE180 BUILD; RELEASE HOLD.
+- **Defects:** C100-D01..D10 OPEN; C120-D11..D15 OPEN; C140-D19 OPEN. C130-D16..D18 retain narrow prior CLOSED scope only.
+- **Hard holds:** no normative promotion, no certification/conformity claims, no production auth/database/storage, no paid services/billing, no secrets/account/permission/Pages changes, no main-branch modification, merge, deployment or live replacement.
+- **Next:** Cycle 180 — canonical facility/product/process/line data model; full lifecycle browser journey and backup/restore; security source-to-sink review; manual accessibility and representative user validation; D19 runtime scope only if authorized.
