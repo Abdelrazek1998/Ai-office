@@ -28,7 +28,7 @@
   const revisionId=text(raw.revisionId,120)||id("REV");
   return {revisionId,requirementId:snapshot.requirementId,revisionNumber,previousRevisionId:text(raw.previousRevisionId,120),snapshot,changeReason:text(raw.changeReason,2000)||"Imported snapshot; provenance unverified.",createdAt:iso(raw.createdAt)||new Date().toISOString(),createdByRole:text(raw.createdByRole,120)||"local-import",trustBoundary:"browser-local-only"};
  }
- function normalizeBundle(raw,requirements,audits,engine,now){
+ function normalizeBundle(raw,requirements,audits,engine,now,registry){
   const src=record(raw)?raw:{}, stamp=iso(now)||new Date().toISOString();
   const requirementRevisions=arr(src.requirementRevisions).map(x=>normalizeRevision(x,engine)).filter(Boolean);
   const seen=new Set(), revisions=requirementRevisions.filter(x=>{if(seen.has(x.revisionId))return false;seen.add(x.revisionId);return true;});
