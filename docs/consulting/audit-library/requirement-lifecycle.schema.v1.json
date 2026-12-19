@@ -273,6 +273,64 @@
         "reviewEvidenceRef": {
           "type": "string",
           "maxLength": 300
+        },
+        "facilityId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "scopeId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "processId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lineId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "auditContextId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "auditId": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "entitySnapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "facilityName": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "organizationName": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "scopeTitle": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "productName": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "processName": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "lineName": {
+              "type": "string",
+              "maxLength": 240
+            }
+          }
         }
       }
     },
