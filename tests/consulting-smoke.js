@@ -419,7 +419,7 @@ const server = http.createServer((req,res)=>{
   const backupFile={name:"qa-backup.json",mimeType:"application/json",buffer:Buffer.from(backupData)};
   await page.locator("#import-json").setInputFiles(backupFile);
   await page.locator("#import-preview").waitFor({state:"visible"});
-  if(!(await page.locator("#import-summary").innerText()).includes("مراجعة")||!(await page.locator("#import-summary").innerText()).includes("1 سجل متطلبات"))throw new Error("Restore preview did not summarize the requirement records");
+  if(!(await page.locator("#import-summary").innerText()).includes("مراجعة")||!(await page.locator("#import-summary").innerText()).includes("2 سجل متطلبات"))throw new Error("Restore preview did not summarize the requirement records");
   await page.locator("#cancel-import").click();
   if(await page.locator("#import-preview").isVisible())throw new Error("Restore preview did not cancel");
   await page.locator("#import-json").setInputFiles(backupFile);
@@ -451,7 +451,7 @@ const server = http.createServer((req,res)=>{
   }
 
   const storage=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")||"null"));
-  if(!storage||storage.audits.length!==1||storage.ncs.length!==1||storage.docs.length<1||!Array.isArray(storage.requirements)||storage.requirements.length!==1)throw new Error("Expected audit, NC, document and requirement records were not persisted locally");
+  if(!storage||storage.audits.length!==1||storage.ncs.length!==1||storage.docs.length<1||!Array.isArray(storage.requirements)||storage.requirements.length!==2)throw new Error("Expected audit, NC, document and requirement records were not persisted locally");
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload({waitUntil:"networkidle"});
   if(!(await page.evaluate(()=>!!navigator.serviceWorker.controller)))throw new Error("Service worker did not control the page after reload");
