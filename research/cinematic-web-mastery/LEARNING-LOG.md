@@ -497,3 +497,14 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Evidence boundary:** no screen-reader audit, actual touchscreen device test, contrast audit, context-loss injection, or visual screenshot review. Pointer hit-testing was exercised in Chromium/SwiftShader only.
 - **Code review follow-up:** remove the currently unused `reduced` variable; centralize and remove button listeners during teardown; add explicit reduced-motion and keyboard focus/Space assertions for P05; test pointer leave/selection-state synchronization. No autonomous motion is currently present, so reduced motion should remain a static interaction rather than a special animation mode.
 - **Decision:** P05 passes initial functional smoke coverage. It is not yet accessibility-certified or production-ready.
+
+
+## 14. P05 interaction hardening rerun 50451875574 — PASS
+
+- **Workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451875574
+- **Result:** 5 prototypes passed at desktop and mobile viewports; P05 also passed the explicit reduced-motion selection check and WebGL-disabled fallback selection check. Overall workflow success.
+- **P05 keyboard coverage:** Enter and Space both activate native selection buttons, update `aria-pressed`, and announce the selected signal in the live status region.
+- **Lifecycle repair:** selection button listeners are now named and explicitly removed during page teardown, matching the renderer/observer cleanup approach.
+- **Current tested behavior:** pointer raycast, keyboard Enter/Space, reduced-motion static interaction, no-WebGL button operation, desktop/mobile viewport smoke.
+- **Remaining:** focus-visible screenshot/visual check, real touch device, screen-reader audit, pointer-leave UX review, context-loss testing, and color contrast measurement.
+- **Decision:** P05's current interaction smoke gate passes. It is still a prototype, not an accessibility certification.
