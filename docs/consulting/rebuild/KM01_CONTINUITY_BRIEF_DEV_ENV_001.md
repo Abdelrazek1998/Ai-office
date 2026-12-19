@@ -205,3 +205,43 @@ Controlling plan updated at commit 343386e7ecac1ccb9398f36d0e7650befcfe0be7; Ope
 - Every five execution steps: inspector scope-drift challenge; every ten: all-role Board hearing and GM disposition.
 - All roles must submit a position or explicit NOT AFFECTED statement; dissent remains visible.
 - If branch/files differ at next session, trust latest readback over this brief and record correction.
+
+
+---
+
+# KM-01 Continuity Update — C01-01 Design/HR Cycle 30 (2026-12-19)
+
+## Board and GM decisions
+- Board hearing: `BOARD_HEARING_C01-01_DESIGN_HR_CYCLE_30.md` — REORIENT; documentary baselines only; all 41 role positions recorded; dissent retained.
+- GM-01: `GM_EXECUTIVE_DISPOSITION_C01-01_DESIGN_HR_CYCLE.md` — ACCEPT WITH LIMITATIONS; no implementation, source/data mutation, redesign, CSS change, merge or deployment.
+
+## New evidence and commits
+- PDD token/state reconciliation: `63c7ff1acbf69ec7b9caac0039df101fc81f34c5`.
+- PDD department review: `edf343c89eb3691bf4a2edbacc47c1aa5b515c75`.
+- INSP-UX-05 token/state challenge: `4e3077b04747ddd21f2126bfd4fcb11d91b5d9ae`.
+- HR self-review conflict audit: `90d40d93fd8b2a686c61e2e822f1a9223f29872a`.
+- Task cards corrected for seven manager/employee collisions: `ba122054fa82d25d85e37e2cfa27d4ce56c7bd9d`.
+- HR register updated: `9fcf179d0b9833f89f9a17705462aba17b8956e7`.
+- Inspector HR/PDD review: `4b6808293c0404a2c8e87ba4360baf7af2a73626`.
+- PM integration HR/PDD: `52a4410a217ec6eacbe41f638bce9c9b1d9c204a`.
+- OP review HR/PDD: `a24c7bd0f4e052ec60cdeb98dea685695da4f3d3`.
+- Board hearing: `264ec3c6389e84189e6bfcbeea6f950c7224ca44`.
+- GM disposition: `ee0d2a662420df9043f1b9688b202bb3bdd4095b`.
+
+## Verified facts / limitations
+- Seven task cards had manager==employee owner and are now separated; readback confirmed the seven updated rows. This is governance documentation only, not app RBAC.
+- `tokens.css` and `app.css` both define overlapping root variables; app.css loads later and overrides duplicate tokens. MASTER direction differs from effective blue/light implementation. No CSS change.
+- No visual screenshots, contrast measurement, keyboard/dialog/manual AT test or runtime UX pass was performed.
+- Prior process mismatch and import findings remain open; no alias implementation or source data change.
+- 21 `.innerHTML` assignments in app.js are inventoried; whole-repository and dynamic security review remain open.
+- QAA test cases remain planned/not run.
+
+## Next deterministic work
+1. HR-01: maintain unique owner/manager/reviewer mapping; prepare competence evidence status and role assignment audit for all tasks.
+2. PDD-01: propose canonical token source and complete component/state matrix including unresolved alias, persistence-uncertain and CAPA states.
+3. AS-01: whole-repository sink inventory and trust-boundary review.
+4. PM-01: explicit scope decision for J-09–J-11 and full FR/NFR traceability.
+5. DSA-01: stable alias identity/provenance proposal, preserving source labels.
+6. QAA-01: stable subcase IDs linked to matrix; IVV-01 independently reviews.
+7. OP-01: cross-domain operational scenario update.
+8. Inspectors/IVV/IA → Board → GM-01 → KM-01.
