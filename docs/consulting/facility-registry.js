@@ -45,7 +45,7 @@
   out.changeEvents=list(src.changeEvents,10000).filter(isRecord).map(x=>({
    eventId:str(x.eventId,120),occurredAt:date(x.occurredAt),entityType:COLLECTIONS.includes(x.entityType)?x.entityType:"",entityId:str(x.entityId,120),
    action:["metadata-updated","status-changed"].includes(x.action)?x.action:"metadata-updated",reason:str(x.reason,1000),
-   actorLabel:"local-unverified",origin:"imported-unverified",integrityMode:MODE,
+   actorLabel:"local-unverified",origin:"local-unverified",integrityMode:MODE,
    beforeSnapshot:str(x.beforeSnapshot,12000),afterSnapshot:str(x.afterSnapshot,12000)
   })).filter(x=>x.eventId&&x.occurredAt&&x.entityType&&x.entityId);
   return out;
@@ -54,7 +54,7 @@
   const rationale=str(reason,1000);
   if(rationale.length<8)throw Error("اكتب سببًا واضحًا للتعديل أو تغيير الحالة (8 أحرف على الأقل).");
   const event={eventId:id("EVT"),occurredAt:date(now)||new Date().toISOString(),entityType:type,entityId:target.id,action,reason:rationale,
-   actorLabel:"local-session-unverified",origin:"created-in-local-session",integrityMode:MODE,
+   actorLabel:"local-session-unverified",origin:"local-unverified",integrityMode:MODE,
    beforeSnapshot:JSON.stringify(before),afterSnapshot:JSON.stringify(after)};
   return {...registry,changeEvents:[...registry.changeEvents,event].slice(-10000)};
  }
