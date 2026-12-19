@@ -19,7 +19,7 @@ The intended product is an operational food-safety control room, not a static st
 - Recursive Git tree for that exact commit: **521 blobs**, **510 text-like files**, `truncated=false`.
 - Operating Board, KM continuity, Cycle 150 GM disposition, Cycle 150 whole-product plan, content-authoring standard, D19 audit and Cycle 130/140 Codex locator records were read from the active branch.
 - The Cycle 150 GM disposition is still the governing executive decision: documentary outputs accepted with limitations; implementation HOLD; release not approved.
-- The user's new instruction requests building. The Board must reconcile that instruction against outstanding STOP/HOLD findings before application code, schemas, catalogue, dependencies or runtime are changed.
+- The user's new instruction requests building. The Cycle 160 Board/GM record already authorizes controlled, reversible implementation on this isolated branch only. This authorization does not clear outstanding security, QA, data-integrity, accessibility or normative-content holds.
 
 ## 3. C140-D19 — current exact findings
 
@@ -101,9 +101,9 @@ No merge, deployment or live replacement until all release gates pass and the GM
 
 **PASS — opening baseline and scope reconciliation documented.**  
 **D19: OPEN.**  
-**Implementation: NOT YET AUTHORIZED BY THE CYCLE 150 GM DISPOSITION; new Principal direction referred to the Cycle 160 Board/GM for a bounded build authorization.**  
+**Implementation: CONTROLLED IMPLEMENTATION AUTHORIZED by Cycle 160 Board/GM on `rebuild/consulting-app-from-zero` only.**  
 **Production/release: HOLD.**
 
 ## 9. Next action
 
-Proceed to Step 02: complete the repository content scan for the superseded Codex URL and locator references; in parallel prepare the first bounded build slice and its security/data/QA acceptance gates for Board review. Do not change application code until that authorization is recorded.
+Proceed to Step 02: HR competence/independence evidence reconciliation and Step 03 source/edition/rights verification. Then begin the first reversible build slice with exact-head tests and independent security/data/QA review. D19 and release gates remain open.
