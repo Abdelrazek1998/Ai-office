@@ -114,3 +114,10 @@ The consolidated register contains 13 core roster roles, 7 standards specialists
 | Executive disposition | GM-01 | PCH-01 challenges | IA-01 records assurance | Board recommendation → GM-01 | GM-01 cannot waive hard constraints or suppress dissent |
 
 The matrix is role-based and must be enforced in task assignment. If no independent reviewer with appropriate scope is available, status is BLOCKED, not self-approved.
+
+
+## I. HR-02 self-review conflict correction
+
+HR-01 audited the task cards and identified seven manager/employee collisions: C01-01-PM-03, ENG-03, OPS-02, QA-02, IA-01, HR-01 and KM-01. The task cards now separate manager from employee owner for all seven. The accountable employee owner remains unchanged; only the manager/reviewer path changes. This correction is recorded in `C01-01_HR_TASK_OWNERSHIP_CONFLICT_AUDIT.md` and the updated `C01-01_DEPARTMENT_EMPLOYEE_TASK_CARDS.md`.
+
+This is a governance-document correction only. It does not establish technical role-based access control in the application. HR-01 must recheck future task assignments for owner/manager/reviewer uniqueness before acceptance.
