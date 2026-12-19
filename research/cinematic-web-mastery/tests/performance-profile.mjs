@@ -67,6 +67,7 @@ try{
     navigation:{domContentLoadedMs:+nav.domContentLoadedEventEnd.toFixed(1),loadEventMs:+nav.loadEventEnd.toFixed(1),responseMs:+nav.responseEnd.toFixed(1)},
     resources:{count:resources.length,transferBytes:resources.reduce((n,r)=>n+(r.transferSize||0),0),decodedBodyBytes:resources.reduce((n,r)=>n+(r.decodedBodySize||0),0)},
     jsHeapBytes:performance.memory?.usedJSHeapSize??null,
+    p07RenderStats:window.__p07RenderStats?.()??null,
     dpr:devicePixelRatio,viewport:{width:innerWidth,height:innerHeight}
    };
   });
