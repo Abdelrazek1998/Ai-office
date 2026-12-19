@@ -36,3 +36,11 @@ jobs:
         run: node --test research/cinematic-web-mastery/tests/particle-simulation.test.mjs
       - name: Run desktop and mobile prototype smoke tests
         run: node research/cinematic-web-mastery/tests/prototype-smoke.mjs
+      - name: Upload desktop and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinematic-prototype-screenshots
+          path: artifacts/screenshots/*.png
+          if-no-files-found: ignore
+          retention-days: 7
