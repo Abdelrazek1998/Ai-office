@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "2.0",
+  "requirementId": "DEMO-REQ-0001",
+  "source": {
+    "sourceId": "DEMO-SOURCE-0001",
+    "publisher": "DEMONSTRATION ONLY",
+    "documentId": "DEMO",
+    "title": "Demonstration placeholder — not a published standard",
+    "edition": "N/A",
+    "sourceType": "demonstration",
+    "officialUrl": "https://example.invalid/demo"
+  },
+  "locator": {
+    "clauseIdentifier": "UNSET — NOT A CLAUSE",
+    "locatorStatus": "unverified"
+  },
+  "sourceVerification": "unverified",
+  "rights": {
+    "accessClass": "demonstration",
+    "status": "not-assessed",
+    "productUseStatus": "not-assessed",
+    "aiProcessingStatus": "not-assessed"
+  },
+  "interpretation": {
+    "status": "not-authored",
+    "originalExplanation": "Demonstration placeholder only. No normative requirement or audit criterion is represented.",
+    "normativeForce": "unknown"
+  },
+  "applicability": {
+    "status": "not-assessed",
+    "rationale": "No facility or process scope has been assessed."
+  },
+  "auditQuestions": [],
+  "evidenceExamples": [],
+  "relationships": [],
+  "review": {
+    "status": "not-reviewed",
+    "reviewerRole": "NOT ASSIGNED",
+    "independenceCheck": "not-assessed"
+  },
+  "publicationStatus": "demonstration",
+  "notes": "DO NOT USE IN AN AUDIT. Fixture exists only to exercise schema shape."
+}

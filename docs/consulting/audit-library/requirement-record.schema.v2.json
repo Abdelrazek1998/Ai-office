@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Food Safety Atlas Requirement Record v2",
+  "description": "Original Atlas-authored requirement interpretation linked to a source edition and locator. Does not store or reproduce source-standard text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requirementId",
+    "source",
+    "locator",
+    "sourceVerification",
+    "rights",
+    "interpretation",
+    "applicability",
+    "review",
+    "publicationStatus"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "requirementId": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 120,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "locator": {
+      "$ref": "#/$defs/locator"
+    },
+    "sourceVerification": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "metadata-verified",
+        "locator-verified",
+        "source-review-required",
+        "superseded"
+      ]
+    },
+    "rights": {
+      "$ref": "#/$defs/rights"
+    },
+    "interpretation": {
+      "$ref": "#/$defs/interpretation"
+    },
+    "applicability": {
+      "$ref": "#/$defs/applicability"
+    },
+    "auditQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1200
+      },
+      "maxItems": 50
+    },
+    "evidenceExamples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceExample"
+      },
+      "maxItems": 50
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      },
+      "maxItems": 50
+    },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
+    "publicationStatus": {
+      "type": "string",
+      "enum": [
+        "demonstration",
+        "draft",
+        "internal-review",
+        "blocked-rights",
+        "blocked-competence",
+        "approved-for-product",
+        "superseded"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedesRequirementId": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 3000
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "publisher",
+        "documentId",
+        "title",
+        "edition",
+        "sourceType",
+        "officialUrl"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "documentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "publicationDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": [
+            "international-standard",
+            "scheme",
+            "scheme-decision",
+            "position-statement",
+            "code-of-practice",
+            "legislation",
+            "customer-requirement",
+            "internal-procedure",
+            "demonstration"
+          ]
+        },
+        "officialUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedesSourceId": {
+          "type": "string"
+        },
+        "supersededBySourceId": {
+          "type": "string"
+        }
+      }
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clauseIdentifier",
+        "locatorStatus"
+      ],
+      "properties": {
+        "clauseIdentifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "subclausePath": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 12
+        },
+        "sectionTitle": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "printedPage": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locatorStatus": {
+          "type": "string",
+          "enum": [
+            "verified-against-source",
+            "publisher-metadata-only",
+            "awaiting-licensed-copy",
+            "unverified",
+            "not-applicable"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accessClass",
+        "status",
+        "productUseStatus",
+        "aiProcessingStatus"
+      ],
+      "properties": {
+        "accessClass": {
+          "type": "string",
+          "enum": [
+            "public-metadata",
+            "public-open-license",
+            "licensed-single-user",
+            "licensed-multi-user",
+            "permission-pending",
+            "restricted",
+            "unknown",
+            "demonstration"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "cleared",
+            "restricted",
+            "permission-pending",
+            "unknown",
+            "not-assessed"
+          ]
+        },
+        "licenseIdentifier": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "productUseStatus": {
+          "type": "string",
+          "enum": [
+            "cleared",
+            "not-cleared",
+            "permission-required",
+            "not-assessed",
+            "not-applicable"
+          ]
+        },
+        "aiProcessingStatus": {
+          "type": "string",
+          "enum": [
+            "permitted",
+            "prohibited-without-permission",
+            "not-assessed",
+            "not-applicable"
+          ]
+        },
+        "permissionEvidenceRef": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "originalExplanation",
+        "normativeForce"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not-authored",
+            "draft-original",
+            "human-reviewed",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "originalExplanation": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "practicalIntent": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "implementationConsiderations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1500
+          },
+          "maxItems": 30
+        },
+        "normativeForce": {
+          "type": "string",
+          "enum": [
+            "requirement",
+            "recommendation",
+            "permission",
+            "possibility",
+            "guidance",
+            "unknown"
+          ]
+        },
+        "mandatoryBoundary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "authorRole": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "authoredAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "rationale"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not-assessed",
+            "in-scope",
+            "out-of-scope",
+            "conditional",
+            "needs-site-evidence"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "scopeEvidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "maxItems": 30
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decidedByRole": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    },
+    "evidenceExample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "evidenceType",
+        "mandatoryBySource"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "evidenceType": {
+          "type": "string",
+          "enum": [
+            "record",
+            "observation",
+            "interview",
+            "measurement",
+            "test-result",
+            "photograph",
+            "document",
+            "other"
+          ]
+        },
+        "mandatoryBySource": {
+          "type": "boolean"
+        },
+        "caveat": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetSourceId",
+        "targetLocator",
+        "relationshipType",
+        "rationale",
+        "verificationStatus"
+      ],
+      "properties": {
+        "targetSourceId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "targetLocator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "relationshipType": {
+          "type": "string",
+          "enum": [
+            "complementary",
+            "sector-specific",
+            "scheme-additional",
+            "legislative",
+            "customer",
+            "guidance",
+            "informational",
+            "possible-overlap"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "equivalenceClaim": {
+          "const": false
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "proposed",
+            "unverified",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewerRole"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not-reviewed",
+            "virtual-review-only",
+            "human-review-pending",
+            "human-reviewed",
+            "rejected"
+          ]
+        },
+        "reviewerRole": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "humanReviewerName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "competenceEvidenceRef": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "independenceCheck": {
+          "type": "string",
+          "enum": [
+            "not-assessed",
+            "pass",
+            "fail",
+            "not-applicable"
+          ]
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reviewNotes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    }
+  }
+}

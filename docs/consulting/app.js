@@ -92,7 +92,10 @@ function normalizeDB(data){
   content:(()=>{const c=isRecord(d.content)?d.content:{};return{purpose:cleanText(c.purpose),scope:cleanText(c.scope),responsibilities:cleanText(c.responsibilities),procedure:cleanText(c.procedure),monitoring:cleanText(c.monitoring),records:cleanText(c.records),verification:cleanText(c.verification)}})()
  }));
  const docs=[...existing,...docsSeed.filter(seed=>!existing.some(d=>d.id===seed.id))];
- return {...source,audits,ncs,docs};
+ const requirements=(Array.isArray(source.requirements)?source.requirements:[]).filter(isRecord).slice(0,10000).map(r=>window.FSARequirementEngine?.normalizeRecord(r)||r).filter(isRecord);
+ const facilityRegistry=window.FSAFacilityRegistry?.normalizeRegistry(source.facilityRegistry)||{schemaVersion:"1.0",integrityMode:"local-editable-not-tamper-proof",organizations:[],facilities:[],scopes:[],productFamilies:[],products:[],processes:[],lines:[],auditContexts:[]};
+ const requirementLifecycle=window.FSALifecycleEngine?.normalizeBundle(source.requirementLifecycle,requirements,audits,window.FSARequirementEngine,undefined,facilityRegistry)||{schemaVersion:"1.0",historyMode:"local-append-only-not-tamper-proof",requirementRevisions:[],changeEvents:[],applicabilityDecisions:[],auditRequirementLinks:[],sourceEditions:[],supersessionLinks:[]};
+ return {...source,audits,ncs,docs,requirements,requirementLifecycle,facilityRegistry};
 }
 function load(){try{return normalizeDB(JSON.parse(localStorage.getItem(DB)))}catch{return normalizeDB(null)}}
 function updateSaveState(){
@@ -108,7 +111,7 @@ function save(){
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
-function go(p){$$(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));$$(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));document.documentElement.scrollTop=0;document.body.scrollTop=0;if(p==="home")renderHome();if(p==="audit")renderAudit();if(p==="nc")renderNC();if(p==="library")renderDocs();if(p==="reports")renderReport()}
+function go(p){$$(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));$$(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));document.documentElement.scrollTop=0;document.body.scrollTop=0;if(p==="home")renderHome();if(p==="audit")renderAudit();if(p==="nc")renderNC();if(p==="library"){renderDocs();renderRequirements()}if(p==="reports")renderReport()}
 $$("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));$$("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function score(a){const all=a.sections.flatMap(s=>s.items),done=all.filter(q=>["yes","no"].includes(q.status)),yes=done.filter(q=>q.status==="yes").length,no=done.filter(q=>q.status==="no").length,na=all.filter(q=>q.status==="na").length;return{pct:done.length?Math.round(yes/done.length*100):0,yes,no,na,pending:all.length-done.length-na,total:all.length,assessed:done.length}}
 
@@ -177,7 +180,7 @@ function applyGlobalFilterChange(){
  refreshGlobalFilterOptions();syncGlobalFilterUI();
  $("#gf-feedback").textContent="";
  refreshGlobalFilterCounts();
- renderHome();renderNC();renderDocs();
+ renderHome();renderNC();renderDocs();renderRequirements();
  if($("#page-audit").classList.contains("active"))renderAudit();
 }
 function refreshGlobalFilterCounts(){
@@ -188,8 +191,8 @@ function refreshGlobalFilterCounts(){
 function initGlobalFilters(){
  try{const saved=JSON.parse(localStorage.getItem(GLOBAL_FILTER_KEY)||"null");if(saved&&typeof saved==="object")globalFilters={...globalFilters,...saved}}catch{}
  refreshGlobalFilterOptions();syncGlobalFilterUI();
- const filterPanel=$("#global-filter"),filterToggle=$("#gf-toggle");
- const setFilterPanel=collapsed=>{filterPanel.classList.toggle("is-collapsed",collapsed);filterToggle.setAttribute("aria-expanded",String(!collapsed));filterToggle.textContent=collapsed?"إظهار الفلاتر":"إخفاء الفلاتر"};
+ const filterPanel=$("#global-filter"),filterToggle=$("#gf-toggle"),filterControls=$("#global-filter-controls");
+ const setFilterPanel=collapsed=>{filterPanel.classList.toggle("is-collapsed",collapsed);filterControls.hidden=collapsed;filterToggle.setAttribute("aria-expanded",String(!collapsed));filterToggle.textContent=collapsed?"إظهار الفلاتر":"إخفاء الفلاتر"};
  setFilterPanel(window.matchMedia("(max-width: 700px)").matches);
  filterToggle.onclick=()=>setFilterPanel(!filterPanel.classList.contains("is-collapsed"));
  ["gf-search","gf-industry","gf-section","gf-product","gf-process","gf-status","gf-from","gf-to"].forEach(id=>$("#"+id).addEventListener(id==="gf-search"?"input":"change",applyGlobalFilterChange));
@@ -336,7 +339,7 @@ function current(){return db.audits.find(a=>a.id===activeAudit)}
 ["#audit-filter-status","#audit-filter-reference","#audit-filter-verification"].forEach(sel=>{const el=$(sel);if(el&&!el.dataset.bound){el.dataset.bound="1";el.onchange=()=>renderAudit()}});const reset=$("#audit-filter-reset");if(reset&&!reset.dataset.bound){reset.dataset.bound="1";reset.onclick=()=>{["#audit-filter-status","#audit-filter-reference","#audit-filter-verification"].forEach(sel=>$(sel).value="");renderAudit()}};function renderAudit(){const a=current();$("#audit-empty").hidden=!!a;$("#audit-work").hidden=!a;if(!a){$("#audit-meta").textContent="لا توجد مراجعة محددة.";return}if(!auditMatchesGlobal(a)){$("#audit-work").hidden=true;$("#audit-empty").hidden=false;$("#audit-empty").textContent="المراجعة الحالية لا تطابق الفلاتر الموحدة. امسح بعض الفلاتر أو اختر مراجعة مطابقة من الرئيسية.";return}
  $("#audit-work").hidden=false;$("#audit-empty").hidden=true;
  renderFsscV7Index(a);
- $("#audit-meta").textContent=a.org+" • "+a.city+", "+a.country+" • "+a.industryLabel+" • "+a.standard+" • "+a.date+" • المنتجات: "+(a.products||[]).join("، ")+" • العمليات: "+(a.processes||[]).join("، ");const s=score(a);$("#audit-score").textContent=s.pct+"%";$("#score-caption").textContent=s.assessed+" من "+s.total+" بند مقيم (لا تشمل غير المنطبق)";$("#score-bar").style.width=s.pct+"%";$("#score-stats").innerHTML='<span>مطابق: '+s.yes+'</span><span>غير مطابق: '+s.no+'</span><span>غير منطبق: '+s.na+'</span><span>لم يفحص: '+s.pending+'</span>';if(globalFilters.section&&a.sections.some(x=>x.id===globalFilters.section))activeSection=globalFilters.section;else if(!a.sections.some(x=>x.id===activeSection))activeSection=a.sections[0]?.id;$("#section-tabs").innerHTML=a.sections.map(x=>'<button class="section-tab '+(x.id===activeSection?"active":"")+'" data-section="'+esc(x.id)+'">'+esc(x.name)+' ('+x.items.filter(q=>q.status!=="pending").length+'/'+x.items.length+')</button>').join("");$$("[data-section]").forEach(b=>b.onclick=()=>{activeSection=b.dataset.section;renderAudit()});const sec=a.sections.find(x=>x.id===activeSection);$("#question-list").innerHTML=sec?sec.items.filter(q=>{const st=$("#audit-filter-status")?.value||"",rf=$("#audit-filter-reference")?.value||"",vf=$("#audit-filter-verification")?.value||"";return(!st||q.status===st)&&(!globalFilters.status||q.status===globalFilters.status)&&(!globalFilters.section||sec.id===globalFilters.section)&&(!globalFilters.search||[q.question,q.clause,q.subclause,q.fsscClause,q.fsscParagraph,q.evidence].join(" ").toLocaleLowerCase("ar").includes(globalFilters.search.toLocaleLowerCase("ar")))&&(!rf||(q.referenceIds||a.referenceIds||[]).includes(rf))&&(!vf||(q.referenceVerification||"needs-review")===vf)}).map((q,i)=>'<article class="question"><div class="question-top"><div><h4>'+(i+1)+'. '+esc(q.question)+'</h4><small>المرجع الأساسي: '+esc(q.referenceStandard||a.standard)+' | '+esc(q.clause?formatClauseReference(q.clause,q.subclause):"رقم البند يحتاج تحققًا من النسخة المرجعية")+(q.fsscClause?' • FSSC 22000 V7 '+esc(formatClauseReference(q.fsscClause,q.fsscParagraph)): "")+'</small></div><select data-status="'+esc(q.id)+'" aria-label="حالة تقييم السؤال: '+esc(q.question)+'"><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></div><div class="reference-grid"><input data-clause="'+esc(q.id)+'" aria-label="رقم البند الدقيق" placeholder="رقم البند الدقيق" value="'+esc(q.clause)+'"><input data-subclause="'+esc(q.id)+'" aria-label="البند الفرعي" placeholder="البند الفرعي / مستوى أدق" value="'+esc(q.subclause)+'"><input data-related="'+esc(q.id)+'" aria-label="البنود التابعة والمراجع المتداخلة" placeholder="بنود تابعة / مراجع متداخلة" value="'+esc(q.relatedClauses)+'"></div><div class="fssc-question-reference" '+(a.standard==="FSSC 22000 V7"?"":"hidden")+'><label>اختيار بند FSSC V7 من المرجع الرسمي<select data-fssc-clause="'+esc(q.id)+'"><option value="">اختر بندًا مطابقًا للسؤال</option>'+fsscClauseSelectOptions(a,q.fsscClause||(q.referenceStandard==="FSSC 22000 V7"?q.clause:""))+'</select></label><label>الفقرة الفرعية<select data-fssc-paragraph="'+esc(q.id)+'">'+fsscParagraphOptions(a,q.fsscClause||(q.referenceStandard==="FSSC 22000 V7"?q.clause:""),q.fsscParagraph||(q.referenceStandard==="FSSC 22000 V7"?q.subclause:""))+'</select></label><small>الاختيار يثبت رقم البند/الفقرة من فهرس المخطط الرسمي؛ يظل على المدقق تأكيد انطباق المتطلب على السؤال والدليل.</small></div><input class="evidence" data-evidence="'+esc(q.id)+'" aria-label="الدليل الموضوعي للسؤال: '+esc(q.question)+'" placeholder="الدليل الموضوعي: سجل/عينة/ملاحظة/مقابلة" value="'+esc(q.evidence)+'"></article>').join(""):"";$$("#question-list .question").forEach(card=>{const control=card.querySelector("[data-status]");const q=sec.items.find(x=>x.id===control?.dataset.status);if(!q)return;const refs=(q.referenceIds||a.referenceIds||[]).map(id=>window.FSCO_REFERENCE_LIBRARY?.standards.find(r=>r.id===id)).filter(Boolean);const box=document.createElement("div");box.className="reference-catalogue";box.innerHTML="<b>المراجع المنطبقة على النطاق:</b> "+refs.map(r=>"<span class=\"reference-chip\">"+esc(r.name)+"</span>").join(" ")+(q.referenceVerification==="verified"?"<small>رقم البند مأخوذ من فهرس النسخة؛ يلزم مطابقة نص المتطلب وانطباق السؤال من النسخة المضبوطة.</small>":"<small>الإحالة الرقمية تحتاج تحققًا من النسخة المرجعية المضبوطة.</small>")+(a.standard==="FSSC 22000 V7"?"<small>عند وجود عدم مطابقة، اربطها بأدق فقرة من متطلبات FSSC V7 بعد التحقق من انطباقها.</small>":"");card.insertBefore(box,card.querySelector(".reference-grid"))});$$("[data-status]").forEach(el=>{const q=sec.items.find(x=>x.id===el.dataset.status);el.value=q.status;el.onchange=()=>{q.status=el.value;save();renderAudit()}});$$("[data-evidence]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.evidence);q.evidence=el.value;save()});$$("[data-clause]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.clause);q.clause=el.value.trim();q.referenceVerification="needs-review";save()});
+ $("#audit-meta").textContent=a.org+" • "+a.city+", "+a.country+" • "+a.industryLabel+" • "+a.standard+" • "+a.date+" • المنتجات: "+(a.products||[]).join("، ")+" • العمليات: "+(a.processes||[]).join("، ");renderAuditDraftReferences(a);const s=score(a);$("#audit-score").textContent=s.pct+"%";$("#score-caption").textContent=s.assessed+" من "+s.total+" بند مقيم (لا تشمل غير المنطبق)";$("#score-bar").style.width=s.pct+"%";$("#score-stats").innerHTML='<span>مطابق: '+s.yes+'</span><span>غير مطابق: '+s.no+'</span><span>غير منطبق: '+s.na+'</span><span>لم يفحص: '+s.pending+'</span>';if(globalFilters.section&&a.sections.some(x=>x.id===globalFilters.section))activeSection=globalFilters.section;else if(!a.sections.some(x=>x.id===activeSection))activeSection=a.sections[0]?.id;$("#section-tabs").innerHTML=a.sections.map(x=>'<button class="section-tab '+(x.id===activeSection?"active":"")+'" data-section="'+esc(x.id)+'">'+esc(x.name)+' ('+x.items.filter(q=>q.status!=="pending").length+'/'+x.items.length+')</button>').join("");$$("[data-section]").forEach(b=>b.onclick=()=>{activeSection=b.dataset.section;renderAudit()});const sec=a.sections.find(x=>x.id===activeSection);$("#question-list").innerHTML=sec?sec.items.filter(q=>{const st=$("#audit-filter-status")?.value||"",rf=$("#audit-filter-reference")?.value||"",vf=$("#audit-filter-verification")?.value||"";return(!st||q.status===st)&&(!globalFilters.status||q.status===globalFilters.status)&&(!globalFilters.section||sec.id===globalFilters.section)&&(!globalFilters.search||[q.question,q.clause,q.subclause,q.fsscClause,q.fsscParagraph,q.evidence].join(" ").toLocaleLowerCase("ar").includes(globalFilters.search.toLocaleLowerCase("ar")))&&(!rf||(q.referenceIds||a.referenceIds||[]).includes(rf))&&(!vf||(q.referenceVerification||"needs-review")===vf)}).map((q,i)=>'<article class="question"><div class="question-top"><div><h4>'+(i+1)+'. '+esc(q.question)+'</h4><small>المرجع الأساسي: '+esc(q.referenceStandard||a.standard)+' | '+esc(q.clause?formatClauseReference(q.clause,q.subclause):"رقم البند يحتاج تحققًا من النسخة المرجعية")+(q.fsscClause?' • FSSC 22000 V7 '+esc(formatClauseReference(q.fsscClause,q.fsscParagraph)): "")+'</small></div><select data-status="'+esc(q.id)+'" aria-label="حالة تقييم السؤال: '+esc(q.question)+'"><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></div><div class="reference-grid"><input data-clause="'+esc(q.id)+'" aria-label="رقم البند الدقيق" placeholder="رقم البند الدقيق" value="'+esc(q.clause)+'"><input data-subclause="'+esc(q.id)+'" aria-label="البند الفرعي" placeholder="البند الفرعي / مستوى أدق" value="'+esc(q.subclause)+'"><input data-related="'+esc(q.id)+'" aria-label="البنود التابعة والمراجع المتداخلة" placeholder="بنود تابعة / مراجع متداخلة" value="'+esc(q.relatedClauses)+'"></div><div class="fssc-question-reference" '+(a.standard==="FSSC 22000 V7"?"":"hidden")+'><label>اختيار بند FSSC V7 من المرجع الرسمي<select data-fssc-clause="'+esc(q.id)+'"><option value="">اختر بندًا مطابقًا للسؤال</option>'+fsscClauseSelectOptions(a,q.fsscClause||(q.referenceStandard==="FSSC 22000 V7"?q.clause:""))+'</select></label><label>الفقرة الفرعية<select data-fssc-paragraph="'+esc(q.id)+'">'+fsscParagraphOptions(a,q.fsscClause||(q.referenceStandard==="FSSC 22000 V7"?q.clause:""),q.fsscParagraph||(q.referenceStandard==="FSSC 22000 V7"?q.subclause:""))+'</select></label><small>الاختيار يثبت رقم البند/الفقرة من فهرس المخطط الرسمي؛ يظل على المدقق تأكيد انطباق المتطلب على السؤال والدليل.</small></div><input class="evidence" data-evidence="'+esc(q.id)+'" aria-label="الدليل الموضوعي للسؤال: '+esc(q.question)+'" placeholder="الدليل الموضوعي: سجل/عينة/ملاحظة/مقابلة" value="'+esc(q.evidence)+'"></article>').join(""):"";$$("#question-list .question").forEach(card=>{const control=card.querySelector("[data-status]");const q=sec.items.find(x=>x.id===control?.dataset.status);if(!q)return;const refs=(q.referenceIds||a.referenceIds||[]).map(id=>window.FSCO_REFERENCE_LIBRARY?.standards.find(r=>r.id===id)).filter(Boolean);const box=document.createElement("div");box.className="reference-catalogue";box.innerHTML="<b>المراجع المنطبقة على النطاق:</b> "+refs.map(r=>"<span class=\"reference-chip\">"+esc(r.name)+"</span>").join(" ")+(q.referenceVerification==="verified"?"<small>رقم البند مأخوذ من فهرس النسخة؛ يلزم مطابقة نص المتطلب وانطباق السؤال من النسخة المضبوطة.</small>":"<small>الإحالة الرقمية تحتاج تحققًا من النسخة المرجعية المضبوطة.</small>")+(a.standard==="FSSC 22000 V7"?"<small>عند وجود عدم مطابقة، اربطها بأدق فقرة من متطلبات FSSC V7 بعد التحقق من انطباقها.</small>":"");card.insertBefore(box,card.querySelector(".reference-grid"))});$$("[data-status]").forEach(el=>{const q=sec.items.find(x=>x.id===el.dataset.status);el.value=q.status;el.onchange=()=>{q.status=el.value;save();renderAudit()}});$$("[data-evidence]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.evidence);q.evidence=el.value;save()});$$("[data-clause]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.clause);q.clause=el.value.trim();q.referenceVerification="needs-review";save()});
 $$("[data-fssc-clause]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.fsscClause);if(!q)return;q.fsscClause=el.value;q.fsscParagraph="";const r=fsscClauseData(a).find(x=>x.id===q.fsscClause||(x.subclauses||[]).includes(q.fsscClause));q.relatedClauses=(r?.crossReferences||[]).join(" • ");q.fsscReferenceVerification=q.fsscClause?"verified":"needs-review";save();renderAudit()});
 $$("[data-fssc-paragraph]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.fsscParagraph);if(!q)return;q.fsscParagraph=el.value;const r=fsscClauseData(a).find(x=>x.id===q.fsscClause||(x.subclauses||[]).includes(q.fsscClause));q.relatedClauses=(r?.paragraphCrossReferences?.[el.value]||r?.paragraphCrossReferences?.[q.fsscClause]||r?.crossReferences||[]).join(" • ");q.fsscReferenceVerification=q.fsscClause?"verified":"needs-review";save();renderAudit()});
 $$("[data-subclause]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.subclause);q.subclause=el.value.trim();q.referenceVerification="needs-review";save()});$$("[data-related]").forEach(el=>el.onchange=()=>{const q=sec.items.find(x=>x.id===el.dataset.related);q.relatedClauses=el.value.trim();save()})}
@@ -534,6 +537,237 @@ function renderDocs(){
  $$("[data-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.doc));
 }
 $("#doc-search").oninput=renderDocs;$("#doc-filter").onchange=renderDocs;
+function renderRequirements(){
+ const engine=window.FSARequirementEngine,records=Array.isArray(db.requirements)?db.requirements:[];
+ if(!engine){$("#req-list").textContent="تعذر تحميل محرك المتطلبات.";return}
+ const filtered=engine.filterRecords(records,{search:$("#req-search").value.trim()||globalFilters.search,sourceType:$("#req-source-filter").value,rights:$("#req-rights-filter").value,status:$("#req-status-filter").value});
+ const labels={unverified:"غير متحقق", "metadata-verified":"بيانات الناشر مسجلة فقط","locator-verified":"رقم البند متحقق","source-review-required":"تحتاج مراجعة المصدر",superseded:"مستبدل",cleared:"الحقوق مقيّمة",restricted:"مقيد","permission-pending":"بانتظار الإذن",unknown:"غير معلوم","not-assessed":"لم يقيّم",demonstration:"توضيحي",draft:"مسودة","blocked-rights":"موقوف بسبب الحقوق","blocked-competence":"موقوف بسبب الكفاءة","approved-for-product":"مجاز للمنتج","internal-review":"مراجعة داخلية"};
+ $("#req-count").textContent="عرض "+filtered.length+" من "+records.length+" سجل";
+ $("#req-list").innerHTML=filtered.map(r=>{
+  const blockers=engine.publicationBlockers(r);
+  const clauseState=r.locator.locatorStatus==="verified-against-source"?"رقم البند متحقق":"رقم البند غير متحقق";
+  return '<article class="requirement-card"><div class="requirement-meta"><span>'+esc(r.source.publisher)+'</span><span>•</span><span>'+esc(r.source.documentId)+'</span><span>•</span><span>'+esc(r.source.edition)+'</span></div><h4>'+esc(r.source.title)+' — '+esc(r.locator.clauseIdentifier)+'</h4><p><b>التفسير الأصلي:</b> '+esc(r.interpretation.originalExplanation||"لم يكتب بعد.")+'</p><div class="requirement-badges"><span class="requirement-badge">'+esc(labels[r.sourceVerification]||r.sourceVerification)+'</span><span class="requirement-badge">'+esc(clauseState)+'</span><span class="requirement-badge">'+esc(labels[r.rights.status]||r.rights.status)+'</span><span class="requirement-badge">'+esc(labels[r.publicationStatus]||r.publicationStatus)+'</span></div>'+(blockers.length?'<div class="requirement-blockers"><b>موانع الاعتماد/النشر:</b><ul>'+blockers.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':'<div class="requirement-badges"><span class="requirement-badge">اجتاز موانع النشر المسجلة</span></div>')+'</article>';
+ }).join("")||'<div class="empty-state">لا توجد سجلات تطابق الفلاتر. لا توجد حتى الآن متطلبات معيارية معتمدة في هذا السجل.</div>';
+ renderRequirementLifecycle();
+ }
+function facilityRegistry(){return window.FSAFacilityRegistry?.normalizeRegistry(db.facilityRegistry)||null}
+function registryOptionList(select,items,placeholder,selected){
+ if(!select)return;
+ const values=Array.isArray(selected)?selected:[selected];
+ select.innerHTML=(select.multiple?"":'<option value="">'+esc(placeholder)+'</option>')+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
+ if(select.multiple){for(const option of select.options)option.selected=values.includes(option.value)}else if(selected&&items.some(x=>x.id===selected))select.value=selected;
+}
+function managedRegistryEntity(){
+ const r=facilityRegistry(),kind=$("#fr-manage-kind")?.value||"organizations",id=$("#fr-manage-entity")?.value;
+ return r?.[kind]?.find(x=>x.id===id)||null;
+}
+function renderManagedRegistryHistory(){
+ const host=$("#fr-change-history");if(!host)return;
+ host.replaceChildren();
+ const entity=managedRegistryEntity(),r=facilityRegistry();
+ const events=(r?.changeEvents||[]).filter(x=>!entity||(x.entityType===$("#fr-manage-kind").value&&x.entityId===entity.id)).slice(-10).reverse();
+ if(!events.length){host.textContent="لا توجد تغييرات مسجلة لهذا السجل.";return}
+ events.forEach(event=>{
+  const card=document.createElement("div");card.className="requirement-count";
+  const heading=document.createElement("strong");heading.textContent=(event.action==="metadata-updated"?"تعديل بيانات":"تغيير حالة")+" • "+event.entityType+" / "+event.entityId;
+  const meta=document.createElement("p");meta.textContent=(event.occurredAt||"وقت غير متاح")+" • منفذ غير موثق • سجل محلي قابل للتعديل";
+  const reason=document.createElement("p");reason.textContent="السبب: "+(event.reason||"غير مسجل");
+  const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent="عرض لقطة قبل / بعد";
+  const before=document.createElement("pre"),after=document.createElement("pre");before.textContent="قبل: "+(event.beforeSnapshot||"—");after.textContent="بعد: "+(event.afterSnapshot||"—");
+  details.append(summary,before,after);card.append(heading,meta,reason,details);host.append(card);
+ });
+}
+function loadManagedRegistryEntity(){
+ const entity=managedRegistryEntity(),kind=$("#fr-manage-kind")?.value||"organizations";
+ const name=$("#fr-edit-name"),code=$("#fr-edit-code"),description=$("#fr-edit-description"),reason=$("#fr-change-reason"),feedback=$("#fr-manage-feedback"),toggle=$("#fr-toggle-status");
+ if(!entity){if(name)name.value="";if(code)code.value="";if(description)description.value="";if(reason)reason.value="";if(feedback)feedback.textContent="لا توجد سجلات من هذا النوع.";if(toggle)toggle.disabled=true;renderManagedRegistryHistory();return}
+ if(name)name.value=entity.name||"";
+ const codeField={organizations:"registrationRef",facilities:"siteCode",productFamilies:"familyCode",products:"productCode",processes:"processCode",lines:"lineCode"}[kind];
+ if(code)code.value=entity[codeField]||"";
+ if(description)description.value=kind==="facilities"?entity.address||"":kind==="scopes"?entity.scopeText||"":entity.description||"";
+ if(reason)reason.value="";
+ if(feedback)feedback.textContent="الحالة: "+(entity.status==="active"?"نشط":entity.status==="inactive"?"غير نشط":"مؤرشف")+" • المراجعة البشرية: غير مثبتة • المعرّف: "+entity.id;
+ if(toggle){toggle.disabled=entity.status==="archived";toggle.textContent=entity.status==="active"?"تعطيل السجل":entity.status==="inactive"?"إعادة تفعيل السجل":"مؤرشف";}
+ renderManagedRegistryHistory();
+}
+function saveManagedRegistryEntity(){
+ const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
+ if(!r||!entity){toast("اختر سجلًا قائمًا أولًا.");return}
+ const name=$("#fr-edit-name").value.trim(),code=$("#fr-edit-code").value.trim(),description=$("#fr-edit-description").value.trim(),reason=$("#fr-change-reason").value.trim();
+ const patch={name};
+ if(kind==="organizations")Object.assign(patch,{legalName:name,registrationRef:code});
+ if(kind==="facilities")Object.assign(patch,{siteCode:code,address:description});
+ if(kind==="scopes")Object.assign(patch,{title:name,scopeText:description});
+ if(kind==="productFamilies")Object.assign(patch,{familyCode:code,description});
+ if(kind==="products")Object.assign(patch,{productCode:code,description});
+ if(kind==="processes")Object.assign(patch,{processCode:code,description});
+ if(kind==="lines")Object.assign(patch,{lineCode:code});
+ try{
+  db.facilityRegistry=window.FSAFacilityRegistry.updateEntity(r,kind,entity.id,patch,db.audits,undefined,reason);
+  if(save()){renderFacilityRegistry();renderRequirementLifecycle();loadManagedRegistryEntity();toast("تم حفظ تعديل السجل مع الاحتفاظ بلقطة المراجعة السابقة.");}
+ }catch(err){toast(err.message||"تعذر تعديل السجل.");}
+}
+function toggleManagedRegistryStatus(){
+ const r=facilityRegistry(),entity=managedRegistryEntity(),kind=$("#fr-manage-kind").value;
+ if(!r||!entity){toast("اختر سجلًا قائمًا أولًا.");return}
+ const next=entity.status==="active"?"inactive":"active",reason=$("#fr-change-reason").value.trim();
+ try{
+  db.facilityRegistry=window.FSAFacilityRegistry.setEntityStatus(r,kind,entity.id,next,db.audits,undefined,reason);
+  if(save()){renderFacilityRegistry();renderRequirementLifecycle();loadManagedRegistryEntity();toast(next==="inactive"?"تم تعطيل السجل دون حذفه أو تعديل لقطات المراجعات السابقة.":"تمت إعادة تفعيل السجل.");}
+ }catch(err){toast(err.message||"تعذر تغيير حالة السجل.");}
+}
+function renderFacilityRegistry(){
+ const r=facilityRegistry();if(!r)return;
+ const org=$("#fr-org"),facility=$("#fr-facility"),family=$("#fr-family"),contextFacility=$("#fr-context-facility");
+ const old={org:org?.value,facility:facility?.value,family:family?.value,contextFacility:contextFacility?.value};
+ registryOptionList(org,r.organizations.filter(x=>x.status==="active"),"اختر المؤسسة",old.org);
+ registryOptionList(facility,r.facilities.filter(x=>x.status==="active"),"اختر المنشأة",old.facility);
+ registryOptionList(family,r.productFamilies.filter(x=>x.status==="active"&&(!facility?.value||x.facilityId===facility.value)),"اختياري",old.family);
+ registryOptionList(contextFacility,r.facilities.filter(x=>x.status==="active"),"اختر منشأة",old.contextFacility);
+ const fid=contextFacility?.value||"";
+ const fill=(id,items,placeholder)=>{const el=$("#"+id),v=el?.multiple?Array.from(el.selectedOptions).map(x=>x.value):el?.value;registryOptionList(el,items,placeholder,v)};
+ fill("fr-context-scope",r.scopes.filter(x=>x.facilityId===fid&&x.status==="active"),"اختر نطاقًا");
+ fill("fr-context-products",r.products.filter(x=>x.facilityId===fid&&x.status==="active"),"");
+ fill("fr-context-processes",r.processes.filter(x=>x.facilityId===fid&&x.status==="active"),"");
+ fill("fr-context-lines",r.lines.filter(x=>x.facilityId===fid&&x.status==="active"),"");
+ fill("fr-processes",r.processes.filter(x=>x.facilityId===facility?.value&&x.status==="active"),"");
+ const audit=$("#fr-audit"),oldAudit=audit?.value;registryOptionList(audit,db.audits||[],"اختر مراجعة",oldAudit);
+ const count=Object.values(r).filter(Array.isArray).reduce((n,a)=>n+a.length,0),status=$("#facility-registry-status"),registryErrors=window.FSAFacilityRegistry.validateRegistry(r,db.audits);
+ if(status)status.textContent=r.organizations.length+" مؤسسة • "+r.facilities.length+" منشأة • "+count+" سجل محلي"+(registryErrors.length?" • تحذير علاقات: "+registryErrors.length+" — راجع البيانات المستوردة":" • العلاقات المرجعية متسقة بنيويًا");
+ const kind=$("#fr-kind")?.value||"organizations";
+ $("#fr-org-wrap").hidden=kind!=="facilities";
+ $("#fr-facility-wrap").hidden=!["scopes","productFamilies","products","processes","lines"].includes(kind);
+ $("#fr-family-wrap").hidden=kind!=="products";
+ $("#fr-process-wrap").hidden=kind!=="lines";
+ const manageKind=$("#fr-manage-kind"),manageEntity=$("#fr-manage-entity"),prior=manageEntity?.value,selectedKind=manageKind?.value||"organizations",items=r[selectedKind]||[];
+ if(manageEntity){manageEntity.innerHTML='<option value="">اختر سجلًا</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+' • '+esc(x.status==="active"?"نشط":x.status==="inactive"?"غير نشط":"مؤرشف")+'</option>').join("");if(items.some(x=>x.id===prior))manageEntity.value=prior;else if(items.length)manageEntity.value=items[0].id;if(manageEntity.value!==prior)loadManagedRegistryEntity();}
+}
+function createFacilityRegistryEntity(){
+ const r=facilityRegistry(),kind=$("#fr-kind").value,name=$("#fr-name").value.trim(),stamp=new Date().toISOString();
+ if(!r||!name){toast("أدخل اسم الكيان أولًا.");return}
+ const entity={id:uid(),name,status:"active",reviewStatus:"not-reviewed",createdAt:stamp,updatedAt:stamp};
+ const facilityId=$("#fr-facility").value,organizationId=$("#fr-org").value,code=$("#fr-code").value.trim(),description=$("#fr-description").value.trim();
+ if(kind==="organizations")Object.assign(entity,{legalName:name,country:"",registrationRef:code});
+ if(kind==="facilities"){if(!organizationId){toast("اختر المؤسسة المالكة للمنشأة.");return}Object.assign(entity,{organizationId,siteCode:code,country:"",city:"",address:description});}
+ if(["scopes","productFamilies","products","processes","lines"].includes(kind)&&!facilityId){toast("اختر المنشأة المرتبطة بالكيان.");return}
+ if(kind==="scopes")Object.assign(entity,{facilityId,title:name,scopeText:description,effectiveFrom:"",effectiveTo:"",evidenceRefs:[]});
+ if(kind==="productFamilies")Object.assign(entity,{facilityId,familyCode:code,description});
+ if(kind==="products")Object.assign(entity,{facilityId,familyId:$("#fr-family").value,productCode:code,description});
+ if(kind==="processes")Object.assign(entity,{facilityId,processCode:code,description});
+ if(kind==="lines")Object.assign(entity,{facilityId,lineCode:code,processIds:Array.from($("#fr-processes").selectedOptions).map(x=>x.value)});
+ const candidate={...r,[kind]:[...r[kind],entity]},errors=window.FSAFacilityRegistry.validateRegistry(candidate,db.audits);
+ if(errors.length){toast("تعذر إضافة السجل: "+errors[0]);return}
+ db.facilityRegistry=window.FSAFacilityRegistry.normalizeRegistry(candidate);
+ if(save()){renderFacilityRegistry();renderRequirementLifecycle();$("#fr-name").value="";$("#fr-code").value="";$("#fr-description").value="";$("#fr-processes").value="";toast("تمت الإضافة كسجل محلي غير مراجع.");}
+}
+function createFacilityAuditContext(){
+ const r=facilityRegistry(),auditId=$("#fr-audit").value,facilityId=$("#fr-context-facility").value;
+ if(!r||!auditId||!facilityId){toast("اختر المراجعة والمنشأة.");return}
+ const selected=id=>Array.from($("#"+id).selectedOptions).map(x=>x.value).filter(Boolean);
+ try{
+  const result=window.FSAFacilityRegistry.createAuditContext(r,{auditId,facilityId,scopeId:$("#fr-context-scope").value,productIds:selected("fr-context-products"),processIds:selected("fr-context-processes"),lineIds:selected("fr-context-lines")},db.audits);
+  db.facilityRegistry=result.registry;
+  if(save()){renderFacilityRegistry();renderRequirementLifecycle();toast("تم تثبيت لقطة نطاق المراجعة؛ حالتها غير مراجعة.");}
+ }catch(err){toast(err.message||"تعذر إنشاء سياق المنشأة.");}
+}
+function lifecycle(){return window.FSALifecycleEngine}
+function selectedLifecycleRequirement(){return (db.requirements||[]).find(r=>r.requirementId===$("#req-lifecycle-requirement")?.value)||null}
+function renderRequirementLifecycle(){
+ renderFacilityRegistry();
+ const e=lifecycle();if(!e)return;
+ const bundle=db.requirementLifecycle||e.normalizeBundle({},db.requirements,db.audits,window.FSARequirementEngine);
+ db.requirementLifecycle=bundle;
+ const reqSel=$("#req-lifecycle-requirement"),revSel=$("#req-lifecycle-revision"),auditSel=$("#req-link-audit");
+ if(!reqSel)return;
+ const oldReq=reqSel.value,oldRev=revSel.value,oldAudit=auditSel.value;
+ reqSel.innerHTML='<option value="">اختر متطلبًا</option>'+(db.requirements||[]).map(r=>'<option value="'+esc(r.requirementId)+'">'+esc(r.source?.documentId||r.source?.title||r.requirementId)+' — '+esc(r.locator?.clauseIdentifier||"بند غير محدد")+'</option>').join("");
+ if((db.requirements||[]).some(r=>r.requirementId===oldReq))reqSel.value=oldReq;
+ const current=selectedLifecycleRequirement(),history=current?e.history(bundle,current.requirementId):[];
+ revSel.innerHTML='<option value="">اختر نسخة</option>'+history.slice().reverse().map(r=>'<option value="'+esc(r.revisionId)+'">R'+r.revisionNumber+' • '+esc(new Date(r.createdAt).toLocaleString("ar-SA"))+'</option>').join("");
+ if(history.some(r=>r.revisionId===oldRev))revSel.value=oldRev;else if(history.length)revSel.value=history[history.length-1].revisionId;
+ auditSel.innerHTML='<option value="">اختر مراجعة</option>'+(db.audits||[]).map(a=>'<option value="'+esc(a.id)+'">'+esc(a.org)+' • '+esc(a.city||"")+' • '+esc(a.standard||"")+'</option>').join("");
+ if((db.audits||[]).some(a=>a.id===oldAudit))auditSel.value=oldAudit;
+ const registry=facilityRegistry(),contextSel=$("#req-app-context"),oldContext=contextSel?.value,contexts=(registry?.auditContexts||[]).filter(c=>c.auditId===auditSel.value);
+ if(contextSel){contextSel.innerHTML='<option value="">اختر سياقًا مثبتًا للمراجعة</option>'+contexts.map(c=>'<option value="'+esc(c.contextId)+'">'+esc(c.snapshot.facilityName)+' • '+esc(c.snapshot.scopeTitle||"المنشأة بالكامل — دون نطاق فرعي")+'</option>').join("");if(contexts.some(c=>c.contextId===oldContext))contextSel.value=oldContext;}
+ const selectedContext=contexts.find(c=>c.contextId===contextSel?.value)||null;
+ const scopeNote=$("#req-app-scope-note");
+ if(scopeNote)scopeNote.textContent=!selectedContext?"اختر سياقًا محددًا. يمكن أن تحتوي المراجعة على أكثر من منشأة أو نطاق مستقل.":selectedContext.scopeId?"أساس القرار: نطاق فرعي مسجل («"+selectedContext.snapshot.scopeTitle+"»). لا يمتد القرار تلقائيًا إلى نطاقات أخرى.":"أساس القرار: المنشأة بالكامل دون نطاق فرعي محدد. لا تستخدم هذا السياق لإثبات انطباق خاص بنطاق فرعي؛ أنشئ سياقًا منفصلًا بذلك النطاق.";
+ const fillContext=(id,ids,collection,placeholder)=>{const el=$("#"+id);if(!el)return;const items=(registry?.[collection]||[]).filter(x=>ids.includes(x.id)&&x.status==="active");registryOptionList(el,items,placeholder,el.value);};
+ fillContext("req-app-product",selectedContext?.productIds||[],"products","اختياري");
+ fillContext("req-app-process",selectedContext?.processIds||[],"processes","اختياري");
+ fillContext("req-app-line",selectedContext?.lineIds||[],"lines","اختياري");
+ const historyEl=$("#req-lifecycle-history");
+ if(!current)historyEl.innerHTML='<div class="empty-state">اختر متطلبًا لعرض تاريخه.</div>';
+ else{
+  const decisions=bundle.applicabilityDecisions.filter(x=>x.requirementId===current.requirementId);
+  const links=bundle.auditRequirementLinks.filter(x=>x.requirementId===current.requirementId);
+  const revHtml=history.map(x=>'<article class="lifecycle-entry"><b>النسخة R'+x.revisionNumber+'</b><span>'+esc(new Date(x.createdAt).toLocaleString("ar-SA"))+'</span><p>'+esc(x.changeReason)+'</p><small>'+esc(x.revisionId)+' • سجل محلي قابل للتعديل</small></article>').join("");
+  const appHtml=decisions.map(x=>'<article class="lifecycle-entry"><b>قرار انطباق: '+esc(x.status)+'</b><span>'+esc(x.facilityRef)+'</span><p>'+esc(x.rationale)+'</p><small>مراجعة بشرية: غير مثبتة • '+esc(x.decidedAt)+'</small></article>').join("");
+  const linkHtml=links.map(x=>'<article class="lifecycle-entry"><b>مرجع مسودة لمراجعة '+esc(x.auditId)+'</b><p>'+esc(x.warning)+'</p><small>مستبعد من التقييم والنتائج • '+esc(x.linkedAt)+'</small></article>').join("");
+  historyEl.innerHTML=revHtml+appHtml+linkHtml||'<div class="empty-state">لا توجد أحداث لهذا المتطلب بعد.</div>';
+ }
+ const sourceOpts=bundle.sourceEditions.map(s=>'<option value="'+esc(s.sourceId)+'">'+esc(s.publisher+' • '+s.documentId+' • '+s.edition)+'</option>').join("");
+ $("#req-source-old").innerHTML='<option value="">اختر المصدر السابق</option>'+sourceOpts;
+ $("#req-source-new").innerHTML='<option value="">اختر المصدر الجديد</option>'+sourceOpts;
+ $("#req-lifecycle-count").textContent=bundle.requirementRevisions.length+" نسخة • "+bundle.applicabilityDecisions.length+" قرار انطباق • "+bundle.auditRequirementLinks.length+" رابط مسودة";
+ $("#req-source-impact").innerHTML=bundle.supersessionLinks.map(s=>'<article class="lifecycle-entry"><b>مراجعة أثر المصدر</b><p>'+esc(s.fromSourceId)+' ← '+esc(s.toSourceId)+'</p><small>الحالة: '+esc(s.impactStatus)+' • نسخ متأثرة: '+s.affectedRevisionIds.length+'</small></article>').join("")||'<div class="empty-state">لا توجد علاقات استبدال مصادر مسجلة.</div>';
+}
+function renderAuditDraftReferences(a){
+ const panel=$("#audit-draft-reference-panel"),host=$("#audit-draft-references");if(!panel||!host)return;
+ const links=(db.requirementLifecycle?.auditRequirementLinks||[]).filter(x=>x.auditId===a.id);
+ panel.hidden=!links.length;
+ host.innerHTML=links.map(link=>{
+  const rev=(db.requirementLifecycle?.requirementRevisions||[]).find(x=>x.revisionId===link.revisionId),snap=rev?.snapshot;if(!snap)return "";
+  return '<article class="lifecycle-entry"><b>'+esc(snap.source?.documentId||snap.source?.title||"مرجع")+' — '+esc(snap.locator?.clauseIdentifier||"")+'</b><p>'+esc(snap.interpretation?.originalExplanation||"لا يوجد تفسير محفوظ.")+'</p><small>'+esc(snap.source?.edition||"")+' • نسخة R'+rev.revisionNumber+'</small><p class="draft-reference-warning">'+esc(link.warning)+'</p></article>';
+ }).join("")||'<div class="empty-state">لا توجد مراجع مسودة مرتبطة بهذه المراجعة.</div>';
+}
+$("#fr-kind").onchange=renderFacilityRegistry;$("#fr-facility").onchange=renderFacilityRegistry;$("#fr-context-facility").onchange=renderFacilityRegistry;$("#fr-create").onclick=createFacilityRegistryEntity;$("#fr-create-context").onclick=createFacilityAuditContext;
+$("#fr-manage-kind").onchange=()=>{renderFacilityRegistry();loadManagedRegistryEntity()};$("#fr-manage-entity").onchange=loadManagedRegistryEntity;$("#fr-save-edit").onclick=saveManagedRegistryEntity;$("#fr-toggle-status").onclick=toggleManagedRegistryStatus;$("#req-link-audit").onchange=()=>renderRequirementLifecycle();$("#req-app-context").onchange=()=>renderRequirementLifecycle();
+$("#req-lifecycle-requirement").onchange=()=>renderRequirementLifecycle();
+$("#req-create-revision").onclick=()=>{
+ const e=lifecycle(),req=selectedLifecycleRequirement();if(!e||!req){toast("اختر متطلبًا أولًا.");return}
+ const reason=$("#req-revision-reason").value.trim(),explanation=$("#req-revision-explanation").value.trim();
+ if(reason.length<5||explanation.length<20){toast("أدخل سبب التعديل وتفسيرًا مستقلًا لا يقل عن 20 حرفًا.");return}
+ const next={...req,interpretation:{...req.interpretation,originalExplanation:explanation,status:"draft-original",authoredAt:new Date().toISOString()},updatedAt:new Date().toISOString(),publicationStatus:"draft"};
+ try{const result=e.createRevision(db.requirementLifecycle,next,reason,"local-user");db.requirementLifecycle=result.bundle;const idx=db.requirements.findIndex(x=>x.requirementId===req.requirementId);if(idx>=0)db.requirements[idx]=next;if(save()){renderRequirements();$("#req-revision-reason").value="";$("#req-revision-explanation").value="";toast("تم إنشاء نسخة جديدة مع الاحتفاظ بالنسخة السابقة.");}}catch(err){toast(err.message||"تعذر إنشاء النسخة.");}
+};
+$("#req-save-applicability").onclick=()=>{
+ const e=lifecycle(),req=selectedLifecycleRequirement(),revisionId=$("#req-lifecycle-revision").value,audit=db.audits.find(x=>x.id===$("#req-link-audit").value);
+ if(!e||!req||!audit||!revisionId){toast("اختر المتطلب والنسخة ومراجعة المنشأة.");return}
+ try{const contextId=$("#req-app-context").value,context=(db.facilityRegistry?.auditContexts||[]).find(x=>x.contextId===contextId);if(!context||context.auditId!==audit.id)throw Error("أنشئ واختر سياق منشأة مرتبطًا بالمراجعة قبل تقييم الانطباق.");const result=e.recordApplicability(db.requirementLifecycle,{revisionId,auditId:audit.id,auditContextId:context.contextId,facilityId:context.facilityId,scopeId:context.scopeId,productId:$("#req-app-product").value,processId:$("#req-app-process").value,lineId:$("#req-app-line").value,status:$("#req-app-status").value,rationale:$("#req-app-rationale").value.trim(),evidenceRefs:$("#req-app-evidence").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)},new Date().toISOString(),db.facilityRegistry,db.audits);db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();$("#req-app-rationale").value="";$("#req-app-evidence").value="";toast("تم حفظ قرار الانطباق لهذا النطاق فقط؛ لم تتم مراجعته بشريًا.");}}catch(err){toast(err.message||"تعذر حفظ القرار.");}
+};
+$("#req-create-audit-link").onclick=()=>{
+ const e=lifecycle(),revisionId=$("#req-lifecycle-revision").value,auditId=$("#req-link-audit").value;
+ if(!e||!revisionId||!auditId){toast("اختر نسخة متطلب ومراجعة.");return}
+ try{const result=e.linkDraftReference(db.requirementLifecycle,{revisionId,auditId},db.audits);db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();const a=current();if(a)renderAuditDraftReferences(a);toast("تم الربط كمرجع مسودة فقط؛ لا يؤثر على نتيجة التدقيق أو النسبة.");}}catch(err){toast(err.message||"تعذر الربط.");}
+};
+$("#req-supersede-source").onclick=()=>{
+ const e=lifecycle();if(!e)return;
+ try{const result=e.supersedeSource(db.requirementLifecycle,{fromSourceId:$("#req-source-old").value,toSourceId:$("#req-source-new").value,reason:$("#req-source-reason").value.trim()});db.requirementLifecycle=result.bundle;if(save()){renderRequirementLifecycle();$("#req-source-reason").value="";toast("تم تسجيل استبدال المصدر وفتح مراجعة أثر؛ لم يتم ترحيل أي بند تلقائيًا.");}}catch(err){toast(err.message||"تعذر تسجيل الاستبدال.");}
+};
+
+["req-search","req-source-filter","req-rights-filter","req-status-filter"].forEach(id=>$("#"+id).addEventListener(id==="req-search"?"input":"change",renderRequirements));
+$("#req-form").onsubmit=e=>{
+ e.preventDefault();
+ const engine=window.FSARequirementEngine,now=new Date().toISOString(),locatorStatus=$("#req-locator-status").value;
+ const record={schemaVersion:"2.0",requirementId:"REQ-"+uid().toUpperCase(),
+  source:{sourceId:"SRC-"+uid().toUpperCase(),publisher:$("#req-publisher").value.trim(),documentId:$("#req-document-id").value.trim(),title:$("#req-title").value.trim(),edition:$("#req-edition").value.trim(),sourceType:$("#req-source-type").value,officialUrl:$("#req-url").value.trim(),retrievedAt:now},
+  locator:{clauseIdentifier:$("#req-clause").value.trim(),locatorStatus},
+  sourceVerification:locatorStatus==="verified-against-source"?"locator-verified":locatorStatus==="publisher-metadata-only"?"metadata-verified":"unverified",
+  rights:{accessClass:"unknown",status:"not-assessed",productUseStatus:"not-assessed",aiProcessingStatus:"not-assessed"},
+  interpretation:{status:"draft-original",originalExplanation:$("#req-interpretation").value.trim(),practicalIntent:$("#req-practical-intent").value.trim(),mandatoryBoundary:$("#req-mandatory-boundary").value.trim(),normativeForce:$("#req-force").value,authoredAt:now},
+  applicability:{status:"not-assessed",rationale:"لم يتم تقييم انطباق هذا المتطلب على منشأة أو نطاق محدد."},
+  auditQuestions:$("#req-audit-questions").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,50),evidenceExamples:$("#req-evidence-examples").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,50).map(description=>({description,evidenceType:"other",mandatoryBySource:false,caveat:"مثال استرشادي؛ لا يصبح إلزاميًا إلا إذا ثبت من المصدر."})),relationships:[],
+  review:{status:"not-reviewed",reviewerRole:"غير معين",independenceCheck:"not-assessed"},
+  publicationStatus:"blocked-rights",createdAt:now,updatedAt:now
+ };
+ const result=engine.validateDraft(record);
+ if(!result.valid){toast(result.error);return}
+ db.requirements=db.requirements||[];db.requirements.push(result.record);
+ const life=window.FSALifecycleEngine;
+ if(life){db.requirementLifecycle=life.normalizeBundle(db.requirementLifecycle,db.requirements,db.audits,engine,now);const created=life.createRevision(db.requirementLifecycle,result.record,"Initial revision created with new original interpretation draft.","local-user",now);db.requirementLifecycle=created.bundle;}
+ if(save()){e.target.reset();$("#req-locator-status").value="unverified";$("#req-force").value="unknown";renderRequirements();toast("تم حفظ التفسير كمسودة محلية مع تسجيل النسخة الأولى؛ لم يُعتمد أو يُنشر.")}
+};
 $("#doc-form").onsubmit=e=>{e.preventDefault();const d={id:uid(),code:$("#doc-code").value.trim(),type:$("#doc-type").value,title:$("#doc-title").value.trim(),desc:$("#doc-desc").value.trim(),version:"0.1",revision:1,state:"مسودة",content:{purpose:$("#doc-desc").value.trim()}};db.docs.push(d);if(save()){e.target.reset();renderDocs();renderHome();toast("أضيفت الوثيقة للمكتبة كمسودة.")}};
 $("#doc-editor-form").onsubmit=e=>{
  e.preventDefault();const d=db.docs.find(x=>x.id===$("#doc-edit-id").value);if(!d)return;
@@ -569,9 +803,9 @@ $("#import-json").onchange=async e=>{
  try{
   if(file.size>10*1024*1024)throw Error("too-large");
   const x=JSON.parse(await file.text());
-  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs)||x.audits.length>500||x.ncs.length>5000||x.docs.length>2000)throw Error("invalid");
+  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs)||x.audits.length>500||x.ncs.length>5000||x.docs.length>2000||(x.requirements!==undefined&&(!Array.isArray(x.requirements)||x.requirements.length>10000)))throw Error("invalid");
   pendingImport=x;
-  $("#import-summary").textContent="تحتوي النسخة على "+x.audits.length+" مراجعة، و"+x.ncs.length+" حالة عدم مطابقة، و"+x.docs.length+" وثيقة. راجع الملف قبل استبدال بيانات هذا الجهاز.";
+  $("#import-summary").textContent="تحتوي النسخة على "+x.audits.length+" مراجعة، و"+x.ncs.length+" حالة عدم مطابقة، و"+x.docs.length+" وثيقة، و"+(Array.isArray(x.requirements)?x.requirements.length:0)+" سجل متطلبات. راجع الملف قبل استبدال بيانات هذا الجهاز.";
   $("#import-preview").hidden=false;
  }catch{pendingImport=null;$("#import-preview").hidden=true;toast("ملف النسخة الاحتياطية غير صالح.")}
  e.target.value="";
@@ -612,5 +846,5 @@ document.addEventListener("change",e=>{if(e.target.matches("input,textarea,selec
 document.addEventListener("input",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
 window.addEventListener("beforeunload",e=>{if(unsavedChanges){e.preventDefault();e.returnValue=""}});
 updateSaveState();updateBackupState();
-renderHome();renderDocs();renderNC();deadlineHint();
+renderHome();renderDocs();renderRequirements();renderNC();deadlineHint();
 })();

@@ -120,6 +120,7 @@
   </section>
   <div class="audit-filters panel" aria-label="فلاتر نتائج التفتيش"><label>نتيجة التفتيش<select id="audit-filter-status"><option value="">كل النتائج</option><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></label><label>المرجع<select id="audit-filter-reference"><option value="">كل المراجع</option><option value="iso22000">ISO 22000:2018</option><option value="fssc7">FSSC 22000 V7</option><option value="prp100">ISO 22002-100:2025</option><option value="prp1">ISO 22002-1:2025</option><option value="prp2">ISO 22002-2:2025</option><option value="prp4">ISO 22002-4:2025</option><option value="prp5">ISO 22002-5:2025</option><option value="prp6">ISO 22002-6:2025</option><option value="prp7">ISO 22002-7:2025</option></select></label><label>حالة التحقق المرجعي<select id="audit-filter-verification"><option value="">كل الحالات</option><option value="needs-review">يحتاج مراجعة مرجعية</option><option value="verified">تم التحقق</option></select></label><button type="button" id="audit-filter-reset" class="secondary">مسح الفلاتر</button></div>
   <div id="section-tabs" class="section-tabs"></div>
+  <section id="audit-draft-reference-panel" class="panel audit-draft-reference-panel" hidden aria-labelledby="audit-draft-reference-heading"><h3 id="audit-draft-reference-heading">مراجع المتطلبات المرتبطة — مسودات فقط</h3><div id="audit-draft-references"></div><p class="doc-editor-note">المراجع أدناه لا تؤثر على نتائج الأسئلة أو نسبة المطابقة، ولا تعد معايير تفتيش معتمدة.</p></section>
   <div id="question-list" class="question-list"></div>
  </div>
 </section>
@@ -154,6 +155,108 @@
 </section>
 <section class="page" id="page-library">
  <div class="page-title"><span class="eyebrow">DOCUMENT CONTROL</span><h2>مكتبة الإجراءات والسجلات</h2><p>نماذج استرشادية قابلة للتخصيص، مع ربطها بحالات عدم المطابقة.</p></div>
+ <section class="panel requirement-explorer" aria-labelledby="requirements-heading">
+  <div class="requirement-head"><div><span class="eyebrow">SOURCE-LINKED REQUIREMENTS</span><h3 id="requirements-heading">مستكشف المتطلبات والتفسيرات</h3><p>كل سجل يرتبط بمصدر وإصدار ورقم بند، ويعرض التفسير الأصلي منفصلًا عن الأدلة وأسئلة التفتيش. لا توجد حاليًا قائمة بنود معيارية معتمدة داخل التطبيق.</p></div><span class="requirement-local-tag">مسودات محلية فقط</span></div>
+  <div class="toolbar requirement-filters">
+   <input id="req-search" type="search" placeholder="ابحث بالمواصفة أو البند أو التفسير..." aria-label="البحث في المتطلبات">
+   <select id="req-source-filter" aria-label="تصفية حسب نوع المصدر"><option value="">كل أنواع المصادر</option><option value="international-standard">مواصفة دولية</option><option value="scheme">Scheme</option><option value="scheme-decision">قرار Scheme</option><option value="position-statement">Position Statement</option><option value="code-of-practice">Code of Practice</option><option value="legislation">تشريع</option><option value="customer-requirement">متطلب عميل</option></select>
+   <select id="req-rights-filter" aria-label="تصفية حسب حالة الحقوق"><option value="">كل حالات الحقوق</option><option value="cleared">مصرح للاستخدام</option><option value="permission-pending">بانتظار الإذن</option><option value="restricted">مقيد</option><option value="unknown">غير معلوم</option><option value="not-assessed">لم يقيّم</option></select>
+   <select id="req-status-filter" aria-label="تصفية حسب حالة السجل"><option value="">كل حالات السجل</option><option value="draft">مسودة</option><option value="internal-review">مراجعة داخلية</option><option value="blocked-rights">موقوف بسبب الحقوق</option><option value="blocked-competence">موقوف بسبب الكفاءة</option><option value="approved-for-product">مجاز للمنتج</option><option value="superseded">مستبدل</option><option value="demonstration">توضيحي</option></select>
+  </div>
+  <div id="req-count" class="requirement-count" role="status" aria-live="polite">لا توجد سجلات متطلبات بعد.</div>
+  <div id="req-list" class="requirement-list"><div class="empty-state">لم تُضف بعد متطلبات موثقة. لن يعرض التطبيق أرقام بنود أو تفسيرات معيارية مخترعة.</div></div>
+  <details class="requirement-authoring">
+   <summary>إضافة تفسير مستقل كمسودة محلية</summary>
+   <form id="req-form" class="form-grid">
+    <label>الجهة الناشرة<input id="req-publisher" required maxlength="200" placeholder="مثال: ISO / FSSC / BRCGS / FAO-WHO"></label>
+    <label>رقم/معرّف الوثيقة<input id="req-document-id" required maxlength="120" placeholder="معرّف الوثيقة كما يظهر لدى الناشر"></label>
+    <label class="full">اسم الوثيقة<input id="req-title" required maxlength="300"></label>
+    <label>الإصدار / النسخة<input id="req-edition" required maxlength="120" placeholder="الإصدار والتعديل إن وجد"></label>
+    <label>نوع المصدر<select id="req-source-type"><option value="international-standard">مواصفة دولية</option><option value="scheme">Scheme</option><option value="scheme-decision">قرار Scheme</option><option value="position-statement">Position Statement</option><option value="code-of-practice">Code of Practice</option><option value="legislation">تشريع</option><option value="customer-requirement">متطلب عميل</option></select></label>
+    <label class="full">الرابط الرسمي للمصدر<input id="req-url" type="url" required placeholder="https://..." dir="ltr"></label>
+    <label>رقم البند / Section<input id="req-clause" required maxlength="100" placeholder="أدخله من النسخة التي راجعتها"></label>
+    <label>حالة التحقق من البند<select id="req-locator-status"><option value="unverified">غير متحقق</option><option value="publisher-metadata-only">بيانات الناشر فقط</option><option value="awaiting-licensed-copy">بانتظار النسخة المرخصة</option></select></label>
+    <label class="full">التفسير المهني بصياغة أصلية<textarea id="req-interpretation" rows="4" required minlength="20" maxlength="5000" placeholder="اكتب فهمك المهني بصياغة مستقلة. لا تنسخ نص البند أو أمثلته أو جدوله."></textarea></label>
+    <label class="full">المقصد العملي كما تفهمه من المتطلب<textarea id="req-practical-intent" rows="2" maxlength="3000" placeholder="ما النتيجة أو الضبط الذي يحاول المتطلب تحقيقه؟"></textarea></label>
+    <label class="full">الحد الفاصل بين الإلزام والتوصية<textarea id="req-mandatory-boundary" rows="2" maxlength="2000" placeholder="ما المطلوب إلزاميًا؟ وما الذي تقترحه كطريقة تطبيق فقط؟"></textarea></label>
+    <label class="full">أسئلة التفتيش الأصلية (كل سؤال في سطر)<textarea id="req-audit-questions" rows="3" maxlength="4000" placeholder="ما الدليل الذي يثبت التنفيذ؟\nكيف يتم التحقق من الفاعلية؟"></textarea></label>
+    <label class="full">أمثلة الأدلة التي يمكن فحصها (كل مثال في سطر)<textarea id="req-evidence-examples" rows="3" maxlength="3000" placeholder="سجل / مشاهدة / مقابلة / نتيجة اختبار..."></textarea></label>
+    <label>القوة المعيارية<select id="req-force"><option value="unknown">غير محدد بعد</option><option value="requirement">متطلب</option><option value="recommendation">توصية</option><option value="permission">سماح</option><option value="possibility">إمكانية</option><option value="guidance">إرشاد</option></select></label>
+    <div class="full requirement-form-note">سيُحفظ السجل كمسودة محلية غير متحقق منها، وحقوق استخدامه في المنتج غير مثبتة. اختيار "تم التحقق" هنا لا يغني عن مراجعة مستقلة للنسخة المصدرية.</div>
+    <div class="full"><button type="submit" class="primary">حفظ التفسير كمسودة</button></div>
+   </form>
+  </details>
+  <p class="requirement-disclaimer">لا يُسمح بتحويل أي سجل إلى معيار تفتيش معتمد أو نشره داخل المنتج إلا بعد التحقق من المصدر والحقوق، ومراجعة بشرية مختصة مستقلة، وتوثيق انطباقه على النطاق.</p>
+  <section class="panel lifecycle-workspace" aria-labelledby="req-lifecycle-heading">
+   <div class="doc-workspace-head"><div><span class="eyebrow">REQUIREMENT LIFECYCLE</span><h3 id="req-lifecycle-heading">إصدارات المتطلبات وانطباقها على المنشأة</h3><p>سجل نسخ التفسير، وقرار الانطباق، وأثر تغيير إصدار المصدر. السجل محلي وقابل للتعديل، وليس سجلًا غير قابل للعبث.</p></div><div id="req-lifecycle-count" class="requirement-count" role="status" aria-live="polite">0 نسخة • 0 قرار انطباق • 0 رابط مسودة</div></div>
+   <section class="panel" aria-labelledby="facility-registry-heading">
+    <div class="doc-workspace-head"><div><span class="eyebrow">FACILITY MASTER DATA</span><h4 id="facility-registry-heading">السجل المرجعي للمنشآت والنطاق</h4><p>أنشئ الكيانات واربطها بمعرّفات ثابتة. جميع السجلات الجديدة غير مراجعة بشريًا.</p></div><span id="facility-registry-status" class="requirement-count" role="status" aria-live="polite">لا توجد بيانات مرجعية</span></div>
+    <div class="lifecycle-grid">
+     <label>نوع الكيان<select id="fr-kind"><option value="organizations">مؤسسة / شركة</option><option value="facilities">منشأة / موقع</option><option value="scopes">نطاق المنشأة</option><option value="productFamilies">عائلة منتجات</option><option value="products">منتج</option><option value="processes">عملية</option><option value="lines">خط إنتاج</option></select></label>
+     <label>اسم الكيان<input id="fr-name" maxlength="240" required placeholder="الاسم الواضح للكيان"></label>
+     <label id="fr-org-wrap">المؤسسة المرتبطة<select id="fr-org"><option value="">اختر المؤسسة</option></select></label>
+     <label id="fr-facility-wrap">المنشأة المرتبطة<select id="fr-facility"><option value="">اختر المنشأة</option></select></label>
+     <label id="fr-family-wrap">عائلة المنتجات<select id="fr-family"><option value="">اختياري</option></select></label>
+     <label id="fr-process-wrap">العمليات المرتبطة<select id="fr-processes" multiple size="4" aria-describedby="fr-process-help"></select><small id="fr-process-help">اختر العمليات المسجلة في المنشأة نفسها.</small></label>
+     <label>كود / معرّف خارجي<input id="fr-code" maxlength="120" placeholder="اختياري"></label>
+     <label class="full">وصف / نص النطاق / العنوان<textarea id="fr-description" rows="2" maxlength="3000" placeholder="حسب نوع الكيان"></textarea></label>
+     <div class="full"><button type="button" id="fr-create" class="secondary">إضافة إلى السجل المحلي</button></div>
+    </div>
+    <div class="lifecycle-divider"></div>
+    <h4>إدارة السجلات المرجعية القائمة</h4>
+    <p class="doc-editor-note">يمكن تعديل البيانات الوصفية أو تغيير الحالة مع تسجيل سبب ولقطة قبل/بعد. سجل التغييرات محلي قابل للتعديل والاستيراد، وليس سجل تدقيق محميًا أو دليلًا على هوية المنفذ. لا يوجد حذف نهائي، ولا تتغير لقطات المراجعات السابقة. جميع السجلات تظل غير مراجعة بشريًا.</p>
+    <div class="lifecycle-grid">
+     <label>نوع السجل<select id="fr-manage-kind"><option value="organizations">مؤسسة / شركة</option><option value="facilities">منشأة / موقع</option><option value="scopes">نطاق المنشأة</option><option value="productFamilies">عائلة منتجات</option><option value="products">منتج</option><option value="processes">عملية</option><option value="lines">خط إنتاج</option></select></label>
+     <label>السجل المحدد<select id="fr-manage-entity"><option value="">اختر سجلًا</option></select></label>
+     <label>الاسم<input id="fr-edit-name" maxlength="240"></label>
+     <label>الكود / المرجع<input id="fr-edit-code" maxlength="240"></label>
+     <label class="full">الوصف / البيانات الوصفية<textarea id="fr-edit-description" rows="2" maxlength="3000"></textarea></label>
+     <label class="full">سبب التعديل أو تغيير الحالة (إلزامي)<textarea id="fr-change-reason" rows="2" maxlength="1000" minlength="8" required placeholder="اذكر سببًا واضحًا يمكن مراجعته لاحقًا"></textarea></label>
+     <div class="full registry-actions"><button type="button" id="fr-save-edit" class="secondary">حفظ التعديل</button><button type="button" id="fr-toggle-status" class="secondary">تعطيل السجل</button></div>
+     <div id="fr-manage-feedback" class="full requirement-count" role="status" aria-live="polite">اختر سجلًا لعرض حالته وتعديله.</div>
+     <div class="full"><h5>سجل التغييرات المحلي — آخر 10 أحداث</h5><p class="doc-editor-note">المحتوى قابل للتعديل أو الاستبدال عبر بيانات المتصفح والنسخ الاحتياطية، ولا يثبت هوية المنفذ أو عدم العبث.</p><div id="fr-change-history" class="lifecycle-grid" aria-live="polite">اختر سجلًا لعرض التغييرات.</div></div>
+    </div>
+    <div class="lifecycle-divider"></div>
+    <h4>تثبيت سياق المنشأة داخل مراجعة</h4>
+    <div class="lifecycle-grid">
+     <label>المراجعة<select id="fr-audit"><option value="">اختر مراجعة</option></select></label>
+     <label>المنشأة<select id="fr-context-facility"><option value="">اختر منشأة</option></select></label>
+     <label>نطاق المنشأة<select id="fr-context-scope"><option value="">اختر نطاقًا</option></select></label>
+     <label>المنتجات<select id="fr-context-products" multiple size="4"></select></label>
+     <label>العمليات<select id="fr-context-processes" multiple size="4"></select></label>
+     <label>خطوط الإنتاج<select id="fr-context-lines" multiple size="4"></select></label>
+     <p class="full doc-editor-note">تحديد النطاق الفرعي اختياري. عند تركه فارغًا، يكون السياق على مستوى المنشأة بالكامل ولا يثبت انطباقًا على نطاق فرعي بعينه.</p>
+     <div class="full"><button type="button" id="fr-create-context" class="secondary">حفظ لقطة نطاق المراجعة</button></div>
+    </div>
+   </section>
+   <div class="lifecycle-grid">
+    <label>المتطلب<select id="req-lifecycle-requirement"><option value="">اختر متطلبًا</option></select></label>
+    <label>نسخة التفسير<select id="req-lifecycle-revision"><option value="">اختر نسخة</option></select></label>
+    <label class="full">سبب إنشاء نسخة جديدة<textarea id="req-revision-reason" rows="2" maxlength="2000" placeholder="وضح سبب التعديل وما الذي تغير."></textarea></label>
+    <label class="full">التفسير المستقل في النسخة الجديدة<textarea id="req-revision-explanation" rows="3" maxlength="5000" placeholder="اكتب التفسير بصياغة أصلية، ولا تنسخ نص المواصفة."></textarea></label>
+    <div class="full"><button type="button" id="req-create-revision" class="secondary">إنشاء نسخة جديدة مع الاحتفاظ بالسابقة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <label>المراجعة / نطاق المنشأة<select id="req-link-audit"><option value="">اختر مراجعة</option></select></label>
+    <label>حالة الانطباق<select id="req-app-status"><option value="not-assessed">لم يقيّم</option><option value="in-scope">ينطبق</option><option value="out-of-scope">لا ينطبق</option><option value="conditional">مشروط</option><option value="needs-site-evidence">يحتاج دليلًا من الموقع</option></select></label>
+    <label>المنتج<select id="req-app-product"><option value="">اختياري</option></select></label>
+    <label>العملية<select id="req-app-process"><option value="">اختياري</option></select></label><label>خط الإنتاج<select id="req-app-line"><option value="">اختياري</option></select></label><label>سياق المنشأة<select id="req-app-context"><option value="">اختر سياقًا مثبتًا للمراجعة</option></select></label>
+    <p id="req-app-scope-note" class="full doc-editor-note" role="status" aria-live="polite">اختر سياق المنشأة لتحديد أساس النطاق.</p>
+    <label class="full">مبرر قرار الانطباق<textarea id="req-app-rationale" rows="3" maxlength="3000" placeholder="اربط القرار بنطاق المنشأة والمنتجات والعمليات وأسباب الاستثناء إن وجدت."></textarea></label>
+    <label class="full">مراجع الأدلة (مرجع في كل سطر)<textarea id="req-app-evidence" rows="2" maxlength="3000" placeholder="معرّف سجل أو صورة أو ملاحظة موقع؛ لا تضع بيانات حساسة."></textarea></label>
+    <div class="full"><button type="button" id="req-save-applicability" class="secondary">حفظ قرار الانطباق للمراجعة المحددة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <p class="full lifecycle-warning">ربط المتطلب بالمراجعة أدناه مرجع مسودة فقط؛ لا يغيّر نتيجة أي سؤال ولا يدخل في حساب نسبة المطابقة ولا يحدد نجاح/فشل التدقيق.</p>
+    <div class="full"><button type="button" id="req-create-audit-link" class="secondary">ربط النسخة كمصدر مسودة للمراجعة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <label>المصدر السابق<select id="req-source-old"><option value="">اختر المصدر السابق</option></select></label>
+    <label>المصدر الجديد<select id="req-source-new"><option value="">اختر المصدر الجديد</option></select></label>
+    <label class="full">سبب تسجيل استبدال المصدر<textarea id="req-source-reason" rows="2" maxlength="2000" placeholder="اذكر سبب الاستبدال ومصدر التحقق."></textarea></label>
+    <div class="full"><button type="button" id="req-supersede-source" class="secondary">تسجيل استبدال المصدر وفتح مراجعة الأثر</button></div>
+   </div>
+   <div class="lifecycle-columns"><section><h4>تاريخ المتطلب وقرارات الانطباق</h4><div id="req-lifecycle-history" class="lifecycle-history" aria-live="polite"><div class="empty-state">اختر متطلبًا لعرض تاريخه.</div></div></section><section><h4>أثر تغيير إصدارات المصادر</h4><div id="req-source-impact" class="lifecycle-history" aria-live="polite"><div class="empty-state">لا توجد علاقات استبدال مصادر مسجلة.</div></div></section></div>
+   <p class="doc-editor-note">هذه الدورة تحفظ الإصدارات والقرارات محليًا على الجهاز. لا توفر مصادقة للمستخدم أو توقيعًا رقميًا أو سجلًا غير قابل للتلاعب أو اعتمادًا بشريًا موثقًا.</p>
+  </section>
+ </section>
  <div class="toolbar"><input id="doc-search" placeholder="ابحث عن إجراء أو سجل..."><select id="doc-filter" aria-label="تصفية مكتبة الوثائق حسب النوع"><option value="">كل الأنواع</option><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></div>
  <div id="doc-list" class="doc-grid"></div>
  <section id="doc-workspace" class="panel doc-workspace" hidden aria-labelledby="doc-editor-heading">
@@ -192,5 +295,8 @@
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="reference-library.js"></script>
+<script src="requirement-engine.js"></script>
+<script src="requirement-lifecycle.js"></script>
+<script src="facility-registry.js"></script>
 <script src="app.js"></script>
 </body></html>
