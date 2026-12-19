@@ -92,7 +92,8 @@ function normalizeDB(data){
   content:(()=>{const c=isRecord(d.content)?d.content:{};return{purpose:cleanText(c.purpose),scope:cleanText(c.scope),responsibilities:cleanText(c.responsibilities),procedure:cleanText(c.procedure),monitoring:cleanText(c.monitoring),records:cleanText(c.records),verification:cleanText(c.verification)}})()
  }));
  const docs=[...existing,...docsSeed.filter(seed=>!existing.some(d=>d.id===seed.id))];
- return {...source,audits,ncs,docs};
+ const requirements=(Array.isArray(source.requirements)?source.requirements:[]).filter(isRecord).slice(0,10000).map(r=>window.FSARequirementEngine?.normalizeRecord(r)||r).filter(isRecord);
+ return {...source,audits,ncs,docs,requirements};
 }
 function load(){try{return normalizeDB(JSON.parse(localStorage.getItem(DB)))}catch{return normalizeDB(null)}}
 function updateSaveState(){
@@ -108,7 +109,7 @@ function save(){
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(s){const t=$("#toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
-function go(p){$$(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));$$(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));document.documentElement.scrollTop=0;document.body.scrollTop=0;if(p==="home")renderHome();if(p==="audit")renderAudit();if(p==="nc")renderNC();if(p==="library")renderDocs();if(p==="reports")renderReport()}
+function go(p){$$(".page").forEach(x=>x.classList.toggle("active",x.id==="page-"+p));$$(".nav").forEach(x=>x.classList.toggle("active",x.dataset.page===p));document.documentElement.scrollTop=0;document.body.scrollTop=0;if(p==="home")renderHome();if(p==="audit")renderAudit();if(p==="nc")renderNC();if(p==="library"){renderDocs();renderRequirements()}if(p==="reports")renderReport()}
 $$("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));$$("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function score(a){const all=a.sections.flatMap(s=>s.items),done=all.filter(q=>["yes","no"].includes(q.status)),yes=done.filter(q=>q.status==="yes").length,no=done.filter(q=>q.status==="no").length,na=all.filter(q=>q.status==="na").length;return{pct:done.length?Math.round(yes/done.length*100):0,yes,no,na,pending:all.length-done.length-na,total:all.length,assessed:done.length}}
 
@@ -534,6 +535,38 @@ function renderDocs(){
  $$("[data-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.doc));
 }
 $("#doc-search").oninput=renderDocs;$("#doc-filter").onchange=renderDocs;
+function renderRequirements(){
+ const engine=window.FSARequirementEngine,records=Array.isArray(db.requirements)?db.requirements:[];
+ if(!engine){$("#req-list").textContent="تعذر تحميل محرك المتطلبات.";return}
+ const filtered=engine.filterRecords(records,{search:$("#req-search").value.trim()||globalFilters.search,sourceType:$("#req-source-filter").value,rights:$("#req-rights-filter").value,status:$("#req-status-filter").value});
+ const labels={unverified:"غير متحقق", "metadata-verified":"بيانات المصدر متحققة","locator-verified":"رقم البند متحقق","source-review-required":"تحتاج مراجعة المصدر",superseded:"مستبدل",cleared:"الحقوق مقيّمة",restricted:"مقيد","permission-pending":"بانتظار الإذن",unknown:"غير معلوم","not-assessed":"لم يقيّم",demonstration:"توضيحي",draft:"مسودة","blocked-rights":"موقوف بسبب الحقوق","blocked-competence":"موقوف بسبب الكفاءة","approved-for-product":"مجاز للمنتج","internal-review":"مراجعة داخلية"};
+ $("#req-count").textContent="عرض "+filtered.length+" من "+records.length+" سجل";
+ $("#req-list").innerHTML=filtered.map(r=>{
+  const blockers=engine.publicationBlockers(r);
+  const clauseState=r.locator.locatorStatus==="verified-against-source"?"رقم البند متحقق":"رقم البند غير متحقق";
+  return '<article class="requirement-card"><div class="requirement-meta"><span>'+esc(r.source.publisher)+'</span><span>•</span><span>'+esc(r.source.documentId)+'</span><span>•</span><span>'+esc(r.source.edition)+'</span></div><h4>'+esc(r.source.title)+' — '+esc(r.locator.clauseIdentifier)+'</h4><p><b>التفسير الأصلي:</b> '+esc(r.interpretation.originalExplanation||"لم يكتب بعد.")+'</p><div class="requirement-badges"><span class="requirement-badge">'+esc(labels[r.sourceVerification]||r.sourceVerification)+'</span><span class="requirement-badge">'+esc(clauseState)+'</span><span class="requirement-badge">'+esc(labels[r.rights.status]||r.rights.status)+'</span><span class="requirement-badge">'+esc(labels[r.publicationStatus]||r.publicationStatus)+'</span></div>'+(blockers.length?'<div class="requirement-blockers"><b>موانع الاعتماد/النشر:</b><ul>'+blockers.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>':'<div class="requirement-badges"><span class="requirement-badge">اجتاز موانع النشر المسجلة</span></div>')+'</article>';
+ }).join("")||'<div class="empty-state">لا توجد سجلات تطابق الفلاتر. لا توجد حتى الآن متطلبات معيارية معتمدة في هذا السجل.</div>';
+}
+["req-search","req-source-filter","req-rights-filter","req-status-filter"].forEach(id=>$("#"+id).addEventListener(id==="req-search"?"input":"change",renderRequirements));
+$("#req-form").onsubmit=e=>{
+ e.preventDefault();
+ const engine=window.FSARequirementEngine,now=new Date().toISOString(),locatorStatus=$("#req-locator-status").value;
+ const record={schemaVersion:"2.0",requirementId:"REQ-"+uid().toUpperCase(),
+  source:{sourceId:"SRC-"+uid().toUpperCase(),publisher:$("#req-publisher").value.trim(),documentId:$("#req-document-id").value.trim(),title:$("#req-title").value.trim(),edition:$("#req-edition").value.trim(),sourceType:$("#req-source-type").value,officialUrl:$("#req-url").value.trim(),retrievedAt:now},
+  locator:{clauseIdentifier:$("#req-clause").value.trim(),locatorStatus},
+  sourceVerification:locatorStatus==="verified-against-source"?"locator-verified":locatorStatus==="publisher-metadata-only"?"metadata-verified":"unverified",
+  rights:{accessClass:"unknown",status:"not-assessed",productUseStatus:"not-assessed",aiProcessingStatus:"not-assessed"},
+  interpretation:{status:"draft-original",originalExplanation:$("#req-interpretation").value.trim(),normativeForce:$("#req-force").value,authoredAt:now},
+  applicability:{status:"not-assessed",rationale:"لم يتم تقييم انطباق هذا المتطلب على منشأة أو نطاق محدد."},
+  auditQuestions:[],evidenceExamples:[],relationships:[],
+  review:{status:"not-reviewed",reviewerRole:"غير معين",independenceCheck:"not-assessed"},
+  publicationStatus:"blocked-rights",createdAt:now,updatedAt:now
+ };
+ const result=engine.validateDraft(record);
+ if(!result.valid){toast(result.error);return}
+ db.requirements=db.requirements||[];db.requirements.push(result.record);
+ if(save()){e.target.reset();$("#req-locator-status").value="unverified";$("#req-force").value="unknown";renderRequirements();toast("تم حفظ التفسير كمسودة محلية؛ لم يُعتمد أو يُنشر.")}
+};
 $("#doc-form").onsubmit=e=>{e.preventDefault();const d={id:uid(),code:$("#doc-code").value.trim(),type:$("#doc-type").value,title:$("#doc-title").value.trim(),desc:$("#doc-desc").value.trim(),version:"0.1",revision:1,state:"مسودة",content:{purpose:$("#doc-desc").value.trim()}};db.docs.push(d);if(save()){e.target.reset();renderDocs();renderHome();toast("أضيفت الوثيقة للمكتبة كمسودة.")}};
 $("#doc-editor-form").onsubmit=e=>{
  e.preventDefault();const d=db.docs.find(x=>x.id===$("#doc-edit-id").value);if(!d)return;
@@ -569,9 +602,9 @@ $("#import-json").onchange=async e=>{
  try{
   if(file.size>10*1024*1024)throw Error("too-large");
   const x=JSON.parse(await file.text());
-  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs)||x.audits.length>500||x.ncs.length>5000||x.docs.length>2000)throw Error("invalid");
+  if(!Array.isArray(x.audits)||!Array.isArray(x.ncs)||!Array.isArray(x.docs)||x.audits.length>500||x.ncs.length>5000||x.docs.length>2000||(x.requirements!==undefined&&(!Array.isArray(x.requirements)||x.requirements.length>10000)))throw Error("invalid");
   pendingImport=x;
-  $("#import-summary").textContent="تحتوي النسخة على "+x.audits.length+" مراجعة، و"+x.ncs.length+" حالة عدم مطابقة، و"+x.docs.length+" وثيقة. راجع الملف قبل استبدال بيانات هذا الجهاز.";
+  $("#import-summary").textContent="تحتوي النسخة على "+x.audits.length+" مراجعة، و"+x.ncs.length+" حالة عدم مطابقة، و"+x.docs.length+" وثيقة، و"+(Array.isArray(x.requirements)?x.requirements.length:0)+" سجل متطلبات. راجع الملف قبل استبدال بيانات هذا الجهاز.";
   $("#import-preview").hidden=false;
  }catch{pendingImport=null;$("#import-preview").hidden=true;toast("ملف النسخة الاحتياطية غير صالح.")}
  e.target.value="";
@@ -612,5 +645,5 @@ document.addEventListener("change",e=>{if(e.target.matches("input,textarea,selec
 document.addEventListener("input",e=>{if(e.target.closest("form")){unsavedChanges=true;updateSaveState()}});
 window.addEventListener("beforeunload",e=>{if(unsavedChanges){e.preventDefault();e.returnValue=""}});
 updateSaveState();updateBackupState();
-renderHome();renderDocs();renderNC();deadlineHint();
+renderHome();renderDocs();renderRequirements();renderNC();deadlineHint();
 })();
