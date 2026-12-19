@@ -60,7 +60,7 @@
     const fallback = document.querySelector('#fallback');
     const status = document.querySelector('#status');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let renderer, scene, camera, object, observer, frameActive = false;
+    let renderer, scene, camera, object, observer, resizeObserver, onPointer, frameActive = false;
     let targetX = 0, targetY = 0, pointerX = 0, pointerY = 0;
     const clock = new THREE.Clock();
 
@@ -110,10 +110,10 @@
         renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
         renderer.setSize(w, h, false);
       };
-      const resizeObserver = new ResizeObserver(resize);
+      resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(stage);
 
-      const onPointer = event => {
+      onPointer = event => {
         targetX = (event.clientX / innerWidth - .5) * 1.1;
         targetY = (event.clientY / innerHeight - .5) * .65;
       };
