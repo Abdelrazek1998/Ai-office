@@ -486,3 +486,14 @@ Nothing in this section is marked complete until an independently runnable proto
 - **Scope of evidence:** this verifies code paths in Chromium/SwiftShader and deterministic simulation math; it is not a real GPU/mobile benchmark, screenshot-based visual QA, screen-reader audit, or context-restoration test.
 - **Branch isolation:** `learning/cinematic-web-mastery` remains 39 commits ahead of `main`, 0 behind. No merge or production deployment was performed.
 - **Gate decision:** P04 passes its current functional smoke gate. P05 raycaster work can begin in the learning branch; visual/accessibility/performance sign-off for all prototypes remains open.
+
+
+## 13. P05 — Raycaster selection and accessible equivalent: initial smoke pass
+
+- **Prototype:** `research/cinematic-web-mastery/prototypes/p05-raycaster-accessible-selection/index.html`.
+- **Interaction model:** Three meshes are selectable by pointer raycasting; three native HTML buttons provide the same selection via keyboard, touch, and without WebGL. `aria-pressed` communicates the selected state; a live status message announces the current selection. The canvas is hidden from assistive technology because the DOM controls carry the interaction.
+- **Browser workflow:** https://github.com/Abdelrazek1998/Ai-office/actions/runs/50451739896
+- **Result:** P05 passed at 1440×900 and 390×844. Center-pointer raycast selected Signal Two; keyboard Enter selected Signal One and updated `aria-pressed`/status; forced WebGL-disabled mode retained working button selection. The overall workflow completed successfully and all five prototypes passed the baseline viewport matrix.
+- **Evidence boundary:** no screen-reader audit, actual touchscreen device test, contrast audit, context-loss injection, or visual screenshot review. Pointer hit-testing was exercised in Chromium/SwiftShader only.
+- **Code review follow-up:** remove the currently unused `reduced` variable; centralize and remove button listeners during teardown; add explicit reduced-motion and keyboard focus/Space assertions for P05; test pointer leave/selection-state synchronization. No autonomous motion is currently present, so reduced motion should remain a static interaction rather than a special animation mode.
+- **Decision:** P05 passes initial functional smoke coverage. It is not yet accessibility-certified or production-ready.
