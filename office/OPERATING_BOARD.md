@@ -360,7 +360,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 ## ES-DEC-001 — Delegated Decision Center implementation
 - **Status:** IMPLEMENTED ON WORKING BRANCH; browser/runtime verification pending.
 - Added Arabic-first delegated-authority and reserved-approval panels to docs/index.html.
-- Added local-only decision register to docs/app.js under office_ai_decisions_v1. Low-risk entries are active; medium-risk entries await GM-01 review. A local reversal control is provided.
+- Added local-only decision register to docs/app.js under office_ai_decisions_v1. Low-risk entries are active; medium-risk entries await GM-01 review. A local reversal control and user-triggered JSON backup export for all local collections are provided.
 - Added responsive styles to docs/styles.css.
 - This does not create backend sync, background agents, external actions or real-world authority.
 - No main merge, deployment, public release, spend or permissions change.
