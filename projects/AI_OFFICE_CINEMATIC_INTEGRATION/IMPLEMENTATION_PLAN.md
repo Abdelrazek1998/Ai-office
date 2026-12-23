@@ -87,7 +87,7 @@ A CI smoke pass or emulated viewport is not proof of physical-device GPU perform
 
 | Phase | Deliverable | Accountable | Acceptance gate |
 |---|---|---|---|
-| 0 | IA-003 independent review, portfolio reconciliation and Principal disposition | IA-01 / KM-01 / GM-01 / PCH-01 | Existing operating-board gate closed |
+| 0 | Record Principal waiver, reconcile portfolio, complete security/privacy and test evidence | ES-01 / IA-01 / KM-01 / GM-01 / DSA-01 | Waiver recorded; remaining evidence and management disposition tracked; no independent assurance claim |
 | 1 | Product UX map, navigation model, design tokens and component/state inventory | DSA-01 | Reviewable spec; no existing workflow omitted |
 | 2 | Semantic dashboard shell and responsive visual system | DSA-01 | Existing links and data workflows preserved |
 | 3 | Motion and interaction layer | DSA-01 | Keyboard, reduced-motion and no-motion paths pass |
