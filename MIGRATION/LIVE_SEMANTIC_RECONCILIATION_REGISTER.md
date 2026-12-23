@@ -1,0 +1,99 @@
+# Live Source–Target Semantic Reconciliation Register
+
+**Record:** MIG-SEM-001  
+**Generated:** 2026-12-23  
+**Canonical target:** `Abdelrazek1998/Ai-office` branch `office/km-training-continuity`  
+**Reference source:** `Abdelrazek1998/Office-ai` branch `main`  
+**Method:** GitHub recursive Git tree API; compare tracked blob paths and blob SHA values. This detects byte-level equality/difference, not semantic correctness.  
+**Target tree commit:** `646728193480a7ce7963f463e72f05314e005738`  
+**Source tree commit:** `a6f43c20ec4005e3c44598540a683d287fd3690a`  
+**Status:** INVENTORY VERIFIED; SEMANTIC DISPOSITION NOT STARTED.
+
+## 1. Current snapshot
+
+| Measure | Live result |
+|---|---:|
+| Target tracked files | 173 |
+| Source tracked files | 65 |
+| Shared paths | 60 |
+| Shared paths with identical blob SHA | 27 |
+| Shared paths with differing blob SHA | 33 |
+| Source-only paths | 5 |
+| Target-only paths | 113 |
+
+**Supersedes stale counts:** Earlier migration/IA-003 records referred to 28 changed common paths (and earlier 30). This live branch-vs-source-main snapshot now finds **33** changed common paths. Do not continue using the older count for current work. Counts change as the branch evolves; refresh before each reconciliation batch.
+
+## 2. Changed common paths
+
+All rows are **PENDING semantic review**. A changed SHA does not mean a defect: target changes may be deliberate governance improvements, source changes may be stale, or divergence may be unsafe. Do not overwrite either side based on hashes alone.
+
+| # | Path | Target blob SHA (12) | Source blob SHA (12) | Disposition |
+|---:|---|---|---|---|
+| 1 | `AGENTS.md` | 5754f4c07b5f | cca355421582 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 2 | `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md` | 85dce1c0efa1 | 5fc51c3dd116 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 3 | `OFFICE_CHARTER.md` | 09f144cd2ec8 | f35c26c674b1 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 4 | `README.md` | d6b5847b0106 | 29e91c433891 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 5 | `docs/app.js` | e8f73b9b4952 | f06e9b4b8ed6 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 6 | `docs/index.html` | 182b1b304e2d | 640a137da504 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 7 | `docs/styles.css` | 67764b821778 | 04752cd64ca9 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 8 | `employees/CAREER_ADVISOR.md` | e5060b46a371 | a1fff248fe10 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 9 | `employees/EXECUTIVE_SECRETARY.md` | 5a70836c2950 | d942c7bf2466 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 10 | `employees/GENERAL_MANAGER.md` | a4d836fe811e | cb46bf105c73 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 11 | `employees/HR_MANAGER.md` | ab24635bcca9 | 9f51d28dc250 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 12 | `employees/KNOWLEDGE_MANAGER.md` | 2442764f5401 | b5b3694c2822 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 13 | `employees/ROSTER.md` | 311ad119a364 | e8b7b93a2213 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 14 | `knowledge/KNOWLEDGE_POLICY.md` | 5a9e8d23d14a | 3aee0661249c | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 15 | `knowledge/PRINCIPAL_WORKING_PROFILE.md` | 929f92041695 | 54e9c472cbbf | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 16 | `office/OPERATING_BOARD.md` | 7154ac571b3e | db5a951f9199 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 17 | `projects/FSSC22000_V7/DOCUMENT_REGISTER.csv` | a323bd818652 | dd84404545d7 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 18 | `projects/FSSC22000_V7/FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv` | ab3cbd650ba4 | e974ea495056 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 19 | `projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md` | ef79e22b461d | 16af731a16a5 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 20 | `projects/FSSC22000_V7/PRP_APPLICABILITY_FRAMEWORK.md` | e3b5ee800ad2 | e9e0eaf6cf6a | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 21 | `projects/FSSC22000_V7/README.md` | f5d2767b2de7 | 2f87994c8e4f | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 22 | `projects/FSSC22000_V7/TASK-FSMS-001.md` | 1977a97e14ef | 6ec485c38b6f | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 23 | `projects/FSSC22000_V7/TASK-FSMS-002.md` | 71396bf0862b | 55ec74a72abb | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 24 | `projects/FSSC22000_V7/TASK-FSMS-003_SCOPE_AND_SITE_BASELINE.md` | cc9bd16672c2 | 681ef3ba027f | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 25 | `projects/FSSC22000_V7/TASK-FSMS-004_REQUIREMENTS_AND_PRP_MAPPING.md` | 9b5b1f2a413c | 195f35c737c5 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 26 | `projects/FSSC22000_V7/TASK-FSMS-005_HACCP_STUDIES.md` | 02d8a475239e | 69a40b38e1a1 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 27 | `projects/FSSC22000_V7/TASK-FSMS-006_FSSC_ADDITIONAL_REQUIREMENTS.md` | 1c246912cad4 | 67c5e70a263a | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 28 | `projects/FSSC22000_V7/TASK-FSMS-007_INTERNAL_ASSURANCE.md` | 99af89633f72 | 2703702ed513 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 29 | `projects/FSSC22000_V7/V7_SOURCE_CONTROL_REGISTER.md` | 408b12717ed4 | a9425021bb9e | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 30 | `tasks/DSA-001_FREE_MOBILE_OFFICE_ASSESSMENT.md` | e605d18a344f | fa7d20d0f854 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 31 | `templates/TASK_CARD.md` | 544e8abaa6fc | d3eaaa289c89 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 32 | `workflows/SESSION_OPERATING_LOOP.md` | 1e5e4753ac40 | 9664d3cfc251 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 33 | `workflows/TASK_WORKFLOW.md` | de3238bc8acd | 9ca015c9f430 | PENDING — inspect meaning, authority, privacy and intended divergence |
+
+## 3. Required semantic review per path
+
+For each row, record:
+1. Actual content comparison and meaningful differences (not merely SHA).
+2. Intended canonical behaviour and latest Principal instruction.
+3. Whether target changes are valid governance/security/continuity improvements.
+4. Whether source contains unique valid content missing from target.
+5. Privacy/security risks, especially personal/employer/site-specific material in this public repository.
+6. Decision: KEEP TARGET / PORT SAFE SOURCE CONTENT / MERGE MANUALLY / RETAIN BOTH WITH RATIONALE / EXCLUDE.
+7. Reviewer, evidence, exact lines/sections, and read-back/test result.
+
+No automated or blind copy operation is authorized by this register.
+
+## 4. Source-only paths
+
+| Path | Preliminary handling |
+|---|---|
+| `TEST_WRITE_ACCESS.md` | EXCLUDE — temporary write-test artifact; do not migrate. |
+| `projects/FSSC22000_V7/FOOD_CHAIN_CATEGORY_ASSESSMENT.md` | HOLD — previously identified personal/site references; inspect and sanitize only if reusable generic content is needed. |
+| `projects/FSSC22000_V7/OPS-001_OPERATIONAL_REVIEW.md` | HOLD — previously identified employer/incident details; do not copy to public target. |
+| `projects/FSSC22000_V7/PROJECT_BRIEF.md` | HOLD — previously identified personal professional-history/location details; do not copy verbatim. |
+| `projects/FSSC22000_V7/PROVISIONAL_PRODUCTION_LINE_LAYOUT_MODEL.md` | HOLD — previously identified employer/site/incident details; do not copy verbatim. |
+
+## 5. Target-only paths
+
+There are **113** target-only tracked paths. These are not automatically migration defects. They include project work, governance additions, skills, assessment records and controls added after the source baseline. They require a separate inventory/quality review, not forced parity with the source.
+
+## 6. Governance gates
+
+- IA-003 remains OPEN.
+- This register is a tree-level inventory, not a substantive review and not independent human review.
+- IA-01-authored review conclusions require independent competent human review.
+- No feature expansion, production application changes, merge, deployment, repository visibility change, or permissions change is authorized by this record.
+- Zero-cost and public-repository privacy constraints remain mandatory.
