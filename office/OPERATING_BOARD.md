@@ -277,7 +277,7 @@ Verified repository artifacts:
 
 **Migration snapshot (2026-12-23):** target 180 tracked files; source 65; 60 shared paths (26 identical, 34 changed); 5 source-only and 120 target-only. All 34 changed paths have preliminary desk dispositions; this is not independent acceptance. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
 
-**Open evidence gates:** full security/secret scan; browser/runtime/accessibility/RTL tests; real-device tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. All 34 changed paths have preliminary desk dispositions, but none is independently accepted. External human review is waived for this phase; do not claim independent assurance.
+**Open evidence gates:** full security/secret scan; root-dashboard syntax/runtime/browser/accessibility/RTL tests; real-device tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. Existing CI workflows cover the separate consulting app only; no run exists on this branch. All 34 changed paths have preliminary desk dispositions, but none is independently accepted. External human review is waived for this phase; do not claim independent assurance.
 
 
 ## Cinematic training transfer — AO-CINE-001 — 2026-12-23
