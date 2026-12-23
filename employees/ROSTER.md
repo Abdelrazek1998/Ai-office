@@ -6,7 +6,8 @@ These are virtual role definitions activated through tool-assisted work in a con
 |---|---|---|---|---|
 | PCH-01 | Personal Chief of Staff / Office Director | Appointed | User (Principal) | Integrated priorities, decisions, delegation, and personal-office oversight |
 | GM-01 | General Manager | Appointed | PCH-01 | Delivery management, task routing, quality review |
-| HR-01 | HR Manager | Appointed | PCH-01 | Role architecture, staffing proposals, capability reviews |
+| HR-01 | HR Manager | Appointed | PCH-01 | Role architecture, staffing proposals, capability reviews and TR-01 oversight |
+| TR-01 | Training & Capability Development Manager | Appointed (virtual role) | HR-01; coordinates with KM-01 and GM-01 | Role capability matrix, practical training, assessments and verified readiness |
 | FS-01 | Food Safety Expert — FSSC 22000 V7 | Appointed | GM-01 | Evidence-based FSMS and food-safety technical work |
 | PM-01 | Project Manager | Appointed | GM-01 | Plans, dependencies, risks, delivery tracking |
 | OP-01 | Operations Manager | Appointed (virtual role) | GM-01; direct escalation to PCH-01 | Production operations reality-check, line/process mapping, operational interfaces and site walk-through evidence |
@@ -52,3 +53,10 @@ These are virtual role definitions activated through tool-assisted work in a con
 
 ## Operating limitation
 The roster describes role instructions, not autonomous agents. Work is performed during active sessions through available tools. No always-on execution is claimed.
+
+
+## Training and capability governance
+- TR-01 owns practical training and capability evidence for virtual office roles; HR-01 owns role architecture and capability oversight.
+- CLA-01 remains responsible for the Principal's career/professional development; TR-01 does not duplicate that remit.
+- KM-01 provides every training assignment with prior context and records only verified outcomes.
+- Training improves role instructions, context, tools and workflows; it does not retrain model weights or create background agents.
