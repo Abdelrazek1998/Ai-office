@@ -189,3 +189,12 @@ button:hover{filter:brightness(1.08)}
  .brand .eyebrow{font-size:8px;letter-spacing:.9px}
  .brand h1{font-size:13px}
 }
+
+.applicable-standards{margin:14px 0;padding:clamp(16px,2vw,24px);background:linear-gradient(135deg,#10272aee,#0b1b22f5);border:1px solid #6bd4ae38;box-shadow:0 18px 54px #0004}
+.applicable-standard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:14px}
+.applicable-standard-card{display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid #6bd4ae30;border-radius:14px;background:linear-gradient(145deg,#153239d9,#0a1b22e8);min-width:0}
+.standard-card-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px}
+.standard-card-top b{color:#e1f8ee;font-size:.94rem}.standard-card-top span{color:#91d9bd;font-size:.76rem}
+.applicable-standard-card p{margin:0;color:#b8e8d5;font-size:.86rem}.applicable-standard-card small{color:#a5b8b8;line-height:1.65;flex:1}
+.applicable-standard-card a{color:#75dfba;text-decoration:none;font-size:.8rem;width:max-content;border-bottom:1px solid #75dfba66}
+.applicable-standard-note{grid-column:1/-1;color:#c3d6d1;font-size:.82rem;line-height:1.8;padding:10px 12px;border-right:2px solid #65d4a8;background:#0b1a20;border-radius:8px}
