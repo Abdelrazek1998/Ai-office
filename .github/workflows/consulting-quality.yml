@@ -20,6 +20,7 @@ on:
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
+      - "tests/process-checklist-coverage-smoke.js"
       - "tests/d19-repository-scan.js"
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
@@ -48,6 +49,7 @@ on:
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
       - "tests/consulting-smoke.js"
+      - "tests/process-checklist-coverage-smoke.js"
       - "tests/d19-repository-scan.js"
       - "tests/requirement-engine-smoke.js"
       - "tests/requirement-record-v2-smoke.js"
@@ -88,6 +90,7 @@ jobs:
           node --check docs/consulting/cinematic-scene.js
           node --check docs/consulting/industry-scope.js
           node --check docs/consulting/process-checklists.js
+          node --check tests/process-checklist-coverage-smoke.js
           node --check docs/consulting/requirement-engine.js
           node --check docs/consulting/requirement-lifecycle.js
           node --check docs/consulting/facility-registry.js
@@ -101,6 +104,7 @@ jobs:
       - name: Run requirement data contract smoke tests
         run: |
           node tests/requirement-engine-smoke.js
+          node tests/process-checklist-coverage-smoke.js
           node tests/requirement-record-v2-smoke.js
           node tests/requirement-lifecycle-schema-smoke.js
           node tests/requirement-lifecycle-engine-smoke.js
