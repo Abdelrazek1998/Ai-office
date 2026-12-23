@@ -133,6 +133,13 @@ const server = http.createServer((req,res)=>{
   await page.locator("#industry").selectOption("CI-1");
   const ci1Products = await page.locator("#products-picker .picker-option").allTextContents();
   if (!ci1Products.includes("لحوم ودواجن") || ci1Products.includes("مخبوزات وبسكويت") || !(await page.locator("#products-count").innerText()).includes("لم يتم")) throw new Error("Changing industry did not clear incompatible products and refresh the catalogue");
+  await page.locator("#industry").selectOption("C0-1");
+  const c01Products = await page.locator("#products-picker .picker-option").allTextContents();
+  if (!c01Products.includes("لحوم ودواجن")) throw new Error("C0-1 did not offer the matching animal primary-conversion product");
+  await page.locator("#products-picker .picker-option").filter({hasText:"لحوم ودواجن"}).locator("input").check();
+  const c01Processes = await page.locator("#processes-picker .picker-option").allTextContents();
+  if (!c01Processes.includes("ذبح وتجهيز أولي") || !c01Processes.includes("نزع الأحشاء")) throw new Error("C0-1 omitted primary-conversion processes");
+
   if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing")throw new Error("FSSC V7 did not map CI-1 to the food-manufacturing PRP profile");
   await page.locator("#industry").selectOption("I-1");
   await page.locator("#industry").selectOption("FII");
