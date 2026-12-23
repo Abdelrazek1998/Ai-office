@@ -33,7 +33,9 @@ The current AI Office root dashboard is a static, browser-side application built
 
 ### Repository and test surface
 - The inspected docs tree contains the root dashboard and the separate consulting product.
-- No package manifest or existing GitHub Actions workflow was identified in the inspected tree snapshot.
+- Two GitHub Actions workflows exist, but both are scoped to docs/consulting and consulting-specific tests; they do not currently trigger on the root AI Office dashboard files.
+- No package.json or root AI Office dashboard-specific automated test suite was identified. Existing tests and the D19 lexical scan are primarily for the separate consulting product/repository content.
+- The working branch currently has zero GitHub Actions runs returned for this branch. No CI result can be claimed.
 - No browser automation/runtime is available in this session. Structural source checks are possible; runtime, accessibility, visual and physical-device behavior remain NOT TESTED.
 - The branch is a working branch. No merge to main or deployment was performed.
 
