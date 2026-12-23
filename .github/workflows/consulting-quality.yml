@@ -16,6 +16,7 @@ on:
       - "docs/consulting/requirement-lifecycle.js"
       - "docs/consulting/facility-registry.js"
       - "docs/consulting/industry-scope.js"
+      - "docs/consulting/process-checklists.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -43,6 +44,7 @@ on:
       - "docs/consulting/requirement-lifecycle.js"
       - "docs/consulting/facility-registry.js"
       - "docs/consulting/industry-scope.js"
+      - "docs/consulting/process-checklists.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -86,6 +88,7 @@ jobs:
           node --check docs/consulting/app.js
           node --check docs/consulting/cinematic-scene.js
           node --check docs/consulting/industry-scope.js
+          node --check docs/consulting/process-checklists.js
           node --check docs/consulting/requirement-engine.js
           node --check docs/consulting/requirement-lifecycle.js
           node --check docs/consulting/facility-registry.js
@@ -160,7 +163,7 @@ jobs:
           }
           const required = ['req-form', 'req-list', 'req-search', 'req-source-filter', 'req-rights-filter', 'req-status-filter', 'req-clause', 'req-interpretation', 'req-audit-questions', 'req-evidence-examples', 'doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
           for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
-          for (const asset of ['./', './index.html', './app.css', './app.js', './cinematic-scene.js', './industry-scope.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './manifest.webmanifest']) {
+          for (const asset of ['./', './index.html', './app.css', './app.js', './cinematic-scene.js', './industry-scope.js', './process-checklists.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './manifest.webmanifest']) {
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
@@ -169,6 +172,7 @@ jobs:
           if (!sw.includes(JSON.stringify('./facility-registry.js'))) throw new Error('Offline cache is missing facility registry engine');
           if (!html.includes('facility-registry.js')) throw new Error('Facility registry engine is not loaded by the app');
           if (!html.includes('industry-scope.js') || !sw.includes(JSON.stringify('./industry-scope.js')) || !scope.includes('allowedProcesses')) throw new Error('Industry cascade module is not loaded and cached offline');
+          if (!html.includes('process-checklists.js') || !sw.includes(JSON.stringify('./process-checklists.js'))) throw new Error('Process checklist catalogue is not loaded and cached offline');
           if (!html.includes('requirement-lifecycle.js')) throw new Error('Requirement lifecycle engine is not loaded by the app');
           for (const id of ['req-lifecycle-requirement','req-lifecycle-revision','req-revision-reason','req-revision-explanation','req-app-status','req-app-rationale','req-app-evidence','req-link-audit','req-create-revision','req-save-applicability','req-create-audit-link','req-source-old','req-source-new','req-source-reason','req-supersede-source','req-lifecycle-history','audit-draft-references']) if (!ids.includes(id)) throw new Error('Missing lifecycle UI hook: ' + id);
           console.log('Quality checks passed:', { ids: ids.length, jsSelectors: new Set(selectors).size, cssBlocks: opens, wcagPairs: contrastPairs.length, cache: sw.match(/const CACHE="([^"]+)"/)[1] });
