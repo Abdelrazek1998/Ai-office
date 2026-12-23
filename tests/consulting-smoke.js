@@ -316,6 +316,8 @@ const server = http.createServer((req,res)=>{
   const firstStatus = firstQuestion.locator("[data-status]");
   await firstStatus.selectOption("yes");
   if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed a positive conformity decision without objective evidence");
+  await firstStatus.selectOption("na");
+  if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed non-applicability without a documented rationale");
   if (!(await page.locator("#toast").innerText()).includes("دليل موضوعي")) throw new Error("Missing-evidence gate did not explain why the decision was blocked");
   await firstQuestion.locator("[data-evidence]").fill("سجل تحقق موثق + معاينة فعلية للعينة في موقع الإنتاج");
   await firstQuestion.locator("[data-evidence]").press("Tab");
