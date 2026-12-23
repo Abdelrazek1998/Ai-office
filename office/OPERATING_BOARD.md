@@ -1,7 +1,7 @@
 # AI Office — Operating Board
 
 **Status:** DRAFT OPERATING CONTROL  
-**Last updated:** 2026-12-18  
+**Last updated:** 2026-12-23  
 **Execution model:** Tool-assisted, turn-based. No always-on agent or background worker is claimed.
 
 ## Current office-level decision
@@ -17,6 +17,7 @@
 | AO-002 | Standard task execution and quality gates | PM-01 | GM-01, IVV-01, IA-01 | P1 | VERIFIED — workflow documents read back; effectiveness challenge remains OPEN | Three subsequent controlled deliverables pass review gates; no assignment-as-review recurrence |
 | AO-003 | Free mobile office architecture assessment | DSA-01 | RA-01, PM-01 | P2 | BLOCKED — Principal's portfolio review-first gate | Portfolio review accepted before architecture expansion; zero-cost/privacy criteria maintained |
 | IA-003 | Review existing AI Office and FSSC V7 portfolio | IA-01 / KM-01 | PM-01, GM-01, DSA-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — all 36 review-eligible FSSC files received first-pass desk review; office-wide desk review findings recorded; independent human review and final cross-file reconciliation pending | Consolidated findings/CAPA, refreshed inventory, reconciled migration, GM-01 recovery recommendation and Principal report |
+| AO-CINE-001 | Apply cinematic-web training P01–P09 to AI-Office | DSA-01 | GM-01, PM-01, TR-01, KM-01, IVV-01, PCH-01 | P1 (after IA-003) | BLOCKED — implementation plan and task card created; IA-003 independent-review / Principal release gate remains open | IA-003 gates cleared; semantic dashboard shell implemented; RTL/accessibility/regression/real-device tests passed; IVV review and GM-01 acceptance; Principal release decision |
 
 ## Current blockers / controls
 - Site legal name, exact certification scope, food-chain subcategory, product/process list, shifts/lines, and site records are not verified.
@@ -277,3 +278,13 @@ Verified repository artifacts:
 **Migration:** Ai-office 76 files; Office-ai 65; 60 shared paths (32 identical, 28 different); 5 source-only and 16 target-only. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
 
 **Open release gates:** independent human review of IA-003/IA-01-authored records; semantic reconciliation of 28 changed common paths; full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
+
+
+## Cinematic training transfer — AO-CINE-001 — 2026-12-23
+
+**Status:** BLOCKED — implementation not started.  
+**Plan:** `projects/AI_OFFICE_CINEMATIC_INTEGRATION/IMPLEMENTATION_PLAN.md`  
+**Task card:** `tasks/AO-CINE-001.md`  
+**Principal decision brief:** `office/decisions/AO-CINE-001_PRINCIPAL_DECISION_BRIEF.md`
+
+P01–P09 capabilities have been mapped to the existing AI-Office dashboard and consulting-product boundaries. The semantic Arabic-first dashboard, accessibility, responsive behavior and operational clarity are prioritized; 3D/GLSL remain optional and deferred. No dashboard code was changed. The IA-003 release gate remains active and cannot be self-approved by the same virtual authoring session.
