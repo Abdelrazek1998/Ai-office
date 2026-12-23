@@ -319,7 +319,10 @@ const server = http.createServer((req,res)=>{
   if (!(await page.locator("#toast").innerText()).includes("دليل موضوعي")) throw new Error("Missing-evidence gate did not explain why the decision was blocked");
   await firstQuestion.locator("[data-evidence]").fill("سجل تحقق موثق + معاينة فعلية للعينة في موقع الإنتاج");
   await firstQuestion.locator("[data-evidence]").press("Tab");
+  await firstStatus.selectOption("no");
+  if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed a nonconformity decision without objective evidence");
   await firstStatus.selectOption("yes");
+  if (!(await page.locator("#score-stats").innerText()).includes("مطابق: 1")) throw new Error("Evidence-backed conformity decision was not included in the score");
   const sectionIds=await page.locator("#section-tabs [data-section]").evaluateAll(nodes=>nodes.map(node=>node.dataset.section));
   if(sectionIds.length<2)throw new Error("Audit fixture must contain at least two sections");
   await page.locator("#section-tabs [data-section]").nth(1).click();
