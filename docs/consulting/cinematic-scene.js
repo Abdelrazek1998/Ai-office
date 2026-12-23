@@ -60,10 +60,10 @@
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let frame=0,last=-1,visible=true,dragYaw=0,dragPitch=0,pointer=null;
  canvas.style.pointerEvents="auto";canvas.style.touchAction="pan-y";canvas.style.cursor="grab";canvas.title="اسحب لتدوير نموذج المصنع ثلاثي الأبعاد";canvas.dataset.dragEnabled="true";
  canvas.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";});
- canvas.addEventListener("pointermove",e=>{if(!pointer||pointer.id!==e.pointerId)return;dragYaw=Math.max(-.9,Math.min(.9,dragYaw+(e.clientX-pointer.x)*.009));dragPitch=Math.max(-.28,Math.min(.28,dragPitch+(e.clientY-pointer.y)*.004));pointer.x=e.clientX;pointer.y=e.clientY;canvas.dataset.userRotation=dragYaw.toFixed(3)+","+dragPitch.toFixed(3);if(!frame)frame=requestAnimationFrame(draw);});
+ canvas.addEventListener("pointermove",e=>{if(!pointer||pointer.id!==e.pointerId)return;dragYaw=Math.max(-.9,Math.min(.9,dragYaw+(e.clientX-pointer.x)*.009));dragPitch=Math.max(-.28,Math.min(.28,dragPitch+(e.clientY-pointer.y)*.004));pointer.x=e.clientX;pointer.y=e.clientY;canvas.dataset.userRotation=dragYaw.toFixed(3)+","+dragPitch.toFixed(3);if(reduce)last=-1;if(!frame)frame=requestAnimationFrame(draw);});
  const endDrag=e=>{if(pointer&&pointer.id===e.pointerId){pointer=null;canvas.style.cursor="grab";}};
  canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);canvas.addEventListener("lostpointercapture",()=>{pointer=null;canvas.style.cursor="grab";});
- canvas.addEventListener("dblclick",()=>{dragYaw=0;dragPitch=0;if(!frame)frame=requestAnimationFrame(draw)});
+ canvas.addEventListener("dblclick",()=>{dragYaw=0;dragPitch=0;canvas.dataset.userRotation="0.000,0.000";if(reduce)last=-1;if(!frame)frame=requestAnimationFrame(draw)});
  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();if(svg)svg.hidden=false;canvas.dataset.renderer="fallback";},{passive:false});
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!reduce&&!frame)frame=requestAnimationFrame(draw)});observer.observe(host);
  function resize(){const r=host.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
