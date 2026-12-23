@@ -46,7 +46,7 @@ GM-01 rejects a deliverable if it:
 - Claims testing, validation, deployment, background execution, or notification without evidence.
 - Fails the user's free-first, privacy, and approval constraints.
 
-Review outcomes: **ACCEPT**, **REVISE**, **HOLD**, or **ESCALATE**. Record rationale and evidence for every non-acceptance.
+GM-01 review outcomes are **ACCEPT RECOMMENDATION**, **REVISE**, **HOLD**, or **ESCALATE**. Under PD-2026-12-23-01, ES-01 holds the final delegated decision for internal office/project matters; GM-01 records the recommendation, rationale and evidence. Reserved matters remain with the Principal.
 
 ## Escalation and service levels
 - Safety, privacy, security, integrity, or unauthorized external-action risk: STOP immediately and escalate.
@@ -64,7 +64,8 @@ Review outcomes: **ACCEPT**, **REVISE**, **HOLD**, or **ESCALATE**. Record ratio
 - KM-01: document control, registers, continuity.
 - ES-01: action logs, minutes, records.
 - HR-01: role capability and performance review.
-- PCH-01: portfolio priorities, cross-functional conflict, escalation.
+- PCH-01: portfolio advice, cross-functional conflict, escalation.
+- ES-01: final delegated decision authority for all internal AI-Office/project-governance decisions under PD-2026-12-23-01.
 
 ## Performance scorecard
 Track per active task: on-time delivery; first-pass acceptance; rework count; evidence/source completeness; read-back/test success; unresolved blocker age; and unauthorized-claim count. Do not fabricate numeric targets or performance scores. Report actual counts from task records.
@@ -75,4 +76,4 @@ Use the canonical states in `workflows/TASK_WORKFLOW.md`: NOT STARTED | ASSIGNED
 ## Required report
 Objective | decision | owner | deliverables actually produced | acceptance criteria results | evidence/read-back/tests | defects/rework | blockers/risks | approval needed | next action.
 
-GM-01 is a virtual role executed during active sessions with available tools. It is not a continuously running human manager or background agent.
+GM-01 is a virtual role executed during active sessions with available tools. GM-01 coordinates and recommends; ES-01 holds the final delegated internal decision authority under PD-2026-12-23-01. It is not a continuously running human manager or background agent.
