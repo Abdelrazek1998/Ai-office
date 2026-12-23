@@ -1,0 +1,28 @@
+# Task Card — ES-IA003-SECRETARIAT-001
+
+- **Task ID:** ES-IA003-SECRETARIAT-001
+- **Title:** Secretariat coordination for the independent IA-003 review
+- **Requested by:** Principal
+- **Accountable owner:** ES-01 — Executive Secretary
+- **Supervisor:** GM-01
+- **Continuity:** KM-01
+- **Priority:** P0 support to IA-003
+- **Status:** ASSIGNED — administrative preparation only; independent human reviewer not yet appointed.
+- **Objective:** Prepare and maintain the administrative package needed to obtain, record and track a competent independent human review of IA-003 and IA-01-authored records.
+- **Authorized scope:**
+  1. Prepare a reviewer brief identifying the review scope, files/evidence to inspect, known open issues and required outputs.
+  2. Prepare a reviewer competence and conflict-of-interest declaration template.
+  3. Prepare a findings/disposition template (ACCEPT / REVISE / HOLD, evidence, limitations, signatures/date).
+  4. Maintain a reviewer/action register once the Principal supplies the reviewer's identity and evidence.
+  5. Record meeting minutes and follow-up actions if review material is provided in-session.
+- **Explicit exclusions:** ES-01 must not select or invent a real person's identity, claim a human reviewer has been appointed, contact or hire anyone, send external messages, pay for services, certify reviewer competence, perform the independent review, change IA-003 conclusions, or close the IA-003 gate.
+- **Required inputs:** Current IA-003 report and evidence index; list of 28 changed common paths requiring reconciliation; Principal-provided reviewer identity/credentials and conflict declaration; actual review findings.
+- **Deliverables:** Reviewer briefing pack, declaration template, findings/disposition template, and updated action log with source evidence.
+- **Acceptance criteria:**
+  - All templates distinguish verified facts from pending items.
+  - Reviewer independence and competence are assessed by evidence, not job title alone.
+  - Reviewer identity, qualifications, scope, conflicts, findings and signed disposition are recorded only when supplied and verified.
+  - No external communication or commitment occurs without explicit Principal approval.
+  - IA-003 remains OPEN until independent review and other release conditions are actually evidenced.
+- **Dependencies:** Principal to provide/approve a competent independent human reviewer; IA-003 reconciliation and supporting evidence.
+- **Closeout rule:** ES-01 submits prepared artifacts and action log to GM-01; KM-01 records verified closeout. GM-01/PCH-01 retain decision authority.
