@@ -17,7 +17,7 @@
 | AO-002 | Standard task execution and quality gates | PM-01 | GM-01, IVV-01, IA-01 | P1 | VERIFIED — workflow documents read back; effectiveness challenge remains OPEN | Three subsequent controlled deliverables pass review gates; no assignment-as-review recurrence |
 | AO-003 | Free mobile office architecture assessment | DSA-01 | RA-01, PM-01 | P2 | BLOCKED — Principal's portfolio review-first gate | Portfolio review accepted before architecture expansion; zero-cost/privacy criteria maintained |
 | IA-003 | Review existing AI Office and FSSC V7 portfolio | IA-01 / KM-01 | PM-01, GM-01, DSA-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — all 36 review-eligible FSSC files received first-pass desk review; office-wide desk review findings recorded; independent human review waived for current phase by Principal risk acceptance; final cross-file reconciliation pending | Consolidated findings/CAPA, refreshed inventory, reconciled migration, GM-01 recovery recommendation and Principal report |
-| AO-CINE-001 | Apply cinematic-web training P01–P09 to AI-Office | DSA-01 | GM-01, PM-01, TR-01, KM-01, IVV-01, PCH-01 | P1 (after IA-003) | BLOCKED — implementation plan and task card created; IA-003 independent-review / Principal release gate remains open | IA-003 gates cleared; semantic dashboard shell implemented; RTL/accessibility/regression/real-device tests passed; IVV review and GM-01 acceptance; Principal release decision |
+| AO-CINE-001 | Apply cinematic-web training P01–P09 to AI-Office | DSA-01 | GM-01, PM-01, TR-01, KM-01, IVV-01, PCH-01 | P1 | IN PROGRESS — Principal waived external human review for current phase; controlled implementation may proceed after technical/privacy preflight | Semantic dashboard shell implemented; RTL/accessibility/regression tests passed; internal IVV/GM checks recorded as non-independent; Principal approval still required for merge/deploy/public release |
 
 ## Current blockers / controls
 - Site legal name, exact certification scope, food-chain subcategory, product/process list, shifts/lines, and site records are not verified.
@@ -26,7 +26,7 @@
 - Do not upload confidential plant records unless the user has authorization and sensitive details are redacted.
 
 ## Next actions — review-first priority
-1. IA-01/KM-01 finish IA-003 evidence reconciliation and document review limitations; obtain independent human review for IA-01-authored review records.
+1. ES-01 administers the Principal-approved interim delegation; IA-01/KM-01 finish IA-003 evidence reconciliation and label all same-session checks INTERNAL SELF-REVIEW — NOT INDEPENDENT.
 2. PM-01/GM-01 reconcile work packages, document register, task statuses and migration dependencies.
 3. DSA-01/OP-01/FS-01/RA-01/IVV-01 resolve only confirmed portfolio findings; do not expand a subsystem.
 4. GM-01 submit one consolidated ACCEPT / REVISE / HOLD recommendation with evidence and unresolved risks.
@@ -271,13 +271,13 @@ Verified repository artifacts:
 
 ## IA-003 portfolio review result — 2026-12-18
 
-**First-pass desk review:** 75/76 target files reviewed. FSSC: 36/36 review-eligible files; office/dashboard/governance: 39/39. IA-003 itself is excluded from self-review and requires an independent human reviewer. This is a sequential virtual-role desk review, not a human audit or independent certification review.
+**First-pass desk review:** 75/76 target files reviewed. FSSC: 36/36 review-eligible files; office/dashboard/governance: 39/39. IA-003 itself is excluded from self-review. Principal decision PD-2026-12-23-01 waives independent human review for the current phase; the resulting assurance limitation must remain explicit. This is a sequential virtual-role desk review, not a human audit or independent certification review.
 
 **Management corrections read-back verified:** document register now distinguishes 10 planned/not-created records from 27 existing files and maps all existing paths; Operating Board active-work table corrected; knowledge folder map aligned to the actual repository; migration record updated with source/target parity and privacy exclusions; public laboratory plan sanitized; upstream star snapshots refreshed.
 
 **Migration:** Ai-office 76 files; Office-ai 65; 60 shared paths (32 identical, 28 different); 5 source-only and 16 target-only. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
 
-**Open release gates:** independent human review of IA-003/IA-01-authored records; semantic reconciliation of 28 changed common paths; full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
+**Open release gates:** semantic reconciliation of 33 changed common paths (12 preliminary desk comparisons complete; 21 remain); full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. Independent human review is waived for the current phase under PD-2026-12-23-01; do not claim independent assurance. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
 
 
 ## Cinematic training transfer — AO-CINE-001 — 2026-12-23
@@ -296,7 +296,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Prepare the reviewer briefing pack, competence/conflict declaration template, findings/disposition template and action log.
 - Track reviewer identity and evidence only after the Principal supplies them.
 - No external contact, hiring, payment, independent audit, competence certification or gate closure is authorized.
-- **IA-003 remains OPEN** until a competent independent human review and all other required release evidence are actually completed.
+- **IA-003 remains OPEN** until remaining reconciliation, security/privacy evidence, required tests and management disposition are completed. Independent human review is waived for the current phase by PD-2026-12-23-01; same-session checks are not independent.
 - Task card: `tasks/ES-IA003-SECRETARIAT-001.md`.
 
 
@@ -307,7 +307,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Updated ES-01 role charter with executive briefings, meeting lifecycle, decision/action registers, correspondence drafts, document control, research support and daily/weekly executive review.
 - Source benchmarking used public MIT-licensed administrative skill references; only generic workflows were adapted. No third-party source package or connector-dependent automation was installed.
 - No Gmail/calendar permission, external messaging, paid service or background scheduler was added.
-- IA-003 independent human review remains OPEN; ES-01 assignment is administrative support only.
+- IA-003 external human review is waived for the current phase by Principal decision PD-2026-12-23-01; ES-01 holds bounded operational delegation, not independent audit authority.
 
 
 ## ES-01 practical competency test — 2026-12-23
@@ -332,7 +332,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - A controlled register now records all 33 changed paths and current blob SHAs: `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md`.
 - Preliminary content comparison completed for 12 governance/role/workflow paths; findings and dispositions are recorded in `MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md`. These are desk-review notes only, not independent approval or final reconciliation. 21 changed paths remain to be substantively compared.
 - IA-003 remains OPEN. Independent human review, full security scan, physical/browser checks, AO-002 effectiveness sampling and final GM-01 / Principal disposition remain outstanding.
-- Implementation remains HOLD. No application code, merge, deployment, permissions or public settings changed.
+- Controlled incremental implementation is authorized on the current working branch after technical/privacy preflight. No merge to main, deployment, public release, permission change or spending is authorized.
 
 
 ## ES-IA003-SECRETARIAT-001 closeout — 2026-12-23
