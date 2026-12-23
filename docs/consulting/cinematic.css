@@ -139,3 +139,40 @@ button:hover{filter:brightness(1.08)}
 .scope-cascade-note{margin:8px 0 0;padding:9px 12px;border-inline-start:3px solid #79d7b5;border-radius:8px;background:#102b2b;color:#c2d4ce;font-size:12px}
 
 .process-question-meta,.process-question-evidence{display:block;margin-top:5px;color:#91cdb7;font-size:11px;line-height:1.6}.process-question-evidence{color:#d8bd8d}
+
+/* Dark industrial surfaces: remove residual light cards from the original light theme */
+.picker-option,.module-option,.empty-state,.score-panel,.section-tabs button,.question-list>*,.requirement-card,.doc-grid>*,.doc-workspace,.doc-preview,.import-preview,.report-preview,.file-label,.capa-advice-item,.audit-row{
+ background:linear-gradient(145deg,#10272e,#0d2229)!important;border-color:#29484c!important;color:var(--ink-2)!important
+}
+.picker-option:has(input:checked),.module-option:has(input:checked){
+ background:linear-gradient(145deg,#173c37,#12312e)!important;border-color:#63b99a!important;color:#e2f8ed!important
+}
+.module-option b,.question h4,.requirement-card h3,.doc-grid h4{color:var(--ink)!important}
+.module-option small,.picker-footer,.source-note,.muted{color:var(--muted)!important}
+.empty-state{background:#10272e!important;color:var(--muted)!important}
+.score-panel{background:#10272e!important}
+.section-tabs button.active{background:#17433c!important;border-color:#70cba8!important;color:#c9f5df!important}
+.doc-preview{background:#0a1c22!important}
+.requirement-local-tag,.requirement-badge{background:#183b36!important;border-color:#42695c!important;color:#c4edda!important}
+.requirement-blockers,.requirement-form-note,.capa-advisor-warning{background:#332a1d!important;border-color:#70562f!important;color:#f1d8ad!important}
+.fssc-bos-alert{background:#332a1d!important;border-color:#70562f!important;color:#f1d8ad!important}
+.industry-scope-note{background:#102e2c!important;border-color:#3e6a5d!important;color:#d2e9df!important}
+.fssc-clause{background:linear-gradient(145deg,#10282f,#0d2229)!important;border-color:#29484c!important;color:var(--ink-2)!important}
+.fssc-clause h4,.fssc-clause strong{color:var(--ink)!important}
+.fssc-question-reference{background:#102b2b!important;border-color:#365b54!important;color:var(--ink-2)!important}
+.fssc-question-reference label{color:var(--ink-2)!important}
+.fssc-index-search input{background:#081a20!important;color:var(--ink)!important;border-color:#36565b!important}
+.capa-advice-item{background:#10272e!important}
+.capa-advice-item strong,.capa-advice-item b{color:var(--ink)!important}
+@media(max-width:700px){
+ .topbar{min-height:62px;padding:7px 10px;gap:7px}
+ .brand{min-width:0;gap:7px;flex:1 1 auto}
+ .brandmark{width:32px;height:32px;flex:0 0 32px}
+ .brand .eyebrow{font-size:7px;letter-spacing:.8px;white-space:nowrap}
+ .brand h1{font-size:12px;line-height:1.2;white-space:nowrap}
+ .brand p{display:none}
+ .top-actions{flex:0 0 auto;gap:4px}
+ .save-state,.pill{font-size:8px;padding:4px 6px;white-space:nowrap}
+ .icon-btn{width:30px;height:30px;font-size:15px}
+ .sidebar{top:62px}
+}
