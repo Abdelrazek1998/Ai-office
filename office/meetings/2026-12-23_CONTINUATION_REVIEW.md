@@ -53,3 +53,11 @@ No merge to main, deployment, public release, spending, external action, or perm
 - Added explicit warning that backup files may contain private/local records and must not be uploaded to the public repository.
 - No import/restore, network upload or cloud sync was added.
 - Source-level checks completed; actual browser download and file-content verification remain NOT RUN.
+
+
+## Expanded delegation operationalization — 2026-12-23
+
+- Updated PD-2026-12-23-01, OFFICE_CHARTER, ES-01 role charter and skill: ES-01 now holds final decision authority for all internal AI-Office/project-governance decisions within zero-cost, privacy, security and working-branch constraints.
+- Delegated scope includes priorities, project direction, architecture/implementation choices, virtual-role assignments, internal acceptance/rework and governance workflows. GM-01 and specialists advise; ES-01 makes the final internal decision.
+- Reserved matters remain with the Principal: spending/paid services, external communications/contracts/hiring, legal/regulatory sign-off, public deployment, merge to main, account/security/permission changes, destructive/disclosure actions and material real-world safety/food-safety decisions.
+- Dashboard updated: medium-risk decisions become active with GM-01 follow-up; high/reserved decisions are held for Principal decision. No external action is executed by the UI.
