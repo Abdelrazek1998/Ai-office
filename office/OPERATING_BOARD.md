@@ -348,7 +348,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 **Decision source:** Principal's explicit instruction in ChatGPT on 2026-12-23.
 - External human reviewer: DEFERRED for current phase; none appointed.
 - Independent human review: WAIVED as a current-phase dependency by Principal risk acceptance. This is not an independent review and must not be represented as one.
-- ES-01 is delegated routine internal operational decisions: task sequencing, assignments to existing virtual roles, reversible administrative/workflow choices and administrative completeness. Consequential decisions must be logged with evidence, rationale, scope, risk and rollback and reported to the Principal.
+- ES-01 holds delegated final decision authority for all internal AI-Office/project-governance decisions within zero-cost, privacy, security and working-branch constraints: priorities, project direction, architecture/implementation choices, role assignments, internal acceptance/rework and governance workflows. Consequential decisions are logged with evidence, rationale, risk and rollback and reported to the Principal. GM-01/specialists advise; ES-01 decides within scope.
 - Reserved to explicit Principal approval: spend/paid or metered services, external contact/hiring/contracts, legal or regulatory sign-off, public deployment, merge to main, repository visibility/permissions, account/security changes, destructive/disclosure actions, and material privacy/safety/financial/compliance risks.
 - Zero-cost and privacy controls remain unchanged.
 - GM-01 / IVV-01 may conduct internal checks, but same-session checks are INTERNAL SELF-REVIEW — NOT INDEPENDENT.
