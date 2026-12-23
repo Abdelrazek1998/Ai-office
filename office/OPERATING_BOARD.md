@@ -352,15 +352,15 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Reserved to explicit Principal approval: spend/paid or metered services, external contact/hiring/contracts, legal or regulatory sign-off, public deployment, merge to main, repository visibility/permissions, account/security changes, destructive/disclosure actions, and material privacy/safety/financial/compliance risks.
 - Zero-cost and privacy controls remain unchanged.
 - GM-01 / IVV-01 may conduct internal checks, but same-session checks are INTERNAL SELF-REVIEW — NOT INDEPENDENT.
-- IA-003 remains OPEN pending remaining migration reconciliation, security/privacy evidence, tests and management disposition. The waiver does not close the task.
-- AO-CINE-001 may resume controlled incremental implementation after applicable technical/privacy gates are checked; no merge, main, deployment, public release or spending is authorized.
+- IA-003 remains OPEN pending remaining evidence, migration reconciliation, security/privacy checks and tests, followed by GM-01 recommendation and ES-01 delegated final internal disposition. The waiver does not close the task.
+- AO-CINE-001 controlled incremental implementation is IN PROGRESS on the working branch; browser/runtime/accessibility/RTL/device tests remain pending. No merge, main, deployment, public release or spending is authorized.
 - Decision record: office/decisions/PD-2026-12-23-01_INTERIM_DELEGATION_AND_REVIEW_WAIVER.md.
 
 
 ## ES-DEC-001 — Delegated Decision Center implementation
 - **Status:** IMPLEMENTED ON WORKING BRANCH; browser/runtime verification pending.
 - Added Arabic-first delegated-authority and reserved-approval panels to docs/index.html.
-- Added local-only decision register to docs/app.js under office_ai_decisions_v1. Low-risk entries are active; medium-risk entries await GM-01 review. A local reversal control and user-triggered JSON backup export for all local collections are provided.
+- Added local-only decision register to docs/app.js under office_ai_decisions_v1. Low-risk entries are active; medium-risk entries are active with GM-01 follow-up; high/reserved entries are held for Principal decision. A local reversal control and user-triggered JSON backup export for all local collections are provided.
 - Added responsive styles to docs/styles.css.
 - This does not create backend sync, background agents, external actions or real-world authority.
 - No main merge, deployment, public release, spend or permissions change.
