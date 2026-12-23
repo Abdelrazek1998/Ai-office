@@ -2,7 +2,7 @@
 (()=>{"use strict";
  const host=document.querySelector(".hero-art");if(!host)return;
  const canvas=document.createElement("canvas");canvas.className="fieldnotes-webgl";canvas.setAttribute("aria-hidden","true");canvas.width=960;canvas.height=620;host.prepend(canvas);
- const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power"});
+ const gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"low-power",preserveDrawingBuffer:true});
  if(!gl){canvas.remove();return}
  const vertex=`
  attribute vec3 aPosition; attribute vec3 aNormal; attribute vec3 aColor;
@@ -60,8 +60,8 @@
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let frame=0,last=-1,visible=true;
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!reduce&&!frame)frame=requestAnimationFrame(draw)});observer.observe(host);
  function resize(){const r=host.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
- function draw(now=0){frame=0;if(!visible)return;if(reduce&&last)return;if(now-last<30&&!reduce){frame=requestAnimationFrame(draw);return}last=now;resize();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- const aspect=canvas.width/canvas.height;gl.uniformMatrix4fv(uProjection,false,perspective(.72,aspect,.1,100));gl.uniformMatrix4fv(uView,false,lookAt([7.4,5.4,9.6],[0,0,0],[0,1,0]));const t=reduce?0:now*.00018;gl.uniformMatrix4fv(uModel,false,model(Math.sin(t)*.12-.13,.05+Math.sin(t*.7)*.025));gl.drawArrays(gl.TRIANGLES,0,data.length/9);if(!reduce)frame=requestAnimationFrame(draw)}
+ function draw(now=0){frame=0;if(reduce&&last>=0)return;if(now-last<30&&!reduce){frame=requestAnimationFrame(draw);return}last=now;resize();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ const aspect=canvas.width/canvas.height;gl.uniformMatrix4fv(uProjection,false,perspective(.72,aspect,.1,100));gl.uniformMatrix4fv(uView,false,lookAt([7.4,5.4,9.6],[0,0,0],[0,1,0]));const t=reduce?0:now*.00018;gl.uniformMatrix4fv(uModel,false,model(Math.sin(t)*.12-.13,.05+Math.sin(t*.7)*.025));gl.drawArrays(gl.TRIANGLES,0,data.length/9);if(!reduce&&visible)frame=requestAnimationFrame(draw)}
  const svg=host.querySelector(".factory-art");if(svg)svg.hidden=true;canvas.dataset.renderer="webgl";canvas.setAttribute("aria-label","مشهد ثلاثي الأبعاد لمصنع غذائي وخط إنتاج");
  if(reduce)draw(0);else frame=requestAnimationFrame(draw);
  addEventListener("resize",resize,{passive:true});
