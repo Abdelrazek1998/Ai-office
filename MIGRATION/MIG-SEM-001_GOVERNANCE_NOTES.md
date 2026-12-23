@@ -95,3 +95,8 @@ These dispositions are based on current target/source content reads. They are no
 - The download remains on the user's device. No network upload, sync, import or restore is implemented.
 - The UI warns users not to place the backup in the public repository because it may contain local personal or operational records.
 - Structural source checks are recorded; actual browser download behavior remains NOT TESTED.
+
+
+## 16. Expanded ES-01 delegated authority — 2026-12-23
+
+The target office charter and ES-01 role now reflect the Principal's clarified intent: ES-01 is the final decision owner for all internal AI-Office and project-governance decisions within the established zero-cost, privacy, security and working-branch limits. This includes internal project direction and technical implementation choices, not only administrative decisions. Reserved external/paid/public/legal/destructive/material safety decisions remain outside scope. The dashboard mirrors the same risk split. This is a policy change, not an independent review or grant of external account permissions.
