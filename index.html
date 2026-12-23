@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07151a"><meta name="description" content="FOOD SAFETY ATLAS — مساحة عمل عربية لإدارة تدقيق سلامة الغذاء والأدلة وCAPA والوثائق محليًا.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="design-system/tokens.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="cinematic.css">
+<title>FIELDNOTES | استوديو سلامة الغذاء</title>
+</head>
+<body>
+<!-- FIELDNOTES offline WebGL scene is initialized by cinematic-scene.js. -->
+<header class="topbar">
+ <div class="brand"><div class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 3.5 24.2 15.8 36.5 20 24.2 24.2 20 36.5 15.8 24.2 3.5 20 15.8 15.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m20 10.5 2.8 6.7 6.7 2.8-6.7 2.8-2.8 6.7-2.8-6.7-6.7-2.8 6.7-2.8Z" fill="currentColor"/><circle cx="20" cy="20" r="2.2" fill="#2456d7"/></svg></div><div><span class="eyebrow">FIELDNOTES / FOOD SAFETY INTELLIGENCE</span><h1>FIELDNOTES — استوديو سلامة الغذاء</h1><p>المكتب الاستشاري للجودة وسلامة الغذاء • يعمل محليًا</p></div></div>
+ <div class="top-actions"><span id="save-state" class="save-state" aria-live="polite">حفظ محلي</span><span id="offline-state" class="pill">وضع محلي</span><button class="icon-btn" id="backup-btn" title="نسخة احتياطية">↥</button></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <button class="nav active" data-page="home"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg><span>الرئيسية</span></button>
+ <button class="nav" data-page="setup"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>مراجعة جديدة</span></button>
+ <button class="nav" data-page="audit"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>التدقيق الحالي</span></button>
+ <button class="nav" data-page="nc"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c6-4 8 4 14 0v10c-6 4-8-4-14 0"/></svg><span>عدم المطابقة و CAPA</span></button>
+ <button class="nav" data-page="library"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h8M8 17h8"/></svg><span>مكتبة الوثائق</span></button>
+ <button class="nav" data-page="reports"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg><span>التقارير والنسخ</span></button>
+ <div class="side-note"><b>إصدار أولي 0.1</b><small>البيانات محفوظة على هذا الجهاز فقط. صدّر نسخة احتياطية بانتظام.</small></div>
+</aside>
+<main>
+<section id="global-filter" class="global-filter" aria-label="الفلاتر الموحدة">
+ <div class="global-filter-head"><div><span class="eyebrow">WORKSPACE FILTERS</span><h2>تصفية مساحة العمل</h2><p>الفلاتر المترابطة تؤثر في المراجعات وحالات عدم المطابقة؛ والبحث يشمل مكتبة الوثائق.</p></div><div class="filter-head-actions"><div class="filter-live-count" id="global-filter-count">جارٍ تجهيز البيانات…</div><button type="button" class="filter-toggle" id="gf-toggle" aria-expanded="true" aria-controls="global-filter-controls">إظهار الفلاتر</button></div></div>
+ <div class="global-filter-controls" id="global-filter-controls"><div class="global-filter-grid">
+  <label class="filter-search">بحث شامل<input id="gf-search" type="search" placeholder="اسم المنشأة، المرجع، المنتج، العملية، الحالة…"></label>
+  <label>النشاط / الصناعة<select id="gf-industry"><option value="">كل الأنشطة</option></select></label>
+  <label>القسم / مجال المراجعة<select id="gf-section"><option value="">كل الأقسام</option></select></label>
+  <label>المنتج<select id="gf-product"><option value="">كل المنتجات</option></select></label>
+  <label>العملية / الخط<select id="gf-process"><option value="">كل العمليات والخطوط</option></select></label>
+  <label>حالة البنود<select id="gf-status"><option value="">كل الحالات</option><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></label>
+  <label>من تاريخ<input id="gf-from" type="date"></label>
+  <label>إلى تاريخ<input id="gf-to" type="date"></label>
+ </div>
+ <div class="global-filter-actions"><button type="button" class="secondary" id="gf-reset">إعادة ضبط</button><button type="button" class="secondary" id="gf-save">حفظ الفلاتر</button><button type="button" class="secondary" id="gf-share">نسخ معايير الفلترة</button><span id="gf-feedback" role="status" aria-live="polite"></span></div></div>
+</section>
+<section class="page active" id="page-home">
+ <div class="hero hero-pro"><div class="hero-copy"><span class="eyebrow">FOOD SAFETY INTELLIGENCE</span><h2>من أرض المصنع إلى قرار موثّق.</h2><p>مساحة عمل واحدة لتقييم المخاطر، تنفيذ التدقيق، وإدارة الإجراءات التصحيحية بأدلة قابلة للتتبع.</p><div class="hero-actions"><button class="primary" data-goto="setup">ابدأ مراجعة جديدة <span>←</span></button><span class="hero-proof"><i></i> يعمل محليًا • دون اشتراك</span></div></div><div class="hero-art" aria-label="رسم توضيحي لمصنع غذائي ذكي"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><svg viewBox="0 0 430 260" role="img" aria-label="خط إنتاج غذائي ومؤشرات جودة" class="factory-art"><defs><linearGradient id="fac" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e5fff5"/><stop offset="1" stop-color="#6bb9a8"/></linearGradient><linearGradient id="roof" x1="0" x2="1"><stop stop-color="#c9eee2"/><stop offset="1" stop-color="#79bfae"/></linearGradient></defs><ellipse cx="218" cy="220" rx="180" ry="20" fill="#071e28" opacity=".18"/><path d="M65 108 212 35l155 75v102H65Z" fill="url(#fac)" stroke="#d7fff0" stroke-width="2"/><path d="m65 108 147-73 155 75-151 76Z" fill="url(#roof)" stroke="#e6fff5" stroke-width="2"/><path d="m212 35 0 151M65 108v104l147-26V35M367 110v99l-155-23" fill="none" stroke="#3d8d7c" stroke-width="2" opacity=".55"/><path d="m94 112 118-58 122 59-119 59Z" fill="#effff8" opacity=".52"/><g fill="#285f5a"><rect x="99" y="126" width="38" height="55" rx="3"/><rect x="151" y="105" width="40" height="65" rx="3"/><rect x="230" y="110" width="35" height="62" rx="3"/><rect x="278" y="130" width="31" height="53" rx="3"/></g><g fill="#a7e0ce"><rect x="105" y="132" width="26" height="17"/><rect x="157" y="112" width="28" height="20"/><rect x="236" y="117" width="23" height="17"/><rect x="283" y="136" width="21" height="15"/></g><path d="M82 194h262" stroke="#d4fff1" stroke-width="8" stroke-linecap="round"/><path d="M91 194h247" stroke="#347d72" stroke-width="2" stroke-dasharray="8 7"/><g fill="#f6c66e" stroke="#fff4d8" stroke-width="2"><rect x="118" y="181" width="20" height="12" rx="3"/><rect x="173" y="172" width="20" height="12" rx="3"/><rect x="234" y="177" width="20" height="12" rx="3"/><rect x="290" y="181" width="20" height="12" rx="3"/></g><g><circle cx="339" cy="62" r="27" fill="#f2fff9" stroke="#8dd1bd" stroke-width="2"/><path d="m327 62 8 8 16-19" fill="none" stroke="#17796b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="62" r="18" fill="#f2fff9" stroke="#8dd1bd" stroke-width="2"/><path d="M66 62h16M74 54v16" stroke="#17796b" stroke-width="3" stroke-linecap="round"/></g></svg><div class="factory-hotspots" aria-label="مناطق توضيحية في خط الإنتاج"><button type="button" class="factory-hotspot hotspot-receive" data-factory-zone="receive" aria-pressed="false" aria-label="عرض ملاحظة منطقة الاستلام">استلام</button><button type="button" class="factory-hotspot hotspot-process" data-factory-zone="process" aria-pressed="false" aria-label="عرض ملاحظة منطقة المعالجة">معالجة</button><button type="button" class="factory-hotspot hotspot-pack" data-factory-zone="pack" aria-pressed="false" aria-label="عرض ملاحظة منطقة التعبئة">تعبئة</button></div><div id="factory-tip" class="factory-tip" role="status" aria-live="polite" hidden></div><div class="factory-caption">رسم تعليمي عام — لا يمثل تخطيط مصنعك الفعلي</div><div class="floating-chip chip-a"><b>CCP</b><span>نقطة تحكم حرجة</span></div><div class="floating-chip chip-b"><b>✓</b><span>تتبع الأدلة</span></div></div></div>
+
+ <div class="stat-grid">
+  <article class="stat"><span>المراجعات</span><strong id="stat-audits">0</strong><small>محفوظة على الجهاز</small></article>
+  <article class="stat"><span>بنود تم تقييمها</span><strong id="stat-checked">0</strong><small>مطابقة أو غير مطابقة</small></article>
+  <article class="stat"><span>حالات مفتوحة</span><strong id="stat-open">0</strong><small>تحتاج متابعة</small></article>
+  <article class="stat"><span>وثائق المكتبة</span><strong id="stat-docs">0</strong><small>إجراءات وسجلات ونماذج</small></article>
+ </div>
+ <section class="insight-dashboard" aria-labelledby="insight-title">
+  <div class="insight-heading"><div><span class="eyebrow">LIVE QUALITY PICTURE</span><h3 id="insight-title">صورة الأداء والتغطية</h3><p>مؤشرات محسوبة من سجلات هذا الجهاز فقط، وتتغير مع تحديث المراجعات والحالات.</p></div><span class="insight-local">LOCAL DATA</span></div>
+  <div class="insight-grid">
+   <article class="insight-panel">
+    <div class="insight-panel-head"><div><span class="insight-kicker">AUDIT COVERAGE</span><h4>تغطية تقييم البنود</h4></div><strong id="insight-coverage-value">—</strong></div>
+    <div class="coverage-track" role="img" aria-label="نسبة البنود التي تم تقييمها"><i id="insight-coverage-bar"></i></div>
+    <div id="insight-status-bars" class="insight-status-bars"><p class="insight-empty">ستظهر المؤشرات بعد إنشاء مراجعة.</p></div>
+   </article>
+   <article class="insight-panel insight-panel-nc">
+    <div class="insight-panel-head"><div><span class="insight-kicker">CAPA PIPELINE</span><h4>مسار معالجة الحالات</h4></div><strong id="insight-nc-total">0</strong></div>
+    <div id="insight-nc-stages" class="insight-nc-stages"><p class="insight-empty">لا توجد حالات مسجلة حتى الآن.</p></div>
+   </article>
+  </div>
+ </section>
+ <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h3>آخر المراجعات</h3></div><button class="text-btn" data-goto="setup">+ مراجعة</button></div>
+ <div id="recent-audits" class="audit-list"></div>
+ <div class="command-center"><div class="command-heading"><div><span class="eyebrow">YOUR SPECIALIST TEAM</span><h3>فريق الخبرة المساند</h3><p>افتح أي دور لعرض نطاق مراجعته ومخرجاته داخل سير العمل.</p></div><span class="team-status"><i></i> أدوار مساندة داخل التطبيق</span></div><div class="team-grid"><details class="expert-card" open><summary><span class="avatar avatar-secretary"><i></i></span><span><b>السكرتير التنفيذي</b><small>تنظيم الملف والتقارير</small></span><span class="card-chevron">⌄</span></summary><p>يرتب بيانات المراجعة، يتابع اكتمال السجلات، ويجهز ملخصًا تنفيذيًا واضحًا.</p></details><details class="expert-card"><summary><span class="avatar avatar-auditor"><i></i></span><span><b>قائد التدقيق</b><small>الأدلة والتتبع المعياري</small></span><span class="card-chevron">⌄</span></summary><p>يراجع كفاية الدليل، ويربط النتيجة بالبند الأدق دون اختلاق أرقام أو متطلبات.</p></details><details class="expert-card"><summary><span class="avatar avatar-food"><i></i></span><span><b>خبير سلامة الغذاء</b><small>المخاطر وPRPs وHACCP</small></span><span class="card-chevron">⌄</span></summary><p>يساعد في تقييم مخاطر العمليات، نقاط التحكم، النظافة، الحساسية والتلوث التبادلي.</p></details><details class="expert-card"><summary><span class="avatar avatar-analyst"><i></i></span><span><b>محلل الجودة</b><small>الاتجاهات وCAPA</small></span><span class="card-chevron">⌄</span></summary><p>ينظم حالات عدم المطابقة، تحليل السبب الجذري، مؤشرات الأداء والتحقق من الفاعلية.</p></details></div><div class="team-footnote">الأدوار هنا وحدات مساعدة داخل التطبيق وليست موظفين مستقلين أو خدمات تعمل في الخلفية.</div></div>
+ <div class="notice"><b>حدود الاستخدام:</b> هذه أداة مساعدة للتقييم الداخلي. لا تصدر شهادة، ولا تستبدل النصوص المرخصة للمواصفات أو حكم المدقق المؤهل. قوائم الإصدار الأول أمثلة تشغيلية وليست قائمة تدقيق رسمية كاملة.</div>
+</section>
+<section class="page" id="page-setup">
+ <div class="page-title"><span class="eyebrow">NEW ASSESSMENT</span><h2>إعداد مراجعة جديدة</h2><p>أدخل بيانات التعريف الأربعة فقط، ثم اختر الصناعة والمنتجات والعمليات والمراجع من القوائم.</p></div>
+ <form id="setup-form" class="panel form-grid">
+  <div class="form-section-title full"><span>01</span><div><b>بيانات المنشأة</b><small>تعريف الجهة وموقع النشاط قبل تحديد نطاق التقييم.</small></div></div>
+  <label>اسمك<input id="contact-name" required placeholder="الاسم الكامل"></label>
+  <label>اسم الشركة<input id="org-name" required placeholder="اسم الشركة / المنشأة"></label>
+  <label>الدولة<input id="org-country" required placeholder="اختر/اكتب الدولة"></label>
+  <label>المدينة<input id="org-city" required placeholder="المدينة"></label>
+  <div class="form-section-title full"><span>02</span><div><b>تحديد النطاق التشغيلي</b><small>اختر النشاط والمنتجات والعمليات الموجودة فعليًا فقط.</small></div></div>
+  <label>الصناعة / نشاط سلسلة الغذاء<select id="industry" required>
+   <option value="">اختر من مكتبة الصناعات</option>
+   <option value="BIII">التداول الأولي للمنتجات النباتية (BIII)</option><option value="C0">الذبح والتحويل الأولي للحيوانات — فئة رئيسية (C0)</option><option value="C0-1">الأبقار والأغنام والماعز والخنازير والدواجن والحيوانات البرية (C0-1)</option><option value="C0-2">الأسماك والرخويات والقشريات (C0-2)</option><option value="CI">تصنيع المنتجات الحيوانية — فئة رئيسية (CI)</option><option value="CI-1">تصنيع اللحوم الحمراء والبيضاء (CI-1)</option><option value="CI-2">تصنيع الأسماك والرخويات والقشريات (CI-2)</option><option value="CI-3">تصنيع منتجات الألبان (CI-3)</option><option value="CI-4">تصنيع البيض ومنتجاته (CI-4)</option><option value="CII">تصنيع المنتجات النباتية سريعة التلف والعصائر الطازجة (CII)</option><option value="CIII">تصنيع الوجبات والمنتجات المختلطة سريعة التلف (CIII)</option><option value="CIV-1">أغذية معالجة حراريًا أو بالضغط (CIV-1)</option><option value="CIV-2">أغذية ومكونات مجففة ودقيق وتوابل (CIV-2)</option><option value="CIV-3">أغذية محفوظة وصلصات ومخللات (CIV-3)</option><option value="CIV-4">المنتجات المبثوقة والمخبوزات والحلويات (CIV-4) — السناكس اعتبارًا من 1 مايو 2027</option><option value="CIV-5">زيوت ودهون (CIV-5)</option><option value="CIV-6">مشروبات (CIV-6)</option><option value="D">الأعلاف وأغذية الحيوانات غير المنزلية (D)</option><option value="E">المطاعم والتموين وخدمات الطعام (E)</option><option value="FI">التجزئة والجملة والتجارة الإلكترونية مع تداول فعلي (FI)</option><option value="FII">الوساطة والتجارة دون تداول فعلي (FII)</option><option value="G">النقل والتخزين والخدمات اللوجستية (G)</option><option value="I">تصنيع مواد التعبئة والتغليف — فئة رئيسية (I)</option><option value="I-1">مواد تعبئة بلاستيكية صلبة ومرنة (I-1)</option><option value="I-2">مواد تعبئة ورقية وكرتونية (I-2)</option><option value="I-3">مواد تعبئة معدنية (I-3)</option><option value="I-4">مواد تعبئة زجاجية (I-4)</option><option value="I-5">مواد تعبئة أخرى: الخشب والفلين والخيوط والأشرطة والأحبار (I-5)</option><option value="K">إنتاج المواد الكيميائية والحيوية — فئة رئيسية (K)</option><option value="K-1">مساعدات المعالجة والإضافات والألوان والنكهات والغازات والفيتامينات (K-1)</option><option value="K-2">المزارع الحيوية والإنزيمات (K-2)</option><option value="SCOPE_REVIEW">نشاط يحتاج مراجعة نطاق / خارج التصنيف أعلاه</option>
+  </select></label>
+  <p class="industry-scope-note"><strong>تنبيه تصنيف أغذية الحيوانات:</strong> الفئة D تخص الأعلاف وأغذية الحيوانات غير المحتفظ بها في المنازل. أغذية الحيوانات الأليفة المنزلية تُصنّف ضمن فئات C بحسب طبيعة المنتج: CI للمنتجات الحيوانية القابلة للتلف، CII للنباتية القابلة للتلف، CIII للمختلطة القابلة للتلف، وCIV للمنتجات المستقرة في درجة حرارة الغرفة. لا تختَر D لمجرد أن المنتج مخصص للحيوان. المرجع: FSSC V7 Part 1، Table 1 و3.2–3.3.</p>
+  <div class="form-field"><span class="field-label">المنتجات</span><div class="multi-picker">
+   <label class="picker-search-label" for="products-search">ابحث في قائمة المنتجات<input id="products-search" type="search" placeholder="اكتب اسم المنتج..."></label>
+   <div id="products-picker" class="picker-options" aria-label="اختيار المنتجات"></div>
+   <div class="picker-footer"><span id="products-count">لم يتم اختيار منتجات</span><button type="button" class="text-btn" data-clear-picker="products">مسح الاختيار</button></div>
+   <div id="products-selected" class="selected-chips" aria-live="polite"></div>
+  </div>
+  <select id="products" multiple hidden aria-hidden="true" tabindex="-1">
+   <option>لحوم ودواجن</option><option>أسماك ومأكولات بحرية</option><option>ألبان ومنتجات ألبان</option><option>بيض ومنتجاته</option><option>فاكهة وخضروات</option><option>عصائر ومشروبات</option><option>حبوب ودقيق ونشويات</option><option>توابل ومكونات جافة</option><option>زيوت ودهون</option><option>مخبوزات وبسكويت</option><option>ويفر وكيك</option><option>شوكولاتة وحلويات</option><option>علكة</option><option>سناكس ومقرمشات</option><option>صلصات ومخللات</option><option>أغذية معلبة ومحفوظة</option><option>وجبات جاهزة</option><option>أغذية مجمدة</option><option>أعلاف وأغذية حيوانات</option><option>مواد تعبئة وتغليف</option><option>إضافات ومكونات غذائية</option><option>منتجات أخرى من المكتبة</option>
+  </select><small>اختَر منتجًا أو أكثر؛ ستظهر اختياراتك أسفل القائمة.</small></div>
+  <div class="form-field"><span class="field-label">العمليات / خطوط الإنتاج</span><div class="multi-picker">
+   <label class="picker-search-label" for="processes-search">ابحث في العمليات<input id="processes-search" type="search" placeholder="مثال: خبز، قلي، تعبئة..."></label>
+   <div id="processes-picker" class="picker-options" aria-label="اختيار العمليات"></div>
+   <div class="picker-footer"><span id="processes-count">لم يتم اختيار عمليات</span><button type="button" class="text-btn" data-clear-picker="processes">مسح الاختيار</button></div>
+   <div id="processes-selected" class="selected-chips" aria-live="polite"></div>
+  </div>
+  <select id="processes" multiple hidden aria-hidden="true" tabindex="-1">
+   <option>استلام وفحص الخامات</option><option>ذبح وتجهيز أولي</option><option>نزع الأحشاء</option><option>تخزين خامات</option><option>وزن وصرف</option><option>فرز وغسيل</option><option>طحن وغربلة</option><option>خلط وعجن</option><option>تخمير</option><option>طبخ وتسخين</option><option>بسترة وتعقيم</option><option>تبريد وتجميد</option><option>تجفيف</option><option>قلي</option><option>بثق</option><option>خبز</option><option>تشكيل وقولبة</option><option>عصر واستخلاص</option><option>معالجة المياه</option><option>تقديم / توزيع الوجبات</option><option>قص وتشطيب مواد التعبئة</option><option>تحبيب الأعلاف</option><option>تتبيل</option><option>طلاء بالشوكولاتة</option><option>حشو وكريمة</option><option>تقطيع</option><option>إعادة تشغيل Rework</option><option>كشف المعادن والأشعة السينية</option><option>تعبئة أولية وثانوية</option><option>ترميز وطباعة</option><option>تخزين منتج نهائي</option><option>تحميل وتوزيع</option><option>تنظيف وتغيير منتج/خط</option><option>مراجعة مستندات الموردين</option><option>تتبع المورد/العميل</option>
+  </select><small>اختر العمليات الموجودة فعليًا في المنشأة فقط.</small><p id="scope-cascade-note" class="scope-cascade-note" aria-live="polite">اختر النشاط أولًا لعرض المنتجات ذات الصلة.</p></div>
+  <div class="form-section-title full"><span>03</span><div><b>مرجعية المراجعة</b><small>حدد المرجع ونوع المراجعة وتاريخها.</small></div></div>
+  <label>المواصفة / المرجع<select id="standard"><option>FSSC 22000 V7</option><option>ISO 22000:2018</option><option>HACCP</option><option>BRCGS</option><option>ISO 9001:2015</option><option>GMP / PRPs</option><option>متطلبات عميل / تشريعات</option><option>مراجعة مدمجة متعددة المراجع</option></select></label>
+  <label>نطاق برامج المتطلبات الأولية PRPs<select id="prp-profile"><option value="foodManufacturing">تصنيع الأغذية (ISO 22002-100 + ISO 22002-1)</option><option value="packagingManufacturing">تصنيع مواد التعبئة (ISO 22002-100 + ISO 22002-4)</option><option value="transportStorage">النقل والتخزين (ISO 22002-100 + ISO 22002-5)</option><option value="catering">خدمات تقديم الطعام (ISO 22002-100 + ISO 22002-2)</option><option value="animalFeed">الأعلاف (ISO 22002-100 + ISO 22002-6)</option><option value="wholesaleRetail">الجملة والتجزئة (ISO 22002-100 + ISO 22002-7)</option><option value="tradingNoPhysicalHandling">الوساطة والتجارة دون تداول فعلي (لا يوجد جزء PRP قطاعي في FSSC V7)</option><option value="farmingLegacy">الزراعة (ISO/TS 22002-3:2011؛ تحقق من انطباقه)</option></select><small id="prp-profile-note">في FSSC V7 يتم اشتقاق المرجع القطاعي تلقائيًا من فئة النشاط وفق الجدول الرسمي.</small></label>
+  <label>نوع المراجعة<select id="audit-type"><option value="internal">مراجعة داخلية / فجوات</option><option value="cert">محاكاة تدقيق تصديق</option><option value="supplier">تقييم مورد</option><option value="diagnostic">تشخيص استشاري</option></select></label>
+  <label>تاريخ المراجعة<input type="date" id="audit-date" required></label>
+  <div class="form-section-title full"><span>04</span><div><b>خطة التغطية</b><small>حدد الموضوعات التي ستدخل ضمن المراجعة الحالية.</small></div></div>
+  <div class="full"><div class="section-head"><div><h3>اختر أقسام المراجعة</h3><small>يمكنك اختيار قسم واحد أو عدة أقسام، ولا يلزم تنفيذها بالترتيب.</small></div><button type="button" class="text-btn" id="toggle-all">تحديد الكل</button></div><div id="module-picker" class="module-grid"></div></div>
+  <div class="full form-actions"><button class="primary" type="submit">إنشاء المراجعة وفتحها</button></div>
+ </form>
+ <p class="source-note">تُربط نتائج التدقيق بالبند الأكثر تحديدًا من المرجع وإصداره، مع تسجيل البنود التابعة والمراجع المتداخلة عند انطباقها. لا يُعتمد رقم بند غير متحقق منه في النسخة المرجعية.</p>
+</section>
+<section class="page" id="page-audit">
+ <div class="page-title"><span class="eyebrow">AUDIT EXECUTION</span><h2>تنفيذ المراجعة</h2><p id="audit-meta">لا توجد مراجعة محددة. أنشئ مراجعة أولًا.</p></div>
+ <div id="audit-empty" class="empty-state">اختر مراجعة من الصفحة الرئيسية أو أنشئ مراجعة جديدة.</div>
+ <div id="audit-work" hidden>
+  <div class="score-panel panel"><div><small>نسبة المطابقة بين البنود المقيمة</small><strong id="audit-score">—</strong><span id="score-caption">لا توجد بنود مقيمة بعد</span></div><div class="score-track"><i id="score-bar"></i></div><div class="score-stats" id="score-stats"></div><p class="score-disclaimer">مؤشر داخلي للبنود ذات نتيجة مطابقة أو غير مطابقة فقط؛ لا يمثل قرار اجتياز أو شهادة مطابقة.</p></div>
+  <section id="fssc-v7-index" class="panel fssc-v7-index" hidden>
+   <div class="fssc-index-head"><div><span class="eyebrow">FSSC 22000 VERSION 7</span><h3>فهرس المتطلبات الإضافية – Part 2 / 2.5</h3><p>أرقام البنود وتفريعاتها مستخرجة من مخطط FSSC V7.0 مايو 2026. هذا فهرس مساعد وليس بديلًا عن النص الرسمي أو قرارات BoS ومقالات التفسير السارية.</p></div><div class="fssc-index-links"><a href="https://www.fssc.com/wp-content/uploads/2026/04/FSSC-22000-Scheme-Version-7.pdf" target="_blank" rel="noopener">فتح نص المخطط الكامل V7</a><a href="https://www.fssc.com/wp-content/uploads/2026/04/BoS-list-FSSC-22000-V7_December-2026.pdf" target="_blank" rel="noopener">قرارات BoS — ديسمبر 2026</a><a href="https://www.fssc.com/fssc-22000/scheme-documents/" target="_blank" rel="noopener">مكتبة الوثائق الرسمية</a></div></div>
+   <p class="fssc-bos-alert"><strong>تحديث BoS — ديسمبر 2026:</strong> صدرت قرارات إلزامية جديدة، تاريخ نفاذها 1 مايو 2027. تشمل تحديث وصف CI-1 ليشمل المنتجات المشتقة من الحشرات، وتحديث CIV-4 ليشمل السناكس، وتوضيح متى يلزم إدراج FI لأنشطة الجملة بالموقع الرئيسي وشروط الاستثناء، وإضافة مواد التعبئة النشطة والذكية إلى نطاق مواد التلامس المباشر. راجع القرار وشروط الانطباق قبل اعتماد النطاق.</p>
+   <label class="fssc-index-search">ابحث داخل متطلبات المخطط<input id="fssc-clause-search" type="search" placeholder="رقم البند أو العنوان أو المرجع المتداخل..."></label>
+   <div id="fssc-v7-clauses" class="fssc-clause-grid"></div>
+  </section>
+  <section id="applicable-standards" class="panel applicable-standards" hidden aria-live="polite"><div class="fssc-index-head"><div><span class="eyebrow">APPLICABLE STANDARD STACK</span><h3>خريطة المراجع المنطبقة على النشاط</h3><p>توضح سبب إدراج كل مرجع وعلاقته بفئة النشاط. لا تعني أن جميع بنوده تنطبق تلقائيًا على كل موقع.</p></div></div><div id="applicable-standard-cards" class="applicable-standard-grid"></div></section>
+  <div class="audit-filters panel" aria-label="فلاتر نتائج التفتيش"><label>نتيجة التفتيش<select id="audit-filter-status"><option value="">كل النتائج</option><option value="pending">لم يتم الفحص</option><option value="yes">مطابق</option><option value="no">غير مطابق</option><option value="na">لا ينطبق</option></select></label><label>المرجع<select id="audit-filter-reference"><option value="">كل المراجع</option><option value="iso22000">ISO 22000:2018</option><option value="fssc7">FSSC 22000 V7</option><option value="prp100">ISO 22002-100:2025</option><option value="prp1">ISO 22002-1:2025</option><option value="prp2">ISO 22002-2:2025</option><option value="prp4">ISO 22002-4:2025</option><option value="prp5">ISO 22002-5:2025</option><option value="prp6">ISO 22002-6:2025</option><option value="prp7">ISO 22002-7:2025</option></select></label><label>حالة التحقق المرجعي<select id="audit-filter-verification"><option value="">كل الحالات</option><option value="needs-review">يحتاج مراجعة مرجعية</option><option value="verified">تم التحقق</option></select></label><button type="button" id="audit-filter-reset" class="secondary">مسح الفلاتر</button></div>
+  <div id="section-tabs" class="section-tabs"></div>
+  <section id="audit-draft-reference-panel" class="panel audit-draft-reference-panel" hidden aria-labelledby="audit-draft-reference-heading"><h3 id="audit-draft-reference-heading">مراجع المتطلبات المرتبطة — مسودات فقط</h3><div id="audit-draft-references"></div><p class="doc-editor-note">المراجع أدناه لا تؤثر على نتائج الأسئلة أو نسبة المطابقة، ولا تعد معايير تفتيش معتمدة.</p></section>
+  <div id="question-list" class="question-list"></div>
+ </div>
+</section>
+<section class="page" id="page-nc">
+ <div class="page-title"><span class="eyebrow">NONCONFORMITY & CAPA</span><h2>حالات عدم المطابقة والإجراءات التصحيحية</h2><p>سجل الدليل، قيّم الحالة، ثم أنشئ خطة معالجة وربطًا بالوثائق المناسبة.</p></div>
+ <form id="nc-form" class="panel form-grid">
+  <input id="nc-edit-id" type="hidden">
+  <div class="nc-form-head full"><h3 id="nc-form-title">تسجيل حالة عدم مطابقة جديدة</h3><button type="button" id="nc-cancel-edit" class="text-btn" hidden>إلغاء التعديل</button></div>
+  <label>المنشأة / المراجعة<select id="nc-audit"></select></label>
+  <label>البند / المرجع الأساسي<input id="nc-clause" placeholder="مثال: ISO 22000:2018 – 8.7.2"></label>
+  <label>السؤال / المتطلب المرتبط<select id="nc-question"><option value="">اختر بندًا من المراجعة (اختياري)</option></select></label>
+  <label class="full">المتطلبات التابعة أو المراجع المتداخلة<input id="nc-related" placeholder="أرقام البنود التابعة أو مرجع PRP/FSSC ذي الصلة"></label>
+  <label class="full">وصف عدم المطابقة والدليل الموضوعي<textarea id="nc-description" required rows="3" placeholder="صف ما تمت ملاحظته، المكان، العينة، التاريخ، والسجل أو الدليل..."></textarea></label>
+  <div class="full capa-advisor-panel"><div class="capa-advisor-head"><div><b>مساعد تحليل السبب وخطة CAPA</b><small>اقتراحات مبنية على نوع الحالة؛ لا تعتمد سببًا جذريًا دون دليل.</small></div><button type="button" id="nc-advisor-run" class="secondary">حلّل الحالة واقترح خطة</button></div><div id="nc-advisor" class="capa-advisor-results" hidden></div></div>
+  <label>تصنيف FSSC V7<select id="nc-grade"><option value="Minor">Minor – بسيطة</option><option value="Major">Major – جسيمة</option><option value="Critical">Critical – حرجة</option></select></label>
+  <label>تقييم نوع المراجعة<select id="nc-context"><option value="internal">مراجعة داخلية / استشارية</option><option value="cert">تدقيق تصديق FSSC</option></select></label>
+  <div class="nc-stage-title full"><span>01</span><div><b>الاحتواء والتصحيح</b><small>احمِ المنتج والعملية وسجّل الإجراء الفوري قبل التخطيط لمنع التكرار.</small></div></div>
+  <label class="full">الاحتواء / التصحيح الفوري<textarea id="nc-correction" rows="2" placeholder="ما الذي تم عزله أو تصحيحه؟ وما الدليل على حماية المنتج والعملية؟"></textarea></label>
+  <div class="nc-stage-title full"><span>02</span><div><b>تحليل السبب وخطة المعالجة</b><small>اربط الإجراء بالسبب الجذري، وحدد مسؤولًا وموعدًا.</small></div></div>
+  <label class="full">تحليل السبب الجذري<textarea id="nc-root" rows="2" placeholder="5 Why / Fishbone / تحليل موثق، مع الأدلة التي تدعم السبب..."></textarea></label>
+  <label class="full">الإجراء التصحيحي المقترح<textarea id="nc-action" rows="3" placeholder="ما الإجراء الذي يزيل السبب ويمنع التكرار؟"></textarea></label>
+  <label>المسؤول عن التنفيذ<input id="nc-owner" placeholder="اسم / وظيفة"></label><label>موعد الاستحقاق الداخلي<input id="nc-due" type="date"></label>
+  <div class="nc-stage-title full"><span>03</span><div><b>التنفيذ والتحقق من الفاعلية</b><small>لا تُغلق الحالة قبل تسجيل دليل التنفيذ والتحقق المستقل من الفاعلية.</small></div></div>
+  <label class="full">دليل تنفيذ الإجراء<textarea id="nc-implementation" rows="2" placeholder="رقم أمر العمل أو السجل أو صورة أو نتيجة تثبت التنفيذ..."></textarea></label>
+  <label class="full">دليل التحقق من الفاعلية<textarea id="nc-effectiveness" rows="2" placeholder="ما الدليل الموضوعي على عدم تكرار السبب أو خفض الخطر؟"></textarea></label>
+  <label>المتحقق من الفاعلية<input id="nc-verifier" placeholder="اسم شخص غير مسؤول التنفيذ"></label>
+  <label>حالة التنفيذ<select id="nc-status"><option>مفتوحة</option><option>قيد التنفيذ</option><option>بانتظار التحقق من الفاعلية</option><option>مغلقة بعد التحقق</option></select></label>
+  <div id="fssc-deadline" class="full deadline-note"></div>
+  <div class="full"><button id="nc-submit-btn" class="primary" type="submit">حفظ حالة عدم المطابقة</button></div>
+ </form>
+ <div class="section-head"><h3>سجل الحالات</h3><span id="nc-count" class="muted"></span></div><div id="nc-list" class="nc-list"></div>
+</section>
+<section class="page" id="page-library">
+ <div class="page-title"><span class="eyebrow">DOCUMENT CONTROL</span><h2>مكتبة الإجراءات والسجلات</h2><p>نماذج استرشادية قابلة للتخصيص، مع ربطها بحالات عدم المطابقة.</p></div>
+ <section class="panel requirement-explorer" aria-labelledby="requirements-heading">
+  <div class="requirement-head"><div><span class="eyebrow">SOURCE-LINKED REQUIREMENTS</span><h3 id="requirements-heading">مستكشف المتطلبات والتفسيرات</h3><p>كل سجل يرتبط بمصدر وإصدار ورقم بند، ويعرض التفسير الأصلي منفصلًا عن الأدلة وأسئلة التفتيش. لا توجد حاليًا قائمة بنود معيارية معتمدة داخل التطبيق.</p></div><span class="requirement-local-tag">مسودات محلية فقط</span></div>
+  <div class="toolbar requirement-filters">
+   <input id="req-search" type="search" placeholder="ابحث بالمواصفة أو البند أو التفسير..." aria-label="البحث في المتطلبات">
+   <select id="req-source-filter" aria-label="تصفية حسب نوع المصدر"><option value="">كل أنواع المصادر</option><option value="international-standard">مواصفة دولية</option><option value="scheme">Scheme</option><option value="scheme-decision">قرار Scheme</option><option value="position-statement">Position Statement</option><option value="code-of-practice">Code of Practice</option><option value="legislation">تشريع</option><option value="customer-requirement">متطلب عميل</option></select>
+   <select id="req-rights-filter" aria-label="تصفية حسب حالة الحقوق"><option value="">كل حالات الحقوق</option><option value="cleared">مصرح للاستخدام</option><option value="permission-pending">بانتظار الإذن</option><option value="restricted">مقيد</option><option value="unknown">غير معلوم</option><option value="not-assessed">لم يقيّم</option></select>
+   <select id="req-status-filter" aria-label="تصفية حسب حالة السجل"><option value="">كل حالات السجل</option><option value="draft">مسودة</option><option value="internal-review">مراجعة داخلية</option><option value="blocked-rights">موقوف بسبب الحقوق</option><option value="blocked-competence">موقوف بسبب الكفاءة</option><option value="approved-for-product">مجاز للمنتج</option><option value="superseded">مستبدل</option><option value="demonstration">توضيحي</option></select>
+  </div>
+  <div id="req-count" class="requirement-count" role="status" aria-live="polite">لا توجد سجلات متطلبات بعد.</div>
+  <div id="req-list" class="requirement-list"><div class="empty-state">لم تُضف بعد متطلبات موثقة. لن يعرض التطبيق أرقام بنود أو تفسيرات معيارية مخترعة.</div></div>
+  <details class="requirement-authoring">
+   <summary>إضافة تفسير مستقل كمسودة محلية</summary>
+   <form id="req-form" class="form-grid">
+    <label>الجهة الناشرة<input id="req-publisher" required maxlength="200" placeholder="مثال: ISO / FSSC / BRCGS / FAO-WHO"></label>
+    <label>رقم/معرّف الوثيقة<input id="req-document-id" required maxlength="120" placeholder="معرّف الوثيقة كما يظهر لدى الناشر"></label>
+    <label class="full">اسم الوثيقة<input id="req-title" required maxlength="300"></label>
+    <label>الإصدار / النسخة<input id="req-edition" required maxlength="120" placeholder="الإصدار والتعديل إن وجد"></label>
+    <label>نوع المصدر<select id="req-source-type"><option value="international-standard">مواصفة دولية</option><option value="scheme">Scheme</option><option value="scheme-decision">قرار Scheme</option><option value="position-statement">Position Statement</option><option value="code-of-practice">Code of Practice</option><option value="legislation">تشريع</option><option value="customer-requirement">متطلب عميل</option></select></label>
+    <label class="full">الرابط الرسمي للمصدر<input id="req-url" type="url" required placeholder="https://..." dir="ltr"></label>
+    <label>رقم البند / Section<input id="req-clause" required maxlength="100" placeholder="أدخله من النسخة التي راجعتها"></label>
+    <label>حالة التحقق من البند<select id="req-locator-status"><option value="unverified">غير متحقق</option><option value="publisher-metadata-only">بيانات الناشر فقط</option><option value="awaiting-licensed-copy">بانتظار النسخة المرخصة</option></select></label>
+    <label class="full">التفسير المهني بصياغة أصلية<textarea id="req-interpretation" rows="4" required minlength="20" maxlength="5000" placeholder="اكتب فهمك المهني بصياغة مستقلة. لا تنسخ نص البند أو أمثلته أو جدوله."></textarea></label>
+    <label class="full">المقصد العملي كما تفهمه من المتطلب<textarea id="req-practical-intent" rows="2" maxlength="3000" placeholder="ما النتيجة أو الضبط الذي يحاول المتطلب تحقيقه؟"></textarea></label>
+    <label class="full">الحد الفاصل بين الإلزام والتوصية<textarea id="req-mandatory-boundary" rows="2" maxlength="2000" placeholder="ما المطلوب إلزاميًا؟ وما الذي تقترحه كطريقة تطبيق فقط؟"></textarea></label>
+    <label class="full">أسئلة التفتيش الأصلية (كل سؤال في سطر)<textarea id="req-audit-questions" rows="3" maxlength="4000" placeholder="ما الدليل الذي يثبت التنفيذ؟\nكيف يتم التحقق من الفاعلية؟"></textarea></label>
+    <label class="full">أمثلة الأدلة التي يمكن فحصها (كل مثال في سطر)<textarea id="req-evidence-examples" rows="3" maxlength="3000" placeholder="سجل / مشاهدة / مقابلة / نتيجة اختبار..."></textarea></label>
+    <label>القوة المعيارية<select id="req-force"><option value="unknown">غير محدد بعد</option><option value="requirement">متطلب</option><option value="recommendation">توصية</option><option value="permission">سماح</option><option value="possibility">إمكانية</option><option value="guidance">إرشاد</option></select></label>
+    <div class="full requirement-form-note">سيُحفظ السجل كمسودة محلية غير متحقق منها، وحقوق استخدامه في المنتج غير مثبتة. اختيار "تم التحقق" هنا لا يغني عن مراجعة مستقلة للنسخة المصدرية.</div>
+    <div class="full"><button type="submit" class="primary">حفظ التفسير كمسودة</button></div>
+   </form>
+  </details>
+  <p class="requirement-disclaimer">لا يُسمح بتحويل أي سجل إلى معيار تفتيش معتمد أو نشره داخل المنتج إلا بعد التحقق من المصدر والحقوق، ومراجعة بشرية مختصة مستقلة، وتوثيق انطباقه على النطاق.</p>
+  <section class="panel lifecycle-workspace" aria-labelledby="req-lifecycle-heading">
+   <div class="doc-workspace-head"><div><span class="eyebrow">REQUIREMENT LIFECYCLE</span><h3 id="req-lifecycle-heading">إصدارات المتطلبات وانطباقها على المنشأة</h3><p>سجل نسخ التفسير، وقرار الانطباق، وأثر تغيير إصدار المصدر. السجل محلي وقابل للتعديل، وليس سجلًا غير قابل للعبث.</p></div><div id="req-lifecycle-count" class="requirement-count" role="status" aria-live="polite">0 نسخة • 0 قرار انطباق • 0 رابط مسودة</div></div>
+   <section class="panel" aria-labelledby="facility-registry-heading">
+    <div class="doc-workspace-head"><div><span class="eyebrow">FACILITY MASTER DATA</span><h4 id="facility-registry-heading">السجل المرجعي للمنشآت والنطاق</h4><p>أنشئ الكيانات واربطها بمعرّفات ثابتة. جميع السجلات الجديدة غير مراجعة بشريًا.</p></div><span id="facility-registry-status" class="requirement-count" role="status" aria-live="polite">لا توجد بيانات مرجعية</span></div>
+    <div class="lifecycle-grid">
+     <label>نوع الكيان<select id="fr-kind"><option value="organizations">مؤسسة / شركة</option><option value="facilities">منشأة / موقع</option><option value="scopes">نطاق المنشأة</option><option value="productFamilies">عائلة منتجات</option><option value="products">منتج</option><option value="processes">عملية</option><option value="lines">خط إنتاج</option></select></label>
+     <label>اسم الكيان<input id="fr-name" maxlength="240" required placeholder="الاسم الواضح للكيان"></label>
+     <label id="fr-org-wrap">المؤسسة المرتبطة<select id="fr-org"><option value="">اختر المؤسسة</option></select></label>
+     <label id="fr-facility-wrap">المنشأة المرتبطة<select id="fr-facility"><option value="">اختر المنشأة</option></select></label>
+     <label id="fr-family-wrap">عائلة المنتجات<select id="fr-family"><option value="">اختياري</option></select></label>
+     <label id="fr-process-wrap">العمليات المرتبطة<select id="fr-processes" multiple size="4" aria-describedby="fr-process-help"></select><small id="fr-process-help">اختر العمليات المسجلة في المنشأة نفسها.</small></label>
+     <label>كود / معرّف خارجي<input id="fr-code" maxlength="120" placeholder="اختياري"></label>
+     <label class="full">وصف / نص النطاق / العنوان<textarea id="fr-description" rows="2" maxlength="3000" placeholder="حسب نوع الكيان"></textarea></label>
+     <div class="full"><button type="button" id="fr-create" class="secondary">إضافة إلى السجل المحلي</button></div>
+    </div>
+    <div class="lifecycle-divider"></div>
+    <h4>إدارة السجلات المرجعية القائمة</h4>
+    <p class="doc-editor-note">يمكن تعديل البيانات الوصفية أو تغيير الحالة مع تسجيل سبب ولقطة قبل/بعد. سجل التغييرات محلي قابل للتعديل والاستيراد، وليس سجل تدقيق محميًا أو دليلًا على هوية المنفذ. لا يوجد حذف نهائي، ولا تتغير لقطات المراجعات السابقة. جميع السجلات تظل غير مراجعة بشريًا.</p>
+    <div class="lifecycle-grid">
+     <label>نوع السجل<select id="fr-manage-kind"><option value="organizations">مؤسسة / شركة</option><option value="facilities">منشأة / موقع</option><option value="scopes">نطاق المنشأة</option><option value="productFamilies">عائلة منتجات</option><option value="products">منتج</option><option value="processes">عملية</option><option value="lines">خط إنتاج</option></select></label>
+     <label>السجل المحدد<select id="fr-manage-entity"><option value="">اختر سجلًا</option></select></label>
+     <label>الاسم<input id="fr-edit-name" maxlength="240"></label>
+     <label>الكود / المرجع<input id="fr-edit-code" maxlength="240"></label>
+     <label class="full">الوصف / البيانات الوصفية<textarea id="fr-edit-description" rows="2" maxlength="3000"></textarea></label>
+     <label class="full">سبب التعديل أو تغيير الحالة (إلزامي)<textarea id="fr-change-reason" rows="2" maxlength="1000" minlength="8" required placeholder="اذكر سببًا واضحًا يمكن مراجعته لاحقًا"></textarea></label>
+     <div class="full registry-actions"><button type="button" id="fr-save-edit" class="secondary">حفظ التعديل</button><button type="button" id="fr-toggle-status" class="secondary">تعطيل السجل</button></div>
+     <div id="fr-manage-feedback" class="full requirement-count" role="status" aria-live="polite">اختر سجلًا لعرض حالته وتعديله.</div>
+     <div class="full"><h5>سجل التغييرات المحلي — آخر 10 أحداث</h5><p class="doc-editor-note">المحتوى قابل للتعديل أو الاستبدال عبر بيانات المتصفح والنسخ الاحتياطية، ولا يثبت هوية المنفذ أو عدم العبث.</p><div id="fr-change-history" class="lifecycle-grid" aria-live="polite">اختر سجلًا لعرض التغييرات.</div></div>
+    </div>
+    <div class="lifecycle-divider"></div>
+    <h4>تثبيت سياق المنشأة داخل مراجعة</h4>
+    <div class="lifecycle-grid">
+     <label>المراجعة<select id="fr-audit"><option value="">اختر مراجعة</option></select></label>
+     <label>المنشأة<select id="fr-context-facility"><option value="">اختر منشأة</option></select></label>
+     <label>نطاق المنشأة<select id="fr-context-scope"><option value="">اختر نطاقًا</option></select></label>
+     <label>المنتجات<select id="fr-context-products" multiple size="4"></select></label>
+     <label>العمليات<select id="fr-context-processes" multiple size="4"></select></label>
+     <label>خطوط الإنتاج<select id="fr-context-lines" multiple size="4"></select></label>
+     <p class="full doc-editor-note">تحديد النطاق الفرعي اختياري. عند تركه فارغًا، يكون السياق على مستوى المنشأة بالكامل ولا يثبت انطباقًا على نطاق فرعي بعينه.</p>
+     <div class="full"><button type="button" id="fr-create-context" class="secondary">حفظ لقطة نطاق المراجعة</button></div>
+    </div>
+   </section>
+   <div class="lifecycle-grid">
+    <label>المتطلب<select id="req-lifecycle-requirement"><option value="">اختر متطلبًا</option></select></label>
+    <label>نسخة التفسير<select id="req-lifecycle-revision"><option value="">اختر نسخة</option></select></label>
+    <label class="full">سبب إنشاء نسخة جديدة<textarea id="req-revision-reason" rows="2" maxlength="2000" placeholder="وضح سبب التعديل وما الذي تغير."></textarea></label>
+    <label class="full">التفسير المستقل في النسخة الجديدة<textarea id="req-revision-explanation" rows="3" maxlength="5000" placeholder="اكتب التفسير بصياغة أصلية، ولا تنسخ نص المواصفة."></textarea></label>
+    <div class="full"><button type="button" id="req-create-revision" class="secondary">إنشاء نسخة جديدة مع الاحتفاظ بالسابقة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <label>المراجعة / نطاق المنشأة<select id="req-link-audit"><option value="">اختر مراجعة</option></select></label>
+    <label>حالة الانطباق<select id="req-app-status"><option value="not-assessed">لم يقيّم</option><option value="in-scope">ينطبق</option><option value="out-of-scope">لا ينطبق</option><option value="conditional">مشروط</option><option value="needs-site-evidence">يحتاج دليلًا من الموقع</option></select></label>
+    <label>المنتج<select id="req-app-product"><option value="">اختياري</option></select></label>
+    <label>العملية<select id="req-app-process"><option value="">اختياري</option></select></label><label>خط الإنتاج<select id="req-app-line"><option value="">اختياري</option></select></label><label>سياق المنشأة<select id="req-app-context"><option value="">اختر سياقًا مثبتًا للمراجعة</option></select></label>
+    <p id="req-app-scope-note" class="full doc-editor-note" role="status" aria-live="polite">اختر سياق المنشأة لتحديد أساس النطاق.</p>
+    <label class="full">مبرر قرار الانطباق<textarea id="req-app-rationale" rows="3" maxlength="3000" placeholder="اربط القرار بنطاق المنشأة والمنتجات والعمليات وأسباب الاستثناء إن وجدت."></textarea></label>
+    <label class="full">مراجع الأدلة (مرجع في كل سطر)<textarea id="req-app-evidence" rows="2" maxlength="3000" placeholder="معرّف سجل أو صورة أو ملاحظة موقع؛ لا تضع بيانات حساسة."></textarea></label>
+    <div class="full"><button type="button" id="req-save-applicability" class="secondary">حفظ قرار الانطباق للمراجعة المحددة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <p class="full lifecycle-warning">ربط المتطلب بالمراجعة أدناه مرجع مسودة فقط؛ لا يغيّر نتيجة أي سؤال ولا يدخل في حساب نسبة المطابقة ولا يحدد نجاح/فشل التدقيق.</p>
+    <div class="full"><button type="button" id="req-create-audit-link" class="secondary">ربط النسخة كمصدر مسودة للمراجعة</button></div>
+    <div class="lifecycle-divider full"></div>
+    <label>المصدر السابق<select id="req-source-old"><option value="">اختر المصدر السابق</option></select></label>
+    <label>المصدر الجديد<select id="req-source-new"><option value="">اختر المصدر الجديد</option></select></label>
+    <label class="full">سبب تسجيل استبدال المصدر<textarea id="req-source-reason" rows="2" maxlength="2000" placeholder="اذكر سبب الاستبدال ومصدر التحقق."></textarea></label>
+    <div class="full"><button type="button" id="req-supersede-source" class="secondary">تسجيل استبدال المصدر وفتح مراجعة الأثر</button></div>
+   </div>
+   <div class="lifecycle-columns"><section><h4>تاريخ المتطلب وقرارات الانطباق</h4><div id="req-lifecycle-history" class="lifecycle-history" aria-live="polite"><div class="empty-state">اختر متطلبًا لعرض تاريخه.</div></div></section><section><h4>أثر تغيير إصدارات المصادر</h4><div id="req-source-impact" class="lifecycle-history" aria-live="polite"><div class="empty-state">لا توجد علاقات استبدال مصادر مسجلة.</div></div></section></div>
+   <p class="doc-editor-note">هذه الدورة تحفظ الإصدارات والقرارات محليًا على الجهاز. لا توفر مصادقة للمستخدم أو توقيعًا رقميًا أو سجلًا غير قابل للتلاعب أو اعتمادًا بشريًا موثقًا.</p>
+  </section>
+ </section>
+ <div class="toolbar"><input id="doc-search" placeholder="ابحث عن إجراء أو سجل..."><select id="doc-filter" aria-label="تصفية مكتبة الوثائق حسب النوع"><option value="">كل الأنواع</option><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></div>
+ <div id="doc-list" class="doc-grid"></div>
+ <section id="doc-workspace" class="panel doc-workspace" hidden aria-labelledby="doc-editor-heading">
+  <div class="doc-workspace-head"><div><span class="eyebrow">DOCUMENT AUTHORING</span><h3 id="doc-editor-heading">محرر الوثيقة</h3><p id="doc-editor-meta">حرر محتوى الوثيقة واحفظه كمسودة محلية.</p></div><button type="button" id="doc-close" class="secondary">إغلاق</button></div>
+  <form id="doc-editor-form" class="doc-editor-grid">
+   <input id="doc-edit-id" type="hidden">
+   <label>عنوان الوثيقة<input id="doc-edit-title" required></label>
+   <label>كود الوثيقة<input id="doc-edit-code" required></label>
+   <label>نوع الوثيقة<select id="doc-edit-type"><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></label>
+   <label>حالة الوثيقة<select id="doc-edit-status"><option>مسودة</option><option>قيد المراجعة</option><option>معتمد داخليًا</option></select></label>
+   <label class="doc-field-wide">الغرض<input id="doc-edit-purpose" placeholder="لماذا توجد هذه الوثيقة؟"></label>
+   <label class="doc-field-wide">النطاق<textarea id="doc-edit-scope" rows="2" placeholder="المنتجات أو المواقع أو العمليات المشمولة والاستثناءات..."></textarea></label>
+   <label class="doc-field-wide">المسؤوليات والصلاحيات<textarea id="doc-edit-responsibilities" rows="2" placeholder="المسؤول عن التنفيذ والمراجعة والاعتماد..."></textarea></label>
+   <label class="doc-field-wide">خطوات التنفيذ<textarea id="doc-edit-procedure" rows="5" placeholder="اكتب الخطوات الفعلية المعتمدة في منشأتك، مع المسؤول والتوقيت وطريقة التنفيذ..."></textarea></label>
+   <label class="doc-field-wide">المراقبة ومعايير القبول<textarea id="doc-edit-monitoring" rows="3" placeholder="ما الذي يتم مراقبته؟ ما طريقة القياس؟ وما مصدر حدود القبول؟"></textarea></label>
+   <label class="doc-field-wide">السجلات والنماذج المرتبطة<textarea id="doc-edit-records" rows="2" placeholder="أكواد السجلات، مسؤول الحفظ، ومكان ومدة الاحتفاظ وفق نظام المنشأة..."></textarea></label>
+   <label class="doc-field-wide">التحقق ومراجعة الفاعلية<textarea id="doc-edit-verification" rows="2" placeholder="كيف يتم التحقق من التنفيذ والفاعلية؟"></textarea></label>
+   <label>اسم المراجع / المعتمد<input id="doc-edit-approver" placeholder="اسم الشخص المخول"></label>
+   <label>تاريخ الاعتماد<input id="doc-edit-approval-date" type="date"></label>
+   <div class="doc-editor-actions doc-field-wide"><button type="submit" class="primary">حفظ التعديلات</button><button type="button" id="doc-print" class="secondary">طباعة / PDF</button><button type="button" id="doc-export" class="secondary">تصدير TXT</button></div>
+  </form>
+  <div id="doc-preview" class="doc-preview" aria-live="polite"></div>
+  <p class="doc-editor-note">المحتوى الذي تكتبه هنا مسودة محلية. لا تعتبر الوثيقة معتمدة لمجرد تغيير الحالة؛ يلزم تطبيق نظام الاعتماد الفعلي داخل المنشأة والتحقق من المتطلبات قبل الاستخدام.</p>
+ </section>
+ <div class="panel add-doc"><h3>إضافة وثيقة للمكتبة</h3><form id="doc-form" class="form-grid"><label>كود الوثيقة<input id="doc-code" required placeholder="SOP-QA-001"></label><label>نوع الوثيقة<select id="doc-type"><option>SOP</option><option>WI</option><option>Record</option><option>Checklist</option><option>Form</option></select></label><label class="full">عنوان الوثيقة<input id="doc-title" required></label><label class="full">الغرض / وصف المحتوى<textarea id="doc-desc" rows="2"></textarea></label><div class="full"><button class="primary">إضافة إلى المكتبة</button></div></form></div>
+</section>
+<section class="page" id="page-reports">
+ <div class="page-title"><span class="eyebrow">REPORTS & DATA</span><h2>التقارير وإدارة البيانات</h2><p>اطبع ملخص المراجعة أو صدّر نسخة بياناتك لاستعادتها على جهاز آخر.</p></div>
+ <div class="report-actions panel"><button class="primary" id="print-report">طباعة تقرير المراجعة الحالية</button><button class="secondary" id="export-json">تصدير نسخة احتياطية JSON</button><label class="secondary file-label">اختيار نسخة للاستعادة<input type="file" id="import-json" accept="application/json"></label></div>
+ <p id="backup-status" class="backup-status" aria-live="polite">لم يتم إنشاء نسخة احتياطية بعد.</p>
+ <section id="import-preview" class="panel import-preview" hidden aria-labelledby="import-preview-title"><div><span class="eyebrow">RESTORE REVIEW</span><h3 id="import-preview-title">مراجعة النسخة قبل الاستعادة</h3><p id="import-summary"></p></div><div class="import-actions"><button id="confirm-import" class="primary" type="button">استبدال البيانات الحالية</button><button id="cancel-import" class="secondary" type="button">إلغاء</button></div><small>لن يتم استبدال بيانات هذا الجهاز إلا بعد ضغط زر التأكيد.</small></section>
+ <div id="report-preview" class="panel report-preview"></div>
+ <div class="notice">لا يوجد تزامن سحابي. حذف بيانات المتصفح أو تغيير الجهاز قد يؤدي لفقد البيانات ما لم تحتفظ بنسخة احتياطية. لا ترفع بيانات سرية إلى مستودع عام.</div>
+</section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="reference-library.js"></script>
+<script src="requirement-engine.js"></script>
+<script src="requirement-lifecycle.js"></script>
+<script src="facility-registry.js"></script>
+<script src="industry-scope.js"></script>
+<script src="process-checklists.js"></script>
+<script src="prp-topic-checklists.js"></script>
+<script src="core-clause-checklists.js"></script>
+<script src="cinematic-scene.js"></script>
+<script src="app.js"></script>
+</body></html>

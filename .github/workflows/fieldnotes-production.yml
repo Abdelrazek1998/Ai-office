@@ -1,0 +1,35 @@
+name: FIELDNOTES production site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: fieldnotes-production-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out FIELDNOTES
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload FIELDNOTES site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy FIELDNOTES
+        id: deployment
+        uses: actions/deploy-pages@v4
