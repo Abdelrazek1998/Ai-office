@@ -57,11 +57,18 @@
  function lookAt(eye,center,up){const z=norm(sub(eye,center)),x=norm(cross(up,z)),y=cross(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1])}
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
  function model(yaw,pitch){const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);return new Float32Array([cy,sx*sy,-cx*sy,0,0,cx,sx,0,sy,-sx*cy,cx*cy,0,0,0,0,1])}
- const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let frame=0,last=-1,visible=true;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let frame=0,last=-1,visible=true,dragYaw=0,dragPitch=0,pointer=null;
+ canvas.style.pointerEvents="auto";canvas.style.touchAction="pan-y";canvas.style.cursor="grab";canvas.title="اسحب لتدوير نموذج المصنع ثلاثي الأبعاد";
+ canvas.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";});
+ canvas.addEventListener("pointermove",e=>{if(!pointer||pointer.id!==e.pointerId)return;dragYaw=Math.max(-.9,Math.min(.9,dragYaw+(e.clientX-pointer.x)*.009));dragPitch=Math.max(-.28,Math.min(.28,dragPitch+(e.clientY-pointer.y)*.004));pointer.x=e.clientX;pointer.y=e.clientY;if(!frame)frame=requestAnimationFrame(draw);});
+ const endDrag=e=>{if(pointer&&pointer.id===e.pointerId){pointer=null;canvas.style.cursor="grab";}};
+ canvas.addEventListener("pointerup",endDrag);canvas.addEventListener("pointercancel",endDrag);canvas.addEventListener("lostpointercapture",()=>{pointer=null;canvas.style.cursor="grab";});
+ canvas.addEventListener("dblclick",()=>{dragYaw=0;dragPitch=0;if(!frame)frame=requestAnimationFrame(draw)});
+ canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();if(svg)svg.hidden=false;canvas.dataset.renderer="fallback";},{passive:false});
  const observer=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!reduce&&!frame)frame=requestAnimationFrame(draw)});observer.observe(host);
  function resize(){const r=host.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.7),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
  function draw(now=0){frame=0;if(reduce&&last>=0)return;if(now-last<30&&!reduce){frame=requestAnimationFrame(draw);return}last=now;resize();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- const aspect=canvas.width/canvas.height;gl.uniformMatrix4fv(uProjection,false,perspective(.72,aspect,.1,100));gl.uniformMatrix4fv(uView,false,lookAt([7.4,5.4,9.6],[0,0,0],[0,1,0]));const t=reduce?0:now*.00018;gl.uniformMatrix4fv(uModel,false,model(Math.sin(t)*.12-.13,.05+Math.sin(t*.7)*.025));gl.drawArrays(gl.TRIANGLES,0,data.length/9);canvas.dataset.rendered="true";if(!reduce&&visible)frame=requestAnimationFrame(draw)}
+ const aspect=canvas.width/canvas.height;gl.uniformMatrix4fv(uProjection,false,perspective(.72,aspect,.1,100));gl.uniformMatrix4fv(uView,false,lookAt([7.4,5.4,9.6],[0,0,0],[0,1,0]));const t=reduce?0:now*.00018;gl.uniformMatrix4fv(uModel,false,model(Math.sin(t)*.12-.13+dragYaw,.05+Math.sin(t*.7)*.025+dragPitch));gl.drawArrays(gl.TRIANGLES,0,data.length/9);canvas.dataset.rendered="true";if(!reduce&&visible)frame=requestAnimationFrame(draw)}
  const svg=host.querySelector(".factory-art");if(svg)svg.hidden=true;canvas.dataset.renderer="webgl";canvas.setAttribute("aria-label","مشهد ثلاثي الأبعاد لمصنع غذائي وخط إنتاج");
  if(reduce)draw(0);else frame=requestAnimationFrame(draw);
  addEventListener("resize",resize,{passive:true});
