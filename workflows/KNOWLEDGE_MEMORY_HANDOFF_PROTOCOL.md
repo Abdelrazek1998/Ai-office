@@ -15,11 +15,13 @@ Run this protocol:
 - Before reporting progress or claiming completion.
 
 ## 2. Retrieval order
-1. Read the latest available operating board and handoff ledger.
-2. Retrieve relevant prior conversation and personal context where available.
-3. Inspect the live repository and exact files involved.
-4. Check latest task cards, commits, read-backs, and review records.
-5. Compare evidence dates and identify conflicts.
+1. Read the latest available operating board and canonical handoff ledger.
+2. Read `knowledge/AI_OFFICE_MASTER_CONTEXT.md` for the public-safe project mission, constraints, repository state and priorities.
+3. For training/capability tasks, read `employees/TRAINING_MANAGER.md` and `knowledge/TR01_TRAINING_CONTEXT_REGISTER.md`.
+4. Retrieve relevant prior conversation and personal context where available, using only context relevant to the task.
+5. Inspect the live repository and exact files involved.
+6. Check latest task cards, commits, read-backs, and review records.
+7. Compare evidence dates and identify conflicts.
 
 If a source is unavailable, state the limitation; do not guess.
 
@@ -48,7 +50,9 @@ Each role returns a structured closeout:
 Planned work must never be recorded as completed.
 
 ## 5. Cross-role awareness
-KM-01 maintains the shared handoff ledger. Before any role receives a new assignment, it gets the relevant summary of other roles' work to prevent duplicate effort and contradictory decisions.
+KM-01 maintains `office/ACTIVITY_AND_HANDOFF_LEDGER.md` as the canonical handoff ledger and keeps the public-safe master context synchronized with verified project decisions. The older `workflows/OFFICE_ACTIVITY_HANDOFF_LEDGER.md` is a historical/import source unless explicitly reconciled.
+
+For training work, TR-01 must use the existing training context register, preserve failed attempts and rework history, and send verified assessment results to KM-01. HR-01 reviews role capability; GM-01 retains deliverable acceptance authority. Before any role receives a new assignment, it gets the relevant summary of other roles' work to prevent duplicate effort and contradictory decisions.
 
 PCH-01 receives an office-wide digest. GM-01 receives task-level status, quality findings, and delivery blockers. Specialists receive only relevant context needed for their work.
 
