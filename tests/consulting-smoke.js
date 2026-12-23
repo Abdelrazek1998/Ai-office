@@ -69,6 +69,18 @@ const server = http.createServer((req,res)=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   const reducedMotion=await page.locator(".floating-chip").first().evaluate(el=>getComputedStyle(el).animationDuration);
   if(parseFloat(reducedMotion)>0.1)throw new Error("Reduced-motion preference was not respected");
+  if (sceneState.canvas && webglPixels.available) {
+    const canvas = page.locator(".fieldnotes-webgl");
+    const bounds = await canvas.boundingBox();
+    await page.mouse.move(bounds.x + bounds.width * .4, bounds.y + bounds.height * .5);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x + bounds.width * .56, bounds.y + bounds.height * .46, {steps:4});
+    await page.mouse.up();
+    await page.waitForFunction(() => !!document.querySelector(".fieldnotes-webgl")?.dataset.userRotation);
+    const rotation = await canvas.getAttribute("data-user-rotation");
+    if (!rotation || rotation === "0.000,0.000") throw new Error("Reduced-motion mode disabled direct 3D manipulation");
+    await canvas.dblclick();
+  }
   await page.emulateMedia({reducedMotion:"no-preference"});
   fs.mkdirSync("artifacts",{recursive:true});
   if(!(await page.title()).includes("سلامة الغذاء"))throw new Error("Application title did not load");
