@@ -125,7 +125,7 @@ The live Git tree contained 37 files under projects/FSSC22000_V7/ at the time of
 | 5 | projects/FSSC22000_V7/HACCP_STUDY_METHOD.md | FIRST-PASS REVIEWED — follow-up pending |
 | 6 | projects/FSSC22000_V7/IA-002_CORRECTIVE_ACTION_PLAN.md | FIRST-PASS REVIEWED — follow-up pending |
 | 7 | projects/FSSC22000_V7/IA-002_REPOSITORY_AND_FSMS_DOCUMENT_REVIEW.md | FIRST-PASS REVIEWED — follow-up pending |
-| 8 | projects/FSSC22000_V7/IA-003_FULL_PORTFOLIO_REVIEW_AND_MANAGEMENT_CAPA.md | SELF-REVIEW PROHIBITED — independent human review required |
+| 8 | projects/FSSC22000_V7/IA-003_FULL_PORTFOLIO_REVIEW_AND_MANAGEMENT_CAPA.md | SELF-REVIEW PROHIBITED — external human review waived for current phase; same-session assurance is not independent |
 | 9 | projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md | FIRST-PASS REVIEWED — follow-up pending |
 | 10 | projects/FSSC22000_V7/INTERNAL_ASSURANCE_FRAMEWORK.md | FIRST-PASS REVIEWED — follow-up pending |
 | 11 | projects/FSSC22000_V7/IVV-002_FSSC_ADDITIONAL_REQUIREMENTS_TECHNICAL_CROSSCHECK.md | FIRST-PASS REVIEWED — follow-up pending |
@@ -216,7 +216,7 @@ This finding reinforces the management root cause: reporting a local artifact as
 
 **IA-003-NC-04 — Document ID duplication/missing sequence (corrected in Section 11).** The register now has 37 unique IDs, FSMS-001 through FSMS-037, 11 columns and no duplicate/missing IDs. Structural verification is complete; cross-check of every row against actual file path, revision, owner and approval status remains pending.
 
-**IA-003-OFI-09 — Category task paused under review-first priority.** TASK-FSMS-002 was ASSIGNED but not executed. It is now BLOCKED by the Principal's portfolio review-first instruction. TASK-FSMS-003, 004 and 005 are also blocked by their site evidence dependencies. This prevents research/build momentum from bypassing the requested portfolio review.
+**IA-003-OFI-09 — Category task paused under review-first priority (historical control).** TASK-FSMS-002 was ASSIGNED but not executed and was blocked by the Principal's portfolio review-first instruction. The Principal later waived external human review for the current phase; the task remains blocked pending remaining portfolio reconciliation and authorized site inputs. TASK-FSMS-003, 004 and 005 remain blocked by site evidence dependencies.
 
 ### Design strengths confirmed in this batch
 - MASTER_IMPLEMENTATION_PLAN.md has a sensible staged lifecycle: scope, context, PRPs, HACCP, FSSC additional requirements, deployment, performance evaluation and readiness; it explicitly separates site evidence and virtual-office preparation.
@@ -233,7 +233,7 @@ This finding reinforces the management root cause: reporting a local artifact as
 
 ### Findings and corrections
 
-**IA-003-NC-05 — Overstated completion of IA2-CA-01 and technical cross-check (corrected).** IA2-CA-01 required a complete subclause-applicability/evidence mapping. The actual CSV contains 18 main-clause rows and high-level summaries, not a separate complete subclause map. The IA-002 CAPA had labelled CA-01 implemented and the IVV-002 report described a passed cross-check more broadly than the artifact structure supported. Corrections made: IA2-CA-01 is now REWORK REQUIRED; IVV-002 conclusion is now PARTIAL TECHNICAL DESK CROSS-CHECK; IA-002 section 5.1 and the project README now accurately describe the register as a high-level summary. Read-back verified. Independent human review remains pending.
+**IA-003-NC-05 — Overstated completion of IA2-CA-01 and technical cross-check (corrected).** IA2-CA-01 required a complete subclause-applicability/evidence mapping. The actual CSV contains 18 main-clause rows and high-level summaries, not a separate complete subclause map. The IA-002 CAPA had labelled CA-01 implemented and the IVV-002 report described a passed cross-check more broadly than the artifact structure supported. Corrections made: IA2-CA-01 is now REWORK REQUIRED; IVV-002 conclusion is now PARTIAL TECHNICAL DESK CROSS-CHECK; IA-002 section 5.1 and the project README now accurately describe the register as a high-level summary. Read-back verified. External human review was waived for the current phase by PD-2026-12-23-01; it was not performed.
 
 **IA-003-NC-06 — Malformed README list and stale workflow reference (corrected).** The FSSC README contained literal escaped newline characters in its document list and referenced a hosted workflow that had already been removed. The list was rewritten with real line breaks, corrected scope descriptions and the manual validator/test paths. Read-back verified.
 
@@ -269,7 +269,7 @@ Nine additional unique FSSC project files received first-pass review. Across bat
 **IA-003-OFI-17 — CAPA status reconciliation.** LAB-004 now records the successful GitHub Actions execution #50227288013 for the committed validator and eight negative fixtures. CA-04 is marked IMPLEMENTED / EXECUTION-TESTED, with independent IVV review and effectiveness still OPEN. The hosted workflow was removed after that run; no recurring automation is active. Account billing state was not verified, so no claim of zero quota impact is made.
 
 ### Disposition
-All eight remaining non-self-review FSSC files received first-pass review. Therefore 36 of 36 review-eligible files in the 37-file FSSC inventory have a first-pass desk review. IA-003 itself is excluded from self-review. The Principal later waived external human review for the current phase under PD-2026-12-23-01; this is a risk acceptance, not independent assurance. First-pass desk review does not equal clause-by-clause validation, independent audit or site approval.
+All eight remaining non-self-review FSSC files received first-pass review in the initial 2026-12-18 inventory. Therefore 36 of 36 review-eligible files in that 37-file FSSC inventory had a first-pass desk review. IA-003 itself is excluded from self-review. The Principal later waived external human review for the current phase under PD-2026-12-23-01; this is a risk acceptance, not independent assurance. First-pass desk review does not equal clause-by-clause validation, independent audit or site approval.
 
 
 ## 16. Fifth review batch — office governance, roles, dashboard, design and migration
@@ -286,11 +286,11 @@ All eight remaining non-self-review FSSC files received first-pass review. There
 
 ### Findings and corrections
 
-**IA-003-NC-08 — Office control records were stale or internally inconsistent (corrected).** The Operating Board's IA-003 row was outside its Markdown table, and its AO-001/AO-002/AO-003 statuses did not reflect current evidence. Correction: rebuilt the active-work table, made IA-003 the single P0 review task, marked site-specific FSMS and DSA architecture BLOCKED by the review-first/site-evidence gates, and recorded workflow design as VERIFIED with effectiveness still OPEN. Read-back verified.
+**IA-003-NC-08 — Office control records were stale or internally inconsistent (corrected).** The Operating Board's IA-003 row was outside its Markdown table, and its AO-001/AO-002/AO-003 statuses did not reflect current evidence. Correction: rebuilt the active-work table, made IA-003 the single P0 review task, marked site-specific FSMS BLOCKED by site-evidence gates and DSA architecture BLOCKED pending portfolio review, and recorded workflow design as VERIFIED with effectiveness still OPEN. Read-back verified.
 
 **IA-003-OFI-18 — Knowledge folder map did not match the actual repository.** The old policy described numbered folders that do not exist. Correction: replaced the map with the live repository structure and clarified that record lifecycle states are distinct from task workflow states. Read-back verified.
 
-**IA-003-OFI-19 — Migration record was stale and omitted privacy exclusions.** Live tree comparison: target Ai-office has 76 files; source Office-ai has 65; 60 paths are common (32 identical blobs, 28 differing); five source-only paths; 16 target-only paths. Four source-only FSSC documents contain user career/site context, employer identity or a specific incident and are withheld from direct migration into the public target. TEST_WRITE_ACCESS.md is a temporary test artifact and is not migrated. The migration record now records these facts and requires privacy-safe rewrites before any transfer. No sensitive source document was copied.
+**IA-003-OFI-19 — Migration record was stale and omitted privacy exclusions (historical baseline; superseded by 2026-12-23 snapshot).** Initial live tree comparison: target Ai-office had 76 files; source Office-ai had 65; 60 paths were common (32 identical blobs, 28 differing); five source-only paths; 16 target-only paths. Four source-only FSSC documents contain user career/site context, employer identity or a specific incident and are withheld from direct migration into the public target. TEST_WRITE_ACCESS.md is a temporary test artifact and is not migrated. The migration record now records these facts and requires privacy-safe rewrites before any transfer. No sensitive source document was copied.
 
 **IA-003-OFI-20 — Upstream star evidence needed refreshing.** The integration register used approximate trend/catalog counts and included an ECC repository that could not be verified at the endpoint used. Correction: updated the six retained candidates with official GitHub API star snapshots dated 2026-12-18, sorted descending, and removed the unverified ECC entry. This does not install any upstream skill or copy code.
 
@@ -301,8 +301,8 @@ All eight remaining non-self-review FSSC files received first-pass review. There
 ### Overall review disposition
 - FSSC inventory: 36/36 review-eligible files received first-pass desk review; IA-003 self-review is prohibited.
 - Office/dashboard/governance inventory: 39/39 files received first-pass content/structure review, with the historical ledger sampling limitation above.
-- Whole target repository: 75 of 76 files have received first-pass desk review; the remaining IA-003 review record is not self-reviewed; external human review is waived for the current phase by PD-2026-12-23-01.
-- Source-target migration: parity differences and privacy exclusions are recorded; 34 changed common paths are in the live 2026-12-23 snapshot; 13 have preliminary desk comparison notes and 21 remain to be compared. See MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md. Migration is NOT COMPLETE.
+- Initial 2026-12-18 target snapshot: 75 of 76 files received first-pass desk review; this is a historical baseline, not a claim that all 178 files in the current tree have been reviewed. IA-003 remains excluded from self-review; external human review is waived for the current phase.
+- Source-target migration: live 2026-12-23 snapshot records 178 target files, 65 source files, 60 shared paths, 26 identical, 34 changed, 5 source-only and 118 target-only. All 34 changed common paths have preliminary desk dispositions; no independent acceptance has occurred. See MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md. Migration is NOT COMPLETE.
 - External human review is waived for the current phase. Internal technical review, full security scan, mobile browser tests and effectiveness sampling remain OPEN; same-session checks are not independent.
 - No site-specific FSSC implementation, legal conformity, certification readiness, laboratory approval or product-release authority is claimed.
 
