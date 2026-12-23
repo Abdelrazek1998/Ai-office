@@ -623,3 +623,9 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - ES-01 no longer requires case-by-case Principal approval for decisions inside that internal scope; consequential decisions must be evidenced, logged and reported.
 - Principal-reserved external, paid, public, legal/regulatory, destructive, permission/security and material real-world safety decisions remain excluded.
 - Dashboard risk statuses updated: low = active; medium = active with GM-01 follow-up; high/reserved = held for Principal decision.
+
+
+## MIG-SEM-001 — governance delta refresh — 2026-12-23
+- Two governance paths became changed common paths after the Principal's ES-01 delegation clarification: employees/PERSONAL_CHIEF_OF_STAFF.md and office/DECISION_AND_ESCALATION_POLICY.md.
+- Refreshed snapshot: target 180 files; source 65; shared 60; identical 24; changed 36; source-only 5; target-only 120.
+- Both new paths received preliminary semantic dispositions. The live register now documents 36/36 changed paths; none is independently accepted.
