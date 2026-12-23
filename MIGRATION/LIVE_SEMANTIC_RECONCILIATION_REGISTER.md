@@ -13,15 +13,15 @@
 
 | Measure | Live result |
 |---|---:|
-| Target tracked files | 178 |
+| Target tracked files | 180 |
 | Source tracked files | 65 |
 | Shared paths | 60 |
 | Shared paths with identical blob SHA | 26 |
 | Shared paths with differing blob SHA | 34 |
 | Source-only paths | 5 |
-| Target-only paths | 118 |
+| Target-only paths | 120 |
 
-**Snapshot note:** The tree commit above is the exact target snapshot before this register refresh. The register's own update creates a new commit after the snapshot. Refresh after any subsequent change. All 34 dispositions are preliminary desk assessments, not independent verification or technical conformity. SHA differences identify files for content comparison, not defects or migration instructions.
+**Snapshot note:** The tree commit above is the exact target snapshot before this register refresh. The register's own update creates a new commit after the snapshot. Refresh after any subsequent change. This refresh supersedes the earlier 178-file / 118 target-only snapshot. All 34 dispositions are preliminary desk assessments, not independent verification or technical conformity. SHA differences identify files for content comparison, not defects or migration instructions.
 
 ## 2. Changed common paths
 
@@ -33,7 +33,7 @@
 | 4 | `README.md` | d6b5847b0106 | 29e91c433891 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
 | 5 | `docs/README.md` | 862e4dc5b044 | fbc767353f49 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
 | 6 | `docs/app.js` | 68439c9e7183 | f06e9b4b8ed6 | PRELIMINARY COMPARE: target expands minimal local task script into a multi-module local dashboard and adds isolated office_ai_decisions_v1. Keep additive design; complete JS syntax/runtime/regression tests before acceptance. |
-| 7 | `docs/index.html` | 7d2a1bee24d1 | 640a137da504 | PRELIMINARY COMPARE: target preserves Arabic RTL dashboard and adds workflow sections plus delegated decision center. Keep additions; keyboard, responsive, semantic and visual tests remain pending. |
+| 7 | `docs/index.html` | eaeaa2593cdd | 640a137da504 | PRELIMINARY COMPARE: target preserves Arabic RTL dashboard and adds workflow sections plus delegated decision center. Keep additions; keyboard, responsive, semantic and visual tests remain pending. |
 | 8 | `docs/styles.css` | 428bedc41aa6 | 04752cd64ca9 | PRELIMINARY COMPARE: target extends existing tokens/layout with dashboard and decision-center styles. Check responsive behavior, reduced motion, contrast and browser rendering. |
 | 9 | `employees/CAREER_ADVISOR.md` | e5060b46a371 | a1fff248fe10 | KEEP TARGET PRIVACY-SAFE VERSION. Source embeds user-reported career/qualification context; target deliberately removes personal details from public repository. Do not copy personal data. |
 | 10 | `employees/EXECUTIVE_SECRETARY.md` | aec69d01e92d | d942c7bf2466 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
@@ -43,7 +43,7 @@
 | 14 | `employees/ROSTER.md` | 311ad119a364 | e8b7b93a2213 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
 | 15 | `knowledge/KNOWLEDGE_POLICY.md` | 5a9e8d23d14a | 3aee0661249c | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
 | 16 | `knowledge/PRINCIPAL_WORKING_PROFILE.md` | 929f92041695 | 54e9c472cbbf | KEEP TARGET PRIVACY-SAFE OPERATING PROFILE. Source includes more personal preferences/context; target intentionally retains generic operating rules only. |
-| 17 | `office/OPERATING_BOARD.md` | f2f4e7b6bf1d | db5a951f9199 | PRELIMINARY COMPARE: target expands governance/history and current delegation. Stale snapshot/status lines identified and normalized in this update; retain governance additions. |
+| 17 | `office/OPERATING_BOARD.md` | e0c4494b8433 | db5a951f9199 | PRELIMINARY COMPARE: target expands governance/history and current delegation. Stale snapshot/status lines identified and normalized in this update; retain governance additions. |
 | 18 | `projects/FSSC22000_V7/DOCUMENT_REGISTER.csv` | a323bd818652 | dd84404545d7 | KEEP TARGET EXPANSION WITH CONTROL. Target adds record-existence/path columns and expands planned inventory. Metadata is not evidence that records exist or are approved; validate CSV structure, IDs and paths. |
 | 19 | `projects/FSSC22000_V7/FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv` | ab3cbd650ba4 | e974ea495056 | KEEP TARGET CLAUSE-LEVEL CROSSWALK AS WORKING DRAFT. Confirm clause wording, category/subclause applicability and references against controlled V7/BoS documents and actual site scope. Not a conformity assessment. |
 | 20 | `projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md` | ef79e22b461d | 16af731a16a5 | KEEP TARGET EXPANDED CHECKLIST TEMPLATE. It retains TEMPLATE / NOT AN EXECUTED AUDIT limits. Confirm normative references before use; no audit result implied. |
@@ -57,7 +57,7 @@
 | 28 | `projects/FSSC22000_V7/TASK-FSMS-006_FSSC_ADDITIONAL_REQUIREMENTS.md` | 1c246912cad4 | 67c5e70a263a | KEEP TARGET BLOCKED STATUS. Detailed register is a desk crosswalk, not a completed site assessment; applicability/evidence require actual scope/site data. |
 | 29 | `projects/FSSC22000_V7/TASK-FSMS-007_INTERNAL_ASSURANCE.md` | 99af89633f72 | 2703702ed513 | KEEP TARGET BLOCKED STATUS. Templates do not constitute an implemented verification/audit programme. Preserve IA/IVV independence boundaries. |
 | 30 | `projects/FSSC22000_V7/V7_SOURCE_CONTROL_REGISTER.md` | 408b12717ed4 | a9425021bb9e | KEEP TARGET EXPANSION. Source hierarchy/version-control/timing notes added; validate current Scheme/BoS versions before decisions. Not a substitute for licensed normative texts. |
-| 31 | `tasks/DSA-001_FREE_MOBILE_OFFICE_ASSESSMENT.md` | e605d18a344f | fa7d20d0f854 | TARGET STATUS STALE: external-review dependency waived for current phase. Resume bounded zero-cost architecture assessment; no paid services, new accounts, permission changes, deploy or merge. |
+| 31 | `tasks/DSA-001_FREE_MOBILE_OFFICE_ASSESSMENT.md` | 2f5de0d9f548 | fa7d20d0f854 | TARGET STATUS STALE: external-review dependency waived for current phase. Resume bounded zero-cost architecture assessment; no paid services, new accounts, permission changes, deploy or merge. |
 | 32 | `templates/TASK_CARD.md` | 544e8abaa6fc | d3eaaa289c89 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
 | 33 | `workflows/SESSION_OPERATING_LOOP.md` | 1e5e4753ac40 | 9664d3cfc251 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
 | 34 | `workflows/TASK_WORKFLOW.md` | de3238bc8acd | 9ca015c9f430 | PRELIMINARY DESK COMPARISON COMPLETE — see governance notes; final cross-file disposition remains pending. |
