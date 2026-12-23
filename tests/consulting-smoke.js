@@ -143,14 +143,15 @@ const server = http.createServer((req,res)=>{
   const c01Processes = await page.locator("#processes-picker .picker-option").allTextContents();
   if (!c01Processes.includes("ذبح وتجهيز أولي") || !c01Processes.includes("نزع الأحشاء")) throw new Error("C0-1 omitted primary-conversion processes");
 
-  if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing")throw new Error("FSSC V7 did not map CI-1 to the food-manufacturing PRP profile");
+  if(await page.locator("#prp-profile").inputValue()!=="foodManufacturing")throw new Error("FSSC V7 did not map C0-1 to the food-manufacturing PRP profile");
   await page.locator("#industry").selectOption("I-1");
+  if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map I-1 to the packaging PRP profile");
   await page.locator("#industry").selectOption("FII");
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
   if (await page.locator("#processes-search").inputValue() !== "") throw new Error("Industry change did not clear the stale process search");
   const brokerProcesses = await page.locator("#processes-picker .picker-option").allTextContents();
   if (brokerProcesses.includes("خبز") || brokerProcesses.length !== 2 || !brokerProcesses.includes("مراجعة مستندات الموردين")) throw new Error("FII no-physical-handling scope exposed manufacturing processes");
-  if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map I-1 to the packaging PRP profile");
+  if(await page.locator("#prp-profile").inputValue()!=="tradingNoPhysicalHandling")throw new Error("FSSC V7 did not exclude a sector PRP profile for FII no-physical-handling scope");
   await page.locator("#industry").selectOption("CIV-4");
   await page.locator("#industry").selectOption("I");
   if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map category I to ISO 22002-4");
