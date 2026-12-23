@@ -99,7 +99,7 @@ function allowedProcesses(industry,selectedProducts){
  const limit=processLimits[industry];
  return uniq([...base,...selected]).filter(x=>!limit||limit.includes(x));
 }
-const processAliases={"تبريد":["تبريد وتجميد"],"تشكيل":["تشكيل وقولبة"],"تعبئة":["تعبئة أولية وثانوية"],"تعبئة أولية":["تعبئة أولية وثانوية"],"تعبئة ثانوية":["تعبئة أولية وثانوية"],"تجهيز":["نقع وتحضير"],"تحضير":["نقع وتحضير"],"عصر":["عصر واستخلاص"],"خلط":["خلط وعجن"],"تخزين":["تخزين خامات","تخزين منتج نهائي"],"تقديم":["تقديم / توزيع الوجبات"],"طباعة":["ترميز وطباعة"],"قص":["قص وتشطيب مواد التعبئة"],"تحبيب":["تحبيب الأعلاف"],"تتبيل":["تتبيل"]};
+const processAliases={"تبريد":["تبريد وتجميد"],"تشكيل":["تشكيل وقولبة"],"تعبئة":["تعبئة أولية وثانوية"],"تعبئة أولية":["تعبئة أولية وثانوية"],"تعبئة ثانوية":["تعبئة أولية وثانوية"],"تجهيز":["نقع وتحضير","ذبح وتجهيز أولي"],"تحضير":["نقع وتحضير"],"عصر":["عصر واستخلاص"],"خلط":["خلط وعجن"],"تخزين":["تخزين خامات","تخزين منتج نهائي"],"تقديم":["تقديم / توزيع الوجبات"],"طباعة":["ترميز وطباعة"],"قص":["قص وتشطيب مواد التعبئة"],"تحبيب":["تحبيب الأعلاف"],"تتبيل":["تتبيل"]};
 const canonicalProcess=label=>processAliases[label]||[label];
 function apply(select,allowed){const set=new Set(allowed);for(const option of select.options){option.hidden=!set.has(option.value);if(option.selected&&!set.has(option.value))option.selected=false}}
 window.FSAIndustryScope={version:"1.2-draft",productsByIndustry:products,processesByProduct:process,allowedProducts,allowedProcesses,canonicalProcess,apply};
