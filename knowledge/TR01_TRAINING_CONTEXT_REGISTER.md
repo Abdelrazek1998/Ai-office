@@ -71,8 +71,9 @@ A successful CI run is evidence only for the tests and environment it actually e
 - Testing strategy, debugging, performance and lifecycle management.
 - Free/open-source tool selection with zero-cost and no-billing-risk verification.
 
-### Priority D — Specialist work
+### Priority D — Specialist work and product-specific delivery
 - Source quality and research verification.
+- Food Safety Consulting Office application: understand its offline MVP architecture, local-only data model, generic checklist limitations, audit/NC workflows, privacy boundaries and validation needs. Never imply it provides cloud sync, AI judgments, multi-user access control or certification decisions unless separately implemented and tested.
 - Independent validation and audit impartiality.
 - Food-safety technical work only within controlled sources and confirmed site evidence.
 - Role-specific training must not exceed the role's competence or authority.
