@@ -615,3 +615,11 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - Re-read the updated HTML, JS and CSS on the working branch.
 - Backup export now validates all six raw localStorage collections as arrays and aborts if any is malformed/unreadable; no partial backup is downloaded.
 - Structural source check confirms backup control is wired and data is packaged as a local JSON Blob. Actual browser download test remains NOT RUN.
+
+
+## PD-2026-12-23-01 delegation clarification — 2026-12-23
+- Expanded ES-01 authority from routine internal operations to final decision authority for all internal AI-Office and project-governance decisions within zero-cost, privacy, security and working-branch constraints.
+- Scope includes portfolio priorities, project direction, architecture/implementation choices, role assignments, internal acceptance/rework and governance/workflow decisions.
+- ES-01 no longer requires case-by-case Principal approval for decisions inside that internal scope; consequential decisions must be evidenced, logged and reported.
+- Principal-reserved external, paid, public, legal/regulatory, destructive, permission/security and material real-world safety decisions remain excluded.
+- Dashboard risk statuses updated: low = active; medium = active with GM-01 follow-up; high/reserved = held for Principal decision.
