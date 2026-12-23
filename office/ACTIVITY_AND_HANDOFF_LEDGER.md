@@ -575,3 +575,11 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Verification limitation:** GitHub read-back and structural checks to be recorded after fetch. Node syntax check was run on the inserted decision-center handler snippet only; full app execution, browser, accessibility, RTL visual and real-device tests are NOT RUN. No production readiness claim.
 
 **Rollback:** revert the four implementation commits on the working branch; new decision data key is isolated from existing local records.
+
+
+## MIG-SEM-001 live snapshot refresh — 2026-12-23
+- Current target tree snapshot: 178 tracked files; source tree: 65.
+- Shared paths: 60; identical blobs: 26; changed common paths: 34; source-only: 5; target-only: 118.
+- Preliminary semantic desk comparisons: 13/34 (12 original governance/role/workflow paths plus docs/README.md); 21 remain.
+- IA-003 self-review limitation remains; the Principal waived external human review for this phase. No independent assurance is claimed.
+- Evidence: MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md and MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md.
