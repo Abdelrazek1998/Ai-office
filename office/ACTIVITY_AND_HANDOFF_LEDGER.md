@@ -466,6 +466,6 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - PCH-01 decision brief: `d4a0fdf47e79f0b3d3fb0dd101d3f86bf481a2b6`
 - Operating Board: `789ccf88a1b1926184712cdbe77a6d8b8b9255d7`
 
-**Verification:** GitHub read-back performed for the plan, TR-01 register and prior ledger. Task card, PCH brief and updated Operating Board were written successfully; read-back is pending the final verification pass. No application tests were run because no application code was changed. No merge, deployment, public Pages action, account/permission change or paid service was used.
+**Verification:** GitHub read-back performed for the plan, TR-01 register and prior ledger. Task card, PCH brief, updated Operating Board and ledger were fetched again from GitHub; all six AO-CINE governance records were confirmed present. The decision brief's exact blob SHA is `6fc156550d443119802fbf23be2d8866acf2f536`. No application tests were run because no application code was changed. The branch comparison after these changes reported 19 commits ahead and 0 behind `main`. No merge, deployment, public Pages action, account/permission change or paid service was used.
 
 **Handoff:** PCH-01 submits the decision brief to the Principal. IA-003 requires an independent competent human reviewer; after that evidence and final reconciliation are available, GM-01 must issue ACCEPT / REVISE / HOLD. Only then can DSA-01 begin implementation Phase 1.
