@@ -46,6 +46,7 @@ The Principal delegated routine internal operational decisions to ES-01 and defe
 - Structural checks: no duplicate HTML IDs; all JavaScript ID selectors resolve to HTML IDs; all 30 hrefs resolve to an existing local file or valid external/anchor link; literal backslash-n before footer removed.
 - JavaScript syntax check: only the newly inserted decision-center handler snippet was checked with Node; full app bundle not executed.
 - Browser interaction, accessibility scan, RTL visual inspection and real-device tests: NOT RUN.
+- Backup export structural check: handler references all six KEYS, validates each raw localStorage collection as a JSON array, aborts on parse/type errors, and creates a local JSON Blob download; actual download test NOT RUN.
 - No claim of production readiness or full feature completion.
 
 ## Rollback
