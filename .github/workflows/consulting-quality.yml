@@ -16,6 +16,7 @@ on:
       - "docs/consulting/facility-registry.js"
       - "docs/consulting/industry-scope.js"
       - "docs/consulting/process-checklists.js"
+      - "docs/consulting/core-clause-checklists.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
       - "docs/consulting/design-system/**"
@@ -90,6 +91,7 @@ jobs:
           node --check docs/consulting/cinematic-scene.js
           node --check docs/consulting/industry-scope.js
           node --check docs/consulting/process-checklists.js
+          node --check docs/consulting/core-clause-checklists.js
           node --check tests/process-checklist-coverage-smoke.js
           node --check docs/consulting/requirement-engine.js
           node --check docs/consulting/requirement-lifecycle.js
@@ -133,6 +135,7 @@ jobs:
           const sw = fs.readFileSync('docs/consulting/sw.js', 'utf8');
           const cinematic = fs.readFileSync('docs/consulting/cinematic.css', 'utf8');
           const scene = fs.readFileSync('docs/consulting/cinematic-scene.js', 'utf8');
+          const coreClauses = fs.readFileSync('docs/consulting/core-clause-checklists.js', 'utf8');
           const scope = fs.readFileSync('docs/consulting/industry-scope.js', 'utf8');
           const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
           const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);

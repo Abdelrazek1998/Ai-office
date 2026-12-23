@@ -166,6 +166,12 @@ const server = http.createServer((req,res)=>{
   if (await processChecklistTab.count() !== 1) throw new Error("Selected product/process did not generate a dedicated checklist section");
   await processChecklistTab.click();
   if (await page.locator("#question-list .question").count() !== 8 || !(await page.locator("#question-list").innerText()).includes("هوية الخامات") || !(await page.locator("#question-list").innerText()).includes("سجلات تشغيل الأفران")) throw new Error("Product-specific checklist questions or expected evidence were not generated");
+  const coreClauseTab = page.locator("#section-tabs .section-tab").filter({hasText:"البنود الأساسية"});
+  if (await coreClauseTab.count() !== 1) throw new Error("ISO 22000 core clause checklist section was not generated");
+  await coreClauseTab.click();
+  const coreQuestionText = await page.locator("#question-list").innerText();
+  if (await page.locator("#question-list .question").count() !== 42 || !coreQuestionText.includes("القضايا الداخلية والخارجية") || !coreQuestionText.includes("10.3")) throw new Error("ISO 22000 clause scaffold is incomplete or not linked to clause identifiers");
+
 
   // Canonical facility registry and audit-context UI journey.
   await page.locator('[data-page="library"]').click();
