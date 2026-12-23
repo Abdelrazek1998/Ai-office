@@ -1,4 +1,6 @@
-# Food Safety Consulting Office – Offline MVP
+# FIELDNOTES — Food Safety Consulting Office
+
+Public UI preview / offline MVP. No backend, cloud sync, or multi-user authentication is included.
 
 Arabic-first offline-capable static web application.
 
