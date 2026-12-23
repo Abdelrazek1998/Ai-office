@@ -397,6 +397,29 @@ function buildCoreClauseSection(auditStandard){
  }));
  return items.length?[{id:"iso22000-core",name:"ISO 22000:2018 — البنود الأساسية (مسودة)",items}]:[];
 }
+function buildPrpOperationalSection(auditStandard,referenceIds){
+ if(!referenceIds?.length||!window.FSA_PRP_TOPIC_CHECKLISTS?.groups?.length)return [];
+ const groups=window.FSA_PRP_TOPIC_CHECKLISTS.groups;
+ const items=groups.flatMap(group=>(group.questions||[]).map((entry,index)=>({
+  id:"prp-topic-"+group.id+"-"+index,
+  question:entry[0],
+  referenceStandard:referenceIds.map(id=>window.FSCO_REFERENCE_LIBRARY?.standards?.find(s=>s.id===id)?.name||id).join(" + ")||auditStandard,
+  referenceIds,
+  referenceVerification:"needs-review",
+  clause:"",
+  subclause:"",
+  relatedClauses:"",
+  fsscClause:"",
+  fsscParagraph:"",
+  status:"pending",
+  evidence:"",
+  checklistLabel:group.title,
+  evidenceExamples:entry[1]||[],
+  applicabilityStatus:"needs-site-evidence",
+  applicabilityNote:"تحقق من انطباق السؤال على الموقع والمنتج والجزء القطاعي؛ لا يمثل رقم بند معياري."
+ })));
+ return items.length?[{id:"prp-operational-review",name:"مراجعة تشغيلية لبرامج PRPs (مسودة)",items}]:[];
+}
 function buildProcessChecklistSections(industry,selectedProducts,selectedProcesses,auditStandard,referenceIds){
  const canonical=window.FSAIndustryScope?.canonicalProcess|| (label=>[label]);
  const catalog=window.FSA_PROCESS_CHECKLISTS?.checklists||[];
@@ -419,7 +442,7 @@ function buildProcessChecklistSections(industry,selectedProducts,selectedProcess
  });
  return items.length?[{id:"process-specific",name:"المنتجات والعمليات المحددة",items}]:[];
 }
-$("#setup-form").onsubmit=e=>{e.preventDefault();syncPrpProfileFromIndustry();const chosen=$$("#module-picker input:checked").map(x=>modules.find(m=>m.id===x.value));if(!chosen.length){toast("اختر قسمًا واحدًا على الأقل.");return}const industry=$("#industry");if($("#standard").value==="FSSC 22000 V7"&&!Object.prototype.hasOwnProperty.call(window.FSCO_REFERENCE_LIBRARY?.fsscV7?.categoryPRPs||{},industry.value)){toast("فئة النشاط غير موجودة في جدول FSSC V7؛ راجع التصنيف قبل إنشاء المراجعة.");return}const auditStandard=$("#standard").value,auditRefs=auditReferenceIds(auditStandard,industry.value,$("#prp-profile").value),selectedProducts=[...$("#products").selectedOptions].map(x=>x.value),selectedProcesses=[...$("#processes").selectedOptions].map(x=>x.value),processSections=buildProcessChecklistSections(industry.value,selectedProducts,selectedProcesses,auditStandard,auditRefs),coreSections=buildCoreClauseSection(auditStandard),fsscAdditionalSections=buildFsscAdditionalSection(auditStandard,industry.value);const a={id:uid(),contactName:$("#contact-name").value.trim(),org:$("#org-name").value.trim(),country:$("#org-country").value.trim(),city:$("#org-city").value.trim(),site:$("#org-city").value.trim(),industry:industry.value,industryLabel:industry.options[industry.selectedIndex].text,products:selectedProducts,processes:selectedProcesses,standard:auditStandard,prpProfile:$("#prp-profile").value,referenceIds:auditRefs,type:$("#audit-type").value,date:$("#audit-date").value,created:new Date().toISOString(),sections:chosen.map(m=>({id:m.id,name:m.name,items:(qbank[m.id]||[]).filter(q=>typeof q==="string"||auditRefs.includes(q.referenceId)).map((q,i)=>{const item=typeof q==="string"?{question:q}:q;return {id:m.id+"-"+i,question:item.question,referenceStandard:item.referenceStandard||auditStandard,referenceIds:auditRefs,referenceVerification:item.referenceVerification||"needs-review",clause:item.clause||"",subclause:item.subclause||"",relatedClauses:item.relatedClauses||"",fsscClause:"",fsscParagraph:"",status:"pending",evidence:""}})}))};a.sections.push(...coreSections,...fsscAdditionalSections,...processSections);db.audits.push(a);if(save()){refreshGlobalFilterOptions();refreshGlobalFilterCounts();activeAudit=a.id;activeSection=a.sections[0].id;toast("تم إنشاء المراجعة وحفظها محليًا.");go("audit")}};
+$("#setup-form").onsubmit=e=>{e.preventDefault();syncPrpProfileFromIndustry();const chosen=$$("#module-picker input:checked").map(x=>modules.find(m=>m.id===x.value));if(!chosen.length){toast("اختر قسمًا واحدًا على الأقل.");return}const industry=$("#industry");if($("#standard").value==="FSSC 22000 V7"&&!Object.prototype.hasOwnProperty.call(window.FSCO_REFERENCE_LIBRARY?.fsscV7?.categoryPRPs||{},industry.value)){toast("فئة النشاط غير موجودة في جدول FSSC V7؛ راجع التصنيف قبل إنشاء المراجعة.");return}const auditStandard=$("#standard").value,auditRefs=auditReferenceIds(auditStandard,industry.value,$("#prp-profile").value),selectedProducts=[...$("#products").selectedOptions].map(x=>x.value),selectedProcesses=[...$("#processes").selectedOptions].map(x=>x.value),processSections=buildProcessChecklistSections(industry.value,selectedProducts,selectedProcesses,auditStandard,auditRefs),coreSections=buildCoreClauseSection(auditStandard),fsscAdditionalSections=buildFsscAdditionalSection(auditStandard,industry.value);const a={id:uid(),contactName:$("#contact-name").value.trim(),org:$("#org-name").value.trim(),country:$("#org-country").value.trim(),city:$("#org-city").value.trim(),site:$("#org-city").value.trim(),industry:industry.value,industryLabel:industry.options[industry.selectedIndex].text,products:selectedProducts,processes:selectedProcesses,standard:auditStandard,prpProfile:$("#prp-profile").value,referenceIds:auditRefs,type:$("#audit-type").value,date:$("#audit-date").value,created:new Date().toISOString(),sections:chosen.map(m=>({id:m.id,name:m.name,items:(qbank[m.id]||[]).filter(q=>typeof q==="string"||auditRefs.includes(q.referenceId)).map((q,i)=>{const item=typeof q==="string"?{question:q}:q;return {id:m.id+"-"+i,question:item.question,referenceStandard:item.referenceStandard||auditStandard,referenceIds:auditRefs,referenceVerification:item.referenceVerification||"needs-review",clause:item.clause||"",subclause:item.subclause||"",relatedClauses:item.relatedClauses||"",fsscClause:"",fsscParagraph:"",status:"pending",evidence:""}})}))};a.sections.push(...coreSections,...fsscAdditionalSections,...processSections);if(chosen.some(m=>m.id==="prp"))a.sections.push(...buildPrpOperationalSection(auditStandard,auditRefs));db.audits.push(a);if(save()){refreshGlobalFilterOptions();refreshGlobalFilterCounts();activeAudit=a.id;activeSection=a.sections[0].id;toast("تم إنشاء المراجعة وحفظها محليًا.");go("audit")}};
 function current(){return db.audits.find(a=>a.id===activeAudit)}
 ["#audit-filter-status","#audit-filter-reference","#audit-filter-verification"].forEach(sel=>{const el=$(sel);if(el&&!el.dataset.bound){el.dataset.bound="1";el.onchange=()=>renderAudit()}});const reset=$("#audit-filter-reset");if(reset&&!reset.dataset.bound){reset.dataset.bound="1";reset.onclick=()=>{["#audit-filter-status","#audit-filter-reference","#audit-filter-verification"].forEach(sel=>$(sel).value="");renderAudit()}};function renderAudit(){const a=current();$("#audit-empty").hidden=!!a;$("#audit-work").hidden=!a;if(!a){$("#audit-meta").textContent="لا توجد مراجعة محددة.";return}if(!auditMatchesGlobal(a)){$("#audit-work").hidden=true;$("#audit-empty").hidden=false;$("#audit-empty").textContent="المراجعة الحالية لا تطابق الفلاتر الموحدة. امسح بعض الفلاتر أو اختر مراجعة مطابقة من الرئيسية.";return}
  $("#audit-work").hidden=false;$("#audit-empty").hidden=true;
