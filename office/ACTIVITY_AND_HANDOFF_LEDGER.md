@@ -551,3 +551,13 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Not done:** No human reviewer appointed/contacted; no independent review, external message, payment, security scan, physical-device test or IA-003 closure.
 
 **Next owner:** GM-01 reviews the pack. Principal supplies/approves a competent independent reviewer. IA-003 remains OPEN.
+
+
+## PD-2026-12-23-01 — Principal interim delegation and reviewer waiver
+**Authority:** explicit Principal instruction in active ChatGPT conversation, 2026-12-23.
+**Actual changes:** recorded the Principal's waiver of the external human reviewer for the current phase and delegated bounded routine internal operational decisions to ES-01. Updated the office charter, executive-secretary skill, operating board, IA-003 report, AO-CINE-001 task card, reviewer-pack status and ES-IA003 secretariat task.
+**Decision record:** office/decisions/PD-2026-12-23-01_INTERIM_DELEGATION_AND_REVIEW_WAIVER.md.
+**Delegation:** ES-01 may sequence routine tasks, assign existing virtual roles, choose reversible internal methods and accept administrative completeness. Consequential decisions require an evidence/rationale/risk/rollback log and reporting to Principal.
+**Reserved:** spend/billable services, external communications/hiring/contracts, legal/regulatory sign-off, public deployment, merge to main, permissions/accounts/security changes, destructive/disclosure actions, and material privacy/safety/financial/compliance risks remain subject to explicit Principal approval.
+**Assurance limitation:** no independent human review occurred. Same-session GM-01/IVV-01 checks are INTERNAL SELF-REVIEW — NOT INDEPENDENT. IA-003 remains OPEN.
+**Implementation:** controlled incremental work may proceed after technical/privacy preflight on current branch; no merge, deployment, public release, spending or permission changes authorized.
