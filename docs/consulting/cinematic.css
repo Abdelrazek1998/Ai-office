@@ -134,3 +134,6 @@ button:hover{filter:brightness(1.08)}
 .hero-art .factory-art[hidden]{display:none}
 @media(max-width:700px){.hero-art{min-height:235px}.hero-art .factory-hotspot{font-size:9px;padding:7px 9px}.hero-art .factory-tip{bottom:14%}.hero-art .factory-caption{font-size:8px}.hero-art .chip-a{top:2%}.hero-art .chip-b{bottom:1%}}
 @media(prefers-reduced-motion:reduce){.fieldnotes-webgl{filter:none}.hero-art .orbit,.hero-art .factory-art{animation:none!important}}
+
+/* Explicit feedback for the industry -> product -> process cascade */
+.scope-cascade-note{margin:8px 0 0;padding:9px 12px;border-inline-start:3px solid #79d7b5;border-radius:8px;background:#102b2b;color:#c2d4ce;font-size:12px}
