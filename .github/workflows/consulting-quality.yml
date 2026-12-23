@@ -16,6 +16,7 @@ on:
       - "docs/consulting/facility-registry.js"
       - "docs/consulting/industry-scope.js"
       - "docs/consulting/process-checklists.js"
+      - "docs/consulting/prp-topic-checklists.js"
       - "docs/consulting/core-clause-checklists.js"
       - "docs/consulting/audit-library/**"
       - "docs/consulting/manifest.webmanifest"
