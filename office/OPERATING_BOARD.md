@@ -317,3 +317,11 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Evidence: `training/assessments/ES-TEST-001_EXERCISE.md`; `training/assessments/ES-TEST-001_OUTPUT.md`.
 - This is not independent verification or full readiness. A second challenge and GM-01 review remain pending.
 - IA-003 gate remains OPEN; no reviewer appointment or external contact occurred.
+
+
+## Live migration reconciliation refresh — 2026-12-23
+**Evidence:** `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md` (MIG-SEM-001), generated from recursive Git trees for target branch `office/km-training-continuity` and source `Abdelrazek1998/Office-ai` `main`.
+- Target: 173 tracked files; source: 65.
+- Shared paths: 60; identical blobs: 27; changed common paths: 33; source-only: 5; target-only: 113.
+- This supersedes the older 28/30 changed-path snapshots for the current branch state. All 33 changed common paths are inventoried but remain PENDING semantic review; SHA differences alone are not findings.
+- No blind migration, file overwrite, application code change, merge or deployment was performed. IA-003 remains OPEN; independent human review remains outstanding.
