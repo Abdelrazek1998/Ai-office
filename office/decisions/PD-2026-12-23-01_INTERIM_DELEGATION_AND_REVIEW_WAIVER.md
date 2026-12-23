@@ -9,7 +9,7 @@
 
 ## 1. Principal directive
 
-The Principal instructed the office to defer the external/independent human reviewer for the current phase and to have ES-01 act as the Principal's delegated administrative decision representative for office decisions.
+The Principal instructed the office to defer the external/independent human reviewer for the current phase and to delegate final decision authority to ES-01 for all internal AI-Office and project-governance decisions within the stated constraints.
 
 This does not appoint a human reviewer and does not convert an AI role into a human officer, legal signatory, independent auditor or autonomous background agent.
 
@@ -43,11 +43,11 @@ Existing zero-cost, privacy and security rules remain in force. This decision do
 
 - Human reviewer: DEFERRED by Principal instruction; none appointed.
 - Independent review: WAIVED FOR THE CURRENT PHASE by Principal risk acceptance; not completed and not equivalent to independent verification.
-- Replacement control: ES-01 administers the workflow; GM-01 coordinates internal management review; IVV-01 performs evidence-based technical verification where applicable; KM-01 maintains continuity; the Principal receives unresolved material risks.
+- Replacement control: ES-01 holds final delegated internal decision authority; GM-01 coordinates management review and provides recommendations; IVV-01 performs evidence-based technical verification where applicable; KM-01 maintains continuity; the Principal receives material risks outside the delegation or escalated by ES-01.
 - These virtual roles operate within the same assistant/tool-assisted execution environment and must not be described as independent people or independent assurance.
 - Findings authored by the same assistant session remain subject to self-review limitation. Mark conclusions INTERNAL SELF-REVIEW — NOT INDEPENDENT.
 - IA-003 may progress under this interim control, but cannot be labelled independently audited, independently verified or externally certified.
-- IA-003 remains OPEN until remaining evidence, migration reconciliation, security/privacy checks, test evidence and GM-01 disposition are completed. This waiver alone does not close IA-003.
+- IA-003 remains OPEN until remaining evidence, migration reconciliation, security/privacy checks and test evidence are completed, followed by GM-01's management recommendation and ES-01's delegated final internal disposition. The result must disclose the review waiver and absence of independent assurance. This waiver alone does not close IA-003.
 
 ## 5. Implementation release implications
 
