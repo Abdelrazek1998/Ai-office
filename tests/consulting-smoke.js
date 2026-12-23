@@ -657,13 +657,15 @@ const server = http.createServer((req,res)=>{
   const hostileSection='"><svg onload="window.__backupXss=1">';
   await page.locator('[data-page="reports"]').click();
   const hostileBackup={
-   audits:[null,{id:hostileId,org:"مراجعة اختبار أمني",city:"جدة",country:"السعودية",standard:"ISO 22000:2018",date:"2026-12-18",industry:"CIV-4",industryLabel:"تصنيع غذائي",products:[],processes:[],referenceIds:[],sections:[{id:hostileSection,name:"قسم اختبار",items:[{id:hostileId,question:"سؤال اختبار آمن",status:"pending",referenceStandard:"ISO 22002-100:2025",clause:"4.1",subclause:"",relatedClauses:"",evidence:"",referenceIds:[],referenceVerification:"verified"}]}]},{id:"MALFORMED-1",org:"مراجعة ناقصة",sections:"not-an-array"}],
+   audits:[null,{id:hostileId,org:"مراجعة اختبار أمني",city:"جدة",country:"السعودية",standard:"ISO 22000:2018",date:"2026-12-18",industry:"CIV-4",industryLabel:"تصنيع غذائي",products:[],processes:[],referenceIds:[],sections:[{id:hostileSection,name:"قسم اختبار",items:[{id:hostileId,question:"سؤال اختبار آمن",status:"yes",referenceStandard:"ISO 22002-100:2025",clause:"4.1",subclause:"",relatedClauses:"",evidence:"",referenceIds:[],referenceVerification:"verified"}]}]},{id:"MALFORMED-1",org:"مراجعة ناقصة",sections:"not-an-array"}],
    ncs:[null,{id:hostileId,auditId:hostileId,description:"حالة اختبار أمني",grade:"Minor",context:"internal",status:"مفتوحة",history:[],suggestions:[]}],
    docs:[null,{id:hostileId,code:"SEC-001",type:"SOP",title:"وثيقة اختبار أمني",desc:"وصف آمن",state:"مسودة",content:{purpose:"غرض آمن",procedure:"إجراء آمن"}}]
   };
   await page.locator("#import-json").setInputFiles({name:"hostile-backup.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(hostileBackup))});
   await page.locator("#import-preview").waitFor({state:"visible"});
   await page.locator("#confirm-import").click();
+  const importedAuditState=await page.evaluate(()=>JSON.parse(localStorage.getItem("fsco_offline_v1")));
+  if(importedAuditState.audits.find(a=>a.org==="مراجعة اختبار أمني").sections[0].items[0].status!=="yes")throw new Error("Legacy/import normalization discarded a valid conformity status because optional evidence was empty");
   await page.locator('[data-page="home"]').click();
   if(await page.locator(".audit-row").count()!==2)throw new Error("Malformed audit records were not filtered safely during import");
   await page.locator(".audit-row").filter({hasText:"مراجعة اختبار أمني"}).first().click();
