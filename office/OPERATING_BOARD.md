@@ -15,7 +15,7 @@
 | AO-001 | Decision and escalation policy | GM-01 | PCH-01, KM-01 | P1 | SUBMITTED FOR REVIEW — policy is a controlled draft; Principal approval not recorded | Principal decision and read-back of approved revision |
 | FS-001 | Build FSSC 22000 V7 site FSMS | FS-01 | PM-01, RA-01, KM-01, OP-01 | P1 | BLOCKED — site baseline and scope evidence absent | Verified scope/category, process/product baseline, requirements mapping, gap assessment and site evidence |
 | AO-002 | Standard task execution and quality gates | PM-01 | GM-01, IVV-01, IA-01 | P1 | VERIFIED — workflow documents read back; effectiveness challenge remains OPEN | Three subsequent controlled deliverables pass review gates; no assignment-as-review recurrence |
-| AO-003 | Free mobile office architecture assessment | DSA-01 | RA-01, PM-01 | P2 | BLOCKED — Principal's portfolio review-first gate | Portfolio review accepted before architecture expansion; zero-cost/privacy criteria maintained |
+| AO-003 | Free mobile office architecture assessment | DSA-01 | RA-01, PM-01 | P2 | IN PROGRESS — bounded desk assessment resumed under PD-2026-12-23-01; no new services/accounts | Evidence-backed zero-cost architecture recommendation; no permission or deployment change |
 | IA-003 | Review existing AI Office and FSSC V7 portfolio | IA-01 / KM-01 | PM-01, GM-01, DSA-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — all 36 review-eligible FSSC files received first-pass desk review; office-wide desk review findings recorded; independent human review waived for current phase by Principal risk acceptance; final cross-file reconciliation pending | Consolidated findings/CAPA, refreshed inventory, reconciled migration, GM-01 recovery recommendation and Principal report |
 | AO-CINE-001 | Apply cinematic-web training P01–P09 to AI-Office | DSA-01 | GM-01, PM-01, TR-01, KM-01, IVV-01, PCH-01 | P1 | IN PROGRESS — Principal waived external human review for current phase; controlled implementation may proceed after technical/privacy preflight | Semantic dashboard shell implemented; RTL/accessibility/regression tests passed; internal IVV/GM checks recorded as non-independent; Principal approval still required for merge/deploy/public release |
 
@@ -25,12 +25,12 @@
 - No independent background execution, scheduler, or deployed application is verified.
 - Do not upload confidential plant records unless the user has authorization and sensitive details are redacted.
 
-## Next actions — review-first priority
-1. ES-01 administers the Principal-approved interim delegation; IA-01/KM-01 finish IA-003 evidence reconciliation and label all same-session checks INTERNAL SELF-REVIEW — NOT INDEPENDENT.
-2. PM-01/GM-01 reconcile work packages, document register, task statuses and migration dependencies.
-3. DSA-01/OP-01/FS-01/RA-01/IVV-01 resolve only confirmed portfolio findings; do not expand a subsystem.
-4. GM-01 submit one consolidated ACCEPT / REVISE / HOLD recommendation with evidence and unresolved risks.
-5. PCH-01 presents the recommendation to the Principal; only after approval does the office resume the next build phase. Site-specific FSMS work remains blocked until authorized site evidence exists.
+## Next actions — delegated controlled execution
+1. KM-01/DSA-01 maintain the 34-path desk reconciliation and cross-file status consistency; same-session checks remain INTERNAL SELF-REVIEW — NOT INDEPENDENT.
+2. DSA-01 continue bounded zero-cost architecture assessment and verify the decision-center slice; do not add paid services, accounts or permissions.
+3. IVV-01 perform static technical review of changed code and existing workflows; report untested items honestly.
+4. GM-01 consolidate internal findings, unresolved risks and an ACCEPT / REVISE / HOLD management recommendation.
+5. ES-01 record delegated routine decisions and report material issues to the Principal. Merge, deployment, public release, spending and reserved actions still require explicit Principal approval. Site-specific FSMS work remains blocked until authorized site evidence exists.
 
 ## Change control
 Update this board only after a tool-confirmed action. A planned action is not a completed action.
@@ -275,19 +275,19 @@ Verified repository artifacts:
 
 **Management corrections read-back verified:** document register now distinguishes 10 planned/not-created records from 27 existing files and maps all existing paths; Operating Board active-work table corrected; knowledge folder map aligned to the actual repository; migration record updated with source/target parity and privacy exclusions; public laboratory plan sanitized; upstream star snapshots refreshed.
 
-**Migration:** Ai-office 76 files; Office-ai 65; 60 shared paths (32 identical, 28 different); 5 source-only and 16 target-only. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
+**Migration snapshot (2026-12-23):** target 178 tracked files; source 65; 60 shared paths (26 identical, 34 changed); 5 source-only and 118 target-only. All 34 changed paths have preliminary desk dispositions; this is not independent acceptance. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
 
-**Open release gates:** semantic reconciliation of 34 changed common paths (13 preliminary desk comparisons complete; 21 remain); full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. Independent human review is waived for the current phase under PD-2026-12-23-01; do not claim independent assurance. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
+**Open evidence gates:** full security/secret scan; browser/runtime/accessibility/RTL tests; real-device tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. All 34 changed paths have preliminary desk dispositions, but none is independently accepted. External human review is waived for this phase; do not claim independent assurance.
 
 
 ## Cinematic training transfer — AO-CINE-001 — 2026-12-23
 
-**Status:** BLOCKED — implementation not started.  
+**Status:** IN PROGRESS — decision-center slice implemented on working branch; browser/runtime verification pending.  
 **Plan:** `projects/AI_OFFICE_CINEMATIC_INTEGRATION/IMPLEMENTATION_PLAN.md`  
 **Task card:** `tasks/AO-CINE-001.md`  
 **Principal decision brief:** `office/decisions/AO-CINE-001_PRINCIPAL_DECISION_BRIEF.md`
 
-P01–P09 capabilities have been mapped to the existing AI-Office dashboard and consulting-product boundaries. The semantic Arabic-first dashboard, accessibility, responsive behavior and operational clarity are prioritized; 3D/GLSL remain optional and deferred. No dashboard code was changed. The IA-003 release gate remains active and cannot be self-approved by the same virtual authoring session.
+P01–P09 capabilities have been mapped to the existing AI-Office dashboard and consulting-product boundaries. The semantic Arabic-first dashboard, accessibility, responsive behavior and operational clarity are prioritized; 3D/GLSL remain optional and deferred. The Arabic-first delegated decision center has been added as an additive dashboard slice. Runtime, accessibility, RTL visual and physical-device checks remain NOT RUN. Same-session reviews are not independent assurance.
 
 
 ## Executive Secretariat assignment — ES-IA003-SECRETARIAT-001 — 2026-12-23
@@ -324,14 +324,14 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Target: 173 tracked files; source: 65.
 - Shared paths: 60; identical blobs: 27; changed common paths: 33; source-only: 5; target-only: 113.
 - This supersedes the older 28/30 changed-path snapshots for the current branch state. All 33 changed common paths are inventoried but remain PENDING semantic review; SHA differences alone are not findings.
-- No blind migration, file overwrite, application code change, merge or deployment was performed. IA-003 remains OPEN; independent human review remains outstanding.
+- No blind migration, file overwrite, merge or deployment was performed. A bounded application code change (ES-DEC-001) was made on the working branch. IA-003 remains OPEN; external human review is waived for this phase, not performed.
 
 
 ## IA-003 migration review progress — MIG-SEM-001 — 2026-12-23
 - Live recursive tree comparison refreshed: target 178 files, source 65; 60 shared paths, 26 identical, 34 changed; 5 source-only and 118 target-only.
 - A controlled register now records all 33 changed paths and current blob SHAs: `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md`.
 - Preliminary content comparison completed for 12 governance/role/workflow paths; findings and dispositions are recorded in `MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md`. These are desk-review notes only, not independent approval or final reconciliation. 21 changed paths remain to be substantively compared.
-- IA-003 remains OPEN. Independent human review, full security scan, physical/browser checks, AO-002 effectiveness sampling and final GM-01 / Principal disposition remain outstanding.
+- IA-003 remains OPEN. External human review is waived for this phase; full security scan, browser/device checks, AO-002 effectiveness sampling and final GM-01 disposition remain outstanding.
 - Controlled incremental implementation is authorized on the current working branch after technical/privacy preflight. No merge to main, deployment, public release, permission change or spending is authorized.
 
 
