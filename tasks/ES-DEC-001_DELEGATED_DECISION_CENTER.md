@@ -1,7 +1,7 @@
 # ES-DEC-001 — Implement Delegated Decision Center
 
 - **Authority:** PD-2026-12-23-01 — Principal interim delegation.
-- **Decision owner:** ES-01 (delegated routine operational authority).
+- **Decision owner:** ES-01 (final delegated internal office/project decision authority).
 - **Delivery owner:** DSA-01.
 - **Continuity:** KM-01.
 - **Date:** 2026-12-23.
@@ -15,9 +15,9 @@ The Principal delegated final decision authority to ES-01 for all internal AI-Of
 
 ## Scope delivered
 - Visible delegated authority list and Principal-reserved decision list.
-- Local form for routine operational decision, type, rationale/evidence, risk and rollback method.
+- Local form for internal office/project decision, type, rationale/evidence, risk and rollback method.
 - Records tagged with authority PD-2026-12-23-01 and owner ES-01.
-- Low-risk decisions are recorded as active; medium-risk entries are routed to GM-01 review status.
+- Low-risk decisions are active; medium-risk decisions are active with GM-01 follow-up; high/reserved decisions are held for Principal decision.
 - Local reversal action changes the record status to reversed.
 - Data stored under a new localStorage key: office_ai_decisions_v1.
 - Added user-triggered JSON backup export covering tasks, projects, CAPA, audit responses, documents and delegated decisions; no automatic upload or cloud sync.
