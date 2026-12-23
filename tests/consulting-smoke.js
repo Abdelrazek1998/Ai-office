@@ -37,6 +37,7 @@ const server = http.createServer((req,res)=>{
   }));
   if (!sceneState.canvas && !sceneState.fallbackVisible) throw new Error("3D scene and its accessible fallback are both unavailable");
   if (sceneState.canvas && sceneState.renderer !== "webgl") throw new Error("3D scene canvas did not initialize the WebGL renderer");
+  if (sceneState.canvas) { await page.locator(".hero-art").scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector(".fieldnotes-webgl")?.dataset.rendered === "true", null, {timeout:5000}); }
   const webglPixels = await page.evaluate(() => {
     const canvas = document.querySelector(".fieldnotes-webgl");
     const gl = canvas?.getContext("webgl");
