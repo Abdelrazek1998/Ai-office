@@ -1,6 +1,6 @@
 # AI Office — Operating Board
 
-**Status:** DRAFT OPERATING CONTROL  
+**Status:** ACTIVE OPERATING CONTROL — interim delegation and review waiver recorded  
 **Last updated:** 2026-12-23  
 **Execution model:** Tool-assisted, turn-based. No always-on agent or background worker is claimed.
 
@@ -16,7 +16,7 @@
 | FS-001 | Build FSSC 22000 V7 site FSMS | FS-01 | PM-01, RA-01, KM-01, OP-01 | P1 | BLOCKED — site baseline and scope evidence absent | Verified scope/category, process/product baseline, requirements mapping, gap assessment and site evidence |
 | AO-002 | Standard task execution and quality gates | PM-01 | GM-01, IVV-01, IA-01 | P1 | VERIFIED — workflow documents read back; effectiveness challenge remains OPEN | Three subsequent controlled deliverables pass review gates; no assignment-as-review recurrence |
 | AO-003 | Free mobile office architecture assessment | DSA-01 | RA-01, PM-01 | P2 | BLOCKED — Principal's portfolio review-first gate | Portfolio review accepted before architecture expansion; zero-cost/privacy criteria maintained |
-| IA-003 | Review existing AI Office and FSSC V7 portfolio | IA-01 / KM-01 | PM-01, GM-01, DSA-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — all 36 review-eligible FSSC files received first-pass desk review; office-wide desk review findings recorded; independent human review and final cross-file reconciliation pending | Consolidated findings/CAPA, refreshed inventory, reconciled migration, GM-01 recovery recommendation and Principal report |
+| IA-003 | Review existing AI Office and FSSC V7 portfolio | IA-01 / KM-01 | PM-01, GM-01, DSA-01, FS-01, RA-01, OP-01, IVV-01 | P0 | IN PROGRESS — all 36 review-eligible FSSC files received first-pass desk review; office-wide desk review findings recorded; independent human review waived for current phase by Principal risk acceptance; final cross-file reconciliation pending | Consolidated findings/CAPA, refreshed inventory, reconciled migration, GM-01 recovery recommendation and Principal report |
 | AO-CINE-001 | Apply cinematic-web training P01–P09 to AI-Office | DSA-01 | GM-01, PM-01, TR-01, KM-01, IVV-01, PCH-01 | P1 (after IA-003) | BLOCKED — implementation plan and task card created; IA-003 independent-review / Principal release gate remains open | IA-003 gates cleared; semantic dashboard shell implemented; RTL/accessibility/regression/real-device tests passed; IVV review and GM-01 acceptance; Principal release decision |
 
 ## Current blockers / controls
@@ -342,3 +342,16 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Task card updated to SUBMITTED FOR GM-01 REVIEW.
 - No human reviewer was appointed or contacted. Competence/conflict evidence and signed disposition remain pending.
 - IA-003 remains OPEN; no implementation release.
+
+
+## Principal interim delegation and human-review waiver — PD-2026-12-23-01
+**Decision source:** Principal's explicit instruction in ChatGPT on 2026-12-23.
+- External human reviewer: DEFERRED for current phase; none appointed.
+- Independent human review: WAIVED as a current-phase dependency by Principal risk acceptance. This is not an independent review and must not be represented as one.
+- ES-01 is delegated routine internal operational decisions: task sequencing, assignments to existing virtual roles, reversible administrative/workflow choices and administrative completeness. Consequential decisions must be logged with evidence, rationale, scope, risk and rollback and reported to the Principal.
+- Reserved to explicit Principal approval: spend/paid or metered services, external contact/hiring/contracts, legal or regulatory sign-off, public deployment, merge to main, repository visibility/permissions, account/security changes, destructive/disclosure actions, and material privacy/safety/financial/compliance risks.
+- Zero-cost and privacy controls remain unchanged.
+- GM-01 / IVV-01 may conduct internal checks, but same-session checks are INTERNAL SELF-REVIEW — NOT INDEPENDENT.
+- IA-003 remains OPEN pending remaining migration reconciliation, security/privacy evidence, tests and management disposition. The waiver does not close the task.
+- AO-CINE-001 may resume controlled incremental implementation after applicable technical/privacy gates are checked; no merge, main, deployment, public release or spending is authorized.
+- Decision record: office/decisions/PD-2026-12-23-01_INTERIM_DELEGATION_AND_REVIEW_WAIVER.md.
