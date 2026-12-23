@@ -51,6 +51,14 @@ const server = http.createServer((req,res)=>{
   if (webglPixels.available && webglPixels.visiblePixels < 20) throw new Error("WebGL canvas initialized but did not render visible factory geometry: " + JSON.stringify(webglPixels));
   if (sceneState.canvas && webglPixels.available) {
     const canvas = page.locator(".fieldnotes-webgl");
+    if (await canvas.getAttribute("role") !== "group" || await canvas.getAttribute("tabindex") !== "0") throw new Error("WebGL scene is not keyboard accessible");
+    await canvas.focus();
+    await page.keyboard.press("ArrowRight");
+    let keyboardRotation = await canvas.getAttribute("data-user-rotation");
+    if (!keyboardRotation || keyboardRotation === "0.000,0.000") throw new Error("Arrow keys did not rotate the WebGL scene");
+    await page.keyboard.press("Home");
+    keyboardRotation = await canvas.getAttribute("data-user-rotation");
+    if (keyboardRotation !== "0.000,0.000") throw new Error("Home did not reset the WebGL scene");
     if (await canvas.getAttribute("data-drag-enabled") !== "true") throw new Error("WebGL factory scene does not expose direct manipulation");
     const bounds = await canvas.boundingBox();
     const dragTarget = await page.evaluate(({x,y}) => {const el=document.elementFromPoint(x,y);return {isCanvas:!!el?.classList.contains("fieldnotes-webgl"),tag:el?.tagName||null,className:typeof el?.className==="string"?el.className:"",id:el?.id||"",pointerEvents:el?getComputedStyle(el).pointerEvents:null,zIndex:el?getComputedStyle(el).zIndex:null};}, {x:bounds.x + bounds.width * .48,y:bounds.y + bounds.height * .5});
