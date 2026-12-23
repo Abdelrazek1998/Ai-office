@@ -48,3 +48,5 @@
 .decision-record small{color:var(--muted)}
 .record-actions button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:700px){.authority-grid,.decision-fields{grid-template-columns:1fr}}
+
+.backup-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.backup-actions .muted{margin:0;max-width:540px}
