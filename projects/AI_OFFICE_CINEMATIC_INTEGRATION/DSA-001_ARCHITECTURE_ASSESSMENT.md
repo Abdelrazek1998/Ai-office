@@ -64,7 +64,7 @@ The current AI Office root dashboard is a static, browser-side application built
 ## 6. Prioritized implementation backlog
 
 1. **P0 — Fix source markup defects and static integrity:** remove literal escape sequences in HTML, validate local links, check duplicate IDs and required JavaScript selectors. (One literal backslash-n before the footer was identified and corrected in the working branch.)
-2. **P1 — Data portability:** add user-triggered JSON export/import with schema validation, preview-before-import, backup-before-replace and no automatic overwrite. Local only.
+2. **P1 — Safe restore/import (deferred):** add schema validation, preview-before-import, merge/replace choice, backup-before-replace and no automatic overwrite. Local only. JSON export is already implemented.
 3. **P1 — Decision lifecycle:** record GM-01 review rationale, decision status and timestamp; prevent medium-risk records from being treated as approved without an explicit review record.
 4. **P1 — Accessibility and mobile:** test keyboard order, visible focus, labels, 44px touch targets, contrast, reduced motion, narrow viewport and mixed Arabic/English identifiers.
 5. **P2 — Automated checks:** add zero-dependency static HTML/JS integrity tests only after a runnable Node environment is available; do not add a paid test service.
@@ -79,4 +79,4 @@ The current AI Office root dashboard is a static, browser-side application built
 
 ## 8. Conclusion
 
-The current architecture is adequate for a zero-cost, local prototype and should be strengthened incrementally rather than replaced. The next practical improvement is safe local data portability and an explicit decision-review lifecycle. A backend or autonomous runtime is not justified under the current zero-cost and privacy constraints.
+The current architecture is adequate for a zero-cost, local prototype and should be strengthened incrementally rather than replaced. The next practical improvement is a carefully previewed local restore/import path and an explicit decision-review lifecycle. A backend or autonomous runtime is not justified under the current zero-cost and privacy constraints.
