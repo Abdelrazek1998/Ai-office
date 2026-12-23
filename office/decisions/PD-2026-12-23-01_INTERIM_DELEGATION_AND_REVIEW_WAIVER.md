@@ -15,19 +15,19 @@ This does not appoint a human reviewer and does not convert an AI role into a hu
 
 ## 2. Interim delegation to ES-01
 
-ES-01 may make and record routine internal operational decisions on the Principal's behalf, within this scope:
-- Routine task sequencing and prioritization within the approved portfolio and zero-cost constraint.
-- Assigning work to existing virtual roles in the approved roster.
-- Choosing among reversible administrative methods, document structures, templates and internal workflow options.
-- Resolving low-risk wording, formatting, recordkeeping and meeting-administration choices.
-- Accepting routine internal deliverables for administrative completeness, without claiming independent technical assurance.
-- Requesting clarification and returning incomplete work for correction.
+ES-01 is delegated final decision authority for all internal AI-Office and project-governance decisions within the existing zero-cost, privacy, security and working-branch constraints. This includes, without limitation:
+- Portfolio priorities, workstream direction, scope sequencing and task acceptance/rejection.
+- Assigning work to existing virtual roles and adjusting internal ownership/workflow.
+- Selecting internal product, UX, architecture and implementation approaches on the authorized working branch.
+- Accepting, rejecting or returning internal deliverables, including management disposition of project milestones.
+- Resolving documentation, governance, risk-treatment and operational workflow decisions within the office.
+- Requesting clarification or holding a decision when evidence is insufficient.
 
-For each consequential delegated decision, ES-01 must record the authority ID, evidence, rationale, affected scope, risk, accountable owner and rollback path, then report it to the Principal. The Principal may reverse or supersede any delegated decision.
+ES-01's decision is effective within the delegated internal scope without seeking case-by-case Principal approval. For consequential decisions, ES-01 records the authority ID, evidence, rationale, affected scope, risk, accountable owner and rollback path, then reports the decision to the Principal. GM-01 and specialist roles provide analysis/review inputs; they do not override ES-01's delegated final internal decision. The Principal may reverse or supersede any decision.
 
 ## 3. Reserved decisions — not delegated
 
-ES-01 must not make or execute the following without a separate explicit Principal instruction:
+The following remain reserved to the Principal and must not be decided or executed by ES-01 without separate explicit instruction:
 1. Spend money, subscribe, start a paid trial, use a metered service, or accept possible billing.
 2. Send external messages, contact/hire people, sign contracts, make legal/regulatory declarations, or commit the Principal to third parties.
 3. Publish/deploy, merge to main, change repository visibility, or change account/repository permissions.
@@ -51,7 +51,7 @@ Existing zero-cost, privacy and security rules remain in force. This decision do
 
 ## 5. Implementation release implications
 
-The Principal waived the external human-review dependency for the current phase. The office may continue controlled, incremental implementation after remaining applicable technical and privacy gates are checked. This waiver does not authorize merge, production deployment, publication, spending or changes to main.
+ES-01 may decide internal implementation priorities, technical direction, task acceptance and whether work on the current working branch should continue or be reworked. Specialist technical checks remain required where the task workflow requires them, but same-session checks are not independent assurance. The external human-review dependency is waived for the current phase. This delegation does not authorize merge, production deployment, publication, spending or changes to main.
 
 Before any consequential implementation batch, ES-01 must issue a delegated decision record identifying scope, objective, affected files/components, risks, privacy implications, tests, acceptance criteria and rollback method.
 
