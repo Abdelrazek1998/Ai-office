@@ -32,3 +32,10 @@
 - Apply the executive briefing, meeting lifecycle, decision/action register, correspondence draft, document control, research support and executive cadence workflows to this task.
 - For IA-003 specifically, prepare the reviewer brief, independence/competence declaration, evidence request list, findings/disposition record and follow-up register. Do not conduct or certify the independent review.
 - Status remains ASSIGNED until the actual administrative artifacts are created, read back and reviewed; the human reviewer appointment remains pending.
+
+
+## Principal decision update — PD-2026-12-23-01
+- External human reviewer deferred for current phase; independent review dependency waived by Principal risk acceptance.
+- This does not constitute independent verification or close IA-003.
+- ES-01 delegated bounded internal operational decision authority; reserved decisions remain with Principal.
+- Reviewer pack remains available for future use but is no longer the active release dependency.
