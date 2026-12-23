@@ -1,0 +1,65 @@
+# Principal Interim Delegation & Independent Review Waiver
+
+**Decision ID:** PD-2026-12-23-01  
+**Date:** 2026-12-23  
+**Decision authority:** Principal  
+**Status:** DIRECTIVE RECEIVED IN CHAT — recorded as an interim governance decision  
+**Effective:** Immediately, on the current working branch only  
+**Review date:** When the Principal changes or revokes this instruction
+
+## 1. Principal directive
+
+The Principal instructed the office to defer the external/independent human reviewer for the current phase and to have ES-01 act as the Principal's delegated administrative decision representative for office decisions.
+
+This does not appoint a human reviewer and does not convert an AI role into a human officer, legal signatory, independent auditor or autonomous background agent.
+
+## 2. Interim delegation to ES-01
+
+ES-01 may make and record routine internal operational decisions on the Principal's behalf, within this scope:
+- Routine task sequencing and prioritization within the approved portfolio and zero-cost constraint.
+- Assigning work to existing virtual roles in the approved roster.
+- Choosing among reversible administrative methods, document structures, templates and internal workflow options.
+- Resolving low-risk wording, formatting, recordkeeping and meeting-administration choices.
+- Accepting routine internal deliverables for administrative completeness, without claiming independent technical assurance.
+- Requesting clarification and returning incomplete work for correction.
+
+For each consequential delegated decision, ES-01 must record the authority ID, evidence, rationale, affected scope, risk, accountable owner and rollback path, then report it to the Principal. The Principal may reverse or supersede any delegated decision.
+
+## 3. Reserved decisions — not delegated
+
+ES-01 must not make or execute the following without a separate explicit Principal instruction:
+1. Spend money, subscribe, start a paid trial, use a metered service, or accept possible billing.
+2. Send external messages, contact/hire people, sign contracts, make legal/regulatory declarations, or commit the Principal to third parties.
+3. Publish/deploy, merge to main, change repository visibility, or change account/repository permissions.
+4. Delete, overwrite, disclose, share, or move user data/files in a destructive or externally visible way.
+5. Connect accounts, grant credentials, expose secrets, or change security controls.
+6. Accept material privacy, cybersecurity, food-safety, legal, financial, employment or physical-safety risks.
+7. Waive mandatory legal, certification, contractual or safety requirements.
+8. Claim human review, independent audit, external validation or competence assessment occurred when it did not.
+
+Existing zero-cost, privacy and security rules remain in force. This decision does not override previous explicit restrictions on production, main, deployment, external communication, permissions or destructive actions.
+
+## 4. Interim disposition of IA-003 independent review
+
+- Human reviewer: DEFERRED by Principal instruction; none appointed.
+- Independent review: WAIVED FOR THE CURRENT PHASE by Principal risk acceptance; not completed and not equivalent to independent verification.
+- Replacement control: ES-01 administers the workflow; GM-01 coordinates internal management review; IVV-01 performs evidence-based technical verification where applicable; KM-01 maintains continuity; the Principal receives unresolved material risks.
+- These virtual roles operate within the same assistant/tool-assisted execution environment and must not be described as independent people or independent assurance.
+- Findings authored by the same assistant session remain subject to self-review limitation. Mark conclusions INTERNAL SELF-REVIEW — NOT INDEPENDENT.
+- IA-003 may progress under this interim control, but cannot be labelled independently audited, independently verified or externally certified.
+- IA-003 remains OPEN until remaining evidence, migration reconciliation, security/privacy checks, test evidence and GM-01 disposition are completed. This waiver alone does not close IA-003.
+
+## 5. Implementation release implications
+
+The Principal waived the external human-review dependency for the current phase. The office may continue controlled, incremental implementation after remaining applicable technical and privacy gates are checked. This waiver does not authorize merge, production deployment, publication, spending or changes to main.
+
+Before any consequential implementation batch, ES-01 must issue a delegated decision record identifying scope, objective, affected files/components, risks, privacy implications, tests, acceptance criteria and rollback method.
+
+If evidence is missing or a decision falls outside delegated scope, ES-01 must HOLD and escalate rather than invent authority.
+
+## 6. Risk acknowledgement
+
+The Principal's waiver accepts that removing an independent human reviewer reduces assurance and increases the risk of missed defects, shared-session bias and unchallenged conclusions. Internal checks can reduce but cannot eliminate this risk.
+
+**Principal instruction source:** explicit user message in the active ChatGPT conversation dated 2026-12-23.  
+**Signature:** ChatGPT instruction record; no cryptographic or legal signature is implied.
