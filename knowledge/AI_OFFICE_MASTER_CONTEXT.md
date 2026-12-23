@@ -85,7 +85,12 @@ One accountable owner per task. Supporting roles must add distinct capability. H
 - Backend, AI runtime, integrations, or automation may be added only after zero-cost, security, privacy and reliability review.
 - Never embed secrets in client-side code.
 
-### E. Specialist projects
+### E. Food Safety Consulting Office application
+- The repository also contains a distinct Arabic-first offline-capable static application under `docs/consulting/`. Its documented MVP includes food-chain activity selection, reference selection, audit modules, checklist states, an NC register, audit-timeline display, starter document catalogue, browser-local persistence, JSON backup/restore, print reporting and a service-worker shell cache.
+- Its documented limits are material: no cloud sync, account system, backend, AI-generated judgments or multi-user access control. LocalStorage is browser/device-specific. Checklist prompts are generic starters, not complete licensed standards text or a full certification audit checklist. NC grading remains a human decision; the score is an internal progress indicator, not a certification pass/fail threshold.
+- Keep this consulting application distinct from the virtual-office operating system. The role system does not automatically operate the consulting app unless a tested integration is implemented.
+
+### F. Specialist projects
 - Food-safety/FSSC work is a separate controlled workstream.
 - Do not infer site scope, product families, lines, processes, incidents, legal name or implementation status from career history.
 - Site-specific evidence requires authorized inputs and appropriate private storage.
