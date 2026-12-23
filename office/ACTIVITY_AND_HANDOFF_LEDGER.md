@@ -609,3 +609,9 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - Download is local to the user's browser; no upload, server transfer or sync occurs. UI warns that backup contains local records and should not be placed in the public repository.
 - Import/restore intentionally not added because safe preview, schema validation and backup-before-replace need a separate controlled implementation.
 - Browser execution and actual download test NOT RUN; structural source checks pending.
+
+
+## ES-DEC-001 — backup export structural review — 2026-12-23
+- Re-read the updated HTML, JS and CSS on the working branch.
+- Backup export now validates all six raw localStorage collections as arrays and aborts if any is malformed/unreadable; no partial backup is downloaded.
+- Structural source check confirms backup control is wired and data is packaged as a local JSON Blob. Actual browser download test remains NOT RUN.
