@@ -7,7 +7,7 @@
 - **Supervisor:** GM-01
 - **Continuity:** KM-01
 - **Priority:** P0 support to IA-003
-- **Status:** ASSIGNED — administrative preparation only; independent human reviewer not yet appointed.
+- **Status:** SUBMITTED FOR GM-01 REVIEW — administrative reviewer pack prepared and read-back verified; independent human reviewer not yet appointed.
 - **Objective:** Prepare and maintain the administrative package needed to obtain, record and track a competent independent human review of IA-003 and IA-01-authored records.
 - **Authorized scope:**
   1. Prepare a reviewer brief identifying the review scope, files/evidence to inspect, known open issues and required outputs.
