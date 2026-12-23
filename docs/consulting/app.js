@@ -353,8 +353,7 @@ syncPrpProfileFromIndustry();
 $("#industry").addEventListener("change",()=>{refreshIndustryProductScope(true);syncPrpProfileFromIndustry()});
 $("#standard").addEventListener("change",syncPrpProfileFromIndustry);
 function buildProcessChecklistSections(industry,selectedProducts,selectedProcesses,auditStandard,referenceIds){
- const processAliases={"تبريد":["تبريد وتجميد"],"تشكيل":["تشكيل وقولبة"],"تعبئة":["تعبئة أولية وثانوية"],"تعبئة أولية":["تعبئة أولية وثانوية"],"تعبئة ثانوية":["تعبئة أولية وثانوية"],"تجهيز":["نقع وتحضير","ذبح وتجهيز أولي"],"تحضير":["نقع وتحضير"],"عصر":["عصر واستخلاص"],"خلط":["خلط وعجن"],"تخزين":["تخزين خامات","تخزين منتج نهائي"],"تقديم":["تقديم / توزيع الوجبات"],"طباعة":["ترميز وطباعة"],"قص":["قص وتشطيب مواد التعبئة"],"تحبيب":["تحبيب الأعلاف"],"تتبيل":["تتبيل"]};
- const canonical=label=>processAliases[label]||[label];
+ const canonical=window.FSAIndustryScope?.canonicalProcess|| (label=>[label]);
  const catalog=window.FSA_PROCESS_CHECKLISTS?.checklists||[];
  const parent=industry.startsWith("CI-")?"CI":industry.startsWith("C0-")?"C0":industry.startsWith("I-")?"I":industry.startsWith("K-")?"K":industry;
  const groups=catalog.filter(group=>{
