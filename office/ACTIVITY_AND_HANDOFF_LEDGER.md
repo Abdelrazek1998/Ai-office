@@ -583,3 +583,12 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - Preliminary semantic desk comparisons: 13/34 (12 original governance/role/workflow paths plus docs/README.md); 21 remain.
 - IA-003 self-review limitation remains; the Principal waived external human review for this phase. No independent assurance is claimed.
 - Evidence: MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md and MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md.
+
+
+## MIG-SEM-001 — full changed-path desk disposition refresh — 2026-12-23
+- Refreshed live Git tree: target 178 tracked files; source 65; shared 60; identical 26; changed 34; source-only 5; target-only 118.
+- Documented preliminary desk dispositions for all 34 changed common paths in the live register and governance notes.
+- Confirmed deliberate privacy minimization in public career/profile files; no source personal context copied.
+- Confirmed FSSC registers/checklists remain planning templates/crosswalks, not evidence of site implementation, audit, or conformity.
+- Rechecked target dashboard code/HTML/CSS expansion and current board deltas. Runtime/browser/accessibility/RTL/physical-device tests remain NOT RUN.
+- Principal's human-review waiver remains risk acceptance only; no independent review was performed. IA-003 remains OPEN.
