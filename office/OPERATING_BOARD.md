@@ -277,7 +277,7 @@ Verified repository artifacts:
 
 **Migration:** Ai-office 76 files; Office-ai 65; 60 shared paths (32 identical, 28 different); 5 source-only and 16 target-only. Four source-only FSSC files remain withheld pending privacy-safe rewrite; temporary write-test file is excluded. Migration is not complete.
 
-**Open release gates:** semantic reconciliation of 33 changed common paths (12 preliminary desk comparisons complete; 21 remain); full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. Independent human review is waived for the current phase under PD-2026-12-23-01; do not claim independent assurance. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
+**Open release gates:** semantic reconciliation of 34 changed common paths (13 preliminary desk comparisons complete; 21 remain); full security/secret scan; browser/mobile tests; three-deliverable workflow effectiveness; actual site scope/product/process/legal evidence. Independent human review is waived for the current phase under PD-2026-12-23-01; do not claim independent assurance. No site-specific FSSC approval, laboratory approval, certification readiness or public deployment is authorized.
 
 
 ## Cinematic training transfer — AO-CINE-001 — 2026-12-23
@@ -328,7 +328,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 
 
 ## IA-003 migration review progress — MIG-SEM-001 — 2026-12-23
-- Live recursive tree comparison refreshed: target 173 files, source 65; 60 shared paths, 27 identical, 33 changed; 5 source-only and 113 target-only.
+- Live recursive tree comparison refreshed: target 178 files, source 65; 60 shared paths, 26 identical, 34 changed; 5 source-only and 118 target-only.
 - A controlled register now records all 33 changed paths and current blob SHAs: `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md`.
 - Preliminary content comparison completed for 12 governance/role/workflow paths; findings and dispositions are recorded in `MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md`. These are desk-review notes only, not independent approval or final reconciliation. 21 changed paths remain to be substantively compared.
 - IA-003 remains OPEN. Independent human review, full security scan, physical/browser checks, AO-002 effectiveness sampling and final GM-01 / Principal disposition remain outstanding.
