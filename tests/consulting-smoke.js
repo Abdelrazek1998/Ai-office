@@ -53,8 +53,8 @@ const server = http.createServer((req,res)=>{
     const canvas = page.locator(".fieldnotes-webgl");
     if (await canvas.getAttribute("data-drag-enabled") !== "true") throw new Error("WebGL factory scene does not expose direct manipulation");
     const bounds = await canvas.boundingBox();
-    const dragTarget = await page.evaluate(({x,y}) => document.elementFromPoint(x,y)?.classList.contains("fieldnotes-webgl"), {x:bounds.x + bounds.width * .48,y:bounds.y + bounds.height * .5});
-    if (!dragTarget) throw new Error("The WebGL canvas is covered by a decorative layer and cannot receive drag input");
+    const dragTarget = await page.evaluate(({x,y}) => {const el=document.elementFromPoint(x,y);return {isCanvas:!!el?.classList.contains("fieldnotes-webgl"),tag:el?.tagName||null,className:typeof el?.className==="string"?el.className:"",id:el?.id||"",pointerEvents:el?getComputedStyle(el).pointerEvents:null,zIndex:el?getComputedStyle(el).zIndex:null};}, {x:bounds.x + bounds.width * .48,y:bounds.y + bounds.height * .5});
+    if (!dragTarget.isCanvas) throw new Error("WebGL drag hit-test failed: " + JSON.stringify(dragTarget));
     await page.mouse.move(bounds.x + bounds.width * .48, bounds.y + bounds.height * .5);
     await page.mouse.down();
     await page.mouse.move(bounds.x + bounds.width * .62, bounds.y + bounds.height * .43, {steps:5});
