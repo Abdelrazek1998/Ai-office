@@ -413,3 +413,31 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - `64992f80c0abca3e2cafd4636485c341278f6cf2` — TR-01 training register expanded with consulting-app competency requirements.
 
 **Verification limits:** Documentation-only change. File read-back and branch comparison were performed; no application code tests were required or claimed. No merge, deployment, permissions change or repository visibility change was performed.
+
+
+## Cinematic training transfer to AI-Office — AO-CINE-001 — 2026-12-23
+
+**Owner:** DSA-01; TR-01 training transfer; KM-01 continuity; GM-01 review.  
+**Status:** DESIGN SPECIFICATION CREATED; IMPLEMENTATION HOLD.
+
+**User direction:** Apply the cinematic website creation training to the AI-Office product.
+
+**Work completed:**
+- Inspected the live P01–P09 learning log on `learning/cinematic-web-mastery`.
+- Re-read the AI-Office master context, operating board, current dashboard HTML/CSS/JS, consulting design master/quality gates and TR-01 training register on `office/km-training-continuity`.
+- Created `projects/AI_OFFICE_CINEMATIC_INTEGRATION/IMPLEMENTATION_PLAN.md` mapping each P01–P09 competency to a product decision, implementation sequence and test criteria.
+- Updated the TR-01 register to make cinematic training transfer a defined competency workstream.
+
+**Key design decisions:**
+- AI-Office and Food Safety Consulting Office remain separate product experiences with distinct visual identities.
+- Semantic HTML, Arabic RTL, interaction states, reduced-motion, progressive enhancement, resource lifecycle and real-device verification are adopted.
+- Three.js/GLSL are optional and deferred; no 3D canvas may replace semantic content or controls.
+- Existing vanilla HTML/CSS/JS architecture is preserved unless a demonstrated need justifies change.
+
+**Evidence:** Plan commit `e5b866c7c36a39a459cdd1f86b7c5416860c13bf`; TR-01 register commit `68938c0d15c7ef3ef716ac4c814e29db090c26f7`.
+
+**Not done / limitations:** No production application code changed. No browser, accessibility, performance or physical-device tests were run for this specification. P01–P09 evidence remains lab-level; real-device GPU and Arabic screen-reader validation remain outstanding.
+
+**Gate:** The operating board's IA-003 independent-review / Principal disposition requirement remains active. No implementation expansion, merge, deployment or Pages setting change was performed.
+
+**Next handoff:** KM-01 retain this plan as source of truth; TR-01 define measurable assessment; DSA-01 begin Phase 1 only after approval gate; IVV-01 verify resulting implementation; GM-01 issue ACCEPT / REVISE / HOLD.
