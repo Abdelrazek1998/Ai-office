@@ -322,3 +322,10 @@ The Principal has instructed that the external human reviewer be deferred for th
 - **Implementation:** controlled incremental work may proceed on the current working branch after technical/privacy preflight. Merge to main, deployment, public release, spending, external actions and permission changes remain subject to explicit Principal approval.
 
 This addendum records a management risk acceptance, not a technical finding that the portfolio is defect-free.
+
+
+## Principal expanded ES-01 delegation — PD-2026-12-23-01 (clarified)
+
+ES-01 now holds final decision authority for all internal AI-Office and project-governance decisions within the zero-cost, privacy, security and working-branch constraints. This includes priorities, project direction, architecture/implementation choices, role assignments, internal acceptance/rework and governance workflows. ES-01 does not need case-by-case Principal approval within this internal scope. GM-01 and specialist roles provide evidence and recommendations; ES-01 records the delegated final decision.
+
+This does not extend to spending, paid/metered services, external communications/contracts/hiring, legal/regulatory sign-off, public deployment, merge to main, account/permission/security changes, destructive/disclosure actions, or material real-world safety/food-safety decisions. IA-003 may be closed internally after remaining evidence and management disposition are complete, with the external-review waiver and lack of independent assurance explicitly recorded. No certification or independent audit claim is permitted.
