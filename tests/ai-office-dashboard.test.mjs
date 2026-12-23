@@ -62,3 +62,18 @@ test("root dashboard does not introduce network or dynamic-code APIs", () => {
   assert.doesNotMatch(js, /\b(fetch|XMLHttpRequest|WebSocket|eval)\s*\(/);
   assert.doesNotMatch(js, /\bnew\s+Function\s*\(/);
 });
+
+test("task editor updates all task planning fields with input validation", () => {
+  assert.match(js, /const owners=\[.*?\]/);
+  assert.match(js, /t\.owner=owners\[ownerIndex\]/);
+  assert.match(js, /t\.projectId=projectChoice\.trim\(\)==="0"\?null:projects\[projectIndex\]\.id/);
+  assert.match(js, /t\.priority=priorities\[priorityIndex\]/);
+  assert.match(js, /t\.dueDate=dueDate\.trim\(\)\|\|null/);
+  assert.match(js, /t\.notes=notes\.trim\(\)/);
+  assert.match(js, /صيغة التاريخ غير صحيحة/);
+});
+
+test("project deletion is blocked while tasks remain linked", () => {
+  assert.match(js, /const linked=safeRead\(KEYS\.tasks\)\.filter\(t=>t\.projectId===p\.id\)/);
+  assert.match(js, /لا يمكن حذف المشروع الآن/);
+});
