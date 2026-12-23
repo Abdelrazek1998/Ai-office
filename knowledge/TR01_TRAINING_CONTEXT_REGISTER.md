@@ -131,3 +131,16 @@ Training record caveats:
 3. Prioritize training from actual project defects and failed acceptance criteria.
 4. Convert the next real AI-Office work package into a practical competency assessment.
 5. Send each verified result to KM-01 for durable handoff and HR-01 for capability review.
+
+
+## 10. Cinematic training transfer — AO-CINE-001
+
+**Status:** DESIGN SPECIFICATION CREATED; product implementation HOLD.
+
+- The P01–P09 learning stream is now mapped to concrete AI-Office product surfaces and engineering decisions in `projects/AI_OFFICE_CINEMATIC_INTEGRATION/IMPLEMENTATION_PLAN.md`.
+- Transfer is selective: semantic DOM, Arabic RTL, explicit interaction states, coordinated motion, reduced-motion, resource lifecycle, progressive enhancement and real-device validation are adopted as engineering requirements.
+- Heavy Three.js/GLSL effects are not approved as default UI. Any WebGL work is limited to an optional, lazy-loaded welcome/portfolio enhancement with a static fallback and full resource cleanup.
+- The consulting application retains its separate FIELDNOTES identity and operational clarity; cinematic motion lessons may transfer, but the brand/theme must not be homogenized.
+- The current IA-003 independent-review and Principal decision gates remain in force. No production UI code was changed under this training item.
+
+**Next practical assessment:** After the portfolio gate is closed, DSA-01 must deliver the semantic dashboard shell and responsive component/state inventory first. IVV-01 independently verifies keyboard operation, RTL, reduced-motion, workflow regression and physical-device behavior. TR-01 records the artifact, exact tests, reviewer outcome and any re-test.
