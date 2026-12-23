@@ -6,23 +6,23 @@
 - **Requested by:** Principal
 - **Accountable owner:** DSA-01
 - **Supporting roles:** GM-01 (delivery control), PM-01 (dependencies), TR-01 (competency assessment), KM-01 (continuity), IVV-01 (technical verification), PCH-01 (portfolio oversight)
-- **Priority:** P1 after IA-003 release gate
+- **Priority:** P1 — controlled incremental implementation under Principal waiver PD-2026-12-23-01
 - **Due date:** Not specified
 - **Constraints:** 0 SAR / 0 USD; preserve vanilla HTML/CSS/JS; no paid services, metered APIs, card trials, new accounts, secrets, confidential employer/site information, public deployment, merge to main, or permission changes without approval.
 - **Required inputs:** P01–P09 learning log; AI-Office master context; operating board; current dashboard and design system; IA-003 portfolio review disposition; Principal's release decision.
 - **Deliverable:** Incremental redesign of the AI-Office dashboard and product interaction system, with tests and evidence. The Food Safety Consulting Office retains its separate FIELDNOTES identity.
 - **Acceptance criteria:**
-  1. IA-003 independent review, final reconciliation and Principal disposition recorded.
+  1. Principal interim waiver of external human review recorded; internal review limitations disclosed; remaining reconciliation and Principal disposition recorded.
   2. UX/navigation map and component/state inventory cover all existing workflows.
   3. Semantic Arabic-first RTL dashboard implemented without removing existing functionality.
   4. Reduced-motion, keyboard, focus, status semantics and responsive behavior implemented.
   5. Optional WebGL enhancement only after semantic shell, with lazy loading, static fallback, context-loss handling and resource disposal.
   6. Functional regression, RTL, accessibility and real-device tests executed and recorded.
   7. Zero-cost, privacy and security checks pass.
-  8. IVV-01 review by a reviewer independent of implementation; GM-01 ACCEPT/REVISE/HOLD; Principal release approval before merge/deploy.
+  8. IVV-01 technical verification and GM-01 ACCEPT/REVISE/HOLD recorded as internal, non-independent checks; Principal release approval before merge/deploy.
 - **Evidence/sources required:** Repository files and commit SHAs; exact test commands/logs; before/after screenshots where browser testing is available; device/browser details; reviewer decision.
 - **Approval required before external action:** YES — merge, deploy, public release, account/permission changes or any paid/billable service.
-- **Status:** BLOCKED — IA-003 portfolio review release gate remains open.
+- **Status:** IN PROGRESS — controlled implementation permitted on current branch under PD-2026-12-23-01; technical/privacy gates still apply; merge/deploy remain approval-gated.
 
 ## Work log
 | Date | Action | Owner | Evidence/reference |
@@ -37,9 +37,9 @@
 - **Process/document inspector:** IA-01 only for process records outside IA-01's own work; IA-01's own review record requires independent human review.
 - **Independence/conflict check:** The current authoring session produced the plan; any review by this same session is a self-check, not independent human approval.
 - **Tests actually run and results:** GitHub file read-back only; no application tests run for this specification.
-- **Findings and required corrections:** IA-003 review-first release gate remains open; source-target semantic reconciliation, independent human review, full security scan and physical-device testing remain outstanding.
+- **Findings and required corrections:** Principal waived independent human review for current phase. Source-target semantic reconciliation, full security scan and available browser/device testing remain outstanding.
 - **Corrective action/root cause/effectiveness evidence if NC exists:** Follow IA-003 and existing CAPA records; do not close on document edits alone.
-- **GM-01 acceptance decision and evidence:** HOLD implementation until the board's release conditions are met.
+- **GM-01 acceptance decision and evidence:** Proceed with controlled incremental implementation after technical/privacy preflight; hold merge/deploy pending explicit Principal approval.
 
 ## Review
 - **Scope met:** Planning/specification only.
