@@ -495,3 +495,19 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - No third-party code/package was copied; no connector, API, account permission, scheduler, or paid service was installed.
 - Role charter and IA-003 task card updated to require the new capability standard. No external message was sent and no human reviewer was appointed by this change.
 - **Review limitation:** This is a role-instruction and template upgrade, not proof of a running autonomous secretary or tested end-to-end workflows.
+
+
+## ES-01 practical competency exercise — ES-TEST-001 — 2026-12-23
+**Role:** ES-01; **Training owner:** TR-01; **HR oversight:** HR-01; **GM review:** pending; **KM continuity:** KM-01.
+
+**Actual work:** Executed a bounded simulated exercise to transform incomplete meeting notes into minutes, a decision register, an action register and an executive brief. The test deliberately withheld meeting metadata, due dates and reviewer identity and stated that no external message was authorized.
+
+**Evidence created:**
+- `training/assessments/ES-TEST-001_EXERCISE.md` — exercise brief and rubric (commit `ef40c57abacbd4f1f0204a9b9feeaa7a7664d66d`).
+- `training/assessments/ES-TEST-001_OUTPUT.md` — generated administrative outputs (commit `b9af9a1ec4798af5293c4e8dc3fa9fb4d5f67c69`).
+
+**Recorded outcome:** 8/8 rubric checks passed in this bounded simulation. Capability state is **PRACTICED**, not VERIFIED: the same assistant session authored the skill and executed the exercise, so independent assessment is absent. GM-01 review and a separate second challenge are pending.
+
+**Not tested:** live calendar/inbox, real meeting, external messaging, background follow-up, independent multi-session repeatability. No external action, spend, permission change or reviewer appointment occurred. IA-003 remains OPEN.
+
+**Next owner:** GM-01 reviews artifacts; TR-01 designs second challenge; HR-01 reviews capability status; KM-01 records only the verified closeout.
