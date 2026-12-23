@@ -1,53 +1,18 @@
-# ES-DEC-001 — Implement Delegated Decision Center
 
-- **Authority:** PD-2026-12-23-01 — Principal interim delegation.
-- **Decision owner:** ES-01 (final delegated internal office/project decision authority).
-- **Delivery owner:** DSA-01.
-- **Continuity:** KM-01.
-- **Date:** 2026-12-23.
-- **Status:** IMPLEMENTED — repository read-back and structural checks completed; browser/runtime test NOT RUN.
+## Follow-up — root dashboard test suite (2026-12-23)
 
-## Decision
-Implement a local-only Arabic-first decision center in the existing AI-Office dashboard to make ES-01's delegated authority for all internal office/project decisions and the Principal-reserved decisions visible and record delegated decisions.
+**Status:** TEST SUITE ADDED — EXECUTION PENDING.
 
-## Rationale
-The Principal delegated final decision authority to ES-01 for all internal AI-Office/project-governance decisions within existing zero-cost, privacy, security and working-branch constraints, and waived external human review for the current phase. The product should display the actual authority boundary and record the rationale, risk and rollback path without implying that the UI executes external actions or synchronizes data.
+Added tests/ai-office-dashboard.test.mjs using only Node.js built-in modules (node:test, node:assert/strict, node:fs, node:vm). The suite checks:
+- complete JavaScript parse;
+- duplicate HTML IDs and unresolved direct JavaScript ID lookups;
+- six localStorage collection declarations and backup-export coverage;
+- malformed backup-data rejection;
+- delegated decision risk routing and authority metadata;
+- presence of HTML escaping;
+- responsive/reduced-motion/focus-visible source safeguards;
+- absence of network and dynamic-code APIs in the root dashboard script.
 
-## Scope delivered
-- Visible delegated authority list and Principal-reserved decision list.
-- Local form for internal office/project decision, type, rationale/evidence, risk and rollback method.
-- Records tagged with authority PD-2026-12-23-01 and owner ES-01.
-- Low-risk decisions are active; medium-risk decisions are active with GM-01 follow-up; high/reserved decisions are held for Principal decision.
-- Local reversal action changes the record status to reversed.
-- Data stored under a new localStorage key: office_ai_decisions_v1.
-- Added user-triggered JSON backup export covering tasks, projects, CAPA, audit responses, documents and delegated decisions; no automatic upload or cloud sync.
-- Responsive styles for desktop and narrow mobile screens.
+**Execution command:** node --test tests/ai-office-dashboard.test.mjs.
 
-## Constraints
-- Local browser storage only; no server, sync, login, background agent, notification, or real employee execution.
-- No external action, spending, publication, account permission, deletion of repository files, or merge/deploy.
-- Existing task/project/CAPA/audit/document keys are unchanged.
-- The decision center cannot grant authority or override the reserved-approval list.
-
-## Evidence and changes
-- docs/index.html — added semantic decision center.
-- docs/app.js — added local decision persistence, rendering and reversible status.
-- docs/styles.css — added responsive delegated-authority and decision-record styles.
-- projects/AI_OFFICE_CINEMATIC_INTEGRATION/IMPLEMENTATION_PLAN.md — Phase 1 status updated.
-- Git commits:
-  - HTML: 3a572e30fc3fa6ee09d4c8a841c03e1a0c328bdc
-  - JS initial: 88edd9947d170828d44270418fbfc19deabf5177
-  - JS risk routing: a04894288a7da0c01b74a1e6044fbef62f6def07
-  - CSS: 7b57394af407ffb8073276c6206d3b2560ea319a
-  - Plan: f60f60f1f5bb72335683ae8f09f00a08aee6226c
-
-## Verification
-- GitHub read-back: verified on current working branch.
-- Structural checks: no duplicate HTML IDs; all JavaScript ID selectors resolve to HTML IDs; all 30 hrefs resolve to an existing local file or valid external/anchor link; literal backslash-n before footer removed.
-- JavaScript syntax check: only the newly inserted decision-center handler snippet was checked with Node; full app bundle not executed.
-- Browser interaction, accessibility scan, RTL visual inspection and real-device tests: NOT RUN.
-- Backup export structural check: handler references all six KEYS, validates each raw localStorage collection as a JSON array, aborts on parse/type errors, and creates a local JSON Blob download; actual download test NOT RUN.
-- No claim of production readiness or full feature completion.
-
-## Rollback
-Revert the specific dashboard HTML/JS/CSS commits on the working branch. The new decision data key is separate from existing localStorage records; no migration of prior data is required.
+**Evidence limitation:** the test file has been added to the repository, but this session has not executed Node against a checked-out working tree. Therefore all test results remain **NOT RUN** until the command is executed in a Node-enabled environment. These source-level tests do not replace browser, accessibility, RTL visual or physical-device testing.
