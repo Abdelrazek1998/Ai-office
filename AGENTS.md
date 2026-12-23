@@ -12,12 +12,14 @@ This repository is a public, zero-cost virtual office project. Read this file an
 
 ## Mandatory memory and handoff gate
 Before starting any task that continues existing work or depends on prior instructions, decisions, preferences, or project state:
-1. Read `employees/KNOWLEDGE_MANAGER.md` and `workflows/KNOWLEDGE_MEMORY_HANDOFF_PROTOCOL.md`.
-2. Retrieve relevant prior context and inspect the live repository; do not rely on stale summaries alone.
-3. Obtain a KM-01 Context & Handoff Brief covering the Principal's constraints, completed work by relevant roles, evidence, decisions, open items, blockers, and next actions.
-4. Give every assigned role the relevant cross-role brief before it starts.
-5. Require every role to return an evidence-backed closeout; pass it to KM-01 for the shared handoff ledger and brief PCH-01/GM-01.
-6. Distinguish VERIFIED, REPORTED, PLANNED, BLOCKED, PENDING VERIFICATION, and NOT TESTED. Never convert plans into completed work.
+1. Read `employees/KNOWLEDGE_MANAGER.md`, `workflows/KNOWLEDGE_MEMORY_HANDOFF_PROTOCOL.md`, and `knowledge/AI_OFFICE_MASTER_CONTEXT.md`.
+2. When training or assessing role capability, also read `employees/TRAINING_MANAGER.md` and `knowledge/TR01_TRAINING_CONTEXT_REGISTER.md`.
+3. Retrieve relevant prior context and inspect the live repository; do not rely on stale summaries alone.
+4. Obtain a KM-01 Context & Handoff Brief covering the Principal's constraints, completed work by relevant roles, evidence, decisions, open items, blockers, and next actions.
+5. Give every assigned role the relevant cross-role brief before it starts.
+6. For role training, TR-01 must retrieve the prior training register, define measurable criteria, and submit test evidence and reviewer outcome.
+7. Require every role to return an evidence-backed closeout; pass it to KM-01 for the shared handoff ledger and brief PCH-01/GM-01.
+8. Distinguish VERIFIED, REPORTED, PLANNED, BLOCKED, PENDING VERIFICATION, and NOT TESTED. Never convert plans into completed work.
 
 This is a mandatory active-session process, not a claim of always-on memory or background agents.
 
