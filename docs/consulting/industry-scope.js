@@ -78,8 +78,27 @@ const common={
  "SCOPE_REVIEW":["استلام وفحص الخامات","تخزين خامات"]
 };
 const uniq=a=>[...new Set(a||[])];
-function allowedProducts(industry){return uniq(products[industry]||[])}
-function allowedProcesses(industry,selectedProducts){if(!selectedProducts?.length)return [];return uniq([...(common[industry]||[]),...selectedProducts.flatMap(p=>process[p]||[])])}
+const processLimits={
+ "BIII":["استلام وفحص الخامات","تخزين خامات","فرز وغسيل","تبريد وتجميد","تعبئة أولية وثانوية","ترميز وطباعة","تخزين منتج نهائي","تحميل وتوزيع","تنظيف وتغيير منتج/خط"],
+ "C0":["استلام وفحص الخامات","تخزين خامات","ذبح وتجهيز أولي","نزع الأحشاء","فرز وغسيل","تبريد وتجميد","تعبئة أولية وثانوية","تنظيف وتغيير منتج/خط"],
+ "C0-1":["استلام وفحص الخامات","تخزين خامات","ذبح وتجهيز أولي","نزع الأحشاء","تبريد وتجميد","تعبئة أولية وثانوية","تنظيف وتغيير منتج/خط"],
+ "C0-2":["استلام وفحص الخامات","تخزين خامات","فرز وغسيل","تقطيع","تبريد وتجميد","تعبئة أولية وثانوية","تنظيف وتغيير منتج/خط"],
+ "FI":["استلام وفحص الخامات","تخزين خامات","فرز وغسيل","تقطيع","تعبئة أولية وثانوية","ترميز وطباعة","تخزين منتج نهائي","تحميل وتوزيع","تنظيف وتغيير منتج/خط"],
+ "FII":["مراجعة مستندات الموردين","تتبع المورد/العميل"],
+ "G":["استلام وفحص الخامات","تخزين خامات","تبريد وتجميد","تخزين منتج نهائي","تحميل وتوزيع"]
+};
+function allowedProducts(industry){
+ const list=uniq(products[industry]||[]);
+ if(industry==="CIV-4"&&Date.now()<Date.parse("2027-05-01T00:00:00Z"))return list.filter(x=>x!=="سناكس ومقرمشات");
+ return list;
+}
+function allowedProcesses(industry,selectedProducts){
+ if(!selectedProducts?.length)return [];
+ const selected=uniq(selectedProducts.flatMap(p=>process[p]||[]));
+ const base=common[industry]||[];
+ const limit=processLimits[industry];
+ return uniq([...base,...selected]).filter(x=>!limit||limit.includes(x));
+}
 function apply(select,allowed){const set=new Set(allowed);for(const option of select.options){option.hidden=!set.has(option.value);if(option.selected&&!set.has(option.value))option.selected=false}}
-window.FSAIndustryScope={version:"1.0-draft",productsByIndustry:products,processesByProduct:process,allowedProducts,allowedProcesses,apply};
+window.FSAIndustryScope={version:"1.1-draft",productsByIndustry:products,processesByProduct:process,allowedProducts,allowedProcesses,apply};
 })();
