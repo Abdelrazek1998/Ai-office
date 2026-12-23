@@ -63,3 +63,11 @@
 .priority-منخفضة{color:#a9c4dc}
 .overdue{color:#ef9b8c}
 @media(max-width:700px){.task-form{grid-template-columns:1fr}.task-filters{grid-template-columns:1fr}.task-form .button{width:100%}}
+
+/* Task lifecycle and detail editing */
+.task{align-items:flex-start}
+.task-controls{width:min(320px,45%);display:grid;gap:4px}
+.task-controls .inline-label{margin:0}
+.task-controls .inline-label select{margin-top:4px}
+.task-notes{margin:7px 0 0;color:var(--muted);font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){.task{flex-direction:column}.task-controls{width:100%}.task-controls .record-actions{margin-top:5px}}
