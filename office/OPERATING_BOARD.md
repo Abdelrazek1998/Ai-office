@@ -308,3 +308,12 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Source benchmarking used public MIT-licensed administrative skill references; only generic workflows were adapted. No third-party source package or connector-dependent automation was installed.
 - No Gmail/calendar permission, external messaging, paid service or background scheduler was added.
 - IA-003 independent human review remains OPEN; ES-01 assignment is administrative support only.
+
+
+## ES-01 practical competency test — 2026-12-23
+**Status:** PRACTICED; GM-01 review pending.
+- TR-01 exercise ES-TEST-001 created and executed as a bounded simulated meeting-record task.
+- Eight rubric checks passed in the authored exercise output; no missing attendees, dates, reviewer identity, deadlines or approvals were invented.
+- Evidence: `training/assessments/ES-TEST-001_EXERCISE.md`; `training/assessments/ES-TEST-001_OUTPUT.md`.
+- This is not independent verification or full readiness. A second challenge and GM-01 review remain pending.
+- IA-003 gate remains OPEN; no reviewer appointment or external contact occurred.
