@@ -7,7 +7,7 @@
 **Review owner:** IA-01 (virtual role; cannot independently approve its own work)  
 **Technical reviewers:** IVV-01 for technical artefacts; RA-01 for normative/legal sources; DSA-01 for software; KM-01 for document control  
 **Coordination:** PM-01  
-**Status:** FIRST-PASS DESK REVIEW COMPLETE — independent human review and final reconciliation remain OPEN  
+**Status:** FIRST-PASS DESK REVIEW COMPLETE — independent human review waived for current phase by Principal risk acceptance; final reconciliation and technical evidence remain OPEN  
 **Release decision:** FREEZE NEW FEATURE/WORKSTREAM EXPANSION. Existing artefacts remain preserved as drafts/frameworks.
 
 ## 1. Management nonconformity
@@ -307,3 +307,18 @@ All eight remaining non-self-review FSSC files received first-pass review. There
 - No site-specific FSSC implementation, legal conformity, certification readiness, laboratory approval or product-release authority is claimed.
 
 **Management recommendation:** ACCEPT the portfolio review as a first-pass desk review with the above limitations; keep all site-specific FSMS tasks BLOCKED; keep AO-002 workflow effectiveness OPEN; do not resume dashboard redesign or migrate sensitive source documents until the Principal approves the next phase.
+
+
+## Principal interim decision and assurance limitation — PD-2026-12-23-01
+
+The Principal has instructed that the external human reviewer be deferred for the current phase and that ES-01 act as the delegated representative for routine internal operational decisions.
+
+- **External human reviewer:** DEFERRED; none appointed.
+- **Independent human review:** WAIVED FOR CURRENT PHASE by Principal risk acceptance. It was not performed.
+- **Replacement control:** internal GM-01 management review and IVV-01 technical verification, with ES-01 decision administration and KM-01 continuity. Because these checks occur within the same assistant/tool-assisted environment, they are not independent assurance.
+- **Permitted status wording:** INTERNAL SELF-REVIEW — NOT INDEPENDENT.
+- **Not permitted:** independently audited, independently verified, human-approved, or externally certified.
+- **IA-003 status:** remains OPEN. The waiver does not close findings or satisfy remaining semantic reconciliation, security/privacy scan, test evidence or management disposition.
+- **Implementation:** controlled incremental work may proceed on the current working branch after technical/privacy preflight. Merge to main, deployment, public release, spending, external actions and permission changes remain subject to explicit Principal approval.
+
+This addendum records a management risk acceptance, not a technical finding that the portfolio is defect-free.
