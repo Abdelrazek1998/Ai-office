@@ -213,7 +213,7 @@ Verified repository artifacts:
 
 **Action status:** CA-01 to CA-04 implemented/read-back verified; operational effectiveness remains pending. CA-05 to CA-10 and LAB-CA-01 to LAB-CA-12 remain open pending site evidence and challenge tests. Do not mark actions closed merely because documents exist.
 
-**Management accountability:** GM-01 owns the release gate. IVV-01 verifies technical implementation; IA-01 inspects independently and cannot audit its own implementation. PCH-01 receives escalation for overdue/ineffective actions.
+**Management accountability:** GM-01 owns delivery coordination, evidence review and management recommendations. Under PD-2026-12-23-01, ES-01 holds final delegated decision authority for internal office/project decisions. IVV-01 performs technical verification; IA-01 retains impartiality limits and cannot audit its own work. Principal-reserved actions remain approval-gated.
 
 
 ## IA-002 — Repository and FSSC V7 document review — 2026-12-18
@@ -307,7 +307,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Updated ES-01 role charter with executive briefings, meeting lifecycle, decision/action registers, correspondence drafts, document control, research support and daily/weekly executive review.
 - Source benchmarking used public MIT-licensed administrative skill references; only generic workflows were adapted. No third-party source package or connector-dependent automation was installed.
 - No Gmail/calendar permission, external messaging, paid service or background scheduler was added.
-- IA-003 external human review is waived for the current phase by Principal decision PD-2026-12-23-01; ES-01 holds bounded operational delegation, not independent audit authority.
+- IA-003 external human review is waived for the current phase by Principal decision PD-2026-12-23-01; ES-01 holds final delegated authority for internal office/project decisions, not independent audit authority.
 
 
 ## ES-01 practical competency test — 2026-12-23
