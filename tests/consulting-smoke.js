@@ -28,6 +28,15 @@ const server = http.createServer((req,res)=>{
   page.on("pageerror",error=>errors.push(error.message));
   page.on("console",message=>{if(message.type()==="error")errors.push(message.text())});
   await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
+  const sceneScript = await page.evaluate(() => [...document.scripts].some(script => script.src.endsWith("/cinematic-scene.js")));
+  if (!sceneScript) throw new Error("Offline WebGL scene script was not loaded");
+  const sceneState = await page.evaluate(() => ({
+    canvas: !!document.querySelector(".fieldnotes-webgl"),
+    renderer: document.querySelector(".fieldnotes-webgl")?.dataset.renderer || null,
+    fallbackVisible: !!document.querySelector(".factory-art") && getComputedStyle(document.querySelector(".factory-art")).display !== "none"
+  }));
+  if (!sceneState.canvas && !sceneState.fallbackVisible) throw new Error("3D scene and its accessible fallback are both unavailable");
+  if (sceneState.canvas && sceneState.renderer !== "webgl") throw new Error("3D scene canvas did not initialize the WebGL renderer");
   await page.keyboard.press("Tab");
   const focusStyle=await page.evaluate(()=>{const s=getComputedStyle(document.activeElement);return {style:s.outlineStyle,width:s.outlineWidth}});
   if(focusStyle.style==="none"||parseFloat(focusStyle.width)<1)throw new Error("Keyboard focus indicator is not visible");
