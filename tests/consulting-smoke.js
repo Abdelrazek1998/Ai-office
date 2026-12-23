@@ -171,6 +171,14 @@ const server = http.createServer((req,res)=>{
   await coreClauseTab.click();
   const coreQuestionText = await page.locator("#question-list").innerText();
   if (await page.locator("#question-list .question").count() !== 42 || !coreQuestionText.includes("القضايا الداخلية والخارجية") || !coreQuestionText.includes("10.3")) throw new Error("ISO 22000 clause scaffold is incomplete or not linked to clause identifiers");
+  if (await page.locator("#question-list .fssc-question-reference:not([hidden])").count() !== 0) throw new Error("FSSC additional-clause selector was incorrectly shown on ISO 22000 core questions");
+  const fsscAdditionalTab = page.locator("#section-tabs .section-tab").filter({hasText:"المتطلبات الإضافية"});
+  if (await fsscAdditionalTab.count() !== 1) throw new Error("FSSC V7 additional-requirements checklist section was not generated");
+  await fsscAdditionalTab.click();
+  const fsscAdditionalText = await page.locator("#question-list").innerText();
+  if (await page.locator("#question-list .question").count() < 50 || !fsscAdditionalText.includes("2.5.6") || !fsscAdditionalText.includes("2.5.17")) throw new Error("FSSC V7 additional requirements are not fully represented in the checklist");
+  if (await page.locator("#question-list .fssc-question-reference:not([hidden])").count() === 0) throw new Error("FSSC additional-requirement clause mapping controls are not available");
+
 
 
   // Canonical facility registry and audit-context UI journey.
