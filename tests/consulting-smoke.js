@@ -131,7 +131,7 @@ const server = http.createServer((req,res)=>{
   const civ4Label=await page.locator("#industry option[value=\"CIV-4\"]").innerText();
   if(ci1Label.includes("الحشرات")||!civ4Label.includes("اعتبارًا من 1 مايو 2027"))throw new Error("Future-effective BoS scope changes are presented as already effective");
   await page.locator("#industry").selectOption("CI-1");
-  await page.locator("#products-search").fill("");
+  if (await page.locator("#products-search").inputValue() !== "") throw new Error("Industry change did not clear the stale product search");
   const ci1Products = await page.locator("#products-picker .picker-option").allTextContents();
   if (!ci1Products.includes("لحوم ودواجن") || ci1Products.includes("مخبوزات وبسكويت") || !(await page.locator("#products-count").innerText()).includes("لم يتم")) throw new Error("Changing industry did not clear incompatible products and refresh the catalogue");
   await page.locator("#industry").selectOption("C0-1");
@@ -145,7 +145,7 @@ const server = http.createServer((req,res)=>{
   await page.locator("#industry").selectOption("I-1");
   await page.locator("#industry").selectOption("FII");
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
-  await page.locator("#processes-search").fill("");
+  if (await page.locator("#processes-search").inputValue() !== "") throw new Error("Industry change did not clear the stale process search");
   const brokerProcesses = await page.locator("#processes-picker .picker-option").allTextContents();
   if (brokerProcesses.includes("خبز") || brokerProcesses.length !== 2 || !brokerProcesses.includes("مراجعة مستندات الموردين")) throw new Error("FII no-physical-handling scope exposed manufacturing processes");
   if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map I-1 to the packaging PRP profile");
