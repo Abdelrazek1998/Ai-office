@@ -31,3 +31,20 @@
 .inline-label{margin-top:9px}
 .inline-label select,.inline-label textarea{max-width:100%}
 @media(max-width:700px){.module-grid{grid-template-columns:1fr}.module{padding:13px}}
+
+/* Delegated decision center */
+.authority-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.authority-card{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--panel);min-width:0}
+.authority-card h3{font-size:15px;margin:0 0 8px}
+.authority-card ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:13px}
+.authority-card li{margin:5px 0}
+.authority-card.delegated{border-color:#386b5c;background:linear-gradient(145deg,#152f31,var(--panel))}
+.authority-card.reserved{border-color:#705a37;background:linear-gradient(145deg,#332b20,var(--panel))}
+.decision-form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-top:14px}
+.decision-fields{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.decision-record-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.decision-state{font-size:11px;border:1px solid #386b5c;color:#a9dfc9;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.decision-state.reversed{border-color:#755a3b;color:#e7c58f}
+.decision-record small{color:var(--muted)}
+.record-actions button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:700px){.authority-grid,.decision-fields{grid-template-columns:1fr}}
