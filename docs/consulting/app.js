@@ -237,36 +237,54 @@ function renderInsights(){
  }).join(""):'<p class="insight-empty">لا توجد حالات مسجلة حتى الآن. سيظهر توزيع المراحل بعد تسجيل أول حالة.</p>';
 }
 const picker=$("#module-picker");picker.innerHTML=modules.map(m=>'<label class="module-option"><input type="checkbox" value="'+m.id+'" checked><span><b>'+m.name+'</b><small>'+m.desc+'</small></span></label>').join("");
+const pickerPainters={};
+function refreshIndustryProductScope(reset=false){
+ const scope=window.FSAIndustryScope,industry=$("#industry").value,products=$("#products"),processes=$("#processes");
+ if(!scope||!products||!processes)return;
+ if(reset){[...products.options,...processes.options].forEach(o=>o.selected=false)}
+ scope.apply(products,scope.allowedProducts(industry));
+ const selected=[...products.selectedOptions].map(o=>o.value);
+ scope.apply(processes,scope.allowedProcesses(industry,selected));
+ $("#products-search").disabled=!industry;
+ $("#processes-search").disabled=!selected.length;
+ const note=$("#scope-cascade-note");
+ if(note)note.textContent=!industry?"اختر النشاط أولًا لعرض المنتجات ذات الصلة.":!selected.length?"اختر منتجًا أو أكثر لعرض العمليات المناسبة فقط.":"تمت تصفية العمليات وفق النشاط والمنتجات المختارة؛ راجع الانطباق الفعلي بالموقع.";
+ pickerPainters.products?.();pickerPainters.processes?.();
+}
 function setupMultiPicker(id){
  const select=$("#"+id),search=$("#"+id+"-search"),list=$("#"+id+"-picker"),count=$("#"+id+"-count"),chips=$("#"+id+"-selected"),clear=$("[data-clear-picker='"+id+"']");
  if(!select||!search||!list||!count||!chips||!clear)return;
  const paint=()=>{
-  const options=[...select.options],query=search.value.trim().toLocaleLowerCase("ar");
+  const options=[...select.options].filter(o=>!o.hidden),query=search.value.trim().toLocaleLowerCase("ar");
   const visible=options.filter(o=>o.textContent.toLocaleLowerCase("ar").includes(query));
-  list.innerHTML=visible.map(o=>'<label class="picker-option"><input type="checkbox" value="'+esc(o.value)+'" '+(o.selected?"checked":"")+'><span>'+esc(o.textContent)+'</span></label>').join("")||'<p class="picker-no-results">لا توجد نتائج مطابقة.</p>';
-  const selected=options.filter(o=>o.selected);
+  list.innerHTML=visible.map(o=>'<label class="picker-option"><input type="checkbox" value="'+esc(o.value)+'" '+(o.selected?"checked":"")+'><span>'+esc(o.textContent)+'</span></label>').join("")||'<p class="picker-no-results">لا توجد خيارات منطبقة؛ راجع النشاط والمنتج المختارين.</p>';
+  const selected=[...select.options].filter(o=>o.selected);
   count.textContent=selected.length?("تم اختيار "+selected.length+" عنصر"):"لم يتم اختيار عناصر";
   chips.innerHTML=selected.map(o=>'<span class="selected-chip">'+esc(o.textContent)+'<button type="button" data-remove-value="'+esc(o.value)+'" aria-label="إزالة '+esc(o.textContent)+'">×</button></span>').join("");
  };
+ pickerPainters[id]=paint;
  list.addEventListener("change",e=>{
   if(!e.target.matches('input[type="checkbox"]'))return;
   const option=[...select.options].find(o=>o.value===e.target.value);
   if(option)option.selected=e.target.checked;
+  if(id==="products")refreshIndustryProductScope(false);
   paint();
  });
  search.addEventListener("input",paint);
- clear.addEventListener("click",()=>{[...select.options].forEach(o=>o.selected=false);paint()});
+ clear.addEventListener("click",()=>{[...select.options].forEach(o=>o.selected=false);if(id==="products")refreshIndustryProductScope(false);paint()});
  chips.addEventListener("click",e=>{
   const button=e.target.closest("[data-remove-value]");
   if(!button)return;
   const option=[...select.options].find(o=>o.value===button.dataset.removeValue);
   if(option)option.selected=false;
+  if(id==="products")refreshIndustryProductScope(false);
   paint();
  });
  paint();
 }
 setupMultiPicker("products");
 setupMultiPicker("processes");
+refreshIndustryProductScope(false);
 
 $("#toggle-all").onclick=()=>{const boxes=$$("#module-picker input");const all=boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=!all);$("#toggle-all").textContent=all?"تحديد الكل":"إلغاء تحديد الكل"};
 function syncPrpProfileFromIndustry(){
@@ -332,7 +350,7 @@ function renderFsscV7Index(a){
 
 $("#audit-date").value=new Date().toISOString().slice(0,10);
 syncPrpProfileFromIndustry();
-$("#industry").addEventListener("change",syncPrpProfileFromIndustry);
+$("#industry").addEventListener("change",()=>{refreshIndustryProductScope(true);syncPrpProfileFromIndustry()});
 $("#standard").addEventListener("change",syncPrpProfileFromIndustry);
 $("#setup-form").onsubmit=e=>{e.preventDefault();syncPrpProfileFromIndustry();const chosen=$$("#module-picker input:checked").map(x=>modules.find(m=>m.id===x.value));if(!chosen.length){toast("اختر قسمًا واحدًا على الأقل.");return}const industry=$("#industry");if($("#standard").value==="FSSC 22000 V7"&&!Object.prototype.hasOwnProperty.call(window.FSCO_REFERENCE_LIBRARY?.fsscV7?.categoryPRPs||{},industry.value)){toast("فئة النشاط غير موجودة في جدول FSSC V7؛ راجع التصنيف قبل إنشاء المراجعة.");return}const auditStandard=$("#standard").value,auditRefs=auditReferenceIds(auditStandard,industry.value,$("#prp-profile").value);const a={id:uid(),contactName:$("#contact-name").value.trim(),org:$("#org-name").value.trim(),country:$("#org-country").value.trim(),city:$("#org-city").value.trim(),site:$("#org-city").value.trim(),industry:industry.value,industryLabel:industry.options[industry.selectedIndex].text,products:[...$("#products").selectedOptions].map(x=>x.value),processes:[...$("#processes").selectedOptions].map(x=>x.value),standard:auditStandard,prpProfile:$("#prp-profile").value,referenceIds:auditRefs,type:$("#audit-type").value,date:$("#audit-date").value,created:new Date().toISOString(),sections:chosen.map(m=>({id:m.id,name:m.name,items:(qbank[m.id]||[]).filter(q=>typeof q==="string"||auditRefs.includes(q.referenceId)).map((q,i)=>{const item=typeof q==="string"?{question:q}:q;return {id:m.id+"-"+i,question:item.question,referenceStandard:item.referenceStandard||auditStandard,referenceIds:auditRefs,referenceVerification:item.referenceVerification||"needs-review",clause:item.clause||"",subclause:item.subclause||"",relatedClauses:item.relatedClauses||"",fsscClause:"",fsscParagraph:"",status:"pending",evidence:""}})}))};db.audits.push(a);if(save()){refreshGlobalFilterOptions();refreshGlobalFilterCounts();activeAudit=a.id;activeSection=a.sections[0].id;toast("تم إنشاء المراجعة وحفظها محليًا.");go("audit")}};
 function current(){return db.audits.find(a=>a.id===activeAudit)}
