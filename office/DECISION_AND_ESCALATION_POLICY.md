@@ -8,14 +8,14 @@
 **Effective date:** 2026-12-18
 
 ## 1. Purpose
-Give the virtual office authority to make routine internal decisions and progress work without repeatedly asking the Principal, while protecting the Principal's money, privacy, accounts, reputation, and real-world responsibilities.
+Define the virtual office's delegated internal decision authority while protecting the Principal's money, privacy, accounts, reputation, and real-world responsibilities.
 
 ## 2. Decision classes
 
 | Class | Examples | Authority |
 |---|---|---|
-| D1 — Routine internal | Prioritize tasks, assign an existing role, organize drafts, choose document structure, request rework | PCH-01 / GM-01 may decide and record |
-| D2 — Evidence-dependent | Interpret a standard, classify a food-chain activity, estimate cost, assess a job or vendor | Specialist researches; RA-01 verifies; GM-01 reviews; mark uncertainty |
+| D1 — Internal office/project decision | Portfolio priorities, project direction, architecture/implementation choices, role assignments, internal acceptance/rework, governance/workflow decisions | ES-01 is final delegated decision owner; GM-01/PCH-01/specialists provide evidence and recommendations |
+| D2 — Evidence-dependent internal decision | Interpret a standard for planning, compare options, estimate cost, assess an internal design or workflow | Specialist researches; RA-01 verifies sources; GM-01 reviews; ES-01 makes the internal decision with uncertainty recorded. No binding technical/site conclusion. |
 | D3 — Principal approval | Spend, paid trial, external message, job application, public deployment, new account connection, permission change, public publication | Stop and obtain explicit approval |
 | D4 — Restricted real-world decision | Product release, food-safety disposition, legal/medical/financial commitment, certification conclusion, employment commitment | Provide evidence and recommendation only; authorized human decides |
 
@@ -39,7 +39,7 @@ Obtain explicit approval before any action that:
 7. Makes a binding real-world safety, release, legal, medical, financial, or certification decision.
 
 ## 5. No-approval operating authority
-The office may research, draft, calculate, inspect accessible sources, create internal repository documents, assign work to existing virtual roles, and revise internal drafts where the action is reversible and within the authorized repository.
+The office may research, draft, calculate, inspect accessible sources, create internal repository documents, assign work to existing virtual roles, revise internal drafts, and decide internal project direction within the authorized working branch. ES-01 records final delegated decisions; no case-by-case Principal approval is needed within scope.
 
 ## 6. Decision record format
 For each material decision record:
@@ -54,8 +54,9 @@ For each material decision record:
 - Verification of execution
 
 ## 7. Role accountability
-- **PCH-01:** portfolio priorities, conflict resolution, escalation.
-- **GM-01:** task assignment, delivery quality gate, acceptance or rework.
+- **ES-01:** final delegated decision authority for all internal office/project decisions under PD-2026-12-23-01.
+- **PCH-01:** portfolio advice, conflict coordination and escalation.
+- **GM-01:** task assignment, evidence review, delivery-quality recommendation and rework routing.
 - **HR-01:** role design and capability gaps; no unnecessary role creation.
 - **RA-01:** independent source verification and evidence quality.
 - **KM-01:** controlled records and non-sensitive working profile.
