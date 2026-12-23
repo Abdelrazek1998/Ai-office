@@ -37,6 +37,18 @@ const server = http.createServer((req,res)=>{
   }));
   if (!sceneState.canvas && !sceneState.fallbackVisible) throw new Error("3D scene and its accessible fallback are both unavailable");
   if (sceneState.canvas && sceneState.renderer !== "webgl") throw new Error("3D scene canvas did not initialize the WebGL renderer");
+  const webglPixels = await page.evaluate(() => {
+    const canvas = document.querySelector(".fieldnotes-webgl");
+    const gl = canvas?.getContext("webgl");
+    if (!gl) return {available:false,visiblePixels:0};
+    const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+    gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    let visiblePixels = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) visiblePixels++;
+    return {available:true,visiblePixels,width:canvas.width,height:canvas.height};
+  });
+  if (webglPixels.available && webglPixels.visiblePixels < 20) throw new Error("WebGL canvas initialized but did not render visible factory geometry: " + JSON.stringify(webglPixels));
+
   await page.keyboard.press("Tab");
   const focusStyle=await page.evaluate(()=>{const s=getComputedStyle(document.activeElement);return {style:s.outlineStyle,width:s.outlineWidth}});
   if(focusStyle.style==="none"||parseFloat(focusStyle.width)<1)throw new Error("Keyboard focus indicator is not visible");
