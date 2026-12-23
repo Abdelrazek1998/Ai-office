@@ -241,7 +241,7 @@ const pickerPainters={};
 function refreshIndustryProductScope(reset=false){
  const scope=window.FSAIndustryScope,industry=$("#industry").value,products=$("#products"),processes=$("#processes");
  if(!scope||!products||!processes)return;
- if(reset){[...products.options,...processes.options].forEach(o=>o.selected=false)}
+ if(reset){[...products.options,...processes.options].forEach(o=>o.selected=false);$("#products-search").value="";$("#processes-search").value=""}
  scope.apply(products,scope.allowedProducts(industry));
  const selected=[...products.selectedOptions].map(o=>o.value);
  scope.apply(processes,scope.allowedProcesses(industry,selected));
