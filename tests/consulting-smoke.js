@@ -110,6 +110,15 @@ const server = http.createServer((req,res)=>{
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
   const bakeryProcesses = await page.locator("#processes-picker .picker-option").allTextContents();
   if (!bakeryProcesses.includes("خبز") || bakeryProcesses.includes("قلي")) throw new Error("Product selection did not narrow the process catalogue");
+  await page.locator('[data-clear-picker="products"]').click();
+  await page.locator("#products-search").fill("ويفر");
+  await page.locator("#products-picker .picker-option").filter({hasText:"ويفر وكيك"}).locator("input").check();
+  const waferProcesses = await page.locator("#processes-picker .picker-option").allTextContents();
+  if (!waferProcesses.includes("حشو وكريمة") || waferProcesses.includes("قلي")) throw new Error("Wafer/cake cream-filling process did not match the process picker catalogue");
+  await page.locator('[data-clear-picker="products"]').click();
+  await page.locator("#products-search").fill("بسكويت");
+  await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
+
   await page.locator("#processes-search").fill("خبز");
   await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
