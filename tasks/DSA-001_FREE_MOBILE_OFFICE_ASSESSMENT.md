@@ -1,6 +1,6 @@
 # DSA-001 — Free Mobile AI Office: Architecture Assessment
 
-**Status:** BLOCKED — portfolio-wide review-first gate must be completed before architecture assessment or further dashboard expansion.  
+**Status:** IN PROGRESS — Principal waived external human-review dependency for the current phase; proceed with bounded zero-cost architecture assessment. Portfolio reconciliation and technical/privacy gates remain active.  
 **Priority:** P0  
 **Accountable owner:** DSA-01 — Digital Systems & Automation Architect  
 **Reviewer:** PCH-01  
