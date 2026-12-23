@@ -17,3 +17,7 @@ Open `index.html` in a modern browser or serve this folder as a static site.
 
 ## GitHub Pages
 The repository is public and GitHub Free can host Pages from a public repository. Publishing requires an authorized repository administrator/maintainer to configure Pages in repository Settings. Pages sites are public. Do not publish until the content has passed a privacy review and the Principal explicitly approves public deployment.
+
+
+## Delegated decision center
+The dashboard includes a local-only decision register for routine ES-01 delegated operational decisions under PD-2026-12-23-01. It does not sync across devices or execute external actions. Medium-risk entries are marked for GM-01 review; reserved Principal approvals remain outside the delegated form.
