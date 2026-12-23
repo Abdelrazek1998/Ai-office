@@ -6,3 +6,5 @@
 - **Documentation:** added the exact local command to docs/README.md; updated tasks/ES-DEC-001_DELEGATED_DECISION_CENTER.md with scope and evidence limitations.
 - **Execution status:** NOT RUN in this session; adding a test file is not evidence that tests passed. Browser/runtime, keyboard, screen-reader, RTL visual and physical-device tests remain NOT RUN.
 - **Boundaries:** no merge, deployment, main change, workflow trigger, paid dependency or backend added.
+
+- **Execution attempt:** local Node.js v22.16.0 is available, but obtaining the live branch checkout for test execution failed because the container could not resolve github.com (DNS/network unavailable). No substitute or fabricated test run was used. Re-run the documented command after checking out the branch in a network-enabled Node environment.
