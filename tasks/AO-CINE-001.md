@@ -22,7 +22,7 @@
   8. IVV-01 technical verification and GM-01 ACCEPT/REVISE/HOLD recorded as internal, non-independent checks; Principal release approval before merge/deploy.
 - **Evidence/sources required:** Repository files and commit SHAs; exact test commands/logs; before/after screenshots where browser testing is available; device/browser details; reviewer decision.
 - **Approval required before external action:** YES — merge, deploy, public release, account/permission changes or any paid/billable service.
-- **Status:** IN PROGRESS — controlled implementation permitted on current branch under PD-2026-12-23-01; technical/privacy gates still apply; merge/deploy remain approval-gated.
+- **Status:** IN PROGRESS — Phase 1 delegated decision-center slice implemented on current branch; browser/runtime and accessibility verification pending; merge/deploy remain approval-gated.
 
 ## Work log
 | Date | Action | Owner | Evidence/reference |
@@ -53,3 +53,9 @@
 - **Final deliverable location:** `projects/AI_OFFICE_CINEMATIC_INTEGRATION/IMPLEMENTATION_PLAN.md`
 - **User decision:** Pending portfolio review recommendation and explicit release decision.
 - **Follow-up:** Close IA-003 gates; then start Phase 1 of the implementation plan.
+
+
+## ES-DEC-001 implementation log — 2026-12-23
+- Added delegated authority/reserved decisions panel and local decision register.
+- Evidence: tasks/ES-DEC-001_DELEGATED_DECISION_CENTER.md.
+- Browser/runtime, accessibility and physical-device checks remain NOT RUN.
