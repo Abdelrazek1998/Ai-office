@@ -20,6 +20,7 @@ The Principal delegated routine internal operational decisions to ES-01 and defe
 - Low-risk decisions are recorded as active; medium-risk entries are routed to GM-01 review status.
 - Local reversal action changes the record status to reversed.
 - Data stored under a new localStorage key: office_ai_decisions_v1.
+- Added user-triggered JSON backup export covering tasks, projects, CAPA, audit responses, documents and delegated decisions; no automatic upload or cloud sync.
 - Responsive styles for desktop and narrow mobile screens.
 
 ## Constraints
