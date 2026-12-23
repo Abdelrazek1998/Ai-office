@@ -5,12 +5,12 @@
 **Prepared by:** ES-01 (virtual role, active session)  
 **Administrative supervisor:** GM-01  
 **Continuity:** KM-01  
-**Status:** PREPARED FOR GM-01 REVIEW — no human reviewer appointed  
+**Status:** DEFERRED — superseded for current-phase external review by Principal decision PD-2026-12-23-01  
 **Authority:** Principal retains reviewer selection/approval and final release decision.
 
 ## 1. Purpose and required reviewer outcome
 
-Obtain an independent, competent human review of IA-003 and the IA-01-authored review records, verify the adequacy of the portfolio-review process and its conclusions, challenge unresolved evidence and migration issues, and issue a signed disposition:
+This pack remains available as a future-use reference if the Principal reinstates an external reviewer. The current phase uses the Principal-approved internal review and risk-acceptance path; it must not be described as independent review.
 
 - **ACCEPT:** conclusions and evidence are adequate, with any residual risks explicitly accepted by the proper authority.
 - **REVISE:** specified corrections/rework are required before release.
