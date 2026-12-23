@@ -33,3 +33,12 @@ Ask the user when essential inputs are missing; evidence conflicts; an action is
 
 ## Release boundary
 This repository documents the office operating system. It does not itself deploy software, create independent agents, run scheduled jobs, or provide persistent access to the user's phone or accounts.
+
+
+## Interim delegated authority — PD-2026-12-23-01
+The Principal has delegated routine internal operational decisions to ES-01 within the approved portfolio: task sequencing, assignments to existing virtual roles, reversible administrative/workflow choices, and internal completeness checks. ES-01 must log each consequential delegated decision, evidence/rationale, impact and rollback path, and report it to the Principal.
+
+This is bounded operational delegation, not unlimited authority. Spending, external contact/commitment, hiring, legal/regulatory sign-off, public deployment, merge to main, permission/account changes, destructive/disclosure actions, and material safety/privacy/financial decisions remain reserved for explicit Principal approval. Existing zero-cost and privacy rules remain unchanged.
+
+## Independent-review waiver
+For the current phase, the Principal has deferred the external human reviewer and waived independent human review as a release dependency. This is risk acceptance, not evidence that independent review occurred. Internal GM-01/IVV-01 checks may continue but must be labelled INTERNAL SELF-REVIEW — NOT INDEPENDENT. IA-003 remains open until remaining evidence and technical gates are completed. No role may claim independent assurance.
