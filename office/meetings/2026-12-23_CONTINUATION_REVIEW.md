@@ -45,3 +45,11 @@ No merge to main, deployment, public release, spending, external action, or perm
 - CSS inspection confirms visible focus styling and a prefers-reduced-motion rule. Actual contrast, keyboard operation, touch-target size and visual rendering remain NOT TESTED.
 - Current tree snapshot after new assessment/meeting artifacts: target 180 files; source 65; 60 shared; 26 identical; 34 changed; 5 source-only; 120 target-only. The live register is being refreshed to this snapshot.
 - Browser execution, accessibility scan, RTL visual inspection and Android/desktop physical-device testing remain NOT RUN.
+
+
+## Supplemental backup-export review — 2026-12-23
+
+- Implemented a local JSON export for all six browser-local collections. The export aborts if stored data is malformed, avoiding a misleading partial backup.
+- Added explicit warning that backup files may contain private/local records and must not be uploaded to the public repository.
+- No import/restore, network upload or cloud sync was added.
+- Source-level checks completed; actual browser download and file-content verification remain NOT RUN.
