@@ -106,7 +106,7 @@ No reviewed status may be assigned solely because a file was fetched or listed. 
 - Corrections to proven errors are allowed and must preserve history.
 - Existing useful artefacts remain intact and retain accurate draft/working statuses.
 - Site-specific build remains limited by missing site evidence; safe generic architecture review can continue.
-- No task is marked APPROVED/CLOSED without required evidence and GM-01 decision. Where the Principal has waived independent review, record the risk acceptance and label the result NOT INDEPENDENT.
+- No task is marked APPROVED/CLOSED without required evidence, GM-01 management recommendation and ES-01 delegated final internal decision. Where the Principal has waived independent review, record the risk acceptance and label the result NOT INDEPENDENT.
 
 ## 8. Effectiveness
 After the next three continuation cycles, verify: latest user instruction is recorded before assigning work; all work packages appear on one integrated board; no specialist begins a new build before portfolio-review authorization; GM-01 reports cross-workstream progress, not only the most recently edited file; review findings are converted into root-cause-based actions and tracked to effectiveness.
@@ -311,7 +311,7 @@ All eight remaining non-self-review FSSC files received first-pass review in the
 
 ## Principal interim decision and assurance limitation — PD-2026-12-23-01
 
-The Principal has instructed that the external human reviewer be deferred for the current phase and that ES-01 act as the delegated representative for routine internal operational decisions.
+The Principal has instructed that the external human reviewer be deferred for the current phase and that ES-01 hold final decision authority for all internal AI-Office and project-governance decisions within the established constraints.
 
 - **External human reviewer:** DEFERRED; none appointed.
 - **Independent human review:** WAIVED FOR CURRENT PHASE by Principal risk acceptance. It was not performed.
