@@ -58,7 +58,7 @@ The current AI Office root dashboard is a static, browser-side application built
 - Decision records are stored only in the current browser/device; they are not visible automatically in ChatGPT or synchronized to repository files.
 - The UI records delegated decisions; it does not itself authorize external actions or cause ES-01/GM-01 to execute tasks.
 - Medium-risk decisions are marked pending GM-01 review, but the page does not yet implement a full evidence-backed review/approval workflow.
-- There is no export/import backup function or schema migration layer yet.
+- A user-triggered JSON export is now implemented for all six local data collections. There is no import/restore function or schema migration layer yet; restore is deliberately deferred to avoid unsafe overwrites.
 - Structural checks confirm required IDs exist, there are no duplicate IDs, and JavaScript selectors resolve to HTML IDs. This is not a substitute for parsing/executing the complete script in a browser.
 
 ## 6. Prioritized implementation backlog
