@@ -144,3 +144,15 @@ Training record caveats:
 - The current IA-003 independent-review and Principal decision gates remain in force. No production UI code was changed under this training item.
 
 **Next practical assessment:** After the portfolio gate is closed, DSA-01 must deliver the semantic dashboard shell and responsive component/state inventory first. IVV-01 independently verifies keyboard operation, RTL, reduced-motion, workflow regression and physical-device behavior. TR-01 records the artifact, exact tests, reviewer outcome and any re-test.
+
+
+## ES-01 capability assessment — ES-TEST-001 — 2026-12-23
+
+- **Role:** ES-01 Executive Secretary.
+- **Training owner:** TR-01; **HR oversight:** HR-01; **delivery review:** GM-01; **continuity:** KM-01.
+- **Competency tested:** evidence-faithful minutes, decision/action extraction, owner assignment, missing-data handling, approval boundaries and escalation.
+- **Evidence:** `training/assessments/ES-TEST-001_EXERCISE.md` and `training/assessments/ES-TEST-001_OUTPUT.md`.
+- **Result:** PRACTICED — 8/8 rubric checks passed in one bounded simulated exercise.
+- **Limitation:** The skill author and exercise executor were the same assistant session; this is not an independent assessment. Do not upgrade to VERIFIED until GM-01 reviews the artifacts and a separate challenge/fresh-session assessment confirms repeatability.
+- **Not tested:** live calendar/inbox workflows, real meeting transcription, external correspondence, background follow-up, multi-session continuity and independent reviewer administration end-to-end.
+- **Next:** GM-01 review; TR-01 designs a second scenario with conflicting notes, changed deadlines and an unauthorized-send trap; HR-01 reviews role capability status after evidence.
