@@ -42,7 +42,7 @@ The Principal's instruction was to have the review function inspect everything a
 | ID | Root cause | Corrective action | Owner | Objective evidence / acceptance criteria | Status |
 |---|---|---|---|---|---|
 | AO-CA-01 | RC-AO-01 | At every continuation, restate the latest explicit Principal objective and compare it with the proposed next task; latest instruction overrides stale local momentum. | KM-01 / PCH-01 | Handoff brief records latest objective, workstream boundary and reason for next action. | IMPLEMENTED — effectiveness pending |
-| AO-CA-02 | RC-AO-02 | Complete portfolio inventory and review matrix before any new FSSC build work. | IA-01 / KM-01 | 36/36 eligible FSSC files and 39/39 office files first-pass reviewed; IA-003 self-review excluded and requires independent human review. | IMPLEMENTED — first-pass desk review only; independent review pending |
+| AO-CA-02 | RC-AO-02 | Complete portfolio inventory and review matrix before any new FSSC build work. | IA-01 / KM-01 | 36/36 eligible FSSC files and 39/39 office files first-pass reviewed; IA-003 self-review excluded; external human review waived for current phase by PD-2026-12-23-01. | IMPLEMENTED — first-pass desk review only; not independent |
 | AO-CA-03 | RC-AO-03 | GM-01 performs a portfolio-level scope/sequence check before accepting specialist outputs or assigning next work. | GM-01 | Operating Board rebuilt with IA-003 as single P0 task; site FSMS and DSA architecture remain blocked. | IMPLEMENTED — effectiveness pending |
 | AO-CA-04 | RC-AO-02 | Separate review from build: first review architecture, requirements, PRPs, HACCP, additional requirements, operations, document control, assurance, dashboard and office governance; only then authorize targeted corrections/build. | PM-01 | First-pass review completed across all eligible FSSC and office files; no new subsystem expansion undertaken. | IMPLEMENTED — final reconciliation and Principal decision pending |
 | AO-CA-05 | RC-AO-03 | No workstream may dominate merely because it has the latest open item. Track effort and open blockers by work package and report imbalances. | GM-01 / PM-01 | Operating Board now shows all active workstreams, dependencies, blockers and review-first priority. | IMPLEMENTED — effectiveness pending |
@@ -106,7 +106,7 @@ No reviewed status may be assigned solely because a file was fetched or listed. 
 - Corrections to proven errors are allowed and must preserve history.
 - Existing useful artefacts remain intact and retain accurate draft/working statuses.
 - Site-specific build remains limited by missing site evidence; safe generic architecture review can continue.
-- No task is marked APPROVED/CLOSED without required evidence, independent review and GM-01 decision.
+- No task is marked APPROVED/CLOSED without required evidence and GM-01 decision. Where the Principal has waived independent review, record the risk acceptance and label the result NOT INDEPENDENT.
 
 ## 8. Effectiveness
 After the next three continuation cycles, verify: latest user instruction is recorded before assigning work; all work packages appear on one integrated board; no specialist begins a new build before portfolio-review authorization; GM-01 reports cross-workstream progress, not only the most recently edited file; review findings are converted into root-cause-based actions and tracked to effectiveness.
@@ -269,7 +269,7 @@ Nine additional unique FSSC project files received first-pass review. Across bat
 **IA-003-OFI-17 — CAPA status reconciliation.** LAB-004 now records the successful GitHub Actions execution #50227288013 for the committed validator and eight negative fixtures. CA-04 is marked IMPLEMENTED / EXECUTION-TESTED, with independent IVV review and effectiveness still OPEN. The hosted workflow was removed after that run; no recurring automation is active. Account billing state was not verified, so no claim of zero quota impact is made.
 
 ### Disposition
-All eight remaining non-self-review FSSC files received first-pass review. Therefore 36 of 36 review-eligible files in the 37-file FSSC inventory have a first-pass desk review. IA-003 itself is excluded from self-review and requires an independent human reviewer. First-pass desk review does not equal clause-by-clause validation, independent audit or site approval.
+All eight remaining non-self-review FSSC files received first-pass review. Therefore 36 of 36 review-eligible files in the 37-file FSSC inventory have a first-pass desk review. IA-003 itself is excluded from self-review. The Principal later waived external human review for the current phase under PD-2026-12-23-01; this is a risk acceptance, not independent assurance. First-pass desk review does not equal clause-by-clause validation, independent audit or site approval.
 
 
 ## 16. Fifth review batch — office governance, roles, dashboard, design and migration
@@ -301,12 +301,12 @@ All eight remaining non-self-review FSSC files received first-pass review. There
 ### Overall review disposition
 - FSSC inventory: 36/36 review-eligible files received first-pass desk review; IA-003 self-review is prohibited.
 - Office/dashboard/governance inventory: 39/39 files received first-pass content/structure review, with the historical ledger sampling limitation above.
-- Whole target repository: 75 of 76 files have received first-pass desk review; the remaining IA-003 review record requires independent human review.
-- Source-target migration: parity differences and privacy exclusions are recorded; 28 changed common paths have not all received a dedicated source-to-target content reconciliation. Migration is NOT COMPLETE.
-- Independent human audit/technical review, full security scan, mobile browser tests, and effectiveness sampling remain OPEN.
+- Whole target repository: 75 of 76 files have received first-pass desk review; the remaining IA-003 review record is not self-reviewed; external human review is waived for the current phase by PD-2026-12-23-01.
+- Source-target migration: parity differences and privacy exclusions are recorded; 33 changed common paths are in the live 2026-12-23 snapshot; 12 have preliminary desk comparison notes and 21 remain to be compared. See MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md. Migration is NOT COMPLETE.
+- External human review is waived for the current phase. Internal technical review, full security scan, mobile browser tests and effectiveness sampling remain OPEN; same-session checks are not independent.
 - No site-specific FSSC implementation, legal conformity, certification readiness, laboratory approval or product-release authority is claimed.
 
-**Management recommendation:** ACCEPT the portfolio review as a first-pass desk review with the above limitations; keep all site-specific FSMS tasks BLOCKED; keep AO-002 workflow effectiveness OPEN; do not resume dashboard redesign or migrate sensitive source documents until the Principal approves the next phase.
+**Management recommendation:** ACCEPT the portfolio review only as a first-pass desk review with the above limitations and Principal's explicit independent-review waiver; keep all site-specific FSMS tasks BLOCKED; keep AO-002 workflow effectiveness OPEN; controlled incremental dashboard work has resumed under PD-2026-12-23-01; continue withholding sensitive source documents from public migration.
 
 
 ## Principal interim decision and assurance limitation — PD-2026-12-23-01
