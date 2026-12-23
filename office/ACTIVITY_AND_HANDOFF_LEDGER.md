@@ -601,3 +601,11 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - Recommendation: retain vanilla architecture, improve locally and incrementally; defer backend/auth/agent runtime because cost, account and security requirements cannot be guaranteed at zero.
 - Assessment: projects/AI_OFFICE_CINEMATIC_INTEGRATION/DSA-001_ARCHITECTURE_ASSESSMENT.md.
 - Browser/runtime, accessibility, RTL visual and real-device tests remain NOT RUN.
+
+
+## DSA-001 / ES-DEC-001 — local data backup export — 2026-12-23
+- Added user-triggered JSON backup export to root AI Office dashboard.
+- Export includes all six localStorage collections: tasks, projects, CAPA, audit responses, documents and delegated decisions; includes app ID, schema version and export timestamp.
+- Download is local to the user's browser; no upload, server transfer or sync occurs. UI warns that backup contains local records and should not be placed in the public repository.
+- Import/restore intentionally not added because safe preview, schema validation and backup-before-replace need a separate controlled implementation.
+- Browser execution and actual download test NOT RUN; structural source checks pending.
