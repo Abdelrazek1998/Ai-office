@@ -26,3 +26,9 @@
   - IA-003 remains OPEN until independent review and other release conditions are actually evidenced.
 - **Dependencies:** Principal to provide/approve a competent independent human reviewer; IA-003 reconciliation and supporting evidence.
 - **Closeout rule:** ES-01 submits prepared artifacts and action log to GM-01; KM-01 records verified closeout. GM-01/PCH-01 retain decision authority.
+
+## Capability upgrade — 2026-12-23
+- ES-01's operating skill and templates are now available at `skills/executive-secretary/SKILL.md` and `skills/executive-secretary/TEMPLATES.md`.
+- Apply the executive briefing, meeting lifecycle, decision/action register, correspondence draft, document control, research support and executive cadence workflows to this task.
+- For IA-003 specifically, prepare the reviewer brief, independence/competence declaration, evidence request list, findings/disposition record and follow-up register. Do not conduct or certify the independent review.
+- Status remains ASSIGNED until the actual administrative artifacts are created, read back and reviewed; the human reviewer appointment remains pending.
