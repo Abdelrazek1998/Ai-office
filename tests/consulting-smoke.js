@@ -30,6 +30,8 @@ const server = http.createServer((req,res)=>{
   await page.goto("http://127.0.0.1:4173/",{waitUntil:"networkidle"});
   const sceneScript = await page.evaluate(() => [...document.scripts].some(script => script.src.endsWith("/cinematic-scene.js")));
   if (!sceneScript) throw new Error("Offline WebGL scene script was not loaded");
+  const applicableStandards = await page.locator("#applicable-standards").count();
+  if (!applicableStandards) throw new Error("Applicable standard relationship panel is missing");
   const sceneState = await page.evaluate(() => ({
     canvas: !!document.querySelector(".fieldnotes-webgl"),
     renderer: document.querySelector(".fieldnotes-webgl")?.dataset.renderer || null,
