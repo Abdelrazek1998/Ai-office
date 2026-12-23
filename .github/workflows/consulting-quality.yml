@@ -169,13 +169,15 @@ jobs:
           }
           const required = ['req-form', 'req-list', 'req-search', 'req-source-filter', 'req-rights-filter', 'req-status-filter', 'req-clause', 'req-interpretation', 'req-audit-questions', 'req-evidence-examples', 'doc-workspace', 'doc-editor-form', 'products-picker', 'processes-picker', 'insight-status-bars', 'insight-nc-stages', 'nc-implementation', 'nc-effectiveness', 'nc-edit-id', 'save-state', 'backup-status', 'import-preview'];
           for (const id of required) if (!ids.includes(id)) throw new Error('Missing required UI hook: ' + id);
-          for (const asset of ['./', './index.html', './app.css', './app.js', './cinematic-scene.js', './industry-scope.js', './process-checklists.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './manifest.webmanifest']) {
+          for (const asset of ['./', './index.html', './app.css', './app.js', './cinematic-scene.js', './industry-scope.js', './process-checklists.js', './core-clause-checklists.js', './reference-library.js', './requirement-engine.js', './design-system/tokens.css', './manifest.webmanifest']) {
             if (!sw.includes(JSON.stringify(asset))) throw new Error('Offline cache is missing ' + asset);
           }
           if (!/const CACHE="fsco-shell-v\d+"/.test(sw)) throw new Error('Service worker cache version is missing');
           if (!sw.includes(JSON.stringify('./requirement-lifecycle.js'))) throw new Error('Offline cache is missing requirement lifecycle engine');
           if (!sw.includes('k.startsWith("fsco-shell-")&&k!==CACHE')) throw new Error('Service worker must preserve unrelated origin caches');
           if (!sw.includes(JSON.stringify('./facility-registry.js'))) throw new Error('Offline cache is missing facility registry engine');
+          if (!html.includes('core-clause-checklists.js')) throw new Error('ISO 22000 core clause checklist is not loaded by the app');
+          if (!sw.includes(JSON.stringify('./core-clause-checklists.js')) || !coreClauses.includes('10.3')) throw new Error('ISO 22000 core clause checklist is not cached or structurally complete');
           if (!html.includes('facility-registry.js')) throw new Error('Facility registry engine is not loaded by the app');
           if (!html.includes('industry-scope.js') || !sw.includes(JSON.stringify('./industry-scope.js')) || !scope.includes('allowedProcesses')) throw new Error('Industry cascade module is not loaded and cached offline');
           if (!html.includes('process-checklists.js') || !sw.includes(JSON.stringify('./process-checklists.js'))) throw new Error('Process checklist catalogue is not loaded and cached offline');
