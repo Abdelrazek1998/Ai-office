@@ -86,3 +86,12 @@ These dispositions are based on current target/source content reads. They are no
 - Four paths (docs/app.js, docs/index.html, docs/styles.css, office/OPERATING_BOARD.md) have material target-side growth; runtime behavior has not been exercised.
 - No source-only personal or site-specific content was copied into the public target. Four source-only FSSC files remain withheld pending safe sanitization.
 - No changed path is independently accepted. FSSC clause mappings and category applicability remain desk drafts pending controlled source and site evidence.
+
+
+## 15. Dashboard backup export delta — 2026-12-23
+
+- The root dashboard now offers a user-triggered JSON backup export for all six local collections: tasks, projects, CAPA, audit responses, documents and delegated decisions.
+- The export reads each raw localStorage value and aborts if any collection is malformed or unreadable; it does not silently export an incomplete backup.
+- The download remains on the user's device. No network upload, sync, import or restore is implemented.
+- The UI warns users not to place the backup in the public repository because it may contain local personal or operational records.
+- Structural source checks are recorded; actual browser download behavior remains NOT TESTED.
