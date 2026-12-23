@@ -176,3 +176,16 @@ button:hover{filter:brightness(1.08)}
  .icon-btn{width:30px;height:30px;font-size:15px}
  .sidebar{top:62px}
 }
+
+/* Improve readability of the FSSC scheme index on the dark theme */
+.fssc-index-head h3{color:var(--ink)!important}
+.fssc-index-head p{color:var(--muted)!important}
+.fssc-index-search{color:var(--ink-2)!important}
+.fssc-clause-top strong{color:#9ce8c8!important}
+.fssc-clause-top span{color:var(--muted)!important}
+.fssc-clause h4{color:var(--ink)!important}
+.fssc-clause p,.fssc-crossrefs{color:var(--ink-2)!important}
+@media(max-width:700px){
+ .brand .eyebrow{font-size:8px;letter-spacing:.9px}
+ .brand h1{font-size:13px}
+}
