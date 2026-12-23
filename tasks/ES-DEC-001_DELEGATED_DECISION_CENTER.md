@@ -5,7 +5,7 @@
 - **Delivery owner:** DSA-01.
 - **Continuity:** KM-01.
 - **Date:** 2026-12-23.
-- **Status:** IMPLEMENTED — repository read-back pending final check; browser/runtime test NOT RUN.
+- **Status:** IMPLEMENTED — repository read-back and structural checks completed; browser/runtime test NOT RUN.
 
 ## Decision
 Implement a local-only Arabic-first decision center in the existing AI-Office dashboard to make ES-01's bounded delegation and the Principal-reserved decisions visible and record routine delegated decisions.
@@ -41,7 +41,8 @@ The Principal delegated routine internal operational decisions to ES-01 and defe
   - Plan: f60f60f1f5bb72335683ae8f09f00a08aee6226c
 
 ## Verification
-- GitHub read-back and structural checks: pending.
+- GitHub read-back: verified on current working branch.
+- Structural checks: no duplicate HTML IDs; all JavaScript ID selectors resolve to HTML IDs; all 30 hrefs resolve to an existing local file or valid external/anchor link; literal backslash-n before footer removed.
 - JavaScript syntax check: only the newly inserted decision-center handler snippet was checked with Node; full app bundle not executed.
 - Browser interaction, accessibility scan, RTL visual inspection and real-device tests: NOT RUN.
 - No claim of production readiness or full feature completion.
