@@ -58,7 +58,7 @@
  const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
  function model(yaw,pitch){const cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);return new Float32Array([cy,sx*sy,-cx*sy,0,0,cx,sx,0,sy,-sx*cy,cx*cy,0,0,0,0,1])}
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let frame=0,last=-1,visible=true,dragYaw=0,dragPitch=0,pointer=null;
- canvas.style.pointerEvents="auto";canvas.style.touchAction="pan-y";canvas.style.cursor="grab";canvas.title="اسحب لتدوير نموذج المصنع ثلاثي الأبعاد";canvas.dataset.dragEnabled="true";
+ canvas.style.pointerEvents="auto";canvas.style.zIndex="3";canvas.style.touchAction="pan-y";canvas.style.cursor="grab";canvas.title="اسحب لتدوير نموذج المصنع ثلاثي الأبعاد";canvas.dataset.dragEnabled="true";
  canvas.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";});
  canvas.addEventListener("pointermove",e=>{if(!pointer||pointer.id!==e.pointerId)return;dragYaw=Math.max(-.9,Math.min(.9,dragYaw+(e.clientX-pointer.x)*.009));dragPitch=Math.max(-.28,Math.min(.28,dragPitch+(e.clientY-pointer.y)*.004));pointer.x=e.clientX;pointer.y=e.clientY;canvas.dataset.userRotation=dragYaw.toFixed(3)+","+dragPitch.toFixed(3);if(reduce)last=-1;if(!frame)frame=requestAnimationFrame(draw);});
  const endDrag=e=>{if(pointer&&pointer.id===e.pointerId){pointer=null;canvas.style.cursor="grab";}};
