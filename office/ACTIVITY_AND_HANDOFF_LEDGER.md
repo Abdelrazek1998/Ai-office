@@ -511,3 +511,17 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Not tested:** live calendar/inbox, real meeting, external messaging, background follow-up, independent multi-session repeatability. No external action, spend, permission change or reviewer appointment occurred. IA-003 remains OPEN.
 
 **Next owner:** GM-01 reviews artifacts; TR-01 designs second challenge; HR-01 reviews capability status; KM-01 records only the verified closeout.
+
+
+## MIG-SEM-001 — live source/target reconciliation refresh — 2026-12-23
+**Role:** KM-01 continuity / PM-01 migration control; **branch:** `office/km-training-continuity`; **source:** `Abdelrazek1998/Office-ai` `main`.
+
+**Actual work:** Queried recursive Git trees for both repositories and compared tracked blob paths and SHA values.
+
+**Verified result:** target 173 files; source 65; 60 shared paths; 27 identical blobs; 33 changed common paths; 5 source-only; 113 target-only.
+
+**Evidence:** `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md` records tree commit SHAs and all changed common paths with current blob identifiers. This supersedes stale 28/30 counts in earlier snapshots.
+
+**Limitations:** Tree/hash comparison is inventory evidence only; no semantic content judgement, source file migration, security scan, browser/device test or independent audit is claimed. All changed paths remain pending substantive comparison. Previously identified source-only files containing employer/personal/site context remain withheld from public migration.
+
+**Decision:** Continue with controlled, path-by-path semantic review only. IA-003 remains OPEN. No app code changes, merge, deployment, permission changes or external action occurred.
