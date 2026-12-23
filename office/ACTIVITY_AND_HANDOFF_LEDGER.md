@@ -377,3 +377,19 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 - Bumped service worker cache to `fsco-shell-v7` to invalidate the previous cached JavaScript/CSS.
 - Latest code/cache commit: `f6f756fe8df6120cb102a28178319931ef50d744`.
 - Browser runtime, actual mobile layout, screen-reader behavior and public Pages deployment remain **NOT TESTED**. Syntax compilation does not prove runtime correctness.
+
+
+## Continuity and training baseline — AO-KM-TR-001 — 2026-12-23
+
+**Role:** KM-01 with HR-01 / TR-01.  
+**Status:** DOCUMENTATION ADDED ON REVIEW BRANCH; not merged or deployed.
+
+- Consolidated public-safe AI-Office mission, authority, constraints, repository state and immediate priorities in `knowledge/AI_OFFICE_MASTER_CONTEXT.md`.
+- Established TR-01 role charter and training register in `employees/TRAINING_MANAGER.md` and `knowledge/TR01_TRAINING_CONTEXT_REGISTER.md`.
+- Defined separation between TR-01 role-capability training and CLA-01 Principal career development.
+- Captured P01–P09 cinematic web practice evidence and limitations without claiming model-weight retraining or production mastery.
+- Confirmed both `Ai-office` and `Office-ai` are public repositories at the time of review; no private profile, credentials or confidential factory details were copied into the new documents.
+
+**Evidence:** GitHub live tree/file reads on 2026-12-23; branch `office/km-training-continuity`; commit IDs and read-back are recorded after each successful write.  
+**Open issues:** Repository migration remains partial; existing IA-003 and review-first workboard gates remain active; public visibility requires continued data minimization.  
+**Next owner:** KM-01 to maintain context; HR-01 / TR-01 to establish role capability baseline; GM-01 to review before any implementation expansion.
