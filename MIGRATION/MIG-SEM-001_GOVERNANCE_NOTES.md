@@ -49,3 +49,40 @@ Fetched both versions of 12 governance/role/workflow paths and compared content,
 The target preserves the source's static-prototype and localStorage limitations, then adds a concise section explaining the local-only ES-01 delegated decision register, its authority reference, medium-risk routing to GM-01 and reserved Principal approvals. This addition is consistent with PD-2026-12-23-01 and does not imply backend sync or external execution.
 
 **Disposition:** KEEP TARGET ADDITION. The file is public-safe and accurately describes current local behavior. Runtime/browser verification of the UI remains NOT RUN.
+
+
+## 14. Remaining changed paths — preliminary semantic desk dispositions (2026-12-23)
+
+These dispositions are based on current target/source content reads. They are not independent audit findings. FSSC technical content remains conditional on controlled normative sources and authorized site evidence.
+
+| Path | Preliminary observation | Disposition / follow-up |
+|---|---|---|
+| INTEGRATION/UPSTREAM_SKILLS_REGISTER.md | Compared target/source content and status/privacy differences. | PRELIMINARY COMPARE: target expands source with official API snapshot, license/source-control cautions and selection criteria. Keep target; recheck volatile metadata before adoption; no upstream code copied. |
+| docs/app.js | Compared target/source content and status/privacy differences. | PRELIMINARY COMPARE: target expands minimal local task script into a multi-module local dashboard and adds isolated office_ai_decisions_v1. Keep additive design; complete JS syntax/runtime/regression tests before acceptance. |
+| docs/index.html | Compared target/source content and status/privacy differences. | PRELIMINARY COMPARE: target preserves Arabic RTL dashboard and adds workflow sections plus delegated decision center. Keep additions; keyboard, responsive, semantic and visual tests remain pending. |
+| docs/styles.css | Compared target/source content and status/privacy differences. | PRELIMINARY COMPARE: target extends existing tokens/layout with dashboard and decision-center styles. Check responsive behavior, reduced motion, contrast and browser rendering. |
+| employees/CAREER_ADVISOR.md | Compared target/source content and status/privacy differences. | KEEP TARGET PRIVACY-SAFE VERSION. Source embeds user-reported career/qualification context; target deliberately removes personal details from public repository. Do not copy personal data. |
+| knowledge/PRINCIPAL_WORKING_PROFILE.md | Compared target/source content and status/privacy differences. | KEEP TARGET PRIVACY-SAFE OPERATING PROFILE. Source includes more personal preferences/context; target intentionally retains generic operating rules only. |
+| office/OPERATING_BOARD.md | Compared target/source content and status/privacy differences. | PRELIMINARY COMPARE: target expands governance/history and current delegation. Stale snapshot/status lines identified and normalized in this update; retain governance additions. |
+| projects/FSSC22000_V7/DOCUMENT_REGISTER.csv | Compared target/source content and status/privacy differences. | KEEP TARGET EXPANSION WITH CONTROL. Target adds record-existence/path columns and expands planned inventory. Metadata is not evidence that records exist or are approved; validate CSV structure, IDs and paths. |
+| projects/FSSC22000_V7/FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv | Compared target/source content and status/privacy differences. | KEEP TARGET CLAUSE-LEVEL CROSSWALK AS WORKING DRAFT. Confirm clause wording, category/subclause applicability and references against controlled V7/BoS documents and actual site scope. Not a conformity assessment. |
+| projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md | Compared target/source content and status/privacy differences. | KEEP TARGET EXPANDED CHECKLIST TEMPLATE. It retains TEMPLATE / NOT AN EXECUTED AUDIT limits. Confirm normative references before use; no audit result implied. |
+| projects/FSSC22000_V7/PRP_APPLICABILITY_FRAMEWORK.md | Compared target/source content and status/privacy differences. | KEEP TARGET EXPANDED PRP FRAMEWORK. Common ISO 22002-100:2025 and sector-specific PRP logic is described; applicability remains conditional on verified site activities and controlled standards. |
+| projects/FSSC22000_V7/README.md | Compared target/source content and status/privacy differences. | KEEP TARGET EXPANSION. Laboratory inventory and HOLD/not-approved boundaries are added. Lab matrix/forms remain planning candidates, not approved site sampling controls. |
+| projects/FSSC22000_V7/TASK-FSMS-001.md | Compared target/source content and status/privacy differences. | KEEP TARGET STRONGER BLOCKED STATUS. Framework existence must not be mistaken for completed site-specific FSMS; site baseline/scope/evidence remain prerequisites. |
+| projects/FSSC22000_V7/TASK-FSMS-002.md | Compared target/source content and status/privacy differences. | KEEP TARGET BLOCKED STATUS AND SOURCE-CONTROL STEPS. Do not finalize category from user employment context or assumptions; site evidence and remaining portfolio reconciliation still matter. |
+| projects/FSSC22000_V7/TASK-FSMS-003_SCOPE_AND_SITE_BASELINE.md | Compared target/source content and status/privacy differences. | KEEP TARGET BLOCKED STATUS. Both versions require authorized site information; target makes no-inference/privacy controls explicit. |
+| projects/FSSC22000_V7/TASK-FSMS-004_REQUIREMENTS_AND_PRP_MAPPING.md | Compared target/source content and status/privacy differences. | KEEP TARGET BLOCKED STATUS. Registers are templates/crosswalks; site mapping has not started and needs verified scope/category plus controlled normative sources. |
+| projects/FSSC22000_V7/TASK-FSMS-005_HACCP_STUDIES.md | Compared target/source content and status/privacy differences. | KEEP TARGET BLOCKED STATUS. Preconditions and acceptance criteria remain aligned; site-specific hazard studies cannot be created from generic assumptions. |
+| projects/FSSC22000_V7/TASK-FSMS-006_FSSC_ADDITIONAL_REQUIREMENTS.md | Compared target/source content and status/privacy differences. | KEEP TARGET BLOCKED STATUS. Detailed register is a desk crosswalk, not a completed site assessment; applicability/evidence require actual scope/site data. |
+| projects/FSSC22000_V7/TASK-FSMS-007_INTERNAL_ASSURANCE.md | Compared target/source content and status/privacy differences. | KEEP TARGET BLOCKED STATUS. Templates do not constitute an implemented verification/audit programme. Preserve IA/IVV independence boundaries. |
+| projects/FSSC22000_V7/V7_SOURCE_CONTROL_REGISTER.md | Compared target/source content and status/privacy differences. | KEEP TARGET EXPANSION. Source hierarchy/version-control/timing notes added; validate current Scheme/BoS versions before decisions. Not a substitute for licensed normative texts. |
+| tasks/DSA-001_FREE_MOBILE_OFFICE_ASSESSMENT.md | Compared target/source content and status/privacy differences. | TARGET STATUS STALE: external-review dependency waived for current phase. Resume bounded zero-cost architecture assessment; no paid services, new accounts, permission changes, deploy or merge. |
+
+## Overall preliminary migration conclusion
+
+- All 34 changed common paths now have documented preliminary desk dispositions.
+- Material intentional divergences include privacy minimization in public career/profile files; stronger status/evidence controls in FSSC tasks/registers; and the target's expanded Arabic local dashboard.
+- Four paths (docs/app.js, docs/index.html, docs/styles.css, office/OPERATING_BOARD.md) have material target-side growth; runtime behavior has not been exercised.
+- No source-only personal or site-specific content was copied into the public target. Four source-only FSSC files remain withheld pending safe sanitization.
+- No changed path is independently accepted. FSSC clause mappings and category applicability remain desk drafts pending controlled source and site evidence.
