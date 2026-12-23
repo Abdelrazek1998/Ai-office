@@ -355,3 +355,13 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - IA-003 remains OPEN pending remaining migration reconciliation, security/privacy evidence, tests and management disposition. The waiver does not close the task.
 - AO-CINE-001 may resume controlled incremental implementation after applicable technical/privacy gates are checked; no merge, main, deployment, public release or spending is authorized.
 - Decision record: office/decisions/PD-2026-12-23-01_INTERIM_DELEGATION_AND_REVIEW_WAIVER.md.
+
+
+## ES-DEC-001 — Delegated Decision Center implementation
+- **Status:** IMPLEMENTED ON WORKING BRANCH; browser/runtime verification pending.
+- Added Arabic-first delegated-authority and reserved-approval panels to docs/index.html.
+- Added local-only decision register to docs/app.js under office_ai_decisions_v1. Low-risk entries are active; medium-risk entries await GM-01 review. A local reversal control is provided.
+- Added responsive styles to docs/styles.css.
+- This does not create backend sync, background agents, external actions or real-world authority.
+- No main merge, deployment, public release, spend or permissions change.
+- Decision record: tasks/ES-DEC-001_DELEGATED_DECISION_CENTER.md.
