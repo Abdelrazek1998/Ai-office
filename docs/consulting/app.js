@@ -353,16 +353,18 @@ syncPrpProfileFromIndustry();
 $("#industry").addEventListener("change",()=>{refreshIndustryProductScope(true);syncPrpProfileFromIndustry()});
 $("#standard").addEventListener("change",syncPrpProfileFromIndustry);
 function buildProcessChecklistSections(industry,selectedProducts,selectedProcesses,auditStandard,referenceIds){
+ const processAliases={"تبريد":["تبريد وتجميد"],"تشكيل":["تشكيل وقولبة"],"تعبئة":["تعبئة أولية وثانوية"],"تعبئة أولية":["تعبئة أولية وثانوية"],"تعبئة ثانوية":["تعبئة أولية وثانوية"],"تجهيز":["نقع وتحضير"],"تحضير":["نقع وتحضير"],"عصر":["عصر واستخلاص"],"خلط":["خلط وعجن"],"تخزين":["تخزين خامات","تخزين منتج نهائي"],"تقديم":["تقديم / توزيع الوجبات"],"طباعة":["ترميز وطباعة"],"قص":["قص وتشطيب مواد التعبئة"],"تحبيب":["تحبيب الأعلاف"],"تتبيل":["تتبيل"]};
+ const canonical=label=>processAliases[label]||[label];
  const catalog=window.FSA_PROCESS_CHECKLISTS?.checklists||[];
  const parent=industry.startsWith("CI-")?"CI":industry.startsWith("C0-")?"C0":industry.startsWith("I-")?"I":industry.startsWith("K-")?"K":industry;
  const groups=catalog.filter(group=>{
   const categoryMatch=(group.industry||[]).includes(industry)||(group.industry||[]).includes(parent);
   const productMatch=(group.products||[]).includes("*")||selectedProducts.some(product=>(group.products||[]).includes(product));
-  const processMatch=(group.processes||[]).some(process=>selectedProcesses.includes(process));
+  const processMatch=(group.processes||[]).some(process=>canonical(process).some(value=>selectedProcesses.includes(value)));
   return categoryMatch&&productMatch&&processMatch;
  });
  const items=groups.flatMap(group=>{
-  const applicable=(group.processes||[]).filter(process=>selectedProcesses.includes(process));
+  const applicable=[...new Set((group.processes||[]).flatMap(canonical).filter(process=>selectedProcesses.includes(process)))];
   return (group.questions||[]).map((question,index)=>({
    id:"process-"+group.id+"-"+index,question,referenceStandard:auditStandard,referenceIds,
    referenceVerification:"needs-review",clause:"",subclause:"",relatedClauses:"",
