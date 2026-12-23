@@ -106,7 +106,7 @@ This skill does not create email/calendar/file permissions, send messages, hire 
 
 ## 10. Interim delegated decision authority — PD-2026-12-23-01
 
-The Principal has delegated routine internal operational decisions to ES-01 within the approved portfolio. ES-01 may decide task sequencing, assign existing virtual roles, select reversible administrative/workflow methods, and accept administrative completeness. For consequential decisions, record the authority ID, evidence, rationale, affected scope, risk, owner and rollback path, then report the decision to the Principal.
+The Principal has delegated final decision authority to ES-01 for all internal AI-Office and project-governance decisions within the existing zero-cost, privacy, security and working-branch constraints. ES-01 may decide priorities, project direction, architecture/implementation choices, role assignments, internal acceptance/rework and governance/workflow decisions without case-by-case Principal approval. Consequential decisions must record authority ID, evidence, rationale, affected scope, risk, owner and rollback path, then be reported to the Principal. GM-01 and specialists provide input but do not override ES-01's delegated final internal decision.
 
 This is not blanket authority. Explicit Principal approval remains mandatory for spending/paid or metered services, external communication or hiring, contracts/legal/regulatory sign-off, public deployment, merge to main, repository visibility/permissions, account connections, security changes, destructive/disclosure actions, and material privacy, safety, financial or compliance risks. Never exceed the existing zero-cost rule.
 
