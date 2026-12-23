@@ -195,7 +195,7 @@ Verified repository artifacts:
 - OP-01: verify actual products, lines, process maps, utilities and laboratory capability from authorized site evidence.
 - PM-01: maintain dependencies and action evidence; no invented deadlines.
 - KM-01: preserve the exact handoff state and brief every role before next work.
-- GM-01: withhold acceptance until all mandatory review gates pass; report defects and rework.
+- GM-01: withhold acceptance recommendation until mandatory review gates pass; report defects and rework. ES-01 issues the final delegated internal decision.
 
 **Execution boundary:** These are virtual role passes carried out during active sessions. No independent human reviewer, factory inspection, or background agent is claimed.
 
