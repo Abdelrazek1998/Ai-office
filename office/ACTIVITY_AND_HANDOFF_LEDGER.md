@@ -2,7 +2,7 @@
 
 **Owner:** KM-01  
 **Supervisor:** PCH-01  
-**Last verified:** 2026-12-18  
+**Last verified:** 2026-12-23  
 **Rule:** Only record work supported by a repository read-back, tool result, or inspectable source.
 
 ## Current verified handoffs
