@@ -302,7 +302,7 @@ All eight remaining non-self-review FSSC files received first-pass review. There
 - FSSC inventory: 36/36 review-eligible files received first-pass desk review; IA-003 self-review is prohibited.
 - Office/dashboard/governance inventory: 39/39 files received first-pass content/structure review, with the historical ledger sampling limitation above.
 - Whole target repository: 75 of 76 files have received first-pass desk review; the remaining IA-003 review record is not self-reviewed; external human review is waived for the current phase by PD-2026-12-23-01.
-- Source-target migration: parity differences and privacy exclusions are recorded; 33 changed common paths are in the live 2026-12-23 snapshot; 12 have preliminary desk comparison notes and 21 remain to be compared. See MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md. Migration is NOT COMPLETE.
+- Source-target migration: parity differences and privacy exclusions are recorded; 34 changed common paths are in the live 2026-12-23 snapshot; 13 have preliminary desk comparison notes and 21 remain to be compared. See MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md. Migration is NOT COMPLETE.
 - External human review is waived for the current phase. Internal technical review, full security scan, mobile browser tests and effectiveness sampling remain OPEN; same-session checks are not independent.
 - No site-specific FSSC implementation, legal conformity, certification readiness, laboratory approval or product-release authority is claimed.
 
