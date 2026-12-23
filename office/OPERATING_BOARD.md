@@ -298,3 +298,13 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - No external contact, hiring, payment, independent audit, competence certification or gate closure is authorized.
 - **IA-003 remains OPEN** until a competent independent human review and all other required release evidence are actually completed.
 - Task card: `tasks/ES-IA003-SECRETARIAT-001.md`.
+
+
+
+## ES-01 capability upgrade — 2026-12-23
+**Status:** SKILL AND TEMPLATES ADDED TO THE REVIEW BRANCH; repository read-back pending at time of entry.
+- Added `skills/executive-secretary/SKILL.md` and `skills/executive-secretary/TEMPLATES.md`.
+- Updated ES-01 role charter with executive briefings, meeting lifecycle, decision/action registers, correspondence drafts, document control, research support and daily/weekly executive review.
+- Source benchmarking used public MIT-licensed administrative skill references; only generic workflows were adapted. No third-party source package or connector-dependent automation was installed.
+- No Gmail/calendar permission, external messaging, paid service or background scheduler was added.
+- IA-003 independent human review remains OPEN; ES-01 assignment is administrative support only.
