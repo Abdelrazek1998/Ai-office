@@ -312,7 +312,14 @@ const server = http.createServer((req,res)=>{
   if(await page.locator("#question-list .question").count()<40)throw new Error("Detailed ISO 22002 PRP question bank was not loaded for manufacturing category");
   if(await page.locator("#question-list .question").first().locator("[data-clause]").inputValue()!=="4.1")throw new Error("Primary PRP clause 4.1 was not prefilled from ISO 22002-100");
   if(!(await page.locator("#question-list .question").first().locator(".reference-catalogue").innerText()).includes("الإحالة الرقمية تحتاج تحققًا"))throw new Error("Provisional PRP clause suggestion was incorrectly marked as verified");
-  await page.locator("#question-list .question").first().locator("[data-status]").selectOption("yes");
+  const firstQuestion = page.locator("#question-list .question").first();
+  const firstStatus = firstQuestion.locator("[data-status]");
+  await firstStatus.selectOption("yes");
+  if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed a positive conformity decision without objective evidence");
+  if (!(await page.locator("#toast").innerText()).includes("دليل موضوعي")) throw new Error("Missing-evidence gate did not explain why the decision was blocked");
+  await firstQuestion.locator("[data-evidence]").fill("سجل تحقق موثق + معاينة فعلية للعينة في موقع الإنتاج");
+  await firstQuestion.locator("[data-evidence]").press("Tab");
+  await firstStatus.selectOption("yes");
   const sectionIds=await page.locator("#section-tabs [data-section]").evaluateAll(nodes=>nodes.map(node=>node.dataset.section));
   if(sectionIds.length<2)throw new Error("Audit fixture must contain at least two sections");
   await page.locator("#section-tabs [data-section]").nth(1).click();
