@@ -315,16 +315,18 @@ const server = http.createServer((req,res)=>{
   const firstQuestion = page.locator("#question-list .question").first();
   const firstStatus = firstQuestion.locator("[data-status]");
   await firstStatus.selectOption("yes");
-  if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed a positive conformity decision without objective evidence");
+  if (await firstStatus.inputValue() !== "yes") throw new Error("Audit blocked conformity when optional evidence was empty");
+  if (!(await page.locator("#score-stats").innerText()).includes("مطابق: 1")) throw new Error("Conformity without evidence was not included in the score");
+  await firstStatus.selectOption("no");
+  if (await firstStatus.inputValue() !== "no") throw new Error("Audit blocked nonconformity when optional evidence was empty");
+  if (!(await page.locator("#score-stats").innerText()).includes("غير مطابق: 1")) throw new Error("Nonconformity without evidence was not included in the score");
   await firstStatus.selectOption("na");
-  if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed non-applicability without a documented rationale");
-  if (!(await page.locator("#toast").innerText()).includes("دليل موضوعي")) throw new Error("Missing-evidence gate did not explain why the decision was blocked");
+  if (await firstStatus.inputValue() !== "na") throw new Error("Audit blocked non-applicability when optional rationale/evidence was empty");
+  if (!(await page.locator("#score-stats").innerText()).includes("غير منطبق: 1")) throw new Error("Non-applicable item without evidence was not counted");
+  await firstStatus.selectOption("yes");
   await firstQuestion.locator("[data-evidence]").fill("سجل تحقق موثق + معاينة فعلية للعينة في موقع الإنتاج");
   await firstQuestion.locator("[data-evidence]").press("Tab");
-  await firstStatus.selectOption("no");
-  if (await firstStatus.inputValue() !== "pending") throw new Error("Audit allowed a nonconformity decision without objective evidence");
-  await firstStatus.selectOption("yes");
-  if (!(await page.locator("#score-stats").innerText()).includes("مطابق: 1")) throw new Error("Evidence-backed conformity decision was not included in the score");
+  if (!(await firstQuestion.locator("[data-evidence]").inputValue()).includes("سجل تحقق")) throw new Error("Optional evidence field did not preserve entered evidence");
   const sectionIds=await page.locator("#section-tabs [data-section]").evaluateAll(nodes=>nodes.map(node=>node.dataset.section));
   if(sectionIds.length<2)throw new Error("Audit fixture must contain at least two sections");
   await page.locator("#section-tabs [data-section]").nth(1).click();
@@ -676,7 +678,7 @@ const server = http.createServer((req,res)=>{
   if(hostileMarkup.xss!==0||hostileMarkup.images!==0)throw new Error("Imported backup identifiers were not safely escaped: "+JSON.stringify(hostileMarkup));
 
   if(errors.length)throw new Error("Browser errors: "+errors.join(" | "));
-  console.log("Browser smoke tests passed: keyboard focus, reduced motion, setup validation, pickers, audit evidence, CAPA gates/edit, document editor, backup/restore review, hostile backup sanitization, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
+  console.log("Browser smoke tests passed: keyboard focus, reduced motion, setup validation, pickers, optional audit evidence, scoring, CAPA gates/edit, document editor, backup/restore review, hostile backup sanitization, 5 viewport widths, local persistence, offline reload and legacy backup normalization.");
  }catch(error){
   console.error(error);
   process.exitCode=1;
