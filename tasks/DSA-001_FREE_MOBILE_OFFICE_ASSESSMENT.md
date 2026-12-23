@@ -39,3 +39,10 @@ DSA-01 submits the assessment as a repository document. PCH-01 reviews it and ei
 
 ## Initial note
 The repository currently contains operating documentation. The existence of role files does not itself provide agent orchestration, a user interface, persistent runtime memory, or scheduled execution. These capabilities must be separately implemented and tested.
+
+
+## CI scope finding — 2026-12-23
+- Two GitHub Actions workflows exist, both scoped to the separate docs/consulting product and its tests.
+- Neither workflow currently includes the root dashboard files docs/index.html, docs/app.js or docs/styles.css in its path filters.
+- No Actions run exists for office/km-training-continuity in the queried branch run list; no CI pass is claimed.
+- Root dashboard syntax/runtime/browser/accessibility tests remain pending. Do not confuse consulting app CI with root AI Office dashboard verification.
