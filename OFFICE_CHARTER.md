@@ -36,7 +36,7 @@ This repository documents the office operating system. It does not itself deploy
 
 
 ## Interim delegated authority — PD-2026-12-23-01
-The Principal has delegated routine internal operational decisions to ES-01 within the approved portfolio: task sequencing, assignments to existing virtual roles, reversible administrative/workflow choices, and internal completeness checks. ES-01 must log each consequential delegated decision, evidence/rationale, impact and rollback path, and report it to the Principal.
+The Principal has delegated final decision authority to ES-01 for all internal AI-Office and project-governance decisions within the existing zero-cost, privacy, security and working-branch constraints. This includes priorities, project direction, architecture/implementation choices, role assignments, internal acceptance/rework, and workflow/governance decisions. ES-01 does not need case-by-case Principal approval within this scope; it logs consequential decisions with evidence, rationale, risk, impact and rollback path and reports them to the Principal. GM-01 and specialist roles provide input but do not override ES-01's delegated final internal decision.
 
 This is bounded operational delegation, not unlimited authority. Spending, external contact/commitment, hiring, legal/regulatory sign-off, public deployment, merge to main, permission/account changes, destructive/disclosure actions, and material safety/privacy/financial decisions remain reserved for explicit Principal approval. Existing zero-cost and privacy rules remain unchanged.
 
