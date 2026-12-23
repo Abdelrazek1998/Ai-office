@@ -325,3 +325,11 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 - Shared paths: 60; identical blobs: 27; changed common paths: 33; source-only: 5; target-only: 113.
 - This supersedes the older 28/30 changed-path snapshots for the current branch state. All 33 changed common paths are inventoried but remain PENDING semantic review; SHA differences alone are not findings.
 - No blind migration, file overwrite, application code change, merge or deployment was performed. IA-003 remains OPEN; independent human review remains outstanding.
+
+
+## IA-003 migration review progress — MIG-SEM-001 — 2026-12-23
+- Live recursive tree comparison refreshed: target 173 files, source 65; 60 shared paths, 27 identical, 33 changed; 5 source-only and 113 target-only.
+- A controlled register now records all 33 changed paths and current blob SHAs: `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md`.
+- Preliminary content comparison completed for 12 governance/role/workflow paths; findings and dispositions are recorded in `MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md`. These are desk-review notes only, not independent approval or final reconciliation. 21 changed paths remain to be substantively compared.
+- IA-003 remains OPEN. Independent human review, full security scan, physical/browser checks, AO-002 effectiveness sampling and final GM-01 / Principal disposition remain outstanding.
+- Implementation remains HOLD. No application code, merge, deployment, permissions or public settings changed.
