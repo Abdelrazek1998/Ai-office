@@ -50,3 +50,16 @@
 @media(max-width:700px){.authority-grid,.decision-fields{grid-template-columns:1fr}}
 
 .backup-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.backup-actions .muted{margin:0;max-width:540px}
+
+/* Task workflow: project links, priority, due dates and live filtering */
+.task-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.task-form .button{align-self:end;min-height:43px}
+.task-filters{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:12px 0}
+.task-filters label{font-size:12px;color:var(--muted)}
+.task-filters input,.task-filters select{background:#0c1625;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;font:inherit;font-size:13px}
+.task-main{min-width:0;flex:1}
+.priority{font-size:11px}
+.priority-عاجلة,.priority-عالية{color:#efb1a4}
+.priority-منخفضة{color:#a9c4dc}
+.overdue{color:#ef9b8c}
+@media(max-width:700px){.task-form{grid-template-columns:1fr}.task-filters{grid-template-columns:1fr}.task-form .button{width:100%}}
