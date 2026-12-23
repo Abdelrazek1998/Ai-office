@@ -49,6 +49,19 @@ const server = http.createServer((req,res)=>{
     return {available:true,visiblePixels,width:canvas.width,height:canvas.height};
   });
   if (webglPixels.available && webglPixels.visiblePixels < 20) throw new Error("WebGL canvas initialized but did not render visible factory geometry: " + JSON.stringify(webglPixels));
+  if (sceneState.canvas && webglPixels.available) {
+    const canvas = page.locator(".fieldnotes-webgl");
+    if (await canvas.getAttribute("data-drag-enabled") !== "true") throw new Error("WebGL factory scene does not expose direct manipulation");
+    const bounds = await canvas.boundingBox();
+    await page.mouse.move(bounds.x + bounds.width * .48, bounds.y + bounds.height * .5);
+    await page.mouse.down();
+    await page.mouse.move(bounds.x + bounds.width * .62, bounds.y + bounds.height * .43, {steps:5});
+    await page.mouse.up();
+    await page.waitForFunction(() => !!document.querySelector(".fieldnotes-webgl")?.dataset.userRotation);
+    const rotation = await canvas.getAttribute("data-user-rotation");
+    if (!rotation || rotation === "0.000,0.000") throw new Error("Dragging the WebGL scene did not change its 3D orientation");
+    await canvas.dblclick();
+  }
 
   await page.keyboard.press("Tab");
   const focusStyle=await page.evaluate(()=>{const s=getComputedStyle(document.activeElement);return {style:s.outlineStyle,width:s.outlineWidth}});
