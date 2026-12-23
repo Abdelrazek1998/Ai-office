@@ -100,3 +100,13 @@ These dispositions are based on current target/source content reads. They are no
 ## 16. Expanded ES-01 delegated authority — 2026-12-23
 
 The target office charter and ES-01 role now reflect the Principal's clarified intent: ES-01 is the final decision owner for all internal AI-Office and project-governance decisions within the established zero-cost, privacy, security and working-branch limits. This includes internal project direction and technical implementation choices, not only administrative decisions. Reserved external/paid/public/legal/destructive/material safety decisions remain outside scope. The dashboard mirrors the same risk split. This is a policy change, not an independent review or grant of external account permissions.
+
+
+## 17. Newly changed governance paths — 2026-12-23
+
+| Path | Preliminary observation | Disposition |
+|---|---|---|
+| employees/PERSONAL_CHIEF_OF_STAFF.md | Target clarifies PCH-01 as portfolio adviser/coordinator and records ES-01's final delegated internal decision role. | KEEP TARGET. PCH-01 advises and escalates; ES-01 decides internally within the Principal's stated limits. |
+| office/DECISION_AND_ESCALATION_POLICY.md | Target updates D1/D2 internal decision classes and reserves D3/D4 external/real-world commitments. | KEEP TARGET. The current delegation does not authorize spending, external commitments, legal/regulatory sign-off, public release, destructive changes or material safety decisions. |
+
+The current live snapshot now contains 36 changed common paths, 24 identical shared paths, and 36 preliminary dispositions. The two governance paths above became different from the source due to the Principal's explicit delegation clarification; no source content was copied.
