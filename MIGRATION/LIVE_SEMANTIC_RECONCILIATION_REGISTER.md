@@ -29,20 +29,20 @@ All rows are **PENDING semantic review**. A changed SHA does not mean a defect: 
 
 | # | Path | Target blob SHA (12) | Source blob SHA (12) | Disposition |
 |---:|---|---|---|---|
-| 1 | `AGENTS.md` | 5754f4c07b5f | cca355421582 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 1 | `AGENTS.md` | 5754f4c07b5f | cca355421582 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 2 | `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md` | 85dce1c0efa1 | 5fc51c3dd116 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 3 | `OFFICE_CHARTER.md` | 09f144cd2ec8 | f35c26c674b1 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 4 | `README.md` | d6b5847b0106 | 29e91c433891 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 3 | `OFFICE_CHARTER.md` | 09f144cd2ec8 | f35c26c674b1 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 4 | `README.md` | d6b5847b0106 | 29e91c433891 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 5 | `docs/app.js` | e8f73b9b4952 | f06e9b4b8ed6 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 6 | `docs/index.html` | 182b1b304e2d | 640a137da504 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 7 | `docs/styles.css` | 67764b821778 | 04752cd64ca9 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 8 | `employees/CAREER_ADVISOR.md` | e5060b46a371 | a1fff248fe10 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 9 | `employees/EXECUTIVE_SECRETARY.md` | 5a70836c2950 | d942c7bf2466 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 10 | `employees/GENERAL_MANAGER.md` | a4d836fe811e | cb46bf105c73 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 11 | `employees/HR_MANAGER.md` | ab24635bcca9 | 9f51d28dc250 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 12 | `employees/KNOWLEDGE_MANAGER.md` | 2442764f5401 | b5b3694c2822 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 13 | `employees/ROSTER.md` | 311ad119a364 | e8b7b93a2213 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 14 | `knowledge/KNOWLEDGE_POLICY.md` | 5a9e8d23d14a | 3aee0661249c | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 9 | `employees/EXECUTIVE_SECRETARY.md` | 5a70836c2950 | d942c7bf2466 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 10 | `employees/GENERAL_MANAGER.md` | a4d836fe811e | cb46bf105c73 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 11 | `employees/HR_MANAGER.md` | ab24635bcca9 | 9f51d28dc250 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 12 | `employees/KNOWLEDGE_MANAGER.md` | 2442764f5401 | b5b3694c2822 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 13 | `employees/ROSTER.md` | 311ad119a364 | e8b7b93a2213 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 14 | `knowledge/KNOWLEDGE_POLICY.md` | 5a9e8d23d14a | 3aee0661249c | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 15 | `knowledge/PRINCIPAL_WORKING_PROFILE.md` | 929f92041695 | 54e9c472cbbf | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 16 | `office/OPERATING_BOARD.md` | 7154ac571b3e | db5a951f9199 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 17 | `projects/FSSC22000_V7/DOCUMENT_REGISTER.csv` | a323bd818652 | dd84404545d7 | PENDING — inspect meaning, authority, privacy and intended divergence |
@@ -59,9 +59,9 @@ All rows are **PENDING semantic review**. A changed SHA does not mean a defect: 
 | 28 | `projects/FSSC22000_V7/TASK-FSMS-007_INTERNAL_ASSURANCE.md` | 99af89633f72 | 2703702ed513 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 29 | `projects/FSSC22000_V7/V7_SOURCE_CONTROL_REGISTER.md` | 408b12717ed4 | a9425021bb9e | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 30 | `tasks/DSA-001_FREE_MOBILE_OFFICE_ASSESSMENT.md` | e605d18a344f | fa7d20d0f854 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 31 | `templates/TASK_CARD.md` | 544e8abaa6fc | d3eaaa289c89 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 32 | `workflows/SESSION_OPERATING_LOOP.md` | 1e5e4753ac40 | 9664d3cfc251 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 33 | `workflows/TASK_WORKFLOW.md` | de3238bc8acd | 9ca015c9f430 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 31 | `templates/TASK_CARD.md` | 544e8abaa6fc | d3eaaa289c89 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 32 | `workflows/SESSION_OPERATING_LOOP.md` | 1e5e4753ac40 | 9664d3cfc251 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 33 | `workflows/TASK_WORKFLOW.md` | de3238bc8acd | 9ca015c9f430 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 
 ## 3. Required semantic review per path
 
