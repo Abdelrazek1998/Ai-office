@@ -8,7 +8,6 @@ on:
       - "docs/consulting/app.css"
       - "docs/consulting/cinematic.css"
       - "docs/consulting/cinematic-scene.js"
-      - "docs/consulting/cinematic-scene.js"
       - "docs/consulting/app.js"
       - "docs/consulting/sw.js"
       - "docs/consulting/reference-library.js"
