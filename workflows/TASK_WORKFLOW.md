@@ -34,11 +34,11 @@ For each nonconformity:
 4. Define action addressing the root cause, owner, due condition, evidence and independent verifier.
 5. Implement and retain evidence.
 6. Verify implementation and effectiveness independently.
-7. GM-01 accepts/rejects closure; unresolved evidence keeps action OPEN.
+7. GM-01 records the management recommendation; ES-01 issues the delegated final internal decision under PD-2026-12-23-01. Unresolved evidence keeps action OPEN. Principal-reserved matters remain with the Principal.
 Correction alone is not corrective action. HOLD is containment, not closure.
 
-## 7. Management release gate — GM-01
-GM-01 may release only when:
+## 7. Management review and delegated decision gate — GM-01 / ES-01
+GM-01 may recommend internal acceptance only when:
 - Owner submission and self-check are evidenced.
 - Required technical review is ACCEPTED.
 - Required IA inspection is completed with no unresolved blocking finding.
@@ -47,10 +47,10 @@ GM-01 may release only when:
 - Privacy, zero-cost and approval constraints are met.
 - Open residual risks are disclosed and authorized.
 
-If any gate fails, status is REWORK or BLOCKED. GM-01 records the decision and evidence.
+If any gate fails, status is REWORK or BLOCKED. GM-01 records its recommendation and evidence; ES-01 records the final internal decision. ES-01 may not override missing technical evidence, independence limits, or reserved Principal approval requirements.
 
-## 8. Principal reporting — PCH-01
-PCH-01 receives only the management decision, completed work, evidence links, open findings/actions, and decisions actually requiring the Principal. Never present planned work as complete.
+## 8. Delegated decision and Principal reporting — ES-01 / PCH-01
+ES-01 records the final internal decision, completed work, evidence links and open findings/actions. PCH-01 receives portfolio-level status and escalations. Only decisions in the Principal-reserved categories are submitted for explicit Principal approval. Never present planned work as complete.
 
 ## Status vocabulary
 - NOT STARTED — no work performed.
@@ -60,7 +60,7 @@ PCH-01 receives only the management decision, completed work, evidence links, op
 - REWORK — review found issues requiring correction.
 - BLOCKED — missing evidence, input or approval prevents progress.
 - VERIFIED — specified checks/tests passed; does not imply management approval.
-- APPROVED — GM-01 accepted after all required gates.
+- APPROVED — ES-01 issued the delegated final internal decision after GM-01 recommendation and all required gates.
 - CLOSED — corrective action effectiveness verified and closure authorized.
 - NOT TESTED — artifact exists but relevant test did not run.
 
