@@ -69,3 +69,11 @@ No merge to main, deployment, public release, spending, external action, or perm
 - The repository also contains a D19 lexical text scan, but it checks specific Codex-related terms; it is not a secrets scanner.
 - GitHub Actions API returned zero workflow runs for the current working branch. No CI or browser test pass is claimed.
 - Root dashboard still needs its own executable syntax/runtime, browser, accessibility and RTL tests. This session could perform only source-level structural checks.
+
+
+## Final live migration snapshot — 2026-12-23
+
+- After aligning the Principal's expanded ES-01 delegation across the charter, GM/PCH/ES role charters, decision policy and task workflow, two additional common paths became changed relative to the source: employees/PERSONAL_CHIEF_OF_STAFF.md and office/DECISION_AND_ESCALATION_POLICY.md.
+- Latest tree snapshot: target 180 tracked files; source 65; 60 shared; 24 identical; 36 changed; 5 source-only; 120 target-only.
+- All 36 changed common paths now have preliminary desk dispositions in MIG-SEM-001. None is independently accepted; the human-review waiver remains a Principal risk acceptance, not independent assurance.
+- IA-003 remains OPEN pending security/privacy evidence, root dashboard tests, effectiveness sampling, and GM-01 recommendation followed by ES-01 delegated final internal disposition.
