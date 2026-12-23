@@ -469,3 +469,17 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Verification:** GitHub read-back performed for the plan, TR-01 register and prior ledger. Task card, PCH brief, updated Operating Board and ledger were fetched again from GitHub; all six AO-CINE governance records were confirmed present. The decision brief's exact blob SHA is `6fc156550d443119802fbf23be2d8866acf2f536`. No application tests were run because no application code was changed. The branch comparison after these changes reported 19 commits ahead and 0 behind `main`. No merge, deployment, public Pages action, account/permission change or paid service was used.
 
 **Handoff:** PCH-01 submits the decision brief to the Principal. IA-003 requires an independent competent human reviewer; after that evidence and final reconciliation are available, GM-01 must issue ACCEPT / REVISE / HOLD. Only then can DSA-01 begin implementation Phase 1.
+
+
+## Executive Secretariat assignment — ES-IA003-SECRETARIAT-001 — 2026-12-23
+
+**Role:** ES-01 — Executive Secretary. **Supervisor:** GM-01. **Continuity:** KM-01.
+**Status:** ASSIGNED; administrative preparation only.
+
+**Verified basis:** ES-01 was already listed as Appointed in `employees/ROSTER.md`, with the role charter in `employees/EXECUTIVE_SECRETARY.md`. The live board still shows IA-003 independent human review and final reconciliation as pending.
+
+**Assignment created:** `tasks/ES-IA003-SECRETARIAT-001.md` (commit `8b9470a289a8d0217f9e99f06ac8663e150de776`). ES-01 is tasked to prepare a reviewer brief, competence/conflict declaration template, findings/disposition template and action log. The role may record reviewer details only when supplied with evidence.
+
+**Boundaries:** No real person has been appointed by this assignment. ES-01 must not select/invent a reviewer, contact or hire anyone, spend money, perform the independent review, certify competence or close IA-003. External communications remain approval-gated. The IA-003 release gate remains OPEN.
+
+**Next owner:** ES-01 prepares administrative templates; GM-01 reviews the package; Principal supplies/approves an independent competent human reviewer; KM-01 records evidence-backed closeout.
