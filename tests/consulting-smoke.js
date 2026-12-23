@@ -151,8 +151,17 @@ const server = http.createServer((req,res)=>{
   await page.locator("#industry").selectOption("I");
   if(await page.locator("#prp-profile").inputValue()!=="packagingManufacturing")throw new Error("FSSC V7 did not map category I to ISO 22002-4");
   await page.locator("#industry").selectOption("CIV-4");
+  await page.locator("#products-search").fill("بسكويت");
+  await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
+  await page.locator("#processes-search").fill("خبز");
+  await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   await page.locator('#setup-form button[type="submit"]').click();
   await page.locator("#page-audit.active").waitFor();
+  const processChecklistTab = page.locator("#section-tabs .section-tab").filter({hasText:"المنتجات والعمليات المحددة"});
+  if (await processChecklistTab.count() !== 1) throw new Error("Selected product/process did not generate a dedicated checklist section");
+  await processChecklistTab.click();
+  if (await page.locator("#question-list .question").count() !== 8 || !(await page.locator("#question-list").innerText()).includes("هوية الخامات") || !(await page.locator("#question-list").innerText()).includes("سجلات تشغيل الأفران")) throw new Error("Product-specific checklist questions or expected evidence were not generated");
+
   // Canonical facility registry and audit-context UI journey.
   await page.locator('[data-page="library"]').click();
   await page.locator("#fr-kind").selectOption("organizations");
