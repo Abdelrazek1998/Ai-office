@@ -335,6 +335,12 @@ const server = http.createServer((req,res)=>{
   if(misplacedPrp)throw new Error("Sector-specific PRP questions are incorrectly placed in the HACCP section");
   const provisionalRefs=await page.evaluate(()=>window.FSCO_QBANK.prp.every(q=>typeof q==="string"||q.referenceVerification==="needs-review"));
   if(!provisionalRefs)throw new Error("A provisional ISO 22002 clause suggestion is incorrectly marked as verified");
+  if (!(await page.locator("#applicable-standards").isVisible())) throw new Error("Applicable standards panel did not render for an active FSSC audit");
+  const applicableCards = await page.locator("#applicable-standard-cards .applicable-standard-card").allTextContents();
+  if (applicableCards.length !== 4 || !applicableCards.some(x=>x.includes("ISO 22000:2018")) || !applicableCards.some(x=>x.includes("FSSC 22000 Version 7")) || !applicableCards.some(x=>x.includes("ISO 22002-1:2025"))) throw new Error("CIV-4 audit did not resolve the correct base and sector PRP standard stack: "+JSON.stringify(applicableCards));
+  if (!(await page.locator("#applicable-standard-note").count())) { /* note is rendered inside the grid; validated below */ }
+  const applicabilityNote = await page.locator("#applicable-standard-cards .applicable-standard-note").innerText();
+  if (!applicabilityNote.includes("CIV-4") || !applicabilityNote.includes("تصنيع الأغذية")) throw new Error("Applicable standards note omitted the selected category/profile");
   const fsscClauseIds=await page.locator("#fssc-v7-clauses .fssc-clause-top strong").allTextContents();
   if(!fsscClauseIds.includes("2.5.1")||!fsscClauseIds.includes("2.5.12")||fsscClauseIds.includes("2.5.14"))throw new Error("FSSC V7 clause navigator does not respect category applicability");
   await page.locator("#fssc-clause-search").fill("2.5.12");
