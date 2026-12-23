@@ -146,3 +146,10 @@ A CI smoke pass or emulated viewport is not proof of physical-device GPU perform
 **TR-01 handoff:** convert each accepted phase into a practical competency assessment with artifact, tests, reviewer and re-test evidence.  
 **DSA-01 handoff:** do not add dependencies until a measured requirement justifies them.  
 **GM-01 handoff:** do not mark the product redesign started or complete based on this specification alone.
+
+
+## DSA-001 architecture decision — 2026-12-23
+- Current root dashboard remains vanilla HTML/CSS/JS with browser-local localStorage; no backend/auth/sync/agent runtime is evidenced.
+- Separate docs/consulting FIELDNOTES app is not part of the AI Office dashboard redesign.
+- Retain zero-cost vanilla architecture; defer backend and autonomous runtime.
+- Assessment: projects/AI_OFFICE_CINEMATIC_INTEGRATION/DSA-001_ARCHITECTURE_ASSESSMENT.md.
