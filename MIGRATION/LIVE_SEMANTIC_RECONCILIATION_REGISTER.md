@@ -1,50 +1,48 @@
 # Live Source–Target Semantic Reconciliation Register
 
 **Record:** MIG-SEM-001  
-**Generated:** 2026-12-23  
+**Generated:** 2026-12-23 (refreshed after delegated decision-center implementation)  
 **Canonical target:** `Abdelrazek1998/Ai-office` branch `office/km-training-continuity`  
 **Reference source:** `Abdelrazek1998/Office-ai` branch `main`  
 **Method:** GitHub recursive Git tree API; compare tracked blob paths and blob SHA values. This detects byte-level equality/difference, not semantic correctness.  
-**Target tree commit:** `646728193480a7ce7963f463e72f05314e005738`  
+**Target tree commit:** `99747e5ee800075487bc1e1721f0f4a0b09abb03`  
 **Source tree commit:** `a6f43c20ec4005e3c44598540a683d287fd3690a`  
-**Status:** INVENTORY VERIFIED; SEMANTIC DISPOSITION NOT STARTED.
+**Status:** INVENTORY VERIFIED; 12/33 paths have preliminary desk comparison notes; 21/33 remain pending. Principal waived external human review for the current phase; internal review is not independent.
 
 ## 1. Current snapshot
 
 | Measure | Live result |
 |---|---:|
-| Target tracked files | 173 |
+| Target tracked files | 178 |
 | Source tracked files | 65 |
 | Shared paths | 60 |
 | Shared paths with identical blob SHA | 27 |
 | Shared paths with differing blob SHA | 33 |
 | Source-only paths | 5 |
-| Target-only paths | 113 |
+| Target-only paths | 118 |
 
-**Supersedes stale counts:** Earlier migration/IA-003 records referred to 28 changed common paths (and earlier 30). This live branch-vs-source-main snapshot now finds **33** changed common paths. Do not continue using the older count for current work. Counts change as the branch evolves; refresh before each reconciliation batch.
+**Snapshot note:** These figures describe the exact tree SHAs above and must be refreshed after further commits. SHA differences identify files for content comparison, not defects or migration instructions.
 
 ## 2. Changed common paths
-
-All rows are **PENDING semantic review**. A changed SHA does not mean a defect: target changes may be deliberate governance improvements, source changes may be stale, or divergence may be unsafe. Do not overwrite either side based on hashes alone.
 
 | # | Path | Target blob SHA (12) | Source blob SHA (12) | Disposition |
 |---:|---|---|---|---|
 | 1 | `AGENTS.md` | 5754f4c07b5f | cca355421582 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 2 | `INTEGRATION/UPSTREAM_SKILLS_REGISTER.md` | 85dce1c0efa1 | 5fc51c3dd116 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 3 | `OFFICE_CHARTER.md` | 09f144cd2ec8 | f35c26c674b1 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 3 | `OFFICE_CHARTER.md` | 1cf20bdc2720 | f35c26c674b1 | PRELIMINARY COMPARE EXISTS; subsequent Principal-authorized delta added 2026-12-23; internal recheck required; no independent review |
 | 4 | `README.md` | d6b5847b0106 | 29e91c433891 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
-| 5 | `docs/app.js` | e8f73b9b4952 | f06e9b4b8ed6 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 6 | `docs/index.html` | 182b1b304e2d | 640a137da504 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 7 | `docs/styles.css` | 67764b821778 | 04752cd64ca9 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 5 | `docs/app.js` | 68439c9e7183 | f06e9b4b8ed6 | PRELIMINARY COMPARE EXISTS; subsequent Principal-authorized delta added 2026-12-23; internal recheck required; no independent review |
+| 6 | `docs/index.html` | 7d2a1bee24d1 | 640a137da504 | PRELIMINARY COMPARE EXISTS; subsequent Principal-authorized delta added 2026-12-23; internal recheck required; no independent review |
+| 7 | `docs/styles.css` | 428bedc41aa6 | 04752cd64ca9 | PRELIMINARY COMPARE EXISTS; subsequent Principal-authorized delta added 2026-12-23; internal recheck required; no independent review |
 | 8 | `employees/CAREER_ADVISOR.md` | e5060b46a371 | a1fff248fe10 | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 9 | `employees/EXECUTIVE_SECRETARY.md` | 5a70836c2950 | d942c7bf2466 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
+| 9 | `employees/EXECUTIVE_SECRETARY.md` | aec69d01e92d | d942c7bf2466 | PRELIMINARY COMPARE EXISTS; subsequent Principal-authorized delta added 2026-12-23; internal recheck required; no independent review |
 | 10 | `employees/GENERAL_MANAGER.md` | a4d836fe811e | cb46bf105c73 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 11 | `employees/HR_MANAGER.md` | ab24635bcca9 | 9f51d28dc250 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 12 | `employees/KNOWLEDGE_MANAGER.md` | 2442764f5401 | b5b3694c2822 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 13 | `employees/ROSTER.md` | 311ad119a364 | e8b7b93a2213 | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 14 | `knowledge/KNOWLEDGE_POLICY.md` | 5a9e8d23d14a | 3aee0661249c | PRELIMINARY DESK COMPARISON COMPLETE — see MIG-SEM-001_GOVERNANCE_NOTES.md; independent/final disposition pending |
 | 15 | `knowledge/PRINCIPAL_WORKING_PROFILE.md` | 929f92041695 | 54e9c472cbbf | PENDING — inspect meaning, authority, privacy and intended divergence |
-| 16 | `office/OPERATING_BOARD.md` | 7154ac571b3e | db5a951f9199 | PENDING — inspect meaning, authority, privacy and intended divergence |
+| 16 | `office/OPERATING_BOARD.md` | d2e9e4e2e837 | db5a951f9199 | PRELIMINARY COMPARE EXISTS; subsequent Principal-authorized delta added 2026-12-23; internal recheck required; no independent review |
 | 17 | `projects/FSSC22000_V7/DOCUMENT_REGISTER.csv` | a323bd818652 | dd84404545d7 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 18 | `projects/FSSC22000_V7/FSSC_ADDITIONAL_REQUIREMENTS_REGISTER.csv` | ab3cbd650ba4 | e974ea495056 | PENDING — inspect meaning, authority, privacy and intended divergence |
 | 19 | `projects/FSSC22000_V7/IA-01_INTERNAL_AUDIT_CHECKLIST.md` | ef79e22b461d | 16af731a16a5 | PENDING — inspect meaning, authority, privacy and intended divergence |
@@ -92,8 +90,8 @@ There are **113** target-only tracked paths. These are not automatically migrati
 
 ## 6. Governance gates
 
-- IA-003 remains OPEN.
-- This register is a tree-level inventory, not a substantive review and not independent human review.
+- IA-003 remains OPEN. The Principal has waived external human review for the current phase under PD-2026-12-23-01.
+- This register is a tree-level inventory plus preliminary desk notes, not independent review or final acceptance. Same-session review must be labelled INTERNAL SELF-REVIEW — NOT INDEPENDENT.
 - IA-01-authored review conclusions require independent competent human review.
 - No feature expansion, production application changes, merge, deployment, repository visibility change, or permissions change is authorized by this record.
 - Zero-cost and public-repository privacy constraints remain mandatory.
