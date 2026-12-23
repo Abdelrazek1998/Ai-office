@@ -103,8 +103,13 @@ const server = http.createServer((req,res)=>{
   await page.locator("#toggle-all").click();
   if(await page.locator('#module-picker input[type="checkbox"]:checked').count()!==moduleCheckedBefore)throw new Error("Select-all modules control did not restore the original selection");
   await page.locator("#industry").selectOption("CIV-4");
+  const civ4Products = await page.locator("#products-picker .picker-option").allTextContents();
+  if (!civ4Products.includes("مخبوزات وبسكويت") || civ4Products.includes("لحوم ودواجن")) throw new Error("Industry selection did not filter the product catalogue");
+  if (await page.locator("#processes-picker .picker-option").count() !== 0) throw new Error("Process options appeared before a product was selected");
   await page.locator("#products-search").fill("بسكويت");
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
+  const bakeryProcesses = await page.locator("#processes-picker .picker-option").allTextContents();
+  if (!bakeryProcesses.includes("خبز") || bakeryProcesses.includes("قلي")) throw new Error("Product selection did not narrow the process catalogue");
   await page.locator("#processes-search").fill("خبز");
   await page.locator("#processes-picker .picker-option").filter({hasText:"خبز"}).locator("input").check();
   if(!(await page.locator("#products-count").innerText()).includes("1"))throw new Error("Product picker selection was not reflected");
