@@ -20,4 +20,4 @@ The repository is public and GitHub Free can host Pages from a public repository
 
 
 ## Delegated decision center
-The dashboard includes a local-only decision register for routine ES-01 delegated operational decisions under PD-2026-12-23-01. It does not sync across devices or execute external actions. Medium-risk entries are marked for GM-01 review; reserved Principal approvals remain outside the delegated form.
+The dashboard includes a local-only decision register for all internal AI-Office/project-governance decisions delegated to ES-01 under PD-2026-12-23-01. It does not sync across devices or execute external actions. Medium-risk entries remain active with GM-01 follow-up; high-risk/reserved Principal approvals remain outside the delegated form.
