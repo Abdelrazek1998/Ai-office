@@ -8,10 +8,10 @@
 - **Status:** IMPLEMENTED — repository read-back and structural checks completed; browser/runtime test NOT RUN.
 
 ## Decision
-Implement a local-only Arabic-first decision center in the existing AI-Office dashboard to make ES-01's bounded delegation and the Principal-reserved decisions visible and record routine delegated decisions.
+Implement a local-only Arabic-first decision center in the existing AI-Office dashboard to make ES-01's delegated authority for all internal office/project decisions and the Principal-reserved decisions visible and record delegated decisions.
 
 ## Rationale
-The Principal delegated routine internal operational decisions to ES-01 and deferred independent human review for the current phase. The product should display the actual authority boundary and record the rationale, risk and rollback path without implying that the UI executes external actions or synchronizes data.
+The Principal delegated final decision authority to ES-01 for all internal AI-Office/project-governance decisions within existing zero-cost, privacy, security and working-branch constraints, and waived external human review for the current phase. The product should display the actual authority boundary and record the rationale, risk and rollback path without implying that the UI executes external actions or synchronizes data.
 
 ## Scope delivered
 - Visible delegated authority list and Principal-reserved decision list.
