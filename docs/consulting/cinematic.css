@@ -137,3 +137,5 @@ button:hover{filter:brightness(1.08)}
 
 /* Explicit feedback for the industry -> product -> process cascade */
 .scope-cascade-note{margin:8px 0 0;padding:9px 12px;border-inline-start:3px solid #79d7b5;border-radius:8px;background:#102b2b;color:#c2d4ce;font-size:12px}
+
+.process-question-meta,.process-question-evidence{display:block;margin-top:5px;color:#91cdb7;font-size:11px;line-height:1.6}.process-question-evidence{color:#d8bd8d}
