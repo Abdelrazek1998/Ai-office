@@ -7,7 +7,7 @@
 **Method:** GitHub recursive Git tree API; compare tracked blob paths and blob SHA values. This detects byte-level equality/difference, not semantic correctness.  
 **Target tree commit at snapshot:** `8d548f9c6a58dcce2031442135c3c9d898ef459c`  
 **Source tree commit:** `a6f43c20ec4005e3c44598540a683d287fd3690a`  
-**Status:** INVENTORY VERIFIED; 12/33 paths have preliminary desk comparison notes; 21/33 remain pending. Principal waived external human review for the current phase; internal review is not independent.
+**Status:** INVENTORY VERIFIED; 13/34 paths have preliminary desk comparison notes; 21/34 remain pending. Principal waived external human review for the current phase; internal review is not independent.
 
 ## 1. Current snapshot
 
