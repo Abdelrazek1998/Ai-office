@@ -288,3 +288,13 @@ Verified repository artifacts:
 **Principal decision brief:** `office/decisions/AO-CINE-001_PRINCIPAL_DECISION_BRIEF.md`
 
 P01–P09 capabilities have been mapped to the existing AI-Office dashboard and consulting-product boundaries. The semantic Arabic-first dashboard, accessibility, responsive behavior and operational clarity are prioritized; 3D/GLSL remain optional and deferred. No dashboard code was changed. The IA-003 release gate remains active and cannot be self-approved by the same virtual authoring session.
+
+
+## Executive Secretariat assignment — ES-IA003-SECRETARIAT-001 — 2026-12-23
+
+**ES-01 — Executive Secretary: ASSIGNED** to administrative coordination for the independent IA-003 human review. ES-01 is an already-appointed virtual role; this is a task assignment, not a new human hire or autonomous worker.
+- Prepare the reviewer briefing pack, competence/conflict declaration template, findings/disposition template and action log.
+- Track reviewer identity and evidence only after the Principal supplies them.
+- No external contact, hiring, payment, independent audit, competence certification or gate closure is authorized.
+- **IA-003 remains OPEN** until a competent independent human review and all other required release evidence are actually completed.
+- Task card: `tasks/ES-IA003-SECRETARIAT-001.md`.
