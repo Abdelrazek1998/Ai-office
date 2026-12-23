@@ -6,6 +6,8 @@ on:
     paths:
       - "docs/consulting/index.html"
       - "docs/consulting/app.css"
+      - "docs/consulting/cinematic.css"
+      - "docs/consulting/cinematic-scene.js"
       - "docs/consulting/app.js"
       - "docs/consulting/sw.js"
       - "docs/consulting/reference-library.js"
@@ -116,6 +118,8 @@ jobs:
           const css = fs.readFileSync('docs/consulting/app.css', 'utf8');
           const tokens = fs.readFileSync('docs/consulting/design-system/tokens.css', 'utf8');
           const sw = fs.readFileSync('docs/consulting/sw.js', 'utf8');
+const cinematic = fs.readFileSync('docs/consulting/cinematic.css', 'utf8');
+const scene = fs.readFileSync('docs/consulting/cinematic-scene.js', 'utf8');
           const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
           const duplicateIds = ids.filter((id, i) => ids.indexOf(id) !== i);
           if (duplicateIds.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicateIds)].join(', '));
