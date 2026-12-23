@@ -192,7 +192,7 @@ const server = http.createServer((req,res)=>{
   await prpOperationalTab.click();
   const prpOperationalCount = await page.locator("#question-list .question").count();
   const prpOperationalText = await page.locator("#question-list").innerText();
-  if (prpOperationalCount !== 25 || !prpOperationalText.includes("المياه والثلج والبخار") || !prpOperationalText.includes("اختبار التتبع")) throw new Error("PRP operational checklist coverage or evidence prompts are incomplete: " + prpOperationalCount);
+  if (prpOperationalCount !== 30 || !prpOperationalText.includes("المياه والثلج والبخار") || !prpOperationalText.includes("اختبار التتبع")) throw new Error("PRP operational checklist coverage or evidence prompts are incomplete: " + prpOperationalCount);
   if (await page.locator("#question-list .reference-catalogue").filter({hasText:"الإحالة الرقمية تحتاج تحققًا"}).count() < 1) throw new Error("PRP prompts were incorrectly presented as verified clause mappings");
   const processChecklistTab = page.locator("#section-tabs .section-tab").filter({hasText:"المنتجات والعمليات المحددة"});
   if (await processChecklistTab.count() !== 1) throw new Error("Selected product/process did not generate a dedicated checklist section");
