@@ -393,3 +393,23 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Evidence:** GitHub live tree/file reads on 2026-12-23; branch `office/km-training-continuity`; commit IDs and read-back are recorded after each successful write.  
 **Open issues:** Repository migration remains partial; existing IA-003 and review-first workboard gates remain active; public visibility requires continued data minimization.  
 **Next owner:** KM-01 to maintain context; HR-01 / TR-01 to establish role capability baseline; GM-01 to review before any implementation expansion.
+
+
+### AO-KM-TR-001 — implementation evidence addendum — 2026-12-23
+
+**Dedicated branch:** `office/km-training-continuity`  
+**Read-back:** All nine changed/created files were fetched again from this branch after writes.  
+**Commits:**
+- `c0a7e0d838cfc201c6c98662ca4b39678bb20363` — master project context created.
+- `998470b9187b2fe31b9b0e0180f3ca46bfeffee9` — TR-01 training context register created.
+- `794ffeec9882d8b67f0a67d17ed97e1b232283f7` — TR-01 role charter created.
+- `27ce2a1531cf3210af06859fc4797167928788ea` — roster updated.
+- `9858a8eb7b12486d070aa881bc1f1d0f5b866976` — KM-01 role updated.
+- `2f11412f88462cecfcfeb6343aa60afccb9434ad` — HR-01 role updated.
+- `294131d2f2dede2c4da2df2e78daedf7cd34a57d` — activity ledger updated.
+- `0f70e68f161b0c05772d6f06ad36ba9ac658dc8b` — coding-agent instructions updated.
+- `0158a5f4637ad13945f3be0065c078bb1197b2d5` — memory/handoff protocol updated.
+- `b6fa2608d80a8b7eb68216f25b4c7cd1e12c38a3` — master context expanded with the consulting application's scope and limits.
+- `64992f80c0abca3e2cafd4636485c341278f6cf2` — TR-01 training register expanded with consulting-app competency requirements.
+
+**Verification limits:** Documentation-only change. File read-back and branch comparison were performed; no application code tests were required or claimed. No merge, deployment, permissions change or repository visibility change was performed.
