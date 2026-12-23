@@ -4,7 +4,7 @@
 **Compared by:** KM-01 continuity process, active tool-assisted session  
 **Source:** `Abdelrazek1998/Office-ai` `main`  
 **Target:** `Abdelrazek1998/Ai-office` `office/km-training-continuity`  
-**Status:** PRELIMINARY SEMANTIC DESK COMPARISON — 12/33 changed common paths examined. Not an independent review and not final migration acceptance.
+**Status:** PRELIMINARY SEMANTIC DESK COMPARISON — 13/34 changed common paths examined. Not an independent review and not final migration acceptance.
 
 ## Scope and method
 
@@ -42,3 +42,10 @@ Fetched both versions of 12 governance/role/workflow paths and compared content,
 - Validate board/task status consistency and cross-file references.
 - Complete security/secret scan and browser/mobile test evidence.
 - GM-01 consolidated disposition and Principal release decision remain pending.
+
+
+## 13. docs/README.md — dashboard limitations and delegated decision register
+
+The target preserves the source's static-prototype and localStorage limitations, then adds a concise section explaining the local-only ES-01 delegated decision register, its authority reference, medium-risk routing to GM-01 and reserved Principal approvals. This addition is consistent with PD-2026-12-23-01 and does not imply backend sync or external execution.
+
+**Disposition:** KEEP TARGET ADDITION. The file is public-safe and accurately describes current local behavior. Runtime/browser verification of the UI remains NOT RUN.
