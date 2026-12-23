@@ -525,3 +525,17 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Limitations:** Tree/hash comparison is inventory evidence only; no semantic content judgement, source file migration, security scan, browser/device test or independent audit is claimed. All changed paths remain pending substantive comparison. Previously identified source-only files containing employer/personal/site context remain withheld from public migration.
 
 **Decision:** Continue with controlled, path-by-path semantic review only. IA-003 remains OPEN. No app code changes, merge, deployment, permission changes or external action occurred.
+
+
+## MIG-SEM-001 governance comparison closeout — 2026-12-23
+**Actual work:** Refreshed source/target tree inventory and completed a preliminary content comparison of 12 high-priority governance/role/workflow paths. Recorded exact target/source blob identifiers and preliminary KEEP TARGET dispositions with residual checks.
+
+**Evidence:**
+- `MIGRATION/LIVE_SEMANTIC_RECONCILIATION_REGISTER.md` — all 33 current changed common paths; tree-level evidence.
+- `MIGRATION/MIG-SEM-001_GOVERNANCE_NOTES.md` — 12-path preliminary semantic desk comparison.
+
+**Result:** 12/33 paths received preliminary content comparison; 21/33 remain. Observed differences are predominantly deliberate strengthening of continuity, management control, role capability and review gates. No blind copying or overwriting was performed.
+
+**Limitations:** This session is not an independent human reviewer. These notes do not close IA-003 or certify migration completeness. Security/secret scan, browser/mobile/physical-device evidence, AO-002 effectiveness sampling, consolidated GM-01 disposition and Principal release decision remain open.
+
+**Next owner:** PM-01 / KM-01 continue remaining changed-path comparison; independent competent human reviewer reviews IA-003-authored records; GM-01 consolidates final disposition; Principal decides release.
