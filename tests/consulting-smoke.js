@@ -106,6 +106,8 @@ const server = http.createServer((req,res)=>{
   await page.locator("#industry").selectOption("CIV-4");
   const civ4Products = await page.locator("#products-picker .picker-option").allTextContents();
   if (!civ4Products.includes("مخبوزات وبسكويت") || civ4Products.includes("لحوم ودواجن")) throw new Error("Industry selection did not filter the product catalogue");
+  const snacksShouldBeActive = await page.evaluate(() => Date.now() >= Date.parse("2027-05-01T00:00:00Z"));
+  if (snacksShouldBeActive !== civ4Products.includes("سناكس ومقرمشات")) throw new Error("CIV-4 snacks scope did not respect the announced effective date");
   if (await page.locator("#processes-picker .picker-option").count() !== 0) throw new Error("Process options appeared before a product was selected");
   await page.locator("#products-search").fill("بسكويت");
   await page.locator("#products-picker .picker-option").filter({hasText:"مخبوزات وبسكويت"}).locator("input").check();
