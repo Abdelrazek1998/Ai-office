@@ -30,7 +30,7 @@
 2. DSA-01 continue bounded zero-cost architecture assessment and verify the decision-center slice; do not add paid services, accounts or permissions.
 3. IVV-01 perform static technical review of changed code and existing workflows; report untested items honestly.
 4. GM-01 consolidate internal findings, unresolved risks and an ACCEPT / REVISE / HOLD management recommendation.
-5. ES-01 record delegated routine decisions and report material issues to the Principal. Merge, deployment, public release, spending and reserved actions still require explicit Principal approval. Site-specific FSMS work remains blocked until authorized site evidence exists.
+5. ES-01 record all delegated internal office/project decisions and report consequential decisions or reserved matters to the Principal. Merge, deployment, public release, spending and reserved actions still require explicit Principal approval. Site-specific FSMS work remains blocked until authorized site evidence exists.
 
 ## Change control
 Update this board only after a tool-confirmed action. A planned action is not a completed action.
@@ -127,7 +127,7 @@ KM-01 is a permanent core role. Before continuing existing work or answering req
 2. PCH-01 oversees GM-01 and challenges weak or unsupported completion claims.
 3. IA-01 and IVV-01 must produce evidence-backed work products, not status-only updates or checklist-only claims.
 4. No task may be marked COMPLETE without the artifact, required independent review, repository read-back, and applicable test/evidence.
-5. GM-01 must issue ACCEPT / REVISE / HOLD / ESCALATE and document the reason.
+5. GM-01 must issue an evidence-backed management recommendation; ES-01 records the final delegated internal decision under PD-2026-12-23-01.
 6. Repeated failure after one correction cycle triggers reassignment or a documented capability/scope review by PCH-01.
 7. Safety, privacy, security, external-action, or evidence-integrity risks trigger immediate stop and escalation.
 8. These rules govern virtual roles during active tool-assisted sessions; they do not create continuously running agents or actual factory authority.
@@ -292,7 +292,7 @@ P01–P09 capabilities have been mapped to the existing AI-Office dashboard and 
 
 ## Executive Secretariat assignment — ES-IA003-SECRETARIAT-001 — 2026-12-23
 
-**ES-01 — Executive Secretary: DEFERRED** from independent-review secretariat work under PD-2026-12-23-01. ES-01 remains an active virtual role and now holds bounded delegated routine operational decision authority; this is not a human appointment or autonomous worker.
+**ES-01 — Executive Secretary: DEFERRED** from independent-review secretariat work under PD-2026-12-23-01. ES-01 remains an active virtual role and now holds final delegated decision authority for all internal office/project decisions within the stated constraints; this is not a human appointment or autonomous worker.
 - Prepare the reviewer briefing pack, competence/conflict declaration template, findings/disposition template and action log.
 - Track reviewer identity and evidence only after the Principal supplies them.
 - No external contact, hiring, payment, independent audit, competence certification or gate closure is authorized.
