@@ -10,6 +10,24 @@
 <main>
 <section class="welcome"><div><span class="eyebrow">CONTROL CENTER</span><h2>أهلاً بك في مكتبك</h2><p>إدارة المهام والمشروعات والموظفين الافتراضيين من مكان واحد.</p></div><a class="button" href="#new-task">＋ مهمة جديدة</a></section>
 <section class="stats" aria-label="ملخص المهام"><article><span>إجمالي المهام المحلية</span><strong id="total">0</strong></article><article><span>قيد التنفيذ</span><strong id="active">0</strong></article><article><span>مكتملة</span><strong id="done">0</strong></article></section>
+
+<section class="section decision-center" id="decision-center" aria-labelledby="decision-heading">
+ <div class="section-head"><div><span class="eyebrow">DELEGATED AUTHORITY</span><h2 id="decision-heading">مركز القرارات والتفويض</h2></div><span class="muted">ES-01 • تفويض تشغيلي محدود</span></div>
+ <div class="authority-grid">
+  <article class="authority-card delegated"><h3>قرارات يفوضها المكتب للسكرتير</h3><ul><li>ترتيب الأولويات والمهام الداخلية.</li><li>توزيع العمل على الأدوار الافتراضية الموجودة.</li><li>اختيار إجراءات إدارية داخلية قابلة للتراجع.</li><li>اعتماد اكتمال السجلات الإدارية وإرجاع الناقص.</li></ul></article>
+  <article class="authority-card reserved"><h3>قرارات تظل لصاحب المكتب</h3><ul><li>الإنفاق أو أي خدمة مدفوعة.</li><li>التواصل الخارجي أو التوظيف أو التعاقد.</li><li>النشر أو الدمج في main أو تغيير الصلاحيات.</li><li>الحذف أو الإفصاح أو تغيير الأمان.</li><li>القرارات القانونية أو مخاطر السلامة والخصوصية الجوهرية.</li></ul></article>
+ </div>
+ <p class="notice">كل قرار مسجل هنا محلي على هذا الجهاز فقط. التسجيل لا ينفذ إجراءً خارجيًا ولا يمنح صلاحية تقنية. القرارات المفوضة يجب أن تكون داخلية ومنخفضة المخاطر وقابلة للتراجع.</p>
+ <form id="decision-form" class="stack-form decision-form">
+  <label>القرار التشغيلي<input id="decision-title" required maxlength="180" placeholder="مثال: تقديم مراجعة ملفات الحوكمة على تحسين الواجهة"></label>
+  <label>نوع القرار<select id="decision-type"><option>ترتيب الأولويات</option><option>توزيع مهمة داخلية</option><option>اختيار إجراء إداري</option><option>اكتمال سجل أو مستند</option></select></label>
+  <label>المبرر والأدلة<textarea id="decision-rationale" required rows="3" placeholder="اذكر الوقائع أو السجل الذي استند إليه القرار"></textarea></label>
+  <div class="decision-fields"><label>مستوى المخاطر<select id="decision-risk"><option>منخفض</option><option>متوسط — يحتاج مراجعة GM-01</option></select></label><label>طريقة التراجع<input id="decision-rollback" required maxlength="180" placeholder="كيف يمكن عكس القرار؟"></label></div>
+  <button class="button" type="submit">تسجيل القرار المفوض</button>
+ </form>
+ <div id="decision-list" class="record-list" aria-live="polite"></div>
+</section>
+
 <section class="section"><div class="section-head"><div><span class="eyebrow">ORGANIZATION</span><h2>الإدارة والموظفون</h2></div><span class="muted">13 دورًا موثقًا</span></div><div class="cards">
 <a class="card lead" href="https://github.com/Abdelrazek1998/Ai-office/blob/main/employees/PERSONAL_CHIEF_OF_STAFF.md"><span class="role-mark">◈</span><b>PCH-01</b><h3>مدير المكتب الشخصي</h3><p>الأولويات والتنسيق والإشراف</p></a>
 <a class="card" href="https://github.com/Abdelrazek1998/Ai-office/blob/main/employees/GENERAL_MANAGER.md"><span class="role-mark">◆</span><b>GM-01</b><h3>المدير العام</h3><p>توزيع المهام ومراجعة التسليم</p></a>
