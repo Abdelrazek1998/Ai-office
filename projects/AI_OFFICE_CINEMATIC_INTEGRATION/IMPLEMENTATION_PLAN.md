@@ -5,7 +5,7 @@
 **Training owner:** TR-01  
 **Continuity:** KM-01  
 **Delivery review:** GM-01 / IVV-01  
-**Status:** DESIGN SPECIFICATION READY — IMPLEMENTATION HOLD  
+**Status:** IMPLEMENTATION IN PROGRESS — Phase 1 decision-center slice authorized under PD-2026-12-23-01  
 **Branch:** office/km-training-continuity  
 **Date:** 2026-12-23
 
@@ -21,7 +21,7 @@ This is an implementation specification, not evidence that the production interf
 - Its task, project, CAPA, audit and document records are browser-local. They do not synchronize across devices, call ChatGPT, or activate virtual employees.
 - The Food Safety Consulting Office is a separate offline-capable application under `docs/consulting/`, with its own FIELDNOTES visual system and operational workflows.
 - Preserve the distinction between the virtual-office product and the consulting application. Share engineering practices and accessibility rules, not necessarily one visual identity.
-- The active operating board keeps portfolio expansion behind the IA-003 independent-review and Principal decision gates. Therefore implementation remains on HOLD until those gates are satisfied.
+- Principal decision PD-2026-12-23-01 waives the external human-review dependency for the current phase and delegates bounded operational decisions to ES-01. Controlled incremental implementation may proceed on the current branch; technical/privacy gates remain active and merge/deploy remain approval-gated.
 
 ## 3. P01–P09 capability transfer map
 
