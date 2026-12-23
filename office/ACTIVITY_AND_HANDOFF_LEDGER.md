@@ -483,3 +483,15 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Boundaries:** No real person has been appointed by this assignment. ES-01 must not select/invent a reviewer, contact or hire anyone, spend money, perform the independent review, certify competence or close IA-003. External communications remain approval-gated. The IA-003 release gate remains OPEN.
 
 **Next owner:** ES-01 prepares administrative templates; GM-01 reviews the package; Principal supplies/approves an independent competent human reviewer; KM-01 records evidence-backed closeout.
+
+
+
+## ES-01 capability upgrade — 2026-12-23
+**Workstream:** Public skill benchmark and role capability enhancement.  
+**Status:** SOURCE-BASED SKILL AND TEMPLATES CREATED; final read-back/review pending at entry.
+- Reviewed public executive-assistant skill references: charlie947/life-automation-skills (MIT; draft-only, human-in-the-loop), derekross/soapbox-flow executive-assistant (MIT; meeting, task, correspondence and document workflows), and Google Workspace CLI persona skill (connector-dependent; not adopted as an installable dependency).
+- Adopted generic, zero-cost-neutral workflow patterns only: executive briefings, meeting preparation/minutes, action and decision registers, correspondence drafts, follow-up tracking, document control, research briefs, daily/weekly reviews, source traceability, least privilege and human approval.
+- Created `skills/executive-secretary/SKILL.md` (commit `9207e336b8d224b8075c92869e2f75d2f0d026b1`) and `skills/executive-secretary/TEMPLATES.md` (commit `fc3431a238b9b6d27f6668eb4f36a32d8f68e9b1`).
+- No third-party code/package was copied; no connector, API, account permission, scheduler, or paid service was installed.
+- Role charter and IA-003 task card updated to require the new capability standard. No external message was sent and no human reviewer was appointed by this change.
+- **Review limitation:** This is a role-instruction and template upgrade, not proof of a running autonomous secretary or tested end-to-end workflows.
