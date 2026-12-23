@@ -61,3 +61,11 @@ No merge to main, deployment, public release, spending, external action, or perm
 - Delegated scope includes priorities, project direction, architecture/implementation choices, virtual-role assignments, internal acceptance/rework and governance workflows. GM-01 and specialists advise; ES-01 makes the final internal decision.
 - Reserved matters remain with the Principal: spending/paid services, external communications/contracts/hiring, legal/regulatory sign-off, public deployment, merge to main, account/security/permission changes, destructive/disclosure actions and material real-world safety/food-safety decisions.
 - Dashboard updated: medium-risk decisions become active with GM-01 follow-up; high/reserved decisions are held for Principal decision. No external action is executed by the UI.
+
+
+## CI scope check — 2026-12-23
+
+- Found two GitHub Actions workflows, both limited to docs/consulting and its test suite. They do not trigger on root dashboard files docs/index.html, docs/app.js or docs/styles.css.
+- The repository also contains a D19 lexical text scan, but it checks specific Codex-related terms; it is not a secrets scanner.
+- GitHub Actions API returned zero workflow runs for the current working branch. No CI or browser test pass is claimed.
+- Root dashboard still needs its own executable syntax/runtime, browser, accessibility and RTL tests. This session could perform only source-level structural checks.
