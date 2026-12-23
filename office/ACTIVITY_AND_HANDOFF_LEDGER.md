@@ -561,3 +561,17 @@ VERIFIED = directly checked. REPORTED = user/role statement not independently ch
 **Reserved:** spend/billable services, external communications/hiring/contracts, legal/regulatory sign-off, public deployment, merge to main, permissions/accounts/security changes, destructive/disclosure actions, and material privacy/safety/financial/compliance risks remain subject to explicit Principal approval.
 **Assurance limitation:** no independent human review occurred. Same-session GM-01/IVV-01 checks are INTERNAL SELF-REVIEW — NOT INDEPENDENT. IA-003 remains OPEN.
 **Implementation:** controlled incremental work may proceed after technical/privacy preflight on current branch; no merge, deployment, public release, spending or permission changes authorized.
+
+
+## ES-DEC-001 — delegated decision center delivered — 2026-12-23
+**Decision authority:** PD-2026-12-23-01; **delegated decision owner:** ES-01; **delivery:** DSA-01; **continuity:** KM-01.
+
+**Actual implementation:** Added a semantic Arabic-first dashboard section showing ES-01's delegated operational scope and Principal-reserved approvals. Added a local-only decision form and register storing decision title/type, rationale, risk, rollback method, authority ID and owner. Low-risk records become active; medium-risk records are labelled awaiting GM-01 review. Records can be marked reversed.
+
+**Changed files:** docs/index.html, docs/app.js, docs/styles.css, and implementation plan. Existing localStorage keys for tasks/projects/CAPA/audit/documents remain unchanged; the new register uses office_ai_decisions_v1.
+
+**Commits:** HTML 3a572e30fc3fa6ee09d4c8a841c03e1a0c328bdc; JS a04894288a7da0c01b74a1e6044fbef62f6def07 (includes initial handler and risk-routing update); CSS 7b57394af407ffb8073276c6206d3b2560ea319a; plan f60f60f1f5bb72335683ae8f09f00a08aee6226c.
+
+**Verification limitation:** GitHub read-back and structural checks to be recorded after fetch. Node syntax check was run on the inserted decision-center handler snippet only; full app execution, browser, accessibility, RTL visual and real-device tests are NOT RUN. No production readiness claim.
+
+**Rollback:** revert the four implementation commits on the working branch; new decision data key is isolated from existing local records.
